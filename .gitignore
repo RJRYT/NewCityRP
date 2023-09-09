@@ -1,5 +1,4 @@
 /fcnpc-crash_*
-/Linux Upload
 /logs
 /mysql_log.txt
 *.7z
@@ -7,3 +6,4 @@
 /server_log.txt
 /svlog.txt
 */rus.txt
+scriptfiles/mysql_error.txt
