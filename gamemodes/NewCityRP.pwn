@@ -14455,11 +14455,7 @@ FUNCTION:DespawnTimer(vehicleid)
 	    VehicleInfo[vehicleid][vTimer] = SetTimerEx("DespawnTimer", 600000, false, "i", vehicleid);
 	}
 }
-FUNCTION:MusicCheck(index, response_code, data[])
-{
-	SM(index, COLOR_RED, "Server response: %i", response_code);
-	printf(data);
-}
+
 FUNCTION:HTTP_OnMusicFetchResponse(index, response_code, data[])
 {
     if(response_code == 200)
@@ -50940,20 +50936,18 @@ CMD:music(playerid, params[])
 }
 CMD:cm(playerid, params[])
 {
-	new url[144];
-
+	new targetid;
 	if(PI[playerid][pAdmin] < 4)
 	{
 		return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
-	if(isnull(params))
+	if(sscanf(params, "u", targetid))
 	{
-	 	SCM(playerid, COLOR_SYNTAX, "Usage: /cm [songfolder/name]");
+	 	SCM(playerid, COLOR_SYNTAX, "Usage: /cm [id]");
 	 	return 1;
 	}
-	format(url, sizeof(url), "http://%s/music/%s.mp3", SERVER_MUSIC_URL, params);
-    HTTP(playerid, HTTP_GET, url, "", "MusicCheck");
- 	return 1;
+	PlayCrimeReportForPlayer(playerid, playerid, targetid);
+	return 1;
 }
 CMD:stopmusic(playerid, params[])
 {
