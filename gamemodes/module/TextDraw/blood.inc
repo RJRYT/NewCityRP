@@ -1,0 +1,136 @@
+// Blood Effects
+    Blood[0] = TextDrawCreate(86.666648, 121.814811, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[0], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[0], 24.000000, 34.000000);
+    TextDrawAlignment(Blood[0], 1);
+    TextDrawColor(Blood[0], -1);
+    TextDrawSetShadow(Blood[0], 0);
+    TextDrawSetOutline(Blood[0], 0);
+    TextDrawBackgroundColor(Blood[0], 255);
+    TextDrawFont(Blood[0], 4);
+    TextDrawSetProportional(Blood[0], 0);
+    TextDrawSetShadow(Blood[0], 0);
+
+    Blood[1] = TextDrawCreate(477.333312, 246.674102, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[1], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[1], 36.000000, 41.000000);
+    TextDrawAlignment(Blood[1], 1);
+    TextDrawColor(Blood[1], -1);
+    TextDrawSetShadow(Blood[1], 0);
+    TextDrawSetOutline(Blood[1], 0);
+    TextDrawBackgroundColor(Blood[1], 255);
+    TextDrawFont(Blood[1], 4);
+    TextDrawSetProportional(Blood[1], 0);
+    TextDrawSetShadow(Blood[1], 0);
+
+    Blood[2] = TextDrawCreate(24.000041, 249.992660, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[2], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[2], 70.000000, 57.000000);
+    TextDrawAlignment(Blood[2], 1);
+    TextDrawColor(Blood[2], -1);
+    TextDrawSetShadow(Blood[2], 0);
+    TextDrawSetOutline(Blood[2], 0);
+    TextDrawBackgroundColor(Blood[2], 255);
+    TextDrawFont(Blood[2], 4);
+    TextDrawSetProportional(Blood[2], 0);
+    TextDrawSetShadow(Blood[2], 0);
+
+    Blood[3] = TextDrawCreate(546.333374, 323.414916, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[3], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[3], 70.000000, 57.000000);
+    TextDrawAlignment(Blood[3], 1);
+    TextDrawColor(Blood[3], -1);
+    TextDrawSetShadow(Blood[3], 0);
+    TextDrawSetOutline(Blood[3], 0);
+    TextDrawBackgroundColor(Blood[3], 255);
+    TextDrawFont(Blood[3], 4);
+    TextDrawSetProportional(Blood[3], 0);
+    TextDrawSetShadow(Blood[3], 0);
+
+    Blood[4] = TextDrawCreate(276.666717, 340.007568, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[4], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[4], 70.000000, 57.000000);
+    TextDrawAlignment(Blood[4], 1);
+    TextDrawColor(Blood[4], -1);
+    TextDrawSetShadow(Blood[4], 0);
+    TextDrawSetOutline(Blood[4], 0);
+    TextDrawBackgroundColor(Blood[4], 255);
+    TextDrawFont(Blood[4], 4);
+    TextDrawSetProportional(Blood[4], 0);
+    TextDrawSetShadow(Blood[4], 0);
+
+    Blood[5] = TextDrawCreate(442.666748, 12.718672, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[5], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[5], 17.000000, 25.000000);
+    TextDrawAlignment(Blood[5], 1);
+    TextDrawColor(Blood[5], -1);
+    TextDrawSetShadow(Blood[5], 0);
+    TextDrawSetOutline(Blood[5], 0);
+    TextDrawBackgroundColor(Blood[5], 255);
+    TextDrawFont(Blood[5], 4);
+    TextDrawSetProportional(Blood[5], 0);
+    TextDrawSetShadow(Blood[5], 0);
+
+    Blood[6] = TextDrawCreate(201.666732, 16.866807, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[6], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[6], 48.000000, 49.000000);
+    TextDrawAlignment(Blood[6], 1);
+    TextDrawColor(Blood[6], -1);
+    TextDrawSetShadow(Blood[6], 0);
+    TextDrawSetOutline(Blood[6], 0);
+    TextDrawBackgroundColor(Blood[6], 255);
+    TextDrawFont(Blood[6], 4);
+    TextDrawSetProportional(Blood[6], 0);
+    TextDrawSetShadow(Blood[6], 0);
+
+    Blood[7] = TextDrawCreate(117.000106, 148.777893, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[7], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[7], 127.000000, 70.000000);
+    TextDrawAlignment(Blood[7], 1);
+    TextDrawColor(Blood[7], -1);
+    TextDrawSetShadow(Blood[7], 0);
+    TextDrawSetOutline(Blood[7], 0);
+    TextDrawBackgroundColor(Blood[7], 255);
+    TextDrawFont(Blood[7], 4);
+    TextDrawSetProportional(Blood[7], 0);
+    TextDrawSetShadow(Blood[7], 0);
+
+    Blood[8] = TextDrawCreate(428.666717, 118.911254, "particle:bloodpool_64");
+    TextDrawLetterSize(Blood[8], 0.000000, 0.000000);
+    TextDrawTextSize(Blood[8], 59.000000, 50.000000);
+    TextDrawAlignment(Blood[8], 1);
+    TextDrawColor(Blood[8], -1);
+    TextDrawSetShadow(Blood[8], 0);
+    TextDrawSetOutline(Blood[8], 0);
+    TextDrawBackgroundColor(Blood[8], 255);
+    TextDrawFont(Blood[8], 4);
+    TextDrawSetProportional(Blood[8], 0);
+    TextDrawSetShadow(Blood[8], 0);
+
+    TimeTD = TextDrawCreate(578.000000, 27.000000, "12:34");
+	TextDrawAlignment(TimeTD, 2);
+	TextDrawBackgroundColor(TimeTD, 255);
+	TextDrawFont(TimeTD, 2);
+	TextDrawLetterSize(TimeTD, 0.140000, 1.200000);
+	TextDrawColor(TimeTD, -1);
+	TextDrawSetOutline(TimeTD, 0);
+	TextDrawSetProportional(TimeTD, 1);
+	TextDrawSetShadow(TimeTD, 1);
+	TextDrawUseBox(TimeTD, 1);
+	TextDrawBoxColor(TimeTD, 85);
+	TextDrawTextSize(TimeTD, 0.000000, 19.000000);
+
+	// Animation textdraw
+	AnimationTD = TextDrawCreate(261.000000, 395.000000, "Press ~p~~k~~PED_SPRINT~~w~ to stop animation");
+	TextDrawFont(AnimationTD, 2);
+	TextDrawLetterSize(AnimationTD, 0.199996, 1.649996);
+	TextDrawTextSize(AnimationTD, 636.500000, -174.500000);
+	TextDrawSetOutline(AnimationTD, 1);
+	TextDrawSetShadow(AnimationTD, 0);
+	TextDrawAlignment(AnimationTD, 1);
+	TextDrawColor(AnimationTD, -1);
+	TextDrawBackgroundColor(AnimationTD, 255);
+	TextDrawBoxColor(AnimationTD, 50);
+	TextDrawUseBox(AnimationTD, 0);
+	TextDrawSetProportional(AnimationTD, 1);
+	TextDrawSetSelectable(AnimationTD, 0);

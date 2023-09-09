@@ -1,0 +1,120 @@
+[2023-05-15 21:01]
+Error ID: 2013
+Callback: 
+Query: UPDATE turfs SET time = 0 WHERE id = 3
+[!] Lost connection to MySQL server during query
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 0, `Plan_Voice` = 0, `Plan_Sms` = 0, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+
+[2023-06-09 18:17]
+Error ID: 1064
+Callback: 
+Query: UPDATE `Phone` SET `Plan_Data` = 4000, `Plan_Voice` = 100, `Plan_Sms` = 60, WHERE `pUser` = 1
+[!] You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE `pUser` = 1' at line 1
+

@@ -1,0 +1,10 @@
+{
+    "pawn.compilerPath": "D:\\SA-MP\\NewCityRP V6.4\\pawno",
+    "pawn.compileOptions": [
+    
+        "-d1",
+        "-O1",
+        "-(",
+        "-;"
+    ]
+}
