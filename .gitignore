@@ -6,4 +6,4 @@
 *.zip
 /server_log.txt
 /svlog.txt
-rus.txt
+*/rus.txt
