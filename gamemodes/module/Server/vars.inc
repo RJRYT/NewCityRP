@@ -8,8 +8,6 @@ new PlayerPressedJump[MAX_PLAYERS];
 // Rapid Fire Hacking
 new PlayerShots[MAX_PLAYERS];
 
-new PaperJob[256];
-
 // --- ChatBot Variables --- //
 new CB_PEnabledChatBot[MAX_PLAYERS] = 0;
 new CB_PChatBotActive[MAX_PLAYERS] = 0;

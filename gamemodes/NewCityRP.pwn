@@ -1892,12 +1892,6 @@ LocateMethod(playerid, params[])
 	    NavigateLocation(playerid, 270.452972, 1406.711303, 10.455969, 3.0);
 	    SendClientMessage(playerid, COLOR_WHITE, "Checkpoint marked at the location of the fuelworker job.");
 	}
-	else if(!strcmp(params, "construction job", true))
-	{
-	    PI[playerid][pCP] = CHECKPOINT_MISC;
-	    NavigateLocation(playerid, -2073.6943, 268.5473, 35.3823, 3.0);
-	    SendClientMessage(playerid, COLOR_WHITE, "Checkpoint marked at the location of the construction sidejob.");
-	}
 	else if(!strcmp(params, "vip lounge", true))
 	{
 	    PI[playerid][pCP] = CHECKPOINT_MISC;
@@ -4824,7 +4818,7 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOCATE:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "List of Destination", "Job Locations\nNearest Businesses\nGeneral Locations\nPoints", "Select", "Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "List of Destination", "1. Job Sites\n2. Businesses\n3. General Areas\n4. Points\n5. Turfs", "Select", "Close");
 		}
 		case DIALOG_TOP: {
 			ShowPlayerDialog(playerid, DIALOG_TOP, DIALOG_STYLE_TABLIST, SERVER_DIALOG, ""RED"Top 10 Criminal in the City.\n"GREEN"Top 10 Addict in the City.", "Select", "Close");
@@ -20601,12 +20595,6 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 public OnPlayerExitVehicle(playerid, vehicleid)
 {
-    if(PaperJob[playerid] > 0)
-	{
-	    PaperJob[playerid] = 0;
-	    SendClientMessage(playerid, COLOR_RED, "* You have left your job, you won't be payed.");
-	    DisablePlayerCheckpoint(playerid);
-	}
 	if(Harvesting[playerid])
 	{
 		DisablePlayerCheckpoint(playerid);
@@ -20626,10 +20614,6 @@ public OnPlayerExitVehicle(playerid, vehicleid)
 
 public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 {
-    if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 510)
-	{
-        SendClientMessage(playerid, COLOR_RED, "* You can start the Paper courier by using /Paper");
-	}
 	if(GetPlayerSpecialAction(playerid) == SPECIAL_ACTION_CARRY)
 	{
 	    new
@@ -20762,66 +20746,6 @@ FUNCTION:CheckCrops(playerid)
 
 public OnPlayerEnterCheckpoint(playerid)
 {
-    if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 510)
-     {
-		if(PaperJob[playerid] == 1){
-        	PaperJob[playerid] = 2;
-        	SetPlayerCheckpoint(playerid,2012.4771,-1640.1229,13.1431,10);
-        	SendClientMessage(playerid,COLOR_YELLOW,"* Please go to the next mark, and you'll be payed!");
-        	return 1;
-         }
-		if(PaperJob[playerid] == 2){
-         	PaperJob[playerid] = 3;
-	     	SetPlayerCheckpoint(playerid,2387.0063,-1667.1498,13.1249,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 3){
-         	PaperJob[playerid] = 4;
-	     	SetPlayerCheckpoint(playerid,2362.716064, -1669.429687, 13.546875,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 4){
-         	PaperJob[playerid] = 5;
-	     	SetPlayerCheckpoint(playerid,2334.253662, -1681.695800, 13.133684,10);
-	     	return 1;
-         }
- 		if(PaperJob[playerid] == 5){
-         	PaperJob[playerid] = 6;
-	     	SetPlayerCheckpoint(playerid,2375.731689, -1724.119384, 13.155598,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 6){
-         	PaperJob[playerid] = 7;
-	     	SetPlayerCheckpoint(playerid,2486.2058,-2017.6384,13.1309,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 7){
-         	PaperJob[playerid] = 8;
-	     	SetPlayerCheckpoint(playerid,2520.9238,-2016.4714,13.1395,10);
-	     	return 1;
-         }
- 		if(PaperJob[playerid] == 8){
-         	PaperJob[playerid] = 9;
-	     	SetPlayerCheckpoint(playerid,2464.7258,-2000.3944,13.1430,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 9){
-         	PaperJob[playerid] = 10;
-	     	SetPlayerCheckpoint(playerid,2240.8374,-1886.9504,13.1486,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 10){
-         	PaperJob[playerid] = 11;
-	     	SetPlayerCheckpoint(playerid,2095.5488,-1815.7517,12.9792,10);
-	     	return 1;
-         }
-		if(PaperJob[playerid] == 11){
-         	PaperJob[playerid] = 0;
-	     	DisablePlayerCheckpoint(playerid);
-	     	SendClientMessage(playerid,COLOR_YELLOW,"* You have recieved $10000.");
-	     	GivePlayerCash(playerid,10000);
-         }
-     }
 	switch(PI[playerid][pCP])
 	{
 	    case CHECKPOINT_PIZZA:
@@ -34700,15 +34624,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 				    case 0: // JOBS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination", "Pizzaman\nTrucker\nFisherman\nBodyguard\nArms Dealer\nMiner\nTaxi Driver\nDrug Dealer\nLawyer\nDetective\nThief\nConstruction Worker\nFarmer\nGarbage Man\nMeat Chopper\nFuel Worker", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination(Jobs)", "1. Pizzaman\n2. Trucker\n3. Fisherman\n4. Bodyguard\n5. Arms Dealer\n6. Miner\n7. Taxi Driver\n8. Drug Dealer\n9. Lawyer\n10. Detective\n11. Thief\n12. Construction Worker\n13. Farmer\n14. Garbage Man\n15. Meat Chopper\n16. Fuel Worker", "Select", "Close");
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination", "24/7\nAmmunation\nClothing Store\nGymnasium\nRestaurant\nAdvertisement Store\nClub", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Advertisement Store\n7. Club\n8. Tools Shop", "Select", "Close");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination", "Employment\nTool Shop\nIllegal Job\nCity Hall\nBank\nPolice Department\nMedical & Fire Department\nDMV\nMechanic\nVIP Lounge\nCar Dealership\nPremium Dealership\nmech 2", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination(General)", "1. Employment\n2. Yoo Toolz\n3. Illegal Job\n4. City Hall\n5. Bank\n6. Police Department\n7. Medical & Fire Department\n8. DMV\n9. Mechanic\n10. VIP Lounge\n11. Car Dealership\n12. Premium Dealership", "Select", "Close");
 				    }
 					case 3: // Find Points
 					{
@@ -34721,10 +34645,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "Select Destination", string, "Select", "Close");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "Select Destination(Points)", string, "Select", "Close");
 						} else {
           					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
 						}
+					}
+					case 4: //Find turfs
+					{
+
 					}
 				}
       		}
@@ -34790,6 +34718,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				        LocateMethod(playerid,"AdAgency");
 				    case 6:
 				        LocateMethod(playerid,"Club");
+					case 7:
+						LocateMethod(playerid, "toolshop");
 				}
 			}
 		}
@@ -34809,7 +34739,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 688.061950, -1596.666748, 14.107050, 3.0);
-					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Tool Shop.");
+					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Yoo Toolz.");
 					}
 					case 2:
 					{
@@ -34869,12 +34799,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, -1642.792724, 1203.360229, 7.248979, 3.0);
-					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Premium Dealership.");
-					}
-					case 12:
-					{
-						PI[playerid][pCP] = CHECKPOINT_MISC;
-					    NavigateLocation(playerid, 1623.655517, -1862.930419, 13.119244, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Premium Dealership.");
 					}
 				}
@@ -35127,29 +35051,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		             //SMA(SERVER_COLOR, "Now the song Thee minnal is playing > ");
 		         }
 		    }
-		}
-		case DIALOG_SIDEJOB:
-		{
-		    if(response)
-			{
-			    switch(listitem)
-			    {
-			        case 0:
-			            LocateMethod(playerid,"garbage collector");
-			        case 1:
-			            LocateMethod(playerid,"farmer");
-		            case 2:
-			            LocateMethod(playerid,"construction job");
-		            case 3:
-			            LocateMethod(playerid,"builder job");
-			        case 4:
-			            LocateMethod(playerid,"thief job");
-		            case 5:
-			            LocateMethod(playerid,"bitcoin farming");
-			        case 6:
-			            LocateMethod(playerid,"newspaper delivery job");
-				}
-			}
 		}
  		case DIALOG_LOCATELISTC:
 		{
@@ -44744,21 +44645,6 @@ public OnPlayerCommandText(playerid, cmdtext[])
             return 1;
 		}
 	}
-	else if (strcmp("/paperboy", cmdtext, true, 10) == 0)
-	{
-        if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 510)
-      	{
-      	    PaperJob[playerid] = 1;
-            new name[MAX_PLAYER_NAME], string[48];
-            GetPlayerName(playerid, name, sizeof(name));
-            format(string, sizeof(string), "* %s is now a Paperboy.", name );
-            SendClientMessage(playerid, COLOR_YELLOW, string);
-            SetPlayerCheckpoint(playerid,2012.6134,-1729.3796,13.1536,10);
-			SendClientMessage(playerid,COLOR_YELLOW,"* Follow the red markers and you'll recieve money!");
-			return 1;
-	    }
-		SendClientMessage(playerid, COLOR_RED,"You Must to be in Mountain bike to start the job!");
-	}
 	else if (strcmp("/menu", cmdtext, true, 10) == 0)
 	{
 	    KickPlayer(playerid);
@@ -46937,7 +46823,7 @@ CMD:jobhelp(playerid)
 	switch(PI[playerid][pJob])
 	{
 		case JOB_PIZZAMAN: SCM(playerid, COLOR_WHITE, "Job: /getpizza, /cancelcp.");
-		case JOB_COURIER: SCM(playerid, COLOR_WHITE, "Job: /loadtruck, /unloadtruck, /dropitem, /cancelcp.");
+		case JOB_COURIER: SCM(playerid, COLOR_WHITE, "Job: /loadtruck, /deliver, /dropitem, /cancelcp.");
 		case JOB_FISHERMAN: SCM(playerid, COLOR_WHITE, "Job: /fish, /myfish, /fishmenu.");
 		case JOB_BODYGUARD: SCM(playerid, COLOR_WHITE, "Job: /sellvest, /frisk.");
 		case JOB_ARMSDEALER: SCM(playerid, COLOR_WHITE, "Job: /getmats, /sellgun.");
@@ -48235,11 +48121,6 @@ CMD:report(playerid, params[])
 
 	SCM(playerid, COLOR_YELLOW, "Your report was sent to all online admins. Please wait for a response.");
 	return 1;
-}
-
-CMD:findsidejob(playerid, params[])
-{
-	return ShowPlayerDialog(playerid, DIALOG_SIDEJOB, DIALOG_STYLE_LIST, "Select Destination", "Garbage Collector\nFarmer Job\nConstruction Job\nBuilder Job\nThief Job\nNewspaper Delivery Job", "Select", "Close");
 }
 
 CMD:meatchop(playerid, params[])
@@ -52156,7 +52037,7 @@ CMD:goto(playerid, params[])
 	}
 	else if(!strcmp(params, "mech", true))
     {
-        TeleportToCoords(playerid, 1547.493164, -2205.444335, 13.546875, 315.0000, 0, 0);
+        TeleportToCoords(playerid, 1621.26, -1864.19, 13.54000, 315.0000, 0, 0);
         SCM(playerid, COLOR_GREY2, "Teleported to Mechanic.");
         NotifyPlayer(playerid, 5, "~w~You are Teleported.");
 	}
@@ -65900,10 +65781,7 @@ CMD:harvest(playerid, params[])
   	else return SendClientMessage(playerid, COLOR_GREY, "FARMER: You must be driving a farming vehicle!");
 	return 1;
 }
-CMD:finddealership(playerid, params[])
-{
-	return ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination", "DMV\nBank\nCasino\nDrug Factory\nMaterials Pickup 1\nMaterials Pickup 2\nCar Dealership\nAirplane Dealership (Temporary Disabled)\nRare Car Dealership\nMaterials Factory 1\nMaterials Factory 2\nHeisenbergs\nAirport Materials Depot\nMarina Materials Depot", "Select", "Close");
-}
+
 CMD:ccp(playerid, params[]) return callcmd::cancelcp(playerid, params);
 CMD:kcp(playerid, params[]) return callcmd::cancelcp(playerid, params);
 CMD:killcp(playerid, params[]) return callcmd::cancelcp(playerid, params);
@@ -87993,21 +87871,21 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination", "Pizzaman\nTrucker\nFisherman\nBodyguard\nArms Dealer\nMiner\nTaxi Driver\nDrug Dealer\nLawyer\nDetective\nThief\nConstruction Worker\nFarmer\nGarbage Man\nMeat Chopper\nFuel Worker", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination(Jobs)", "1. Pizzaman\n2. Trucker\n3. Fisherman\n4. Bodyguard\n5. Arms Dealer\n6. Miner\n7. Taxi Driver\n8. Drug Dealer\n9. Lawyer\n10. Detective\n11. Thief\n12. Construction Worker\n13. Farmer\n14. Garbage Man\n15. Meat Chopper\n16. Fuel Worker", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][39]) //gps businesses
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination", "24/7\nAmmunation\nClothing Store\nGymnasium\nRestaurant\nAdvertisement Store\nClub", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Advertisement Store\n7. Club\n8. Tools Shop", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][41]) //gps general
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination", "Employment\nTool Shop\nIllegal Job\nCity Hall\nBank\nPolice Department\nMedical & Fire Department\nDMV\nMechanic\nVIP Lounge\nCar Dealership\nPremium Dealership\nmech 2", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination(General)", "1. Employment\n2. Yoo Toolz\n3. Illegal Job\n4. City Hall\n5. Bank\n6. Police Department\n7. Medical & Fire Department\n8. DMV\n9. Mechanic\n10. VIP Lounge\n11. Car Dealership\n12. Premium Dealership", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
