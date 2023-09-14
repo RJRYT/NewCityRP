@@ -34472,62 +34472,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    }
 		    }
 		}
-		case DIALOG_NEWBWELCOME:
-		{
-		    if(response)
-		    {
-		        new count;
-				foreach(new i : Player)
-				{
-					if(PI[i][pHelper] > 0)
-					{
-					    count++;
-					}
-				}
-				if(count > 0)
-				{
-		        	new string[30];
-		        	format(string, sizeof(string), "Show me around Los Santos, I am new here.");
-					strcpy(PI[playerid][pHelpRequest], string, 128);
-					SendHelperMessage(COLOR_AQUA, "Help Request: New Player %s (ID:%d) is requesting a helper to show them around. > ", GetRPName(playerid), playerid);
-
-					PI[playerid][pLastRequest] = gettime();
-					SCM(playerid, COLOR_GREEN, "Your help request was sent to all helpers. Please wait for a response.");
-				}
-				else
-				{
-				    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "No Helpers Online", ""WHITE"Unfortunately there are no members of the helper team online.\nYou can also try /(n)ewbie, This is where most of the community can help you with simple questions such as 'Where is the Bank'.\nYou can also checkout "SERVER_URL" for beginner tutorials.", "Cancel", "");
-				}
-			}
-		}
-		case DIALOG_NEWBWELCOMEKERALA:
-		{
-		    if(response)
-		    {
-		        new count;
-				foreach(new i : Player)
-				{
-					if(PI[i][pHelper] > 0)
-					{
-					    count++;
-					}
-				}
-				if(count > 0)
-				{
-		        	new string[30];
-		        	format(string, sizeof(string), "Show me around Kerala City, I am new here.");
-					strcpy(PI[playerid][pHelpRequest], string, 128);
-					SendHelperMessage(COLOR_AQUA, "Help Request: New Player %s (ID:%d) is requesting a helper to show them around. > ", GetRPName(playerid), playerid);
-
-					PI[playerid][pLastRequest] = gettime();
-					SCM(playerid, COLOR_GREEN, "Your help request was sent to all helpers. Please wait for a response.");
-				}
-				else
-				{
-				    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "No Helpers Online", ""WHITE"Unfortunately there are no members of the helper team online.\nYou can also try /(n)ewbie, This is where most of the community can help you with simple questions such as 'Where is the Bank'.\nYou can also checkout "SERVER_URL" for beginner tutorials.", "Cancel", "");
-				}
-			}
-		}
 		case DIALOG_POINTLIST:
 		{
 		    if(response)
