@@ -6349,9 +6349,11 @@ SetPlayerInPaintball(playerid, type)
 	{
 		SavePlayerVariables(playerid);
 		ResetPlayerWeapons(playerid);
+		SetScriptArmour(playerid, PI[playerid][pArmorPb]);
 	}
 	if(type == 1)
 	{
+		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
 		new rand = random(sizeof(paintballFSpawns));
 		SetPlayerPos(playerid, paintballFSpawns[rand][0], paintballFSpawns[rand][1], paintballFSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballFSpawns[rand][3]);
@@ -6372,6 +6374,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 2)
 	{
+		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
 		SetPlayerPos(playerid, paintballTSpawns[pbNext][0], paintballTSpawns[pbNext][1], paintballTSpawns[pbNext][2]);
 		SetPlayerFacingAngle(playerid, paintballTSpawns[pbNext][3]);
 		SetPlayerInterior(playerid, 18);
@@ -6400,6 +6403,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 3)
 	{
+		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
 	    new rand = random(sizeof(paintballDSpawns));
 		SetPlayerPos(playerid, paintballDSpawns[rand][0], paintballDSpawns[rand][1], paintballDSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballDSpawns[rand][3]);
@@ -6418,6 +6422,7 @@ SetPlayerInPaintball(playerid, type)
 	}
 	else if(type == 4)
 	{
+		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
 		new rand = random(sizeof(paintballSSpawns));
 		SetPlayerPos(playerid, paintballSSpawns[rand][0], paintballSSpawns[rand][1], paintballSSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballSSpawns[rand][3]);
@@ -44400,6 +44405,7 @@ CMD:exit(playerid, params[])
 		GangZoneHideForPlayer(playerid, zone_paintball[0]);
 		GangZoneHideForPlayer(playerid, zone_paintball[1]);
 		SetPlayerToSpawn(playerid);
+		SetScriptArmour(playerid, PI[playerid][pArmorPb]);
 		if(SavedPos[playerid][sPosX] == 0.0 && SavedPos[playerid][sPosY] == 0.0 && SavedPos[playerid][sPosZ] == 0.0) return 1;
 		SetPlayerPos(playerid, SavedPos[playerid][sPosX], SavedPos[playerid][sPosY], SavedPos[playerid][sPosZ]);
 	}
