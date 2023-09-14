@@ -21877,7 +21877,6 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 		if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
 		if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
 		if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
-		if(GetPVarInt(playerid, "VehiclePanelTD") == 1) ShowVehiclePanelTd(playerid, false);
         return 1;
     }
     return 0;
@@ -21892,178 +21891,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText:playertextid)
 		return ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, ""WHITE"",String,"Login", "");
     }
 	#endif
-     ///////////////VEHICLE PANEL////////////////////
-    if(playertextid == VehiclePanelTD[playerid][9]) // Lock
-    {
-		new id;
-		if((id = GetNearbyVehicle(playerid)) != INVALID_VEHICLE_ID && (IsVehicleOwner(playerid, id) || PI[playerid][pVehicleKeys] == id || (VehicleInfo[id][vGang] >= 0 && VehicleInfo[id][vGang] == PI[playerid][pGang]) || VehicleInfo[id][vFactionType] >= 0 && VehicleInfo[id][vFactionType] == PI[playerid][pFaction]))
-	    {
-			if(!VehicleInfo[id][vLockUpgrade]) return SM(playerid, COLOR_ERROR, "The lock system is not installed in this vehicle.");
-	        if(!VehicleInfo[id][vLocked])
-	        {
-			    VehicleInfo[id][vLocked] = 1;
-			    ShowActionBubble(playerid, "* %s has press the key and locked %s.", GetRPName(playerid), GetVehicleName(id));
-			    GameTextForPlayer(playerid,"~r~locked",3000, 3);
-		    }
-		    else
-		    {
-			    VehicleInfo[id][vLocked] = 0;
-			    ShowActionBubble(playerid, "* %s has press the key and unlocked %s.", GetRPName(playerid), GetVehicleName(id));
-			    GameTextForPlayer(playerid,"~g~unlocked",3000, 3);
-		    }
-		    SetVehicleParams(id, VEHICLE_DOORS, VehicleInfo[id][vLocked]);
-            PlayerPlaySound(playerid, 1145, 0.0, 0.0, 0.0);
-		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET locked = %i WHERE id = %i", VehicleInfo[id][vLocked], VehicleInfo[id][vID]);
-		    mysql_tquery(connectionID, queryBuffer);
-		}
-		else SCM(playerid, COLOR_SYNTAX, "You are not close to anything which you can lock.");
-	}
-    if(playertextid == VehiclePanelTD[playerid][11]) // Lights
-    {
-		new vehicleid = GetPlayerVehicleID(playerid);
-		if(!IsPlayerInAnyVehicle(playerid)) return SendClientMessage(playerid, COLOR_GREY, "You can't use this command from without in the vehicle.");
-        if(!GetVehicleParams(vehicleid, VEHICLE_LIGHTS))
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_LIGHTS, true);
-	        GameTextForPlayer(playerid,"~w~light ~r~off",3000, 3);
-	    }
-	    else
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_LIGHTS, false);
-	        GameTextForPlayer(playerid,"~w~light ~g~on",3000, 3);
-	    }
-	    if(!VehicleInfo[vehicleid][vNeonEnabled])
-	    {
-	        VehicleInfo[vehicleid][vNeonEnabled] = 1;
-	    }
-	    else
-	    {
-	        VehicleInfo[vehicleid][vNeonEnabled] = 0;
-	    }
-        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET neonenabled = %i WHERE id = %i", VehicleInfo[vehicleid][vNeonEnabled], VehicleInfo[vehicleid][vID]);
-	    mysql_tquery(connectionID, queryBuffer);
-        ReloadVehicleNeon(vehicleid);
-	    PI[playerid][pLastPress] = gettime();
-    }
-    if(playertextid == VehiclePanelTD[playerid][10]) // Engine
-	{
-		callcmd::engine(playerid, "\1");
-	    PI[playerid][pLastPress] = gettime();
-    }
-	if(playertextid == VehiclePanelTD[playerid][8]) // Trunk
-	{
-		new vehicleid = GetPlayerVehicleID(playerid);
-		if(!IsPlayerInAnyVehicle(playerid)) return SendClientMessage(playerid, COLOR_GREY, "You can't use this command from without in the vehicle.");
-		if(!VehicleHasWindows(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "This vehicle has no trunk.");
-	    if(!GetVehicleParams(vehicleid, VEHICLE_BOOT))
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_BOOT, true);
-	        ShowActionBubble(playerid, "* %s opens the trunk of the %s.", GetRPName(playerid), GetVehicleName(vehicleid));
-	        GameTextForPlayer(playerid,"~w~trunk ~g~open",3000, 3);
-	    }
-	    else
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_BOOT, false);
-	        ShowActionBubble(playerid, "* %s closes the trunk of the %s.", GetRPName(playerid), GetVehicleName(vehicleid));
-	        GameTextForPlayer(playerid,"~w~trunk ~r~close",3000, 3);
-	    }
-	    PI[playerid][pLastPress] = gettime();
-    }
-	if(playertextid == VehiclePanelTD[playerid][6]) // Hood
-	{
-		new vehicleid = GetPlayerVehicleID(playerid);
-		if(!IsPlayerInAnyVehicle(playerid)) return SendClientMessage(playerid, COLOR_GREY, "You can't use this command from without in the vehicle.");
-		if(!VehicleHasWindows(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "This vehicle has no hood.");
-        if(!GetVehicleParams(vehicleid, VEHICLE_BONNET))
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_BONNET, true);
-	        ShowActionBubble(playerid, "* %s opens the hood of the %s.", GetRPName(playerid), GetVehicleName(vehicleid));
-	        GameTextForPlayer(playerid,"~w~hood ~g~open",3000, 3);
-	    }
-	    else
-	    {
-	        SetVehicleParams(vehicleid, VEHICLE_BONNET, false);
-	        ShowActionBubble(playerid, "* %s closes the hood of the %s.", GetRPName(playerid), GetVehicleName(vehicleid));
-	        GameTextForPlayer(playerid,"~w~hood ~r~close",3000, 3);
-	    }
-	    PI[playerid][pLastPress] = gettime();
-    }
-    if(playertextid == VehiclePanelTD[playerid][7]) // seatbelt
-	{
-		callcmd::seatbelt(playerid,"\1");
-	    PI[playerid][pLastPress] = gettime();
-    }
-    if(playertextid == VehiclePanelTD[playerid][12]) // seat change
-	{
-	    new vehicleid = GetPlayerVehicleID(playerid);
-        for(new i = (GetVehicleSeatCount(vehicleid) == 4) ? 2 : 1; i < GetVehicleSeatCount(vehicleid); i ++)
-	    {
-	        if(!IsSeatOccupied(vehicleid, i))
-	        {
-	        	RemovePlayerFromVehicle(playerid);
-	            PutPlayerInVehicle(playerid, vehicleid, i);
-			    ShowActionBubble(playerid, "* %s change the seat", GetRPName(playerid));
-			    GameTextForPlayer(playerid,"~w~seat ~g~changed",3000, 3);
-			    return 1;
-		    }
-	    }
-	    GameTextForPlayer(playerid,"~w~All seats ~g~occupied",3000, 3);
-    }
-    if(playertextid == VehiclePanelTD[playerid][13]) // seat change
-	{
-	    new vehicleid = GetPlayerVehicleID(playerid);
-        for(new i = (GetVehicleSeatCount(vehicleid) == 4) ? 2 : 1; i < GetVehicleSeatCount(vehicleid); i ++)
-	    {
-	        if(!IsSeatOccupied(vehicleid, i))
-	        {
-	            PutPlayerInVehicle(playerid, vehicleid, i);
-			    ShowActionBubble(playerid, "* %s change the seat", GetRPName(playerid));
-			    GameTextForPlayer(playerid,"~w~seat ~g~changed",3000, 3);
-			    return 1;
-		    }
-	    }
-	    GameTextForPlayer(playerid,"~w~All seats ~g~occupied",3000, 3);
-    }
-    if(playertextid == VehiclePanelTD[playerid][14]) // seat change
-	{
-	    new vehicleid = GetPlayerVehicleID(playerid);
-        for(new i = (GetVehicleSeatCount(vehicleid) == 4) ? 2 : 1; i < GetVehicleSeatCount(vehicleid); i ++)
-	    {
-	        if(!IsSeatOccupied(vehicleid, i))
-	        {
-	            PutPlayerInVehicle(playerid, vehicleid, i);
-			    ShowActionBubble(playerid, "* %s change the seat", GetRPName(playerid));
-			    GameTextForPlayer(playerid,"~w~seat ~g~changed",3000, 3);
-			    return 1;
-		    }
-	    }
-	    GameTextForPlayer(playerid,"~w~All seats ~g~occupied",3000, 3);
-    }
-    if(playertextid == VehiclePanelTD[playerid][15]) // seat change
-	{
-	    new vehicleid = GetPlayerVehicleID(playerid);
-        for(new i = (GetVehicleSeatCount(vehicleid) == 4) ? 2 : 1; i < GetVehicleSeatCount(vehicleid); i ++)
-	    {
-	        if(!IsSeatOccupied(vehicleid, i))
-	        {
-	            PutPlayerInVehicle(playerid, vehicleid, i);
-			    ShowActionBubble(playerid, "* %s change the seat", GetRPName(playerid));
-			    GameTextForPlayer(playerid,"~w~seat ~g~changed",3000, 3);
-			    return 1;
-		    }
-	    }
-	    GameTextForPlayer(playerid,"~w~All seats ~g~occupied",3000, 3);
-    }
-    if(playertextid == VehiclePanelTD[playerid][19]) // Back
-	{
-	    new vehicleid = GetPlayerVehicleID(playerid);
-        ShowVehiclePanelTd(playerid, false);
-	    TogglePlayerControllable(playerid, 1);
-	    if(!vehicleid)
-	    {
-	         ShowActionBubble(playerid, "* %s has put the key of vehicle to his pocket.", GetRPName(playerid));
-	    }
-    }
+
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
     if(playertextid == CentelockTD[playerid][11]) //lock
@@ -24580,11 +24408,8 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		{
 			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 			{
-				ShowVehiclePanelTd(playerid, true);
-	    		TogglePlayerControllable(playerid, 0);
-        		ShowActionBubble(playerid, "* %s Turn the vehicle key panel.", GetRPName(playerid));
-        
-        		PI[playerid][pLastPress] = gettime();
+				callcmd::engine(playerid, "\1");
+	    		PI[playerid][pLastPress] = gettime();
 			}
 			if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 			{
@@ -43296,31 +43121,6 @@ CMD:usemag(playerid, params[])
 		    return SCM(playerid,COLOR_RED,"You can't attach a magazine to this weapon.");
 	}
 	return 1;
-}
-
-//////////////VEHICLE PANEL///////////////
-CMD:vpanel(playerid, params[])
-{
-	new vehicleid = GetPlayerVehicleID(playerid);
-
-	if(!vehicleid || !IsVehicleOwner(playerid, vehicleid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are not inside any vehicle of yours.");
-	}
-	if(!vehicleid || GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You must be driving a vehicle to use this command.");
-	}
-
-    SendClientMessage(playerid, COLOR_BLUE, "[TIP] {FFFFFF}Press ESC to disable the cursor and use /cursor to get your cursor back active.");
-
-    for(new i = 0; i < 33; i++) {
-		PlayerTextDrawShow(playerid, VehiclePanelTD[playerid][i]);
-	}
-	SelectTextDraw(playerid, COLOR_LIGHTRED);
-	TogglePlayerControllable(playerid, 1);
-    ShowActionBubble(playerid, "* %s Opening vehicle interaction panel.", GetRPName(playerid));
-    return 1;
 }
 
 CMD:cursor(playerid, params) {
@@ -88274,36 +88074,7 @@ stock ShowFuelStationTD(playerid, bool:show)
 		}
 	}
 }
-CreateVehiclePanel(playerid){
-	#include "module/TextDraw/vpanel.inc"
-}
-FUNCTION:ShowVehiclePanelTdEx(playerid){
-	for(new i = 0; i < 33; i++) {
-		PlayerTextDrawShow(playerid, VehiclePanelTD[playerid][i]);
-	}
-	SelectTextDraw(playerid, COLOR_LIGHTRED);
-}
-stock ShowVehiclePanelTd(playerid, bool:show){
-	if(show){
-		CreateVehiclePanel(playerid);
-		SetTimerEx("ShowVehiclePanelTdEx", 200, false, "d", playerid);
-        SetPVarInt(playerid, "VehiclePanelTD", 1);
 
-		for(new i = 0; i < 33; i++) {
-		    PlayerTextDrawShow(playerid, VehiclePanelTD[playerid][i]);
-		}
-		SelectTextDraw(playerid, COLOR_LIGHTRED);
-	}else{
-		DeletePVar(playerid, "VehiclePanelTD");
-		for(new i = 0; i < 33; i++)
-        {
-		    PlayerTextDrawHide(playerid, VehiclePanelTD[playerid][i]);
-			PlayerTextDrawDestroy(playerid, VehiclePanelTD[playerid][i]);
-			VehiclePanelTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-	    }
-	    CancelSelectTextDraw(playerid);
-	}
-}
 CenterLockTD(playerid){
 	#include "module/TextDraw/centerlock.inc"
 }
