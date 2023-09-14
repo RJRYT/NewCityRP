@@ -20179,9 +20179,9 @@ public OnPlayerDisconnect(playerid, reason)
         SvDeleteStream(StreamFreq[playerid]);
         StreamFreq[playerid] = SV_NULL;
     }
-    if(SvHasKey(playerid, 0x42))
+    if(SvHasKey(playerid, 0x5A))
     {
-       SvRemoveKey(playerid, 0x42);
+       SvRemoveKey(playerid, 0x5A);
     }
     new amt = 0;
     for(new i = 0; i < 13; i ++)
@@ -25534,21 +25534,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    {
 			        SendClientMessage(playerid, -1, "The microphone could not be found.");
 			    }
-			    else  if(SvHasKey(playerid, 0x42))
+			    else  if(SvHasKey(playerid, 0x5A))
 			    {
 			        SendClientMessage(playerid, -1, "You are already connected to Voice");
 			    }
 			    else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, SV_NULL, "L")))
 			    {
-        			SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'B'");
-			        SvAddKey(playerid, 0x42);
+        			SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
+			        SvAddKey(playerid, 0x5A);
 			    }
 			}
 			if(listitem == 1)
 			{
-			    if(SvHasKey(playerid, 0x42))
+			    if(SvHasKey(playerid, 0x5A))
 			    {
-			         SvRemoveKey(playerid, 0x42);
+			         SvRemoveKey(playerid, 0x5A);
 			    }
 			    if(lstream[playerid])
 			    {
@@ -78319,30 +78319,30 @@ FUNCTION:AdjustActor(playerid, skinid)
 
 public SV_VOID:OnPlayerActivationKeyPress(SV_UINT:playerid, SV_UINT:keyid)
 {
-    // Attach player to local stream as speaker if 'B' key is pressed
+    // Attach player to local stream as speaker if 'Z' key is pressed
     if(PI[playerid][pCallStage] == 2)
     {
-    	if (keyid == 0x42 && callstream[playerid]) SvAttachSpeakerToStream(callstream[playerid], playerid);
+    	if (keyid == 0x5A && callstream[playerid]) SvAttachSpeakerToStream(callstream[playerid], playerid);
     }
     if(PI[playerid][pVoiceRadio] == 1)
 	{
-	    if(keyid == 0x42 && IDStream[playerid] >= 1) SvAttachSpeakerToStream(StreamFreq[IDStream[playerid]], playerid);
+	    if(keyid == 0x5A && IDStream[playerid] >= 1) SvAttachSpeakerToStream(StreamFreq[IDStream[playerid]], playerid);
 	}
-	if (keyid == 0x42 && lstream[playerid]) SvAttachSpeakerToStream(lstream[playerid], playerid);
+	if (keyid == 0x5A && lstream[playerid]) SvAttachSpeakerToStream(lstream[playerid], playerid);
 }
 
 public SV_VOID:OnPlayerActivationKeyRelease(SV_UINT:playerid, SV_UINT:keyid)
 {
-    // Detach the player from the local stream if the 'B' key is released
+    // Detach the player from the local stream if the 'Z' key is released
     if(PI[playerid][pCallStage] == 2)
     {
-    	if (keyid == 0x42 && callstream[playerid]) SvDetachSpeakerFromStream(callstream[playerid], playerid);
+    	if (keyid == 0x5A && callstream[playerid]) SvDetachSpeakerFromStream(callstream[playerid], playerid);
     }
     if(PI[playerid][pVoiceRadio] == 1)
 	{
-         if(keyid == 0x42 && IDStream[playerid] >= 1) SvDetachSpeakerFromStream(StreamFreq[IDStream[playerid]], playerid);
+         if(keyid == 0x5A && IDStream[playerid] >= 1) SvDetachSpeakerFromStream(StreamFreq[IDStream[playerid]], playerid);
 	}
-	if (keyid == 0x42 && lstream[playerid]) SvDetachSpeakerFromStream(lstream[playerid], playerid);
+	if (keyid == 0x5A && lstream[playerid]) SvDetachSpeakerFromStream(lstream[playerid], playerid);
 }
 
 stock ishex(str[])
@@ -88930,8 +88930,8 @@ SampVoice(playerid)
     }
    	else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, SV_NULL, "L")))
     {
-        SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'B'");
-        SvAddKey(playerid, 0x42);
+        SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
+        SvAddKey(playerid, 0x5A);
     }
 }
 
