@@ -90933,7 +90933,7 @@ CMD:dcchatforphone(playerid , params[])
    }
    new string[128];
    format(string, sizeof(string), "```xml\n< [DCCHAT] > %s(%i): <%s>\n```", GetRPName(playerid), playerid, params);
-   SendMessageToDiscord(Dcc_GChat, string);
+   SendMessageToDiscord(Dcc_ModLog, string);
    SM(playerid, COLOR_PURPLE, "[Discord]: "YELLOW"Message was sent to discord, wait until reply.");
    return 1;
 }
@@ -90950,7 +90950,7 @@ CMD:dcchat(playerid , params[])
    }
    new string[128];
    format(string, sizeof(string), "```xml\n< [DCCHAT] > %s(%i): <%s>\n```", GetRPName(playerid), playerid, params);
-   SendMessageToDiscord(Dcc_GChat, string);
+   SendMessageToDiscord(Dcc_ModLog, string);
    SM(playerid, COLOR_PURPLE, "[Discord]: "YELLOW"Message was sent to discord, wait until reply.");
    return 1;
 }
