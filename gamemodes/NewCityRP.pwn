@@ -2,7 +2,7 @@
 
 //     		  NEW CITY ROLEPLAY RELOADED V6.04.3         //
 
-// 		  Copyright (c) 2021, by CODROID DEVELOPERS      //
+// 		  Copyright (c) 2023, by CODROID DEVELOPERS      //
 
 //         Owners & Developers: RJRYT, BO$$, LOKO        //
 
