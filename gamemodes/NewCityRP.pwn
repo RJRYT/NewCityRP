@@ -35968,7 +35968,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                        mysql_tquery(connectionID, queryBuffer);
 
 	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a repairkit.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /selfrepair to use it");
+	                        SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /repairkit to use it");
 						}
                         case 5:
 				        {
@@ -49175,6 +49175,9 @@ CMD:setcallsign(playerid, params[])
 	return 1;
 }
 
+ /*
+ /adminname, /slap, /getip, /iplookup, /ogetip, /setint, /setvw,/setskin, 
+*/
 CMD:ah(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:ahelp(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:adminhelp(playerid, params[])
@@ -49189,8 +49192,8 @@ CMD:adminhelp(playerid, params[])
 		}
 		if(PI[playerid][pAdmin] >= 2)
 		{
-			strcat(str, "\n\n"WHITE"[JA]"SVRCLR" /aduty, /adminname, /kick, /ban, /warn, /slap, /ar, /tr, /rr, /cr, /getip, /iplookup, /ogetip, /setint, /setvw");
-			strcat(str, "\n"WHITE"[JA]"SVRCLR" /setskin, /revive, /heject, /goto, /gethere, /gotocar, /getcar, /gotocoords, /gotoint, /listen, /jetpack, /sendto");
+			strcat(str, "\n\n"WHITE"[JA]"SVRCLR" /aduty, /kick, /ban, /warn, /ar, /tr, /rr, /cr");
+			strcat(str, "\n"WHITE"[JA]"SVRCLR"  /heject, /goto, /gethere, /gotocar, /getcar, /gotocoords, /gotoint, /listen, /jetpack, /sendto");
 			strcat(str, "\n"WHITE"[JA]"SVRCLR" /freeze, /unfreeze, /rwarn, /runmute, /nmute, /admute, /hmute, /gmute, /listguns, /disarm, /c, /listenpm");
 			strcat(str, "\n"WHITE"[JA]"SVRCLR" /prisonic, /listjailed, /lastactive, /checkinv, /afklist, /acceptname, /denyname, /namechanges, /nrn");
 			strcat(str, "\n"WHITE"[JA]"SVRCLR" /prisoninfo, /relog, /rtnc, /sth, /nro, /nao, /nor, /post, /contracts, /denyhit, /mark, /gotomark");
