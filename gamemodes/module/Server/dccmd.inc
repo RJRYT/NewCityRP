@@ -14,7 +14,7 @@ DCMD:ahelp(author, channel, params[])
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
-    DCC_SetEmbedFooter(embed, "Developed by RJRYT#7873 & BO$$#2548");
+    DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 DCMD:help(author, channel, params[])
@@ -43,7 +43,7 @@ DCMD:help(author, channel, params[])
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
-    DCC_SetEmbedFooter(embed, "Developed by RJRYT#7873 & BO$$#2548");
+    DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 
