@@ -69662,6 +69662,7 @@ CMD:division(playerid, params[])
 
 	return 1;
 }
+CMD:ph(playerid) return callcmd::phone(playerid, "");
 CMD:phone(playerid, params[])
 {
 	if(!PI[playerid][pLogged])
