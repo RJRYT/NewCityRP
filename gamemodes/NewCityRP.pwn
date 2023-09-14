@@ -48,6 +48,11 @@
 /*
 > New fully customizable phone added
 > Old Phone removed
+> Toolshop location added in phone gps
+> Paper job removed
+> Voice control changed from 'B' to 'Z'
+> Vehicle panel removed
+> Engine start/stop added to key 'N'
 */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
   
