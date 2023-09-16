@@ -34698,7 +34698,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new url[128];
 					format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
 		        	PlayAudioStreamForPlayer(playerid, url);
-	            	SM(playerid, COLOR_WHITE, "Now the song %s is playing > ", inputtext);
+	            	SM(playerid, COLOR_WHITE, "> Now the song %s is playing.", inputtext);
 				}
 		    }
 		}
