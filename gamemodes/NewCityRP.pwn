@@ -14466,6 +14466,7 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
     {
         new
             buffer[2048],
+			strlist[2048],
             string[288],
 			count,
 			start,
@@ -14480,8 +14481,7 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
             if(++count == 8)
             {
                 strmid(string, buffer, start, pos);
-                SCM(index, COLOR_YELLOW, string);
-
+                format(strlist, sizeof(strlist), "%s%s", strlist, string);
 				start = pos;
                 count = 0;
 			}
@@ -14490,14 +14490,14 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
 			    if((strlen(buffer) - pos) < 6)
 			    {
 			        strmid(string, buffer, start, pos);
-			        SCM(index, COLOR_RED, string);
+			        format(strlist, sizeof(strlist), "%s%s", strlist, string);
 			        break;
 			    }
 
-			    strins(buffer, ", ", pos);
+			    strins(buffer, "\n", pos);
             }
         }
-		ShowPlayerDialog(index, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal", "Select", "Cancel");
+		ShowPlayerDialog(index, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", strlist, "Select", "Cancel");
     }
     else
     {
@@ -14511,6 +14511,7 @@ FUNCTION:Songs_FetchList(index, response_code, data[])
     {
         new
             buffer[2048],
+			strlist[2048],
             string[288],
 			count,
 			start,
@@ -14525,8 +14526,7 @@ FUNCTION:Songs_FetchList(index, response_code, data[])
             if(++count == 8)
             {
                 strmid(string, buffer, start, pos);
-                SCM(index, COLOR_YELLOW, string);
-
+                format(strlist, sizeof(strlist), "%s%s", strlist, string);
 				start = pos;
                 count = 0;
 			}
@@ -14535,14 +14535,14 @@ FUNCTION:Songs_FetchList(index, response_code, data[])
 			    if((strlen(buffer) - pos) < 6)
 			    {
 			        strmid(string, buffer, start, pos);
-			        SCM(index, COLOR_RED, string);
+			        format(strlist, sizeof(strlist), "%s%s", strlist, string);
 			        break;
 			    }
 
-			    strins(buffer, ", ", pos);
+			    strins(buffer, "\n", pos);
             }
         }
-		ShowPlayerDialog(index, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\n11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal\nContact RJRYT or BOSS \nto add more songs.", "Select", "Cancel");
+		ShowPlayerDialog(index, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", strlist, "Select", "Cancel");
     }
     else
     {
@@ -34689,248 +34689,32 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 		    if(response)
 		    {
-		         StopAudioStreamForPlayerEx(playerid);
-		         if(listitem == 0)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/9upbp4zzd48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Nadan Vibe is playing > ");
-		         }
-		         else if(listitem == 1)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/nutdutuhk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Wiz is playing > ");
-		         }
-		         else if(listitem == 2)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/cq4598yhk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Pattu petti is playing > ");
-		         }
-		         else if(listitem == 3)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/agvwkpzhk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Chirak is playing > ");
-		         }
-		         else if(listitem == 4)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/tc0wxg0hk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Kakka is playing > ");
-		         }
-		         else if(listitem == 5)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/ec0050zhk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Gujarathi is playing > ");
-		         }
-		         else if(listitem == 6)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/h3ntf80hk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Tyru mulak is playing > ");
-		         }
-		         else if(listitem == 7)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/4mdx2p1hk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Manath parakkana is playing > ");
-		         }
-		         else if(listitem == 8)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/d3pup01hk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Nani is playing > ");
-		         }
-		         else if(listitem == 9)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/evgsyg2hk48uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Hi fi is playing > ");
-		         }
-		         else if(listitem == 10)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/bzsknsd6tc9uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Hope(xxx) is playing > ");
-		         }
-		         else if(listitem == 11)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/ucs3cnr6tc9uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Sad(xxx) is playing > ");
-		         }
-		         else if(listitem == 12)
-		         {
-		             if(PI[playerid][pToggleMusic])
-		             {
-		                  return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
-		             }
-		             PlayAudioStreamForPlayer(playerid, "http://stream.zeno.fm/t97gmvn2uc9uv");
-		             SCM(playerid, COLOR_WHITE, "Now the song Thee minnal is playing > ");
-		         }
+		        StopAudioStreamForPlayerEx(playerid);
+		        if(PI[playerid][pToggleMusic])
+		        {
+		            return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
+	            }
+				new url[128];
+				format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
+		        PlayAudioStreamForPlayer(playerid, url);
+	            SM(playerid, COLOR_WHITE, "Now the song %s is playing > ", inputtext);
 		    }
 		}
 		case DIALOG_GSONGS:
 		{
 		    if(response)
 		    {
-		         SMA(SERVER_COLOR, "AdminCmd: "GREEN"A Admin is started the global music playback.");
-		         if(listitem == 0)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/9upbp4zzd48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Nadan Vibe is playing > ");
-		         }
-		         else if(listitem == 1)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/nutdutuhk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Wiz is playing > ");
-		         }
-		         else if(listitem == 2)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/cq4598yhk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Pattu petti is playing > ");
-		         }
-		         else if(listitem == 3)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/agvwkpzhk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Chirak is playing > ");
-		         }
-		         else if(listitem == 4)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/tc0wxg0hk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Kakka is playing > ");
-		         }
-		         else if(listitem == 5)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/ec0050zhk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Gujarathi is playing > ");
-		         }
-		         else if(listitem == 6)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/h3ntf80hk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Tyru mulak is playing > ");
-		         }
-		         else if(listitem == 7)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/4mdx2p1hk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Manath parakkana is playing > ");
-		         }
-		         else if(listitem == 8)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/d3pup01hk48uv");
-		             }
-		            // SMA(SERVER_COLOR, "Now the song Nani is playing > ");
-		         }
-		         else if(listitem == 9)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/evgsyg2hk48uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Hi fi is playing > ");
-		         }
-		         else if(listitem == 10)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/bzsknsd6tc9uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Hope(xxx is playing > ");
-		         }
-                 else if(listitem == 11)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/ucs3cnr6tc9uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song sad(xxx is playing > ");
-		         }
-		          else if(listitem == 12)
-		         foreach(new i : Player)
-		         {
-		             if(!PI[i][pToggleMusic])
-		             {
-		                  PlayAudioStreamForPlayer(i, "http://stream.zeno.fm/t97gmvn2uc9uv");
-		             }
-		             //SMA(SERVER_COLOR, "Now the song Thee minnal is playing > ");
-		         }
+		        SMA(SERVER_COLOR, "AdminCmd: "GREEN"A Admin is started the global music playback.");
+		        foreach(new i : Player)
+		        {
+		            if(!PI[i][pToggleMusic])
+		            {
+		                new url[128];
+						format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
+		        		PlayAudioStreamForPlayer(i, url);
+		             	SM(i, SERVER_COLOR, "> Now the song %s is playing.", inputtext);
+		            }
+		        }
 		    }
 		}
  		case DIALOG_LOCATELISTC:
