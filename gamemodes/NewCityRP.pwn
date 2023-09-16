@@ -14460,6 +14460,96 @@ FUNCTION:DespawnTimer(vehicleid)
 	}
 }
 
+FUNCTION:Songs_FetchListG(index, response_code, data[])
+{
+    if(response_code == 200)
+    {
+        new
+            buffer[2048],
+            string[288],
+			count,
+			start,
+			pos;
+
+		strcpy(buffer, data);
+
+        while((pos = strfind(buffer, "<br>")) != -1)
+        {
+            strdel(buffer, pos, pos + 5);
+
+            if(++count == 8)
+            {
+                strmid(string, buffer, start, pos);
+                SCM(index, COLOR_YELLOW, string);
+
+				start = pos;
+                count = 0;
+			}
+			else
+			{
+			    if((strlen(buffer) - pos) < 6)
+			    {
+			        strmid(string, buffer, start, pos);
+			        SCM(index, COLOR_RED, string);
+			        break;
+			    }
+
+			    strins(buffer, ", ", pos);
+            }
+        }
+		ShowPlayerDialog(playerid, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal", "Select", "Cancel");
+    }
+    else
+    {
+        SM(index, COLOR_RED, "The music database is currently not available. (error %i)", response_code);
+    }
+}
+
+FUNCTION:Songs_FetchList(index, response_code, data[])
+{
+    if(response_code == 200)
+    {
+        new
+            buffer[2048],
+            string[288],
+			count,
+			start,
+			pos;
+
+		strcpy(buffer, data);
+
+        while((pos = strfind(buffer, "<br>")) != -1)
+        {
+            strdel(buffer, pos, pos + 5);
+
+            if(++count == 8)
+            {
+                strmid(string, buffer, start, pos);
+                SCM(index, COLOR_YELLOW, string);
+
+				start = pos;
+                count = 0;
+			}
+			else
+			{
+			    if((strlen(buffer) - pos) < 6)
+			    {
+			        strmid(string, buffer, start, pos);
+			        SCM(index, COLOR_RED, string);
+			        break;
+			    }
+
+			    strins(buffer, ", ", pos);
+            }
+        }
+		ShowPlayerDialog(playerid, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\n11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal\nContact RJRYT or BOSS \nto add more songs.", "Select", "Cancel");
+    }
+    else
+    {
+        SM(index, COLOR_RED, "The music database is currently not available. (error %i)", response_code);
+    }
+}
+
 FUNCTION:HTTP_OnMusicFetchResponse(index, response_code, data[])
 {
     if(response_code == 200)
@@ -50656,14 +50746,16 @@ CMD:gsongs(playerid)
 	{
 		return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
-	ShowPlayerDialog(playerid, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal", "Select", "Cancel");
-	return 1;
+	HTTP(playerid, HTTP_GET, SERVER_FETCH_URL, "", "Songs_FetchListG");
+   	SCM(playerid, COLOR_SYNTAX, "Fetching...");
+ 	return 1;
 }
 
 CMD:songs(playerid)
 {
-    ShowPlayerDialog(playerid, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\n11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal\nContact RJRYT or BOSS \nto add more songs.", "Select", "Cancel");
-	return 1;
+    HTTP(playerid, HTTP_GET, SERVER_FETCH_URL, "", "Songs_FetchList");
+   	SCM(playerid, COLOR_SYNTAX, "Fetching...");
+ 	return 1;
 }
 
 CMD:gplayurl(playerid, params[])
