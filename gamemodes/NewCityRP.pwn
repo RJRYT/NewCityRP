@@ -11281,7 +11281,7 @@ SetMusicStream(type, extraid, url[])
 	{
 	    case MUSIC_MP3PLAYER:
 	    {
-	        if(isStrNull(url) && PI[extraid][pStreamType] == type)
+	        if(!isStrValid(url) && PI[extraid][pStreamType] == type)
 	        {
 	            StopAudioStreamForPlayerEx(extraid);
 	            PI[extraid][pStreamType] = MUSIC_NONE;
@@ -11298,7 +11298,7 @@ SetMusicStream(type, extraid, url[])
 		    {
 		        if(PI[i][pBoomboxListen] == extraid)
 		        {
-				    if(isStrNull(url) && PI[i][pStreamType] == type)
+				    if(!isStrValid(url) && PI[i][pStreamType] == type)
 				    {
 				        StopAudioStreamForPlayerEx(i);
 			            PI[i][pStreamType] = MUSIC_NONE;
@@ -11319,7 +11319,7 @@ SetMusicStream(type, extraid, url[])
 		    {
 		        if(IsPlayerInVehicle(i, extraid))
 		        {
-				    if(isStrNull(url) && PI[i][pStreamType] == type)
+				    if(!isStrValid(url) && PI[i][pStreamType] == type)
 				    {
 		        		StopAudioStreamForPlayerEx(i);
 	            		PI[i][pStreamType] = MUSIC_NONE;
@@ -25093,7 +25093,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 			}
 		}
 
-		if(!isStrNull(vehicleStream[vehicleid]) && PI[playerid][pStreamType] == MUSIC_NONE && !PI[playerid][pToggleMusic])
+		if(isStrValid(vehicleStream[vehicleid]) && PI[playerid][pStreamType] == MUSIC_NONE && !PI[playerid][pToggleMusic])
   		{
   		    PI[playerid][pStreamType] = MUSIC_VEHICLE;
     		PlayAudioStreamForPlayer(playerid, vehicleStream[vehicleid]);
@@ -34694,7 +34694,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		        {
 		            return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
 	            }
-				if(isStrNull(inputtext)){
+				if(isStrValid(inputtext)){
 					new url[128];
 					format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
 		        	PlayAudioStreamForPlayer(playerid, url);
@@ -34709,7 +34709,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		        SMA(SERVER_COLOR, "AdminCmd: "GREEN"A Admin is started the global music playback.");
 		        foreach(new i : Player)
 		        {
-		            if(!PI[i][pToggleMusic] && isStrNull(inputtext))
+		            if(!PI[i][pToggleMusic] && isStrValid(inputtext))
 		            {
 		                new url[128];
 						format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
