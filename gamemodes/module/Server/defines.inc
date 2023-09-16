@@ -162,6 +162,8 @@ forward OnClientCheckResponse(playerid, type, arg, response);
 #define isNull(%1) \
                 ((!(%1[0])) || (((%1[0]) == '\1') && (!(%1[1]))))
 
+#define isStrNull(%1) (strlen(%1) > 1)
+
 // Anti CBUG
 #define PRESSED(%0) (((newkeys & (%0)) == (%0)) && ((oldkeys & (%0)) != (%0)))
 
