@@ -34431,7 +34431,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					case 4: //Find turfs
 					{
-
+						new string[34 * MAX_TURFS];
+					    for(new x = 0; x < MAX_TURFS; x++)
+						{
+						    if(TurfInfo[x][tExists]) {
+					    		strcat(string, TurfInfo[x][tName]);
+								strcat(string, "\n");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "Select Destination(Turfs)", string, "Select", "Close");
+						} else {
+          					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
+						}
 					}
 				}
       		}
@@ -34837,6 +34849,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    {
 				LocateMethod(playerid, inputtext);
 		    }
+		}
+		case DIALOG_LOCATETURFS:
+		{
+			if(response)
+			{
+			    if(TurfInfo[listitem][tExists])
+			    {
+	                PI[playerid][pCP] = CHECKPOINT_MISC;
+				    SetPlayerCheckpoint(playerid, TurfInfo[listitem][tMinX], TurfInfo[listitem][tMinY], TurfInfo[listitem][tHeight], 3.0);
+				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", TurfInfo[listitem][tName]);
+			    }
+			}
 		}
 		case DIALOG_LOCATEPOINTS:
 		{
