@@ -14497,7 +14497,7 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
 			    strins(buffer, ", ", pos);
             }
         }
-		ShowPlayerDialog(playerid, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal", "Select", "Cancel");
+		ShowPlayerDialog(index, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal", "Select", "Cancel");
     }
     else
     {
@@ -14542,7 +14542,7 @@ FUNCTION:Songs_FetchList(index, response_code, data[])
 			    strins(buffer, ", ", pos);
             }
         }
-		ShowPlayerDialog(playerid, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\n11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal\nContact RJRYT or BOSS \nto add more songs.", "Select", "Cancel");
+		ShowPlayerDialog(index, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", "1. Nadan Vibe\n2. Wiz\n3. Pattupetti\n4. Chirak\n5. Kakka\n6. Gujarathi\n7. Tyru mulak\n8. Manath parakkana\n9. Nani\n10. Hi fi\n11. Hop(xxx)\n12. Sad(xxx)\n13. Thee minnal\nContact RJRYT or BOSS \nto add more songs.", "Select", "Cancel");
     }
     else
     {
