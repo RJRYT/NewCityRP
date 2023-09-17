@@ -20312,7 +20312,7 @@ public OnPlayerRequestClass(playerid, classid)
 
 	if(!PI[playerid][pLogged])
 	{
-		PlayAudioStreamForPlayer(playerid, "http://p.stacksdev.xyz:2456/music/intro.mp3");
+		PlayAudioStreamForPlayer(playerid, RandomSong[random(sizeof(RandomSong))]);
 	    ClearChat(playerid);
     	for(new i = 0; i < 5; i ++)
 		{
