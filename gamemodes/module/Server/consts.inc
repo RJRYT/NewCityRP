@@ -13,9 +13,9 @@ new const AutoMessages[][] =
 
 new const RandomSong[][] =
 {
-	SERVER_MUSIC_URL"/music/kalame.mp3",
-    SERVER_MUSIC_URL"/music/intro.mp3",
-    SERVER_MUSIC_URL"/music/halaballoo.mp3"
+	"http://"SERVER_MUSIC_URL"/music/kalame.mp3",
+    "http://"SERVER_MUSIC_URL"/music/intro.mp3",
+    "http://"SERVER_MUSIC_URL"/music/halaballoo.mp3"
 };
 new ServerRandomNameCounter = 0;
 new const RandomServerNames[][] =
