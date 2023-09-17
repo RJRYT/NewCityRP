@@ -20220,7 +20220,7 @@ public OnPlayerConnect(playerid)
 
 
 	gConnections++;
-	gOnline ++;
+	gOnline += 1;
 	#if defined USE_DC_CONNECTOR
 	new str[200];
 	format(str, sizeof(str), "%d Players in "SERVER_NAME" "VERSION"", gOnline);
@@ -20301,7 +20301,7 @@ public OnPlayerDisconnect(playerid, reason)
 	Bit_Off(arrPlayerBits[playerid], carlic_bitState);
 	Bit_Off(arrPlayerBits[playerid], idcard_bitState);
 	Bit_Off(arrPlayerBits[playerid], taketest_bitState);
-	gOnline --;
+	gOnline -= 1;
 	return true;
 }
 
@@ -54443,7 +54443,6 @@ CMD:fixvehall(playerid, params[])
 	    {
 	        SetVehicleHealth(i, 1000);
 	        GameTextForPlayer(playerid, "~r~Vehicle ~g~fixed.", 5000, 1);
-        
 		}
 	}
 	return 1;
@@ -84593,7 +84592,7 @@ stock ShowInstagramScreenTD(playerid, page, bool:show)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			PhoneInfo[playerid][Plan_Data]--;
-			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs LIMIT 50");
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs ORDER BY id DESC LIMIT 50");
 			mysql_tquery(connectionID, queryBuffer, "LoadInstagramMessages", "ii", playerid, 0);
 		}
 		else if(page == 2)
@@ -84814,7 +84813,7 @@ stock ShowOlxScreenTD(playerid, page, bool:show)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			PhoneInfo[playerid][Plan_Data]--;
-			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad LIMIT 50");
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad ORDER BY id DESC LIMIT 50");
 			mysql_tquery(connectionID, queryBuffer, "LoadOlxAds", "ii", playerid, 0);
 		}
 		else if(page == 2)
@@ -87113,7 +87112,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(PhoneInfo[playerid][Insta_CurrentPage] != 0)
 			{
 				PhoneInfo[playerid][Insta_CurrentPage]--;
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs LIMIT 50");
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs ORDER BY id DESC LIMIT 50");
 				mysql_tquery(connectionID, queryBuffer, "LoadInstagramMessages", "ii", playerid, PhoneInfo[playerid][Insta_CurrentPage]);
 			} 	
 		}
@@ -87124,7 +87123,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(PhoneInfo[playerid][Insta_CurrentPage] != PhoneInfo[playerid][Insta_TotalPage]) 
 			{
 				PhoneInfo[playerid][Insta_CurrentPage]++;
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs LIMIT 50");
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM insta_msgs ORDER BY id DESC LIMIT 50");
 				mysql_tquery(connectionID, queryBuffer, "LoadInstagramMessages", "ii", playerid, PhoneInfo[playerid][Insta_CurrentPage]);
 			}
 		}
@@ -87262,7 +87261,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(PhoneInfo[playerid][Olx_CurrentPage] != 0)
 			{
 				PhoneInfo[playerid][Olx_CurrentPage]--;
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad LIMIT 50");
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad ORDER BY id DESC LIMIT 50");
 				mysql_tquery(connectionID, queryBuffer, "LoadOlxAds", "ii", playerid, PhoneInfo[playerid][Olx_CurrentPage]);
 			} 	
 		}
@@ -87273,7 +87272,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(PhoneInfo[playerid][Olx_CurrentPage] != PhoneInfo[playerid][Olx_TotalPage]) 
 			{
 				PhoneInfo[playerid][Olx_CurrentPage]++;
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad LIMIT 50");
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad ORDER BY id DESC LIMIT 50");
 				mysql_tquery(connectionID, queryBuffer, "LoadOlxAds", "ii", playerid, PhoneInfo[playerid][Olx_CurrentPage]);
 			}
 		}
