@@ -33828,14 +33828,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    {
 			    	ShowPlayerDialog(playerid, DIALOG_MESSAGE, DIALOG_STYLE_INPUT, SERVER_DIALOG, "Enter new message below for your business.", "Confirm", "Return");
 				}
+				// if(listitem == 2)
+			    // {
+				//     new businessid = GetNearbyBusinessEx(playerid);
+				//     new string[128];
+				// 	format(string, sizeof(string),"Your business's safe currently contain:\n\t\t$%s\n\t\tProducts: %i.", number_format(BusinessInfo[businessid][bCash]), BusinessInfo[businessid][bProducts]);
+    			// 	ShowPlayerDialog(playerid,DIALOG_BIZSAFE,DIALOG_STYLE_MSGBOX,SERVER_DIALOG,string,"Deposit","Withdraw");
+				// }
 				if(listitem == 2)
-			    {
-				    new businessid = GetNearbyBusinessEx(playerid);
-				    new string[128];
-					format(string, sizeof(string),"Your business's safe currently contain:\n\t\t$%s\n\t\tProducts: %i.", number_format(BusinessInfo[businessid][bCash]), BusinessInfo[businessid][bProducts]);
-    				ShowPlayerDialog(playerid,DIALOG_BIZSAFE,DIALOG_STYLE_MSGBOX,SERVER_DIALOG,string,"Deposit","Withdraw");
-				}
-				if(listitem == 3)
 	   		   	{
 				    new businessid = GetNearbyBusinessEx(playerid);
 				    new string[128];
@@ -62248,7 +62248,7 @@ CMD:businessmenu(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You're not near any business that you own.");
 	}
-	ShowPlayerDialog(playerid, DIALOG_BIZMENU, DIALOG_STYLE_LIST, "Business Menu","Change Store Name\nChange Message\nSafe\nLock Business", "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_BIZMENU, DIALOG_STYLE_LIST, "Business Menu","Change Store Name\nChange Message\nLock Business", "Select", "Cancel");
 	return 1;
 }
 CMD:entryfee(playerid, params[])
