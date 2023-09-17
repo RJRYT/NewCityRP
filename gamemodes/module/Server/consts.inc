@@ -13,17 +13,9 @@ new const AutoMessages[][] =
 
 new const RandomSong[][] =
 {
-	"http://stream.zeno.fm/n79y8xv2uc9uv",
-	"http://stream.zeno.fm/9upbp4zzd48uv",
-	"http://stream.zeno.fm/nutdutuhk48uv",
-	"http://stream.zeno.fm/agvwkpzhk48uv",
-	"http://stream.zeno.fm/tc0wxg0hk48uv",
-	"http://stream.zeno.fm/4mdx2p1hk48uv",
-	"http://stream.zeno.fm/d3pup01hk48uv",
-	"http://stream.zeno.fm/evgsyg2hk48uv",
-	"http://stream.zeno.fm/bzsknsd6tc9uv",
-	"http://stream.zeno.fm/ucs3cnr6tc9uv",
-	"http://stream.zeno.fm/t97gmvn2uc9uv"
+	SERVER_MUSIC_URL"/music/kalame.mp3",
+    SERVER_MUSIC_URL"/music/intro.mp3",
+    SERVER_MUSIC_URL"/music/halaballoo.mp3"
 };
 new ServerRandomNameCounter = 0;
 new const RandomServerNames[][] =
