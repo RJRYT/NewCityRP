@@ -53,6 +53,9 @@
 > Voice control changed from 'B' to 'Z'
 > Vehicle panel removed
 > Engine start/stop added to key 'N'
+> New songs system added (/songs, /gsongs)
+> Music player bug fixed
+> Paintball unlimited vest bug fixed
 */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
   
