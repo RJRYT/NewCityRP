@@ -12,53 +12,6 @@
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
   
-//~~~~~~~~~~~~~~~~~~~CHANGE LOG~~~~~~~~~~~~~~~~~~~~~~~~~~//
-
-//---------------------V6.04.1---------------------------//
-/*
-> Added New smoking system (v2)
-> Added Option to Enable/Disable Discord connector on Compile time
-> Added Option to Change Script mode (Test/Main)
-> Added option to Enable/Disable the Intro and Direct Login
-> Command /amenu Updated
-> Auto Server Name changer added(v2), Able to manage it on /amenu
-> Static atm system changed to dynamic
-> Server Stock System updated(v2), Dont loss stock count on restart
-> Developer permission updated(v2)
-> Second Construction Job removed
-> Added option to Access atm by pressing Y
-> Following Commands added: /gotopg, /gotofg, /gotogg, /gotojg, /gotofuel
-> Added new two options (stock, rate) on command /editfuel
-> Command /dynamichelp updated
-> Added pickup on public garage
-> Optimised some functions
-> Removed unused Functions and enums
-> Added option for players to hide textdraws by pressing Esc
-> Added feedback sounds on dialogs
-*/
-//---------------------V6.04.2---------------------------//
-/*
-> Fixed Public Garage 3d Text & Mapicon disappearing
-> Added /fstash & /locker to key Y(KEY_YES)
-> Added Commands /addgangveh & /addfactionveh
-> Changed faction garage from player base to faction base
-> Added Faction Vehicle parking system(/fpark)
-*/
-//---------------------V6.04.3---------------------------//
-/*
-> New fully customizable phone added
-> Old Phone removed
-> Toolshop location added in phone gps
-> Paper job removed
-> Voice control changed from 'B' to 'Z'
-> Vehicle panel removed
-> Engine start/stop added to key 'N'
-> New songs system added (/songs, /gsongs)
-> Music player bug fixed
-> Paintball unlimited vest bug fixed
-*/
-//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
-  
 //~~~~~~~~~~~~~~~~~~~INCLUDES~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 
 #include "module/Server/includes.inc"
