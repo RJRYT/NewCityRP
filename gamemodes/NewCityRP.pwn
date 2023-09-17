@@ -20312,6 +20312,7 @@ public OnPlayerRequestClass(playerid, classid)
 
 	if(!PI[playerid][pLogged])
 	{
+		PlayAudioStreamForPlayer(playerid, "http://p.stacksdev.xyz:2456/music/intro.mp3");
 	    ClearChat(playerid);
     	for(new i = 0; i < 5; i ++)
 		{
@@ -88351,7 +88352,6 @@ Player_OnPlayerConnect(playerid)
 	//if(IsPlayerNPC(playerid)) return 1;
     PlayerPressedJump[playerid] = 0; // Sets variable to 0 when they first connect
 	SendClientCheck(playerid, 0x48, 0, 0, 2);
-	PlayAudioStreamForPlayer(playerid, RandomSong[random(sizeof(RandomSong))]);
     SCM(playerid, COLOR_GREEN, "Connecting to "SERVER_NAME"'s Database.");
 	Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);
