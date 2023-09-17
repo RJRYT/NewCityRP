@@ -33828,14 +33828,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    {
 			    	ShowPlayerDialog(playerid, DIALOG_MESSAGE, DIALOG_STYLE_INPUT, SERVER_DIALOG, "Enter new message below for your business.", "Confirm", "Return");
 				}
-				// if(listitem == 2)
-			    // {
-				//     new businessid = GetNearbyBusinessEx(playerid);
-				//     new string[128];
-				// 	format(string, sizeof(string),"Your business's safe currently contain:\n\t\t$%s\n\t\tProducts: %i.", number_format(BusinessInfo[businessid][bCash]), BusinessInfo[businessid][bProducts]);
-    			// 	ShowPlayerDialog(playerid,DIALOG_BIZSAFE,DIALOG_STYLE_MSGBOX,SERVER_DIALOG,string,"Deposit","Withdraw");
-				// }
 				if(listitem == 2)
+			    {
+				    new businessid = GetNearbyBusinessEx(playerid);
+				    new string[128];
+					format(string, sizeof(string),"Your business's safe currently contain:\n\t\t$%s\n\t\tProducts: %i.", number_format(BusinessInfo[businessid][bCash]), BusinessInfo[businessid][bProducts]);
+    				ShowPlayerDialog(playerid,DIALOG_BIZSAFE,DIALOG_STYLE_MSGBOX,SERVER_DIALOG,string,"Deposit","Withdraw");
+				}
+				if(listitem == 3)
 	   		   	{
 				    new businessid = GetNearbyBusinessEx(playerid);
 				    new string[128];
@@ -33862,13 +33862,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(!response)
             {
-                if(!response)
-                {
-                    new businessid = GetNearbyBusinessEx(playerid);
-                    new string[128];
-                    format(string, sizeof(string),""WHITE"Enter the amount of money you want to withdraw your business vault.\n\t\t\t"SVRCLR"Current Vault Balance: $%s", number_format(BusinessInfo[businessid][bCash]));
-			    	ShowPlayerDialog(playerid,DIALOG_WITHDRAW,DIALOG_STYLE_INPUT,SERVER_DIALOG,string,"Confirm","Cancel");
-			    }
+                new businessid = GetNearbyBusinessEx(playerid);
+                new string[128];
+                format(string, sizeof(string),""WHITE"Enter the amount of money you want to withdraw your business vault.\n\t\t\t"SVRCLR"Current Vault Balance: $%s", number_format(BusinessInfo[businessid][bCash]));
+		    	ShowPlayerDialog(playerid,DIALOG_WITHDRAW,DIALOG_STYLE_INPUT,SERVER_DIALOG,string,"Confirm","Cancel");
 			}
 			else
 			{
@@ -33963,6 +33960,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     		}
             new string28[128];
     		new money = strval(inputtext);
+			if(money < 0) return SCM(playerid, COLOR_SYNTAX, "Please provide a vaild integer.");
+			if(money > 1000000) return SCM(playerid, COLOR_SYNTAX, "You can only withdraw 10 lakhs at a time");
    			if(money > BusinessInfo[businessid][bCash]) return SCM(playerid, COLOR_SYNTAX, "You don't have this much money in your business vault.");
     		BusinessInfo[businessid][bCash] -= money;
     		GivePlayerCash(playerid, money);
@@ -33981,10 +33980,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
 		    {
       			format(string, sizeof(string),"{FF0000}ENTRY DECLINED: You must enter a number!\n"WHITE"Enter the amount of money you want to withdraw your business vault.\n\n\t\t\t"SVRCLR"Current Vault Balance: $%s", number_format(BusinessInfo[businessid][bCash]));
-   				ShowPlayerDialog(playerid,DIALOG_WITHDRAW,DIALOG_STYLE_INPUT,SERVER_DIALOG,string,"Confirm","Cancel");
+   				ShowPlayerDialog(playerid,DIALOG_DEPOSIT,DIALOG_STYLE_INPUT,SERVER_DIALOG,string,"Confirm","Cancel");
     		}
             new string28[128];
     		new money = strval(inputtext);
+			if(money < 0) return SCM(playerid, COLOR_SYNTAX, "Please provide a vaild integer.");
+			if(money > 1000000) return SCM(playerid, COLOR_SYNTAX, "You can only deposit 10 lakhs at a time");
    			if(money > Inventory_Count(playerid, "white money")) return SCM(playerid, COLOR_SYNTAX, "You don't have this much money on you.");
     		BusinessInfo[businessid][bCash] += money;
     		GivePlayerCash(playerid, -money);
@@ -62248,7 +62249,7 @@ CMD:businessmenu(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You're not near any business that you own.");
 	}
-	ShowPlayerDialog(playerid, DIALOG_BIZMENU, DIALOG_STYLE_LIST, "Business Menu","Change Store Name\nChange Message\nLock Business", "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_BIZMENU, DIALOG_STYLE_LIST, "Business Menu","Change Store Name\nChange Message\nSafe\nLock Business", "Select", "Cancel");
 	return 1;
 }
 CMD:entryfee(playerid, params[])

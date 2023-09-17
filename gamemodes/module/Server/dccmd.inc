@@ -310,12 +310,13 @@ DCMD:chat(author, channel, params[])
 	if(GetPVarInt(targetid, "AppDiscordActive") == 1)
 	{
 		new str[50];
-		format(str, sizeof(str), "Name: %s", user_name);
+		format(str, sizeof(str), "%s says:", user_name);
 		PlayerTextDrawSetString(targetid, PhoneDiscordScreenMainTD[targetid][41], str);
 		PlayerTextDrawSetString(targetid, PhoneDiscordScreenMainTD[targetid][42], msg);
+	}else{
+		SM(targetid, COLOR_PURPLE, "[Discord] "TEAL"%s:"GREEN" %s", user_name, msg);
+    	SM(targetid, COLOR_PINK, "[Discord]: "YELLOW"you can reply to discord with"GREEN" /dcchat.");
 	}
-    SM(targetid, COLOR_PURPLE, "[Discord] "TEAL"%s:"GREEN" %s", user_name, msg);
-    SM(targetid, COLOR_PINK, "[Discord]: "YELLOW"you can reply to discord with"GREEN" /dcchat.");
     new szString[128];
 	format(szString, sizeof(szString), "```Discord: %s was send messages to %s.```", user_name, GetRPName(targetid));
 	DCC_SendChannelMessage(channel, szString);
