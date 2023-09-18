@@ -5423,9 +5423,15 @@ ReloadGG(gid)
 	    DestroyDynamic3DTextLabel(GGInfo[gid][gDpText]);
 		DestroyDynamicMapIcon(GGInfo[gid][gMapIcon]);
 		
-		
-		GGInfo[gid][gText] = CreateDynamic3DTextLabel("GANG GARAGE\n"GREEN"[Y]", COLOR_WHITE, GGInfo[gid][gPosX], GGInfo[gid][gPosY], GGInfo[gid][gPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
-		GGInfo[gid][gDpText] = CreateDynamic3DTextLabel("GANG GARAGE\n"RED"[Y]", COLOR_WHITE, GGInfo[gid][gDpPosx], GGInfo[gid][gDpPosy], GGInfo[gid][gDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+		new string[512], string2[512], color, gname[32] = "None";
+		if(GGInfo[gid][gGang] > -1) format(gname, sizeof(gname), "%s", GangInfo[GGInfo[gid][gGang]][gName]);
+		if(GGInfo[gid][gGang] == -1 || GangInfo[GGInfo[gid][gGang]][gColor] == -1 || GangInfo[GGInfo[gid][gGang]][gColor] == -256) color = 0xC8C8C8FF;
+		else color = GangInfo[GGInfo[gid][gGang]][gColor];
+		format(string, sizeof(string), "{%06x}%s\n"WHITE"Gang Garage\n"GREEN"Press 'Y' to spawn", color >>> 8, gname);
+		format(string2, sizeof(string2), "{%06x}%s\n"WHITE"Gang Garage\n"RED"Press 'Y' to despawn", color >>> 8, gname);
+
+		GGInfo[gid][gText] = CreateDynamic3DTextLabel(string, COLOR_WHITE, GGInfo[gid][gPosX], GGInfo[gid][gPosY], GGInfo[gid][gPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+		GGInfo[gid][gDpText] = CreateDynamic3DTextLabel(string2, COLOR_WHITE, GGInfo[gid][gDpPosx], GGInfo[gid][gDpPosy], GGInfo[gid][gDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		GGInfo[gid][gMapIcon] = CreateDynamicMapIcon(GGInfo[gid][gPosX], GGInfo[gid][gPosY], GGInfo[gid][gPosZ], 62, 1, -1, -1, -1, 500.0);
 	}
 }
@@ -5460,9 +5466,15 @@ ReloadFG(fid)
 	    DestroyDynamic3DTextLabel(FGInfo[fid][fText]);
 	    DestroyDynamic3DTextLabel(FGInfo[fid][fDpText]);
 
-		
-		FGInfo[fid][fText] = CreateDynamic3DTextLabel("FACTION GARAGE\n"GREEN"[Y]", COLOR_BLUE,FGInfo[fid][fPosX], FGInfo[fid][fPosY], FGInfo[fid][fPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
-		FGInfo[fid][fDpText] = CreateDynamic3DTextLabel("FACTION GARAGE\n"RED"[Y]", COLOR_BLUE, FGInfo[fid][fDpPosx], FGInfo[fid][fDpPosy], FGInfo[fid][fDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+		new string[512], string2[512], color, fname[32] = "None";
+		if(FGInfo[fid][fFaction] > -1) format(fname, sizeof(fname), "%s", FactionInfo[FGInfo[fid][fFaction]][fName]);
+		if(FGInfo[fid][fFaction] == -1 || FactionInfo[FGInfo[fid][fFaction]][fColor] == -1 || FactionInfo[FGInfo[fid][fFaction]][fColor] == -256) color = 0xC8C8C8FF;
+		else color = FactionInfo[FGInfo[fid][fFaction]][fColor];
+		format(string, sizeof(string), "{%06x}%s\n"WHITE"Faction Garage\n"GREEN"Press 'Y' to spawn", color >>> 8, fname);
+		format(string2, sizeof(string2), "{%06x}%s\n"WHITE"Faction Garage\n"RED"Press 'Y' to despawn", color >>> 8, fname);
+
+		FGInfo[fid][fText] = CreateDynamic3DTextLabel(string, COLOR_BLUE,FGInfo[fid][fPosX], FGInfo[fid][fPosY], FGInfo[fid][fPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+		FGInfo[fid][fDpText] = CreateDynamic3DTextLabel(string2, COLOR_BLUE, FGInfo[fid][fDpPosx], FGInfo[fid][fDpPosy], FGInfo[fid][fDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 	}
 }
 
@@ -5495,9 +5507,14 @@ ReloadJG(jid)
 	{
 	    DestroyDynamic3DTextLabel(JGInfo[jid][jText]);
 	    DestroyDynamic3DTextLabel(JGInfo[jid][jDpText]);
-		
-		JGInfo[jid][jText] = CreateDynamic3DTextLabel("JOB GARAGE\n"GREEN"[Y]", COLOR_YELLOW, JGInfo[jid][jPosX], JGInfo[jid][jPosY], JGInfo[jid][jPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
-		JGInfo[jid][jDpText] = CreateDynamic3DTextLabel("JOB GARAGE\n"RED"[Y]", COLOR_YELLOW, JGInfo[jid][jDpPosx], JGInfo[jid][jDpPosy], JGInfo[jid][jDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+
+		new string[512], string2[512], jname[32] = "None";
+		if(JGInfo[jid][jJob] > -1) format(jname, sizeof(jname), "%s", GetJobName(JGInfo[jid][jJob]));
+		format(string, sizeof(string), "%s\n"YELLOW"Job Garage\n"GREEN"Press 'Y' to spawn", jname);
+		format(string2, sizeof(string2), "%s\n"YELLOW"Job Garage\n"RED"Press 'Y' to despawn", jname);
+
+		JGInfo[jid][jText] = CreateDynamic3DTextLabel(string, COLOR_YELLOW, JGInfo[jid][jPosX], JGInfo[jid][jPosY], JGInfo[jid][jPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
+		JGInfo[jid][jDpText] = CreateDynamic3DTextLabel(string2, COLOR_YELLOW, JGInfo[jid][jDpPosx], JGInfo[jid][jDpPosy], JGInfo[jid][jDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 	}
 }
 ReloadGSstation(gsid)
@@ -15571,9 +15588,8 @@ FUNCTION:OnPlayerFactionSpawnVehicle(playerid, parked)
 	}
 	else if(GetNearbyGGDp(playerid) >= 0)
 	{
-	     SCM(playerid, COLOR_SYNTAX, "Not in Spawn point.");
+	    SCM(playerid, COLOR_SYNTAX, "Not in Spawn point.");
 	}
-	
 	else
 	{
         for(new i = 0; i < MAX_VEHICLES; i ++)
@@ -16444,7 +16460,7 @@ FUNCTION:OnAdminCreateAtm(playerid, atm, Float:x, Float:y, Float:z, Float:a)
 	ReloadAtm(atm);
 	SM(playerid, COLOR_GREEN, " ATM [%i] created at %.1f, %.1f, %.1f.", atm, x, y, z);
 }
-FUNCTION:OnAdminCreateGG(playerid, gid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s)
+FUNCTION:OnAdminCreateGG(playerid, gid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s, gangid)
 {
     GGInfo[gid][gID] = cache_insert_id(connectionID);
 	GGInfo[gid][gExists] = true;
@@ -16457,11 +16473,12 @@ FUNCTION:OnAdminCreateGG(playerid, gid, Float:x, Float:y, Float:z, Float:a, Floa
     GGInfo[gid][gDpPosy] = q;
     GGInfo[gid][gDpPosz] = r;
     GGInfo[gid][gDpPosa] = s;
+	GGInfo[gid][gGang] = gangid;
 
 	ReloadGG(gid);
 	SM(playerid, COLOR_TEAL, "gang Garage "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", gid, x, y, z);
 }
-FUNCTION:OnAdminCreateFG(playerid, fid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s)
+FUNCTION:OnAdminCreateFG(playerid, fid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s, faction)
 {
     FGInfo[fid][fID] = cache_insert_id(connectionID);
 	FGInfo[fid][fExists] = true;
@@ -16474,11 +16491,12 @@ FUNCTION:OnAdminCreateFG(playerid, fid, Float:x, Float:y, Float:z, Float:a, Floa
     FGInfo[fid][fDpPosy] = q;
     FGInfo[fid][fDpPosz] = r;
     FGInfo[fid][fDpPosa] = s;
+    FGInfo[fid][fFaction] = faction;
     
 	ReloadFG(fid);
 	SM(playerid, COLOR_TEAL, "faction Garage "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", fid, x, y, z);
 }
-FUNCTION:OnAdminCreateJG(playerid, jid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s)
+FUNCTION:OnAdminCreateJG(playerid, jid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s, job)
 {
     JGInfo[jid][jID] = cache_insert_id(connectionID);
 	JGInfo[jid][jExists] = true;
@@ -16491,6 +16509,7 @@ FUNCTION:OnAdminCreateJG(playerid, jid, Float:x, Float:y, Float:z, Float:a, Floa
     JGInfo[jid][jDpPosy] = q;
     JGInfo[jid][jDpPosz] = r;
     JGInfo[jid][jDpPosa] = s;
+    JGInfo[jid][jJob] = job;
 
 	ReloadJG(jid);
 	SM(playerid, COLOR_TEAL, "job Garage "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", jid, x, y, z);
@@ -18783,6 +18802,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		    for(new i = 0; i < rows && i < MAX_GANGGARAGE; i ++)
 		    {
 		        GGInfo[i][gID] = cache_get_field_content_int(i, "id");
+		        GGInfo[i][gGang] = cache_get_field_content_int(i, "gangid");
 		        GGInfo[i][gPosX] = cache_get_field_content_float(i, "pos_x");
 		        GGInfo[i][gPosY] = cache_get_field_content_float(i, "pos_y");
 				GGInfo[i][gPosZ] = cache_get_field_content_float(i, "pos_z");
@@ -18802,6 +18822,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		    for(new i = 0; i < rows && i < MAX_FACTIONGARAGE; i ++)
 		    {
 		        FGInfo[i][fID] = cache_get_field_content_int(i, "id");
+		        FGInfo[i][fFaction] = cache_get_field_content_int(i, "faction");
 		        FGInfo[i][fPosX] = cache_get_field_content_float(i, "pos_x");
 		        FGInfo[i][fPosY] = cache_get_field_content_float(i, "pos_y");
 				FGInfo[i][fPosZ] = cache_get_field_content_float(i, "pos_z");
@@ -18822,6 +18843,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		    for(new i = 0; i < rows && i < MAX_JOBGARAGE; i ++)
 		    {
 		        JGInfo[i][jID] = cache_get_field_content_int(i, "id");
+		        JGInfo[i][jJob] = cache_get_field_content_int(i, "job");
 		        JGInfo[i][jPosX] = cache_get_field_content_float(i, "pos_x");
 		        JGInfo[i][jPosY] = cache_get_field_content_float(i, "pos_y");
 				JGInfo[i][jPosZ] = cache_get_field_content_float(i, "pos_z");
@@ -19544,12 +19566,10 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM houses", "OnQueryFinished", "ii", THREAD_LOAD_HOUSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM furniture", "OnQueryFinished", "ii", THREAD_LOAD_FURNITURE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM garages", "OnQueryFinished", "ii", THREAD_LOAD_GARAGES, 0);
-	mysql_tquery(connectionID, "SELECT * FROM publicgarage", "OnQueryFinished", "ii", THREAD_LOAD_PGARAGE, 0);
-	mysql_tquery(connectionID, "SELECT * FROM gasstation", "OnQueryFinished", "ii", THREAD_LOAD_GSSTATION, 0);
-	mysql_tquery(connectionID, "SELECT * FROM ganggarage", "OnQueryFinished", "ii", THREAD_LOAD_GANGGARAGE, 0);
-	mysql_tquery(connectionID, "SELECT * FROM factiongarage", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONGARAGE, 0);
-	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM businesses", "OnQueryFinished", "ii", THREAD_LOAD_BUSINESSES, 0);
+	mysql_tquery(connectionID, "SELECT * FROM gangs", "OnQueryFinished", "ii", THREAD_LOAD_GANGS, 0);
+    mysql_tquery(connectionID, "SELECT * FROM gangranks", "OnQueryFinished", "ii", THREAD_LOAD_GANGRANKS, 0);
+	mysql_tquery(connectionID, "SELECT * FROM gangskins", "OnQueryFinished", "ii", THREAD_LOAD_GANGSKINS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM entrances", "OnQueryFinished", "ii", THREAD_LOAD_ENTRANCES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM factions", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM factionranks", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONRANKS, 0);
@@ -19564,11 +19584,13 @@ public OnGameModeInit()
     //mysql_tquery(connectionID, "SELECT * FROM `dropped`", "Dropped_Load", "");
     //mysql_tquery(connectionID, "SELECT * FROM vehicles WHERE ownerid = 0", "OnQueryFinished", "ii", THREAD_LOAD_VEHICLES, 0);
 
-    mysql_tquery(connectionID, "SELECT * FROM gangs", "OnQueryFinished", "ii", THREAD_LOAD_GANGS, 0);
-    mysql_tquery(connectionID, "SELECT * FROM gangranks", "OnQueryFinished", "ii", THREAD_LOAD_GANGRANKS, 0);
-	mysql_tquery(connectionID, "SELECT * FROM gangskins", "OnQueryFinished", "ii", THREAD_LOAD_GANGSKINS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM points", "OnQueryFinished", "ii", THREAD_LOAD_POINTS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM turfs", "OnQueryFinished", "ii", THREAD_LOAD_TURFS, 0);
+	mysql_tquery(connectionID, "SELECT * FROM publicgarage", "OnQueryFinished", "ii", THREAD_LOAD_PGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM gasstation", "OnQueryFinished", "ii", THREAD_LOAD_GSSTATION, 0);
+	mysql_tquery(connectionID, "SELECT * FROM ganggarage", "OnQueryFinished", "ii", THREAD_LOAD_GANGGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM factiongarage", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
 	UploadAntiCheatSettings();
@@ -24707,10 +24729,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	{
         if(GetNearbyGG(playerid) >= 0)
 		{
+			new ggid = GetNearbyGG(playerid);
 		    if(PI[playerid][pGang] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any gang at the moment.");
 		    }
+			if(PI[playerid][pGang] != GGInfo[ggid][gGang])
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your gang at the moment.");
+			}
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id, modelid, pos_x, pos_y, pos_z, world, impounded FROM vehicles WHERE gangid = %i", PI[playerid][pGang]);
 			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CAR_GANGSTORAGE, playerid);
 		}
@@ -24720,6 +24747,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	    new vehicleid = GetPlayerVehicleID(playerid);
         if(GetNearbyGGDp(playerid) >= 0)
 		{
+			new ggid = GetNearbyGGDp(playerid);
 		    if(PI[playerid][pGang] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any gang at the moment.");
@@ -24728,6 +24756,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "Not Gang vehice");
 		    }
+			if(PI[playerid][pGang] != GGInfo[ggid][gGang])
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your gang at the moment.");
+			}
 			DespawnVehicle(vehicleid);
 		}
 	}
@@ -24735,10 +24767,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	{
         if(GetNearbyFG(playerid) >= 0)
 		{
+			new facid = GetNearbyFG(playerid);
 		    if(PI[playerid][pFaction] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any faction at the moment.");
 		    }
+			if(PI[playerid][pFaction] != FGInfo[facid][fFaction])
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not a part of your faction.");
+			}
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id, modelid, pos_x, pos_y, pos_z, world, impounded FROM vehicles WHERE factiontype = %i", PI[playerid][pFaction]);
 			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CAR_FACTIONSTORAGE, playerid);
 		}
@@ -24748,10 +24785,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         new vehicleid = GetPlayerVehicleID(playerid);
         if(GetNearbyFGDp(playerid) >= 0)
 		{
+			new facid = GetNearbyFGDp(playerid);
 		    if(PI[playerid][pFaction] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any faction at the moment.");
 		    }
+			if(PI[playerid][pFaction] != FGInfo[facid][fFaction])
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not a part of your faction.");
+			}
 			DespawnVehicle(vehicleid);
 		}
 	}
@@ -24759,10 +24801,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	{
         if(GetNearbyJG(playerid) >= 0)
 		{
+			new jid = GetNearbyJG(playerid);
 		    if(PI[playerid][pJob] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any job at the moment.");
 		    }
+			if(PI[playerid][pJob] != JGInfo[jid][jJob] || PI[playerid][pSecondJob] != JGInfo[jid][jJob])
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your job at the moment.");
+			}
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id, modelid, pos_x, pos_y, pos_z, world, impounded FROM vehicles WHERE job = %i", PI[playerid][pJob]);
 			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CAR_JOBSTORAGE, playerid);
 		}
@@ -24772,10 +24819,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         new vehicleid = GetPlayerVehicleID(playerid);
         if(GetNearbyJGDp(playerid) >= 0)
 		{
+			new jid = GetNearbyJGDp(playerid);
 		    if(PI[playerid][pJob] == -1)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any job at the moment.");
 		    }
+			if(PI[playerid][pJob] != JGInfo[jid][jJob] || PI[playerid][pSecondJob] != JGInfo[jid][jJob] )
+			{
+				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your job at the moment.");
+			}
 			DespawnVehicle(vehicleid);
 		}
 	}
@@ -60897,7 +60949,7 @@ CMD:createfuel(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if(sscanf(params, "s[32]", "confirm"))
+    if(isnull(params) || strcmp(params, "confirm", true) != 0)
 	{
 	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createfuel [confirm]");
 		return 1;
@@ -60954,7 +61006,7 @@ CMD:createpg(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if(sscanf(params, "s[32]", "confirm"))
+    if(isnull(params) || strcmp(params, "confirm", true) != 0)
 	{
 	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createpg [confirm]");
 		SendClientMessage(playerid, COLOR_WHITE, "NOTE: The public garage will be created at the coordinates you are standing on.");
@@ -61157,14 +61209,22 @@ CMD:removepg(playerid, params[])
 
 CMD:creategg(playerid, params[])
 {
-    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s;
+    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s, param[32], gid;
 	if(PI[playerid][pAdmin] < 7)
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if(sscanf(params, "s[32]", "confirm"))
+	if(sscanf(params, "iS()[32]", gid, param))
 	{
-	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /creategg [confirm]");
+	    return SCM(playerid, COLOR_SYNTAX, "/creategg [gangid] [confirm]");
+	}
+	if(!(0 <= gid < MAX_GANGS) || (gid >= 0 && !GangInfo[gid][gSetup]))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid gang id.");
+	}
+	if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /creategg [gangid] [confirm]");
 		SendClientMessage(playerid, COLOR_WHITE, "NOTE: The gang garage will be created at the coordinates you are standing on.");
 		return 1;
 	}
@@ -61178,8 +61238,8 @@ CMD:creategg(playerid, params[])
 	{
 		if(!GGInfo[i][gExists])
 		{
-		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO ganggarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f')", x, y, z, a, p, q, r, s);
-		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateGG", "iiffffffff", playerid, i, x, y, z, a,p,q,r,s);
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO ganggarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d, gangid) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f','%d')", x, y, z, a, p, q, r, s, gid);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateGG", "iiffffffffi", playerid, i, x, y, z, a,p,q,r,s,gid);
          
 		    return 1;
 		}
@@ -61232,12 +61292,30 @@ CMD:editgg(playerid, params[])
     if(sscanf(params, "is[14]S()[32]", ggid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /editgg [garageid] [option]");
-	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn");
+	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn, gang");
 	    return 1;
 	}
 	if(!(0 <= ggid< MAX_GANGGARAGE) || !GGInfo[ggid][gExists])
 	{
 	    return SendClientMessage(playerid, COLOR_GREY, "Invalid gang Garage.");
+	}
+	if(!strcmp(option, "gang", true))
+	{
+		new gangid;
+		if(sscanf(param, "i", gangid))
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Usage: /editgg [garageid] [gang] [gangid]");
+		}
+		if(!(0 <= gangid < MAX_GANGS) || (gangid >= 0 && !GangInfo[gangid][gSetup]))
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Invalid gang id.");
+		}
+		GGInfo[ggid][gGang] = gangid;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE ganggarage SET gangid = %d WHERE id = %i", GGInfo[ggid][gGang], GGInfo[ggid][gID]);
+	    mysql_tquery(connectionID, queryBuffer);
+
+		ReloadGG(ggid);
+	    SendClientMessage(playerid, COLOR_GREY, "Garage gang updated");
 	}
 	if(!strcmp(option, "despawn", true))
 	{
@@ -61293,14 +61371,22 @@ CMD:removegg(playerid, params[])
 
 CMD:createfg(playerid, params[])
 {
-    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q,Float:r, Float:s;
+    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q,Float:r, Float:s, facid, param[32];
 	if(PI[playerid][pAdmin] < 7)
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if(sscanf(params, "s[32]", "confirm"))
+	if(sscanf(params, "iS()[32]", facid, param))
 	{
-	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createfg [confirm]");
+	    return SCM(playerid, COLOR_SYNTAX, "USAGE: /createfg [factionid] [confirm]");
+	}
+	if(!(0 <= facid < MAX_FACTIONS) || (facid >= 0 && FactionInfo[facid][fType] == FACTION_NONE))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid faction.");
+	}
+	if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createfg [factionid] [confirm]");
 		SendClientMessage(playerid, COLOR_WHITE, "NOTE: The faction garage will be created at the coordinates you are standing on.");
 		return 1;
 	}
@@ -61314,8 +61400,8 @@ CMD:createfg(playerid, params[])
 	{
 		if(!FGInfo[i][fExists])
 		{
-		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO factiongarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f')", x, y, z, a, p, q, r, s);
-		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateFG", "iiffffffff", playerid, i, x, y, z, a, p, q, r, s);
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO factiongarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d, faction) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f', '%d')", x, y, z, a, p, q, r, s, facid);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateFG", "iiffffffffi", playerid, i, x, y, z, a, p, q, r, s, facid);
 		    return 1;
 		}
 	}
@@ -61367,12 +61453,32 @@ CMD:editfg(playerid, params[])
     if(sscanf(params, "is[14]S()[32]", fid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /editfg [garageid] [option]");
-	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn");
+	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn, faction");
 	    return 1;
 	}
 	if(!(0 <= fid < MAX_FACTIONGARAGE) || !FGInfo[fid][fExists])
 	{
-	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Faction.");
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Faction garage.");
+	}
+	if(!strcmp(option, "faction", true))
+	{
+		new facid;
+		if(sscanf(param, "i", facid))
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Usage: /editfg [garageid] [faction] [factionid]");
+		}
+		if(!(0 <= facid < MAX_FACTIONS) || (facid >= 0 && FactionInfo[facid][fType] == FACTION_NONE))
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Invalid faction.");
+		}
+
+		FGInfo[fid][fFaction] = facid;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE factiongarage SET faction = '%d' WHERE id = %i", FGInfo[fid][fFaction], FGInfo[fid][fID]);
+	    mysql_tquery(connectionID, queryBuffer);
+ 
+    	ReloadFG(fid);
+	
+	    SendClientMessage(playerid, COLOR_GREY, "Faction garage faction updated");
 	}
     if(!strcmp(option, "despawn", true))
 	{
@@ -61431,16 +61537,28 @@ CMD:removefg(playerid, params[])
 
 CMD:createjg(playerid, params[])
 {
-    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q,Float:r, Float:s;
+    new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q,Float:r, Float:s, param[32], jobid;
 	if(PI[playerid][pAdmin] < 7)
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if(sscanf(params, "s[32]", "confirm"))
+	if(sscanf(params, "iS()[32]", jobid, param))
 	{
-	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createjg [confirm]");
+	    SCM(playerid, COLOR_SYNTAX, "USAGE: /createjg [jobid] [confirm]");
+		SCM(playerid, COLOR_GREY2, "List of jobs: (-1) None (0) Pizzaman (1) Trucker (2) Fisherman (3) Bodyguard (4) Arms Dealer (5) Miner");
+		SCM(playerid, COLOR_GREY2, "List of jobs: (6) Taxi Driver (7) Drug Dealer (8) Lawyer (9) Detective (10) GarbageMan (11) Farmer (12) ConstructionWorker (13) Thief (14) FuelWorker");
+		return 1;
+	}
+
+    if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createjg [jobid] [confirm]");
 		SendClientMessage(playerid, COLOR_WHITE, "NOTE: The job garage will be created at the coordinates you are standing on.");
 		return 1;
+	}
+	if(!(-1 <= jobid <= 15))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid job.");
 	}
     GetPlayerPos(playerid, x, y, z);
     GetPlayerFacingAngle(playerid, a);
@@ -61452,8 +61570,8 @@ CMD:createjg(playerid, params[])
 	{
 		if(!JGInfo[i][jExists])
 		{
-		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO jobgarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f')", x, y, z, a, p, q, r, s);
-		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateJG", "iiffffffff", playerid, i, x, y, z, a, p, q, r, s);
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO jobgarage (pos_x, pos_y, pos_z, pos_r, pos_a, pos_b, pos_c, pos_d, job) VALUES('%f', '%f', '%f', '%f','%f','%f','%f','%f','%d')", x, y, z, a, p, q, r, s, jobid);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateJG", "iiffffffffi", playerid, i, x, y, z, a, p, q, r, s, jobid);
 		    return 1;
 		}
 	}
@@ -61505,12 +61623,35 @@ CMD:editjg(playerid, params[])
     if(sscanf(params, "is[14]S()[32]", jid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /editjg [garageid] [option]");
-	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn");
+	    SCM(playerid, COLOR_GREY2, "List of options: spawn, despawn, job");
 	    return 1;
 	}
 	if(!(0 <= jid < MAX_JOBGARAGE) || !JGInfo[jid][jExists])
 	{
-	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Job.");
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Job garage.");
+	}
+	if(!strcmp(option, "job", true))
+	{
+		new jobid;
+		if(sscanf(param, "i", jobid))
+		{
+			SCM(playerid, COLOR_SYNTAX, "Usage: /editjg [garageid] [job] [jobid]");
+			SCM(playerid, COLOR_GREY2, "List of jobs: (-1) None (0) Pizzaman (1) Trucker (2) Fisherman (3) Bodyguard (4) Arms Dealer (5) Miner");
+			SCM(playerid, COLOR_GREY2, "List of jobs: (6) Taxi Driver (7) Drug Dealer (8) Lawyer (9) Detective (10) GarbageMan (11) Farmer (12) ConstructionWorker (13) Thief (14) FuelWorker");
+			return 1;
+		}
+		if(!(-1 <= jobid <= 15))
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "Invalid job.");
+		}
+
+		JGInfo[jid][jJob] = jobid;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE jobgarage SET job = '%d' WHERE id = %i", JGInfo[jid][jJob], JGInfo[jid][jID]);
+	    mysql_tquery(connectionID, queryBuffer);
+ 
+	    ReloadJG(jid);
+	
+	    SendClientMessage(playerid, COLOR_GREY, "Job garage job updated");
 	}
     if(!strcmp(option, "despawn", true))
 	{

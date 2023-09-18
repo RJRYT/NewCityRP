@@ -2279,7 +2279,8 @@ enum GgEnum
 	Text3D:gText,
 	Text3D:gDpText,
 	gPickup,
-	gMapIcon
+	gMapIcon,
+	gGang
 };
 enum FgEnum
 {
@@ -2296,7 +2297,8 @@ enum FgEnum
 	Text3D:fText,
 	Text3D:fDpText,
 	fPickup,
-	fMapIcon
+	fMapIcon,
+	fFaction
 };
 enum JgEnum
 {
@@ -2313,7 +2315,8 @@ enum JgEnum
 	Text3D:jText,
 	Text3D:jDpText,
 	jPickup,
-	jMapIcon
+	jMapIcon,
+	jJob
 };
 enum GsEnum
 {
