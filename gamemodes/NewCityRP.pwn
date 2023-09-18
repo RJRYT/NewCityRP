@@ -24806,7 +24806,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any job at the moment.");
 		    }
-			if(PI[playerid][pJob] != JGInfo[jid][jJob] || PI[playerid][pSecondJob] != JGInfo[jid][jJob])
+			if(PI[playerid][pJob] != JGInfo[jid][jJob] && PI[playerid][pSecondJob] != JGInfo[jid][jJob])
 			{
 				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your job at the moment.");
 			}
@@ -24824,7 +24824,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			{
 			    return SCM(playerid, COLOR_SYNTAX, "You are not apart of any job at the moment.");
 		    }
-			if(PI[playerid][pJob] != JGInfo[jid][jJob] || PI[playerid][pSecondJob] != JGInfo[jid][jJob] )
+			if(PI[playerid][pJob] != JGInfo[jid][jJob] && PI[playerid][pSecondJob] != JGInfo[jid][jJob] )
 			{
 				return SCM(playerid, COLOR_SYNTAX, "This garage is not apart of your job at the moment.");
 			}

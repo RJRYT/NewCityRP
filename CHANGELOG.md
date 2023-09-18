@@ -57,3 +57,8 @@
 - New songs system added (/songs, /gsongs)
 - Music player bug fixed
 - Paintball unlimited vest bug fixed
+
+### ---------------------V6.04.4---------------------------
+
+- Help menu rewritted
+- Gang, Faction & Job garages updated to private.(ie: Only access specific garage by specific type)
