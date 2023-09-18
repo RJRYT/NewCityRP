@@ -10120,35 +10120,6 @@ IsHouseOwner(playerid, houseid)
     return 0;
 }
 
-/*
-	TRUNK_CAPACITY_MATERIALS,-
-	TRUNK_CAPACITY_BLACKMONEY,-
-	TRUNK_CAPACITY_MONEY,-
-	TRUNK_CAPACITY_POT,-
-	TRUNK_CAPACITY_CRACK,-
-	TRUNK_CAPACITY_METH,-
-	TRUNK_CAPACITY_OPIUM,-
-	TRUNK_CAPACITY_ACID,-
-	TRUNK_CAPACITY_SODA,-
-	TRUNK_CAPACITY_PAINKILLERS,-
-	TRUNK_CAPACITY_SEEDS,-
-	TRUNK_CAPACITY_EPHEDRINE,-
-	TRUNK_CAPACITY_WATER,-
-	TRUNK_CAPACITY_MILK,-
-	TRUNK_CAPACITY_PIZZA,-
-	TRUNK_CAPACITY_BURGER,-
-	TRUNK_CAPACITY_REPAIRKIT,-
-	TRUNK_CAPACITY_GOLD,-
-	TRUNK_CAPACITY_DIAMOND,-
-	TRUNK_CAPACITY_MEDKIT,-
-	TRUNK_CAPACITY_BANDAGE,-
-	TRUNK_CAPACITY_SPRAYCAN,-
-	TRUNK_CAPACITY_FUELCAN,-
-	TRUNK_CAPACITY_CIGARS,-
-	TRUNK_CAPACITY_MAGAZINE,-
-	TRUNK_CAPACITY_WEAPONS
-*/
-
 IsAWeapon(name[])
 {
     if (!strcmp(name, "Sniper", true)) {
@@ -43776,7 +43747,7 @@ CMD:dropcar(playerid, params[])
 CMD:upgradespeed(playerid, params[])
 {
     new vehicleid = GetPlayerVehicleID(playerid);
-    if(PI[playerid][pAdmin] < 9) return 1;
+    if(!isDeveloper(playerid)) return 1;
     VehicleInfo[vehicleid][vUpgradeEngin1]=1;
   	SendClientMessage(playerid, COLOR_GREY3, "speed upgraded");
  	return 1;
@@ -49181,9 +49152,6 @@ CMD:setcallsign(playerid, params[])
 	return 1;
 }
 
- /*
- /adminname, /slap, /getip, /iplookup, /ogetip, /setint, /setvw,/setskin, 
-*/
 CMD:ah(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:ahelp(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:adminhelp(playerid, params[])
@@ -49235,7 +49203,7 @@ CMD:adminhelp(playerid, params[])
 	    if(PI[playerid][pAdmin] >= 7)
 		{
 		    strcat(str, "\n\n"WHITE"[Government Agent]"SVRCLR" /veh /deleteaccount /poll1 /smsall /forcepayday /setstat /anticheat /doublexp /setstaff /makeadmin /omakeadmin /setformeradmin");
-            strcat(str, "\n\n"WHITE"[Government Agent}"SVRCLR" /giveobject, /delock, /togadmin");
+            strcat(str, "\n\n"WHITE"[Government Agent}"SVRCLR" /giveobject, /delock, /togadmin, /hheal, /attack");
 		}
 		if(PI[playerid][pFactionMod])
 		{
