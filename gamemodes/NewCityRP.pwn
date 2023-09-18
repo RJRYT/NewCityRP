@@ -58615,6 +58615,15 @@ CMD:makeadmin(playerid, params[])
 	Log_Write("log_admin", "%s (uid: %i) set %s's (uid: %i) admin level to %i", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], level);
 	return 1;
 }
+CMD:devhelp(playerid, params[])
+{
+	if(!isDeveloper(playerid))
+	{
+	    return -1;
+	}
+	SM(playerid, COLOR_CYAN, "Dev Help: /wep, /spawnitem, /giveitem, /flip, /upbrake, /upgradespeed, /sk, /setpassword, /deleteaccount");
+	return 1;
+}
 CMD:wep(playerid, params[])
 {
 	if(!isDeveloper(playerid))

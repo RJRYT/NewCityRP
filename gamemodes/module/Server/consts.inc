@@ -1323,7 +1323,8 @@ new const CommandAccessList[][] =
 {
 	{"Simon_Josh"},
 	{"Cruz_Annan"},
-	{"Dark_Devil"}
+	{"Dark_Devil"},
+    {"Mr_Dinkan"}
 };
 new const NCRPV6PhoneAppList[][appDetails] = 
 {
