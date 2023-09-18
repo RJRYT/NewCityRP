@@ -27655,6 +27655,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/buylevel{B4B5B7} - Upgrades your main level, leveling up means higher paychecks and offers many perks.", hstr);
                 format(hstr, sizeof(hstr), "%s\n{007BD0}/upgrade{B4B5B7} - Gives your account special perks such as higher spawn health/armor.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/settings{B4B5B7} - Gives your account basic settings.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/properties{B4B5B7} - Gives your own properties list.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/changepass{B4B5B7} - Changes your login password, do not to use the same password on other servers.", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Account", hstr, "Ok", "Back");
 				return 1;
@@ -27665,38 +27666,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "{007BD0}General Help:{B4B5B7}\n", hstr);
 				format(hstr, sizeof(hstr), "%sThe following commands are general commands:\n", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/pay{B4B5B7} - Pay money to another player.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/wiretransfer{B4B5B7} - Transfer money to another players bank account.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/(ad)vertise{B4B5B7} - Creates an advertisment for the whole server (useful for buying or selling something).", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/give{B4B5B7} - Gives something to another player.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/drop{B4B5B7} - Lets you drop things, such as weapons, drugs.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/get{B4B5B7} - Lets you pickup things which have been dropped.", hstr);
-				//format(hstr, sizeof(hstr), "%s\n{007BD0}/pickpocket{B4B5B7} - Steal things from other players, useful if you are roleplaying a thief.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/tie{B4B5B7} - Ties up a player (you must be driving and they must be in your vehicle).", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/untie{B4B5B7} - Unties a player, a player will automatically untie after 5 minutes of using /tie.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/blindfold{B4B5B7} - Lets you blindfold another player, preventing them from seeing anything.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/unblindfold{B4B5B7} - Removes a blindfold from a player.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/frisk{B4B5B7} - Frisks a player to show you what they are carrying.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/time{B4B5B7} - Displays current server time, when used in jail it will display your remaining jail time.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/eat{B4B5B7} - Eats from a foodtray.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/animlist{B4B5B7} - Displays a list of animations (useful for roleplaying).", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/contract{B4B5B7} - Places a hit on someone, when a hitman kills them they lose half of the contract price.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/flipcoin{B4B5B7} - Flips a coin.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/rules{B4B5B7} - Shows the rules of the server.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/id{B4B5B7} - Displays a players id, name, ping.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/cancel{B4B5B7} - Can be used to cancel offers or things that another player might be offering you.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/kill{B4B5B7} - Sends you on a trip to hospital.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/eject{B4B5B7} - Ejects a player from your vehicle if you are the driver.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/carradio{B4B5B7} - Changes the car radio.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/setradio{B4B5B7} - Changes the car radio.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/hood{B4B5B7} - Open/close the hood of a vehicle.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/trunk{B4B5B7} - Open/close the trunk of a vehicle.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/lights{B4B5B7} - Turns the lights off/on on any vehicle.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/admins{B4B5B7} - Displays a list of admins online.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/report{B4B5B7} - Sends a message to any admins.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/helpers{B4B5B7} - Displays a list of helpers online.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/helpme{B4B5B7} - Sends a message to any helpers.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/clearmychat{B4B5B7} - Clear your own chat.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/cms{B4B5B7} - Clear your own chat.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/usedrug{B4B5B7} - Uses the specified drug..", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/sex{B4B5B7} - Offer to have sex with another player.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/points{B4B5B7} - Displays a list of capturable businesses, gangs who control them get money when they're used.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/families{B4B5B7} - Displays a list of gangs online.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/methcookhelp{B4B5B7} - Displays a help menu of methcooking.", hstr);
@@ -27716,8 +27706,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}(/s)hout{B4B5B7} - Speaks at a bigger range.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}(/l)ow{B4B5B7} - Speaks at a smaller range.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/b{B4B5B7} - This is for speaking out of character locally.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/intercom{B4B5B7} - Speaks to passengers if you are using a vehicle with an intercom (shamal/cargobob).", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/speakerphone{B4B5B7} - Allows you to turn on the phones speaker while taking a call.", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Chat", hstr, "Ok", "Back");
 				return 1;
 			}
@@ -27726,23 +27714,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				new hstr[1024];
 				format(hstr, sizeof(hstr), "{007BD0}Toggle Help:{B4B5B7}\n", hstr);
 				format(hstr, sizeof(hstr), "%sThe following commands are for toggling things on or off:\n", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togooc{B4B5B7} - Toggles on/off the global out of character chat.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/togoc{B4B5B7} - Toggles on/off the global out of character chat.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/tognewbie{B4B5B7} - Toggles on/off the newbie chat.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/togfam{B4B5B7} - Toggles on/off the family chat.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/togwhisper{B4B5B7} - Toggles on/off whisper chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togphone{B4B5B7} - Toggles on/off your cellphone.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togwt{B4B5B7} - Toggles on/off walkie talkie chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/toghelper{B4B5B7} - Toggles on/off helper chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togfl{B4B5B7} - Toggles on/off faction leader chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togtester{B4B5B7} - Toggles on/off the beta tester chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togautochat{B4B5B7} - Toggles on/off automatic chat animations when typing on foot or in vehicles.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/tognames{B4B5B7} - Toggles on/off nametags.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togradios{B4B5B7} - Toggles on/off radio streams from boomboxes and car radios.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togfuelhud{B4B5B7} - Toggles on/off the vehicle fuel hud.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togspeedhud{B4B5B7} - Toggles on/off the vehicle speed hud.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togvhealthhud{B4B5B7} - Toggles on/off the vehicle health hud.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togdept{B4B5B7} - Toggles on/off the department radio chat.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/togradio{B4B5B7} - Toggles on/off the faction radio chat.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/toggc{B4B5B7} - Toggles on/off Global chat.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/togturfs{B4B5B7} - Toggles on/off Turfs in minimap", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/togpm{B4B5B7} - Toggles on/off Personal chat.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/tognews{B4B5B7} - Toggles on/off News chat/broadcasts.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/togchatanim{B4B5B7} - Toggles on/off chat anim.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/toggle{B4B5B7} - TList other toggle options", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Toggle", hstr, "Ok", "Back");
 				return 1;
 			}
@@ -27751,9 +27732,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				new hstr[1024];
 				format(hstr, sizeof(hstr), "{007BD0}Bank Help:{B4B5B7}\n", hstr);
 				format(hstr, sizeof(hstr), "%sThe following commands are for banking:\n", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/withdraw{B4B5B7} - Withdraws money from your bank account.", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/deposit{B4B5B7} - Deposits money to your bank account.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/atm{B4B5B7} - Lets you withdraw money from atm machines.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/bank{B4B5B7} - To access bank website.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/wiretransfer{B4B5B7} - Transfers money to another persons bank account.", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Bank", hstr, "Ok", "Back");
 				return 1;
@@ -27776,10 +27756,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				new hstr[1024];
 				format(hstr, sizeof(hstr), "{007BD0}Business Help:{B4B5B7}\n", hstr);
 				format(hstr, sizeof(hstr), "%sThe following commands are for businesses owners:\n", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/sellbiz(s){B4B5B7} - Sells a business.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/sellbiz{B4B5B7} - Sells a business.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/sellmybiz{B4B5B7} - Sells a business to the market.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/businessmenu{B4B5B7} - Allows you to manage your business.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/buybiz{B4B5B7} - Buys a business.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/bizhelp{B4B5B7} - view more business commands.", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Gambling", hstr, "Ok", "Back");
 				return 1;
 			}
@@ -27805,7 +27786,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				new hstr[1024];
 				format(hstr, sizeof(hstr), "{007BD0}Other Help:{B4B5B7}\n", hstr);
 				format(hstr, sizeof(hstr), "%sUncategorised commands:\n", hstr);
-				format(hstr, sizeof(hstr), "%s\n{007BD0}/fishhelp(s){B4B5B7} - View commands about fishing job.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/fishhelp{B4B5B7} - View commands about fishing job.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/planthelp{B4B5B7} - View commands about pot plant.", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/landhelp{B4B5B7} - View commands about lands.", hstr);				
+				format(hstr, sizeof(hstr), "%s\n{007BD0}/garagehelp{B4B5B7} - View commands about garage.", hstr);
 				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Others", hstr, "Ok", "Back");
 				return 1;
 			}
@@ -49060,7 +49044,8 @@ CMD:adminhelp(playerid, params[])
 		{
 			strcat(str, "\n\n"WHITE"[GA]"SVRCLR" /prison, /sprison, /oprison, /release, /fine, /pfine, /ofine, /sethp, /setarmor /forcelottery");
 			strcat(str, "\n"WHITE"[GA]"SVRCLR" /destroyveh, /respawncars, /broadcast, /fixveh, /clearchat, /healrange, /shots, /damages");
-			strcat(str, "\n"WHITE"[GA]"SVRCLR" /resetadtimer, /baninfo, /banhistory, /kills, /togooc, (/togn)ewbie, /togglobal, /listpvehs, /despawnpveh");
+			strcat(str, "\n"WHITE"[GA]"SVRCLR" /togpurge, /togvip, /toginsta, /togreports, /togooc, /togn, /togglobal");
+			strcat(str, "\n"WHITE"[GA]"SVRCLR" /resetadtimer, /baninfo, /banhistory, /kills, /listpvehs, /despawnpveh");
 			strcat(str, "\n"WHITE"[GA]"SVRCLR" /aclearwanted, /removedm, /savevehicle, /editvehicle, /removevehicle, /refillcars, /refilldrug, /duel");
 			strcat(str, "\n"WHITE"[GA]"SVRCLR" /startchat, /invitechat, /kickchat, /endchat, /vehicleinfo");
 		}
@@ -49086,7 +49071,7 @@ CMD:adminhelp(playerid, params[])
 	    if(PI[playerid][pAdmin] >= 7)
 		{
 		    strcat(str, "\n\n"WHITE"[Government Agent]"SVRCLR" /veh /deleteaccount /poll1 /smsall /forcepayday /setstat /anticheat /doublexp /setstaff /makeadmin /omakeadmin /setformeradmin");
-            strcat(str, "\n\n"WHITE"[Government Agent}"SVRCLR" /giveobject, /delock");
+            strcat(str, "\n\n"WHITE"[Government Agent}"SVRCLR" /giveobject, /delock, /togadmin");
 		}
 		if(PI[playerid][pFactionMod])
 		{
@@ -61984,7 +61969,7 @@ CMD:gotobiz(playerid, params[])
 CMD:bizhelp(playerid, params[])
 {
 	SCM(playerid, COLOR_LIGHTORANGE, "BUSINESS: /buybiz, /lock, /bwithdraw, /bdeposit, /sellbiz, /sellmybiz, /bizinfo.");
-	SCM(playerid, COLOR_LIGHTORANGE, "BUSINESS: /entryfee, /businessmenu, /products.");
+	SCM(playerid, COLOR_LIGHTORANGE, "BUSINESS: /entryfee, /businessmenu, /products, /cdhelp.");
 	return 1;
 }
 
@@ -64649,7 +64634,6 @@ CMD:quickstats(playerid, params[])
 
 CMD:druginv(playerid, params[]) return callcmd::druginventory(playerid, params);
 CMD:druginventory(playerid, params[]) return DisplayDrugInventory(playerid);
-CMD:toggc(playerid) return callcmd::tog(playerid, "global");
 CMD:dv(playerid, params[]) return callcmd::destroyveh(playerid, params);
 CMD:ce(playerid, params[]) return callcmd::createentrance(playerid, params);
 CMD:rme(playerid, params[]) return callcmd::removeentrance(playerid, params);
@@ -64664,14 +64648,15 @@ CMD:interiors(playerid, params[]) return callcmd::gotoint(playerid, params);
 CMD:ddedit(playerid, params[]) return callcmd::editentrance(playerid, params);
 CMD:gotoid(playerid, params[]) return callcmd::goto(playerid, params);
 
+CMD:toggc(playerid) return callcmd::toggle(playerid, "global");
 CMD:togturfs(playerid) return callcmd::toggle(playerid, "turfs");
 CMD:togpm(playerid) return callcmd::toggle(playerid, "pm");
 CMD:togfam(playerid) return callcmd::toggle(playerid, "gang");
-CMD:togcrew(playerid) return callcmd::toggle(playerid, "crew");
 CMD:togwhisper(playerid) return callcmd::toggle(playerid, "whisper");
 CMD:tognews(playerid) return callcmd::toggle(playerid, "news");
 CMD:tognewbie(playerid) return callcmd::toggle(playerid, "newbie");
 CMD:togchatanim(playerid) return callcmd::toggle(playerid, "chatanim");
+CMD:togoc(playerid) return callcmd::toggle(playerid, "ooc");
 CMD:tog(playerid, params[]) return callcmd::toggle(playerid, params);
 CMD:toggle(playerid, params[])
 {
@@ -71017,10 +71002,10 @@ FUNCTION:autorevive(playerid)
 	}
 	ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 	SCM(playerid, COLOR_YELLOW, "_______________|REVIVE BILL|_______________");
-    SM(playerid, COLOR_YELLOW,   "     Doctor : Dr_Suresh" );
-    SM(playerid, COLOR_YELLOW  , "     Patient : %s", GetRPName(playerid));
-    SCM(playerid, COLOR_YELLOW, "    Payed:  5000 ");
-    SCM(playerid, COLOR_YELLOW, "    healed, successfuly revived");
+    SM(playerid, COLOR_YELLOW,  "    Doctor : Dr_Suresh" );
+    SM(playerid, COLOR_YELLOW  ,"    Patient : %s", GetRPName(playerid));
+    SCM(playerid, COLOR_YELLOW, "    Payment:  5000/- ");
+    SCM(playerid, COLOR_YELLOW, "    Healed, successfully revived");
     SCM(playerid, COLOR_YELLOW, "___________________________________________");
 	SAM(COLOR_LIGHTRED, "AdmCmd:NCRP Doctor has revived %s.", GetRPName(playerid));
 	SCM(playerid, COLOR_YELLOW, "You are revived, be aware of your life.");
@@ -71061,10 +71046,10 @@ FUNCTION:botrevive(playerid)
 	}
 	ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
     SCM(playerid, COLOR_YELLOW, "_______________|REVIVE BILL|_______________");
-    SM(playerid, COLOR_YELLOW,   "     Doctor : %s", GetRPName(Doc_Id));
-    SM(playerid, COLOR_YELLOW  , "     Patient : %s", GetRPName(playerid));
-    SCM(playerid, COLOR_YELLOW, "    Payed:  5000 ");
-    SCM(playerid, COLOR_YELLOW, "    healed, successfuly revived");
+    SM(playerid, COLOR_YELLOW,  "    Doctor : %s", GetRPName(Doc_Id));
+    SM(playerid, COLOR_YELLOW  ,"    Patient : %s", GetRPName(playerid));
+    SCM(playerid, COLOR_YELLOW, "    Payment:  5000/- ");
+    SCM(playerid, COLOR_YELLOW, "    Healed, successfully revived");
     SCM(playerid, COLOR_YELLOW, "___________________________________________");
 	SAM(COLOR_LIGHTRED, "AdmCmd:NCRP Doctor has revived %s.", GetRPName(playerid));
 	GivePlayerCash(playerid, -5000);
