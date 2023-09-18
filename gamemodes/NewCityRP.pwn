@@ -27784,7 +27784,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							if(FactionInfo[PI[playerid][pFaction]][fType] == FACTION_FEDERAL)
 								format(hstr, sizeof(hstr), "%s\nFederal{007BD0}: /listcallers, /trackcall, /passport, /checkcargo, /d, /callsign{B4B5B7}\n", hstr);
 							else
-								format(hstr, sizeof(hstr), "%s\n{007BD0}:> /listcallers, /trackcall, /checkcargo, /d, /callsign{B4B5B7}\n", hstr);
+								format(hstr, sizeof(hstr), "%s\n{007BD0}:> /listcallers, /trackcall, /checkcargo, /d, /callsign, /checkfines, /pmenu{B4B5B7}\n", hstr);
 						}
 						case FACTION_MEDIC:
 						{
