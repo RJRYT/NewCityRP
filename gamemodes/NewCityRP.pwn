@@ -12978,14 +12978,6 @@ FUNCTION:SecondTimer()
 			    SCM(i, COLOR_LIGHTRED, "Your donator subscription has expired. You are no longer a VIP.");
 			}
 			
-			if(PI[i][pVIPPackage] < 1 && PI[i][pSecondJob] != JOB_NONE)
-			{
-			    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET secondjob = -1 WHERE uid = %i", PI[i][pID]);
-			    mysql_tquery(connectionID, queryBuffer);
-
-			    PI[i][pSecondJob] = JOB_NONE;
-			    SCM(i, COLOR_LIGHTRED, "Your second job has been removed as you don't have a Donator subscription.");
-			}
 			if(pTemp[i][pInjuredTime])
 			{
 				pTemp[i][pInjuredTime]--;
@@ -27120,29 +27112,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 		return 1;
 	}
-	if(dialogid == DIALOG_CONFIRMADP)
-	{
-		if(response)
-		{
-			new advert[128], reportid;
-			GetPVarString(ReportInfo[reportid][rReporter], "PriorityAdText", advert, 128);
-			//format(advert, sizeof(advert), "Advertisement: %s - contact: %d", advert, PI[reportid][pPhone]);
-			SMA(COLOR_GREEN, "Advertisement:"WHITE" %s {32CD32}- Phone Number : %i ", advert, PI[ReportInfo[reportid][rReporter]][pPhone]);
-			SCM(ReportInfo[reportid][rReporter], -1, "Your Priority Advertisement has been approved & published.");
-			DeletePVar(ReportInfo[reportid][rReporter], "PriorityAdText");
-			DeletePVar(ReportInfo[reportid][rReporter], "RequestingAdP");
-			ReportInfo[reportid][rAccepted] = 0;
-		}
-		else
-		{
-			new reportid;
-			SCM(ReportInfo[reportid][rReporter], -1, "Your priority advertisement has been denied.");
-			DeletePVar(ReportInfo[reportid][rReporter], "PriorityAdText");
-			DeletePVar(ReportInfo[reportid][rReporter], "RequestingAdP");
-			ReportInfo[reportid][rReporter] = INVALID_PLAYER_ID;
-			ReportInfo[reportid][rHandledBy] = INVALID_PLAYER_ID;
-		}
-	}
 	if(dialogid == ATM_AMOUNT)
 	{
 	    if(response)
@@ -27657,7 +27626,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/settings{B4B5B7} - Gives your account basic settings.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/properties{B4B5B7} - Gives your own properties list.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/changepass{B4B5B7} - Changes your login password, do not to use the same password on other servers.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Account", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Account", hstr, "Ok", "Back");
 				return 1;
 			}
 			if(listitem == 1) // General
@@ -27691,7 +27660,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/families{B4B5B7} - Displays a list of gangs online.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/methcookhelp{B4B5B7} - Displays a help menu of methcooking.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/chatbot{B4B5B7} - Activate chatbot system.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "General", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "General", hstr, "Ok", "Back");
 				return 1;
 			}
 			if(listitem == 2) // Chat
@@ -27706,7 +27675,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}(/s)hout{B4B5B7} - Speaks at a bigger range.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}(/l)ow{B4B5B7} - Speaks at a smaller range.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/b{B4B5B7} - This is for speaking out of character locally.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Chat", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Chat", hstr, "Ok", "Back");
 				return 1;
 			}
 			if(listitem == 3) // Toggle
@@ -27724,7 +27693,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/tognews{B4B5B7} - Toggles on/off News chat/broadcasts.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/togchatanim{B4B5B7} - Toggles on/off chat anim.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/toggle{B4B5B7} - TList other toggle options", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Toggle", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Toggle", hstr, "Ok", "Back");
 				return 1;
 			}
 			if(listitem == 4) // Bank
@@ -27735,21 +27704,132 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/atm{B4B5B7} - Lets you withdraw money from atm machines.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/bank{B4B5B7} - To access bank website.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/wiretransfer{B4B5B7} - Transfers money to another persons bank account.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Bank", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Bank", hstr, "Ok", "Back");
 				return 1;
 			}
-			new params[28];
 			if(listitem == 5) // Job
 			{
-				return callcmd::jobhelp(playerid);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}Job Help:{B4B5B7}\n", hstr);
+				if(PI[playerid][pJob] == JOB_NONE && PI[playerid][pSecondJob] == JOB_NONE)
+				{
+					format(hstr, sizeof(hstr), "%sYou are not in any job to view job related commands.\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Job", hstr, "Ok", "Back");
+				}else{
+					format(hstr, sizeof(hstr), "%sThe commands related to job %s:\n", hstr, GetJobName(PI[playerid][pJob]));
+					switch(PI[playerid][pJob])
+					{
+						case JOB_PIZZAMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /getpizza, /cancelcp.{B4B5B7}\n", hstr);
+						case JOB_COURIER: format(hstr, sizeof(hstr), "%s\n{007BD0} /loadtruck, /deliver, /dropitem, /cancelcp.{B4B5B7}\n", hstr);
+						case JOB_FISHERMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /fish, /myfish, /fishmenu.{B4B5B7}\n", hstr);
+						case JOB_BODYGUARD: format(hstr, sizeof(hstr), "%s\n{007BD0} /sellvest, /frisk.{B4B5B7}\n", hstr);
+						case JOB_ARMSDEALER: format(hstr, sizeof(hstr), "%s\n{007BD0} /getmats, /sellgun.{B4B5B7}\n", hstr);
+						case JOB_MINER: format(hstr, sizeof(hstr), "%s\n{007BD0} /mine, /cancelcp.{B4B5B7}\n", hstr);
+						case JOB_TAXIDRIVER: format(hstr, sizeof(hstr), "%s\n{007BD0} /setfare, /takecall.{B4B5B7}\n", hstr);
+						case JOB_DRUGDEALER: format(hstr, sizeof(hstr), "%s\n{007BD0} /planthelp, /getcrate.{B4B5B7}\n", hstr);
+						case JOB_LAWYER: format(hstr, sizeof(hstr), "%s\n{007BD0} /defend, /free, /wanted.{B4B5B7}\n", hstr);
+						case JOB_DETECTIVE: format(hstr, sizeof(hstr), "%s\n{007BD0} /find.{B4B5B7}\n", hstr);
+						case JOB_GARBAGEMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /garbage. {B4B5B7}\n", hstr);
+						case JOB_FARMER: format(hstr, sizeof(hstr), "%s\n{007BD0} /harvest. {B4B5B7}\n", hstr);
+						case JOB_CONSTRUCTIONWORKER: format(hstr, sizeof(hstr), "%s\n{007BD0} /startwork. {B4B5B7}\n", hstr);
+						case JOB_THIEF: format(hstr, sizeof(hstr), "%s\n{007BD0} /breakin, /dropcar, /carvalue.{B4B5B7}\n", hstr);
+						case JOB_FUELWORKER: format(hstr, sizeof(hstr), "%s\n{007BD0} /takefuel, /cancelcp.{B4B5B7}\n", hstr);
+					}
+					if(PI[playerid][pSecondJob] != JOB_NONE)
+ 					{
+						format(hstr, sizeof(hstr), "%s\nThe commands related to secondary job %s:\n", hstr, GetJobName(PI[playerid][pSecondJob]));
+						switch(PI[playerid][pSecondJob])
+						{
+							case JOB_PIZZAMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /getpizza, /cancelcp.{B4B5B7}\n", hstr);
+							case JOB_COURIER: format(hstr, sizeof(hstr), "%s\n{007BD0} /loadtruck, /deliver, /dropitem, /cancelcp.{B4B5B7}\n", hstr);
+							case JOB_FISHERMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /fish, /myfish, /fishmenu.{B4B5B7}\n", hstr);
+							case JOB_BODYGUARD: format(hstr, sizeof(hstr), "%s\n{007BD0} /sellvest, /frisk.{B4B5B7}\n", hstr);
+							case JOB_ARMSDEALER: format(hstr, sizeof(hstr), "%s\n{007BD0} /getmats, /sellgun.{B4B5B7}\n", hstr);
+							case JOB_MINER: format(hstr, sizeof(hstr), "%s\n{007BD0} /mine, /cancelcp.{B4B5B7}\n", hstr);
+							case JOB_TAXIDRIVER: format(hstr, sizeof(hstr), "%s\n{007BD0} /setfare, /takecall.{B4B5B7}\n", hstr);
+							case JOB_DRUGDEALER: format(hstr, sizeof(hstr), "%s\n{007BD0} /planthelp, /getcrate.{B4B5B7}\n", hstr);
+							case JOB_LAWYER: format(hstr, sizeof(hstr), "%s\n{007BD0} /defend, /free, /wanted.{B4B5B7}\n", hstr);
+							case JOB_DETECTIVE: format(hstr, sizeof(hstr), "%s\n{007BD0} /find.{B4B5B7}\n", hstr);
+							case JOB_GARBAGEMAN: format(hstr, sizeof(hstr), "%s\n{007BD0} /garbage.{B4B5B7}\n", hstr);
+							case JOB_FARMER: format(hstr, sizeof(hstr), "%s\n{007BD0} /harvest.{B4B5B7}\n", hstr);
+							case JOB_CONSTRUCTIONWORKER: format(hstr, sizeof(hstr), "%s\n{007BD0} /startwork.{B4B5B7}\n", hstr);
+							case JOB_THIEF: format(hstr, sizeof(hstr), "%s\n{007BD0} /breakin, /dropcar, /carvalue.{B4B5B7}\n", hstr);
+							case JOB_FUELWORKER: format(hstr, sizeof(hstr), "%s\n{007BD0} /takefuel, /cancelcp.{B4B5B7}\n", hstr);
+						}
+					}
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Job", hstr, "Ok", "Back");
+				}
+				return 1;
 			}
 			if(listitem == 6) // Faction
 			{
-				return callcmd::factionhelp(playerid, params);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}Faction Help:{B4B5B7}\n", hstr);
+				if(PI[playerid][pFaction] == -1)
+				{
+					format(hstr, sizeof(hstr), "%sYou are not in any faction to view faction commands\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Faction", hstr, "Ok", "Back");
+				}else{
+					format(hstr, sizeof(hstr), "%sThe commands related to faction %s:\n", hstr, FactionInfo[PI[playerid][pFaction]][fName]);
+					format(hstr, sizeof(hstr), "%s\nRadio{007BD0}: /fc, /(r)adio, /div, /faction, /division, /locker, /showbadge, /(m)egaphone, /fpark.{B4B5B7}\n", hstr);
+					switch(FactionInfo[PI[playerid][pFaction]][fType])
+					{
+						case FACTION_POLICE, FACTION_FEDERAL:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /open, /cell, /cells, /tazer, /cuff, /uncuff, /drag, /detain, /charge, /arrest.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /wanted, /frisk, /ticket, /gov, /ram, /deploy, /undeploy, /undeployall.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /mdc, /clearwanted, /siren, /vticket, /vfrisk, /seizeplant.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /showtlaws, /showslaws, /giveweaponlic, /backup{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /po, /sto, /mir, /riotshield, /rappel, /br, /slide, /stopp{B4B5B7}\n", hstr);
+
+							if(FactionInfo[PI[playerid][pFaction]][fType] == FACTION_FEDERAL)
+								format(hstr, sizeof(hstr), "%s\nFederal{007BD0}: /listcallers, /trackcall, /passport, /checkcargo, /d, /callsign{B4B5B7}\n", hstr);
+							else
+								format(hstr, sizeof(hstr), "%s\n{007BD0}:> /listcallers, /trackcall, /checkcargo, /d, /callsign{B4B5B7}\n", hstr);
+						}
+						case FACTION_MEDIC:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /stretcher(/loadpt), /deliverpatient, /getpt, /injuries.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /movept, /gov, /backup, /listcallers, /trackcall.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /po, /d, /callsign, /undeployall, /heal, /deploy, /undeploy.{B4B5B7}\n", hstr);
+						}
+						case FACTION_NEWS:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /news, /live, /endlive, /liveban{B4B5B7}\n", hstr);
+						}
+						case FACTION_MECHANIC:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /tune, /repair, /tow, /untow, /refill, /nos, /hyd, /takecall{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /upgradevehicle, /neon, /paintcar, /colorcar, /unmod, /unlock{B4B5B7}\n", hstr);
+						}
+						case FACTION_GOVERNMENT:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /gov, /settax, /factionpay, /tazer, /cuff, /uncuff, /detain.{B4B5B7}\n", hstr);
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /backup, /d, /flash, /taxdeposit, /taxwithdraw{B4B5B7}\n", hstr);
+						}
+						case FACTION_HITMAN:
+						{
+							format(hstr, sizeof(hstr), "%s\n{007BD0}:> /contracts, /takehit, /profile, /passport, /plantbomb, /pickupbomb, /detonate, /hmole, /hfind{B4B5B7}\n", hstr);
+						}
+					}
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Faction", hstr, "Ok", "Back");
+				}
 			}
 			if(listitem == 7) // Family
 			{
-				return callcmd::ganghelp(playerid, params);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}Gang Help:{B4B5B7}\n", hstr);
+				if(PI[playerid][pGang] == -1)
+				{
+					format(hstr, sizeof(hstr), "%sYou are not in any gang to view gang commands\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Gang", hstr, "Ok", "Back");
+				}else{
+					format(hstr, sizeof(hstr), "%sThe commands related to gang:\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nGang{007BD0}: /f, /gang, /gstash, /bandana, /clothes, /capture, /claim, /reclaim, /turfinfo, /points.{B4B5B7}\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nGang{007BD0}: /gpark, /gbuyvehicle, /gfindcar, /grespawncars, /gsellcar, /lock, /endalliance.{B4B5B7}\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nGang{007BD0}: /getmats, /sellgun, /getdrug, /planthelp, /getcrate.{B4B5B7}\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Gang", hstr, "Ok", "Back");
+				}
 			}
 			if(listitem == 8) // Business
 			{
@@ -27761,20 +27841,49 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/businessmenu{B4B5B7} - Allows you to manage your business.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/buybiz{B4B5B7} - Buys a business.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/bizhelp{B4B5B7} - view more business commands.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Gambling", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Business", hstr, "Ok", "Back");
 				return 1;
 			}
 			if(listitem == 9) // House
 			{
-				return callcmd::househelp(playerid, params);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}House Help:{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%sThe following commands are for house owners:\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /buyhouse, /lock, /stash, /furniture, /sellhouse, /sellmyhouse.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /lopen, /renthouse, /unrent, /setrent, /tenants, /evict.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /houseinvite, /evictall, /houseinfo.{B4B5B7}\n", hstr);
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "House", hstr, "Ok", "Back");
+				return 1;
 			}
 			if(listitem == 10) // Vehicle
 			{
-				return callcmd::vehiclehelp(playerid);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}Vehicle Help:{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%sThe following commands are for vehicle owners:\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /engine, /lights, /hood, /trunk, /buyvehicle, /vstorage, /park, /lock.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /vstash, /neon, /unmod, /colorcar, /paintcar, /upgradevehicle, /sellcar, /sellmycar.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /findcar, /givekeys, /takekeys, /setradio, /paytickets, /carinfo, /gascan.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /seatbelt, /checkmybelt, /checkbelt, /windows.{B4B5B7}\n", hstr);
+				format(hstr, sizeof(hstr), "%s\n{007BD0} /selftune, /selfupgradecar, /car.{B4B5B7}\n", hstr);
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Vehicle", hstr, "Ok", "Back");
+				return 1;
 			}
 			if(listitem == 11) // VIP
 			{
-				return callcmd::viphelp(playerid);
+				new hstr[1024];
+				format(hstr, sizeof(hstr), "{007BD0}Donator Help:{B4B5B7}\n", hstr);
+				if(!PI[playerid][pVIPPackage])
+				{
+					format(hstr, sizeof(hstr), "%sYou are not a donator to view donator commands\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Donator", hstr, "Ok", "Back");
+				}else{
+					format(hstr, sizeof(hstr), "%sThe following commands are for donators:\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nDonator{007BD0}: /(v)ip, /vipinfo, /vipinvite{B4B5B7}\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nDonator{007BD0}: /sellgun, /vcode , /vipnumber{B4B5B7}\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nPlatinum Donator{007BD0}: /vipgun, /vipcolor{B4B5B7}\n", hstr);
+					format(hstr, sizeof(hstr), "%s\nPlatinum Donator{007BD0}: /viptune, /vipupgradecar, /pm{B4B5B7}\n", hstr);
+					ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Donator", hstr, "Ok", "Back");
+				}
 			}
 			if(listitem == 12) // guide
 			{
@@ -27790,11 +27899,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/planthelp{B4B5B7} - View commands about pot plant.", hstr);
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/landhelp{B4B5B7} - View commands about lands.", hstr);				
 				format(hstr, sizeof(hstr), "%s\n{007BD0}/garagehelp{B4B5B7} - View commands about garage.", hstr);
-				ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Others", hstr, "Ok", "Back");
+				ShowPlayerDialog(playerid, DIALOG_HELPLIST, DIALOG_STYLE_MSGBOX, "Others", hstr, "Ok", "Back");
 				return 1;
 			}
 		}
 		return 1;
+	}
+	if(dialogid == DIALOG_HELPLIST)
+	{
+		if(!response) ShowHelpDialog(playerid);
 	}
 	if(dialogid == DIALOG_CDBUY)
 	{
@@ -42970,7 +43083,7 @@ CMD:usemag(playerid, params[])
 	return 1;
 }
 
-CMD:cursor(playerid, params) {
+CMD:cursor(playerid, params[]) {
 	SelectTextDraw(playerid, -1);
 	return 1;
 }
@@ -46429,10 +46542,10 @@ CMD:jobhelp(playerid)
         case JOB_DRUGDEALER: SCM(playerid, COLOR_WHITE, "Job: /planthelp, /getcrate.");
         case JOB_LAWYER: SCM(playerid, COLOR_WHITE, "Job: /defend, /free, /wanted.");
         case JOB_DETECTIVE: SCM(playerid, COLOR_WHITE, "Job: /find.");
-        case JOB_GARBAGEMAN: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /garbage");
-        case JOB_FARMER: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /harvest");
-        case JOB_CONSTRUCTIONWORKER: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /startwork");
-        case JOB_THIEF: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /breakin, /dropcar, /carvalue.");
+        case JOB_GARBAGEMAN: SCM(playerid, COLOR_GREY, "Job: /garbage");
+        case JOB_FARMER: SCM(playerid, COLOR_GREY, "Job: /harvest");
+        case JOB_CONSTRUCTIONWORKER: SCM(playerid, COLOR_GREY, "Job: /startwork");
+        case JOB_THIEF: SCM(playerid, COLOR_GREY, "Job: /breakin, /dropcar, /carvalue.");
         case JOB_FUELWORKER: SCM(playerid, COLOR_WHITE, "Job: /takefuel, /cancelcp.");
  	}
 
@@ -46450,10 +46563,10 @@ CMD:jobhelp(playerid)
 	        case JOB_DRUGDEALER: SCM(playerid, COLOR_WHITE, "Secondary Job: /getdrug, /planthelp, /getcrate.");
 	        case JOB_LAWYER: SCM(playerid, COLOR_WHITE, "Secondary Job: /defend, /free, /wanted.");
 	        case JOB_DETECTIVE: SCM(playerid, COLOR_WHITE, "Secondary Job: /find.");
-         	case JOB_GARBAGEMAN: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /garbage");
-         	case JOB_FARMER: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /harvest");
-         	case JOB_CONSTRUCTIONWORKER: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /startwork");
-       	 	case JOB_THIEF: SendClientMessage(playerid, COLOR_GREY, "> * JOB > * /breakin, /dropcar, /carvalue.");
+         	case JOB_GARBAGEMAN: SCM(playerid, COLOR_GREY, "Secondary Job: /garbage");
+         	case JOB_FARMER: SCM(playerid, COLOR_GREY, "Secondary Job: /harvest");
+         	case JOB_CONSTRUCTIONWORKER: SCM(playerid, COLOR_GREY, "Secondary Job: /startwork");
+       	 	case JOB_THIEF: SCM(playerid, COLOR_GREY, "Secondary Job: /breakin, /dropcar, /carvalue.");
        	 	case JOB_FUELWORKER: SCM(playerid, COLOR_WHITE, "Job: /takefuel, /cancelcp.");
 	 	}
 	}
@@ -46591,13 +46704,13 @@ CMD:methcookhelp(playerid, params[])
 	ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Meth cooking", hstr, "Ok", "Back");
 	return 1;
 }
-CMD:vehiclehelp(playerid)
+CMD:vehiclehelp(playerid, params[])
 {
     SCM(playerid, COLOR_WHITE, "Vehicle: /engine, /lights, /hood, /trunk, /buyvehicle, /vstorage, /park, /lock.");
     SCM(playerid, COLOR_WHITE, "Vehicle: /vstash, /neon, /unmod, /colorcar, /paintcar, /upgradevehicle, /sellcar, /sellmycar.");
     SCM(playerid, COLOR_WHITE, "Vehicle: /findcar, /givekeys, /takekeys, /setradio, /paytickets, /carinfo, /gascan.");
     SCM(playerid, COLOR_WHITE, "Vehicle: /seatbelt, /checkmybelt, /checkbelt, /windows.");
-    SCM(playerid, COLOR_WHITE, "Vehicle: /selftune, /selfupgradecar.");
+    SCM(playerid, COLOR_WHITE, "Vehicle: /selftune, /selfupgradecar, /car.");
     return 1;
 }
 
@@ -46877,10 +46990,10 @@ CMD:factionhelp(playerid, params[])
 	    case FACTION_POLICE, FACTION_FEDERAL:
 	    {
 	        SCM(playerid, COLOR_WHITE, "commands: /open, /cell, /cells, /tazer, /cuff, /uncuff, /drag, /detain, /charge, /arrest.");
-	        SCM(playerid, COLOR_WHITE, "commands: /wanted, /frisk, /take, /ticket, /gov, /ram, /deploy, /undeploy, /undeployall, /backup.");
-	        SCM(playerid, COLOR_WHITE, "commands: /mdc, /clearwanted, /siren, /badge, /vticket, /vfrisk, /vtake, /seizeplant.");
-	        SCM(playerid, COLOR_WHITE, "commands: /showtlaws, /showslaws, /giveweaponlic, /priority");
-         	SCM(playerid, COLOR_WHITE, "commands: /po, /sto, /mir /riotshield /rappel /br /slide /stopp");
+	        SCM(playerid, COLOR_WHITE, "commands: /wanted, /frisk, /ticket, /gov, /ram, /deploy, /undeploy, /undeployall.");
+	        SCM(playerid, COLOR_WHITE, "commands: /mdc, /clearwanted, /siren, /vticket, /vfrisk, /seizeplant.");
+	        SCM(playerid, COLOR_WHITE, "commands: /showtlaws, /showslaws, /giveweaponlic, /backup");
+         	SCM(playerid, COLOR_WHITE, "commands: /po, /sto, /mir, /riotshield, /rappel, /br, /slide, /stopp");
 
 			if(FactionInfo[PI[playerid][pFaction]][fType] == FACTION_FEDERAL)
 				SCM(playerid, COLOR_LIGHTORANGE, "Federal: /listcallers, /trackcall, /passport, /checkcargo, /d, /callsign");
@@ -46889,9 +47002,9 @@ CMD:factionhelp(playerid, params[])
 		}
 		case FACTION_MEDIC:
 		{
-		    SCM(playerid, COLOR_WHITE, "commands: /firstaid, /stretcher(/loadpt), /deliverpatient, /getpt, /injuries, /deploy, /undeploy.");
-		    SCM(playerid, COLOR_WHITE, "commands: /movept, /badge, /gov, /backup, /listcallers, /trackcall, /d, /callsign, /undeployall, /heal.");
-  			SCM(playerid, COLOR_WHITE, "commands: /po.");
+		    SCM(playerid, COLOR_WHITE, "commands: /stretcher(/loadpt), /deliverpatient, /getpt, /injuries.");
+		    SCM(playerid, COLOR_WHITE, "commands: /movept, /gov, /backup, /listcallers, /trackcall.");
+  			SCM(playerid, COLOR_WHITE, "commands: /po, /d, /callsign, /undeployall, /heal, /deploy, /undeploy.");
 		}
 		case FACTION_NEWS:
 		{
@@ -46905,7 +47018,7 @@ CMD:factionhelp(playerid, params[])
 		case FACTION_GOVERNMENT:
 		{
 		    SCM(playerid, COLOR_WHITE, "commands: /gov, /settax, /factionpay, /tazer, /cuff, /uncuff, /detain, /taxdeposit, /taxwithdraw.");
-		    SCM(playerid, COLOR_WHITE, "commands: /backup, /badge, /d, /flash");
+		    SCM(playerid, COLOR_WHITE, "commands: /backup, /d, /flash");
 		}
 		case FACTION_HITMAN:
 		{
@@ -49286,17 +49399,6 @@ CMD:ar(playerid, params[])
 	if(PI[playerid][pActiveReport] >= 0)
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You have a report active already. Use /cr to close it.");
-	}
-	if(GetPVarInt(ReportInfo[reportid][rReporter], "RequestingAdP") == 1)
-	{
-		new advert[128], string[128];
-		GetPVarString(ReportInfo[reportid][rReporter], "PriorityAdText", advert, 128);
-		format(string, sizeof(string), "Advertisement:"WHITE" %s {32CD32}- Phone Number : %i ", advert, PI[ReportInfo[reportid][rReporter]][pPhone]);
-		SetPVarString(playerid, "PriorityAdText", string);
-		ShowPlayerDialog(playerid, DIALOG_CONFIRMADP, DIALOG_STYLE_MSGBOX, "Advertisement Confirmation", string, "Approve", "Deny");
-		SAM(COLOR_LIGHTRED, "AdmCmd: %s has accepted report %i from %s.", GetRPName(playerid), reportid, GetRPName(ReportInfo[reportid][rReporter]));
-		ReportInfo[reportid][rAccepted] = 1;
-		return true;
 	}
 
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has accepted report %i from %s.", GetRPName(playerid), reportid, GetRPName(ReportInfo[reportid][rReporter]));
@@ -56781,7 +56883,6 @@ CMD:removedonator(playerid, params[])
 	PI[targetid][pVIPPackage] = 0;
 	PI[targetid][pVIPTime] = 0;
 	PI[targetid][pVIPColor] = 0;
-    PI[targetid][pSecondJob] = JOB_NONE;
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET vippackage = 0, viptime = 0 WHERE uid = %i", PI[targetid][pID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -57800,8 +57901,8 @@ CMD:lock(playerid, params[])
 CMD:househelp(playerid, params[])
 {
 	SCM(playerid, COLOR_LIGHTORANGE, "House Commands: /buyhouse, /lock, /stash, /furniture, /sellhouse, /sellmyhouse.");
-	SCM(playerid, COLOR_LIGHTORANGE, "House Commands: /lopen, /renthouse, /unrent, /setrent, /tenants, /evict, /evictall, /houseinfo.");
-	SCM(playerid, COLOR_LIGHTORANGE, "House Commands: /houseinvite");
+	SCM(playerid, COLOR_LIGHTORANGE, "House Commands: /lopen, /renthouse, /unrent, /setrent, /tenants, /evict.");
+	SCM(playerid, COLOR_LIGHTORANGE, "House Commands: /houseinvite, /evictall, /houseinfo.");
 	return 1;
 }
 
@@ -62348,7 +62449,7 @@ CMD:buy(playerid, params[])
 	return 1;
 }
 
-cmd:buyammo(playerid, params[])
+CMD:buyammo(playerid, params[])
 {
 	new businessid = GetInsideBusiness(playerid);
 	if(BusinessInfo[businessid][bType] != BUSINESS_GUNSHOP)
@@ -64577,7 +64678,7 @@ stock ShowStatsDialog(playerid, targetid)
 			 Cash: [%s] Bank: [%s] \n\
              Paycheck: [%s]\n\
              dirtyCash: [%s]\n\
-			 Side Job: [%s] \n\
+			 Second Job: [%s] \n\
              Phone Number: [%i] \n\
              Atm number: [%i]",
 			faction, facrank, division, GetJobName(PI[targetid][pJob]),
@@ -76561,9 +76662,9 @@ CMD:editturf(playerid, params[])
 	return 1;
 }
 
-CMD:carhelp(playerid)
+CMD:carhelp(playerid, params[])
 {
-	return callcmd::vehiclehelp(playerid);
+	return callcmd::vehiclehelp(playerid, params);
 }
 
 CMD:armbomb(playerid, params[])

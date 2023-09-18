@@ -490,6 +490,7 @@
 - /entryfee,
 - /buyclothes,
 - /buy,
+- /buyammo,
 - /dealershiprespawn,
 - /editcarprice,
 - /deletecdveh,
