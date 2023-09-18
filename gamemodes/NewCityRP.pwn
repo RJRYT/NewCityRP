@@ -43732,7 +43732,7 @@ CMD:upgradespeed(playerid, params[])
 CMD:flip(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid), Float:angle;
-	if(PI[playerid][pAdmin] < 9) return -1;
+	if(!isDeveloper(playerid)) return -1;
     GetVehicleZAngle(vehicleid, angle);
     SetVehicleZAngle(vehicleid, angle);
 	SendClientMessage(playerid, COLOR_GREY3, "vehicle fliped");
@@ -43742,7 +43742,7 @@ CMD:flip(playerid, params[])
 CMD:upbrake(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
-	if(PI[playerid][pAdmin] < 9) return -1;
+	if(!isDeveloper(playerid)) return -1;
     VehicleInfo[vehicleid][vUpgradeBrake1]=0;
 	VehicleInfo[vehicleid][vUpgradeBrake2]=0;
 	VehicleInfo[vehicleid][vUpgradeBrake3]=1;
@@ -58628,60 +58628,6 @@ CMD:rjr(playerid, params[])
 
     PI[targetid][pAdmin] = level;
  /*SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a %s (%i).", GetRPName(playerid), GetRPName(targetid), GetAdminRank(targetid), level);*/
-
-	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET adminlevel = %i WHERE uid = %i", level, PI[targetid][pID]);
-	mysql_tquery(connectionID, queryBuffer);
-
-	if(level == 0)
-	{
-		SM(playerid, COLOR_AQUA, "You have removed %s's administrator powers.", GetRPName(targetid));
-		SM(targetid, COLOR_AQUA, "%s has removed your administrator powers.", GetRPName(playerid));
-	}
-	else
-	{
-	    SM(playerid, COLOR_AQUA, "You have set %s's admin level to "SVRCLR"%s{CCFFFF} (%i).", GetRPName(targetid), GetAdminRank(targetid), level);
-		SM(targetid, COLOR_AQUA, "%s has set your admin level to "SVRCLR"%s{CCFFFF} (%i).", GetRPName(playerid), GetAdminRank(targetid), level);
-	}
-	return 1;
-}
-
-
-
-CMD:boss(playerid, params[])
-{
-	new targetid, level;
-
-    if(strcmp(PI[playerid][pUsername], "Robin_Tyson", true) != 0)
-	{
-	    return SCM(playerid, COLOR_GREEN, "You are authorized to use this Command.");
-	}
-	if(sscanf(params, "ui", targetid, level))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /makeadmin [playerid] [level]");
-	}
-	if(!IsPlayerConnected(targetid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
-	}
-	if(!PI[targetid][pLogged])
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "That player hasn't logged in yet.");
-	}
-	if(!(0 <= level <= 7))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Invalid level. Valid levels range from 0 to 7.");
-	}
-	if(level == 0 && PI[targetid][pAdminDuty])
-	{
-	    SetPlayerName(targetid, PI[targetid][pUsername]);
-		PI[targetid][pAdminDuty] = 0;
-    }
-
-    new msg[128];
-    format(msg, sizeof(msg), "```\n%s has made %s a %s (%i).\n```", GetRPName(playerid), GetRPName(targetid), GetAdminRank(targetid), level);
-    SendMessageToDiscord(Dcc_AdminLog, msg);
-    PI[targetid][pAdmin] = level;
-	SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a %s (%i).", GetRPName(playerid), GetRPName(targetid), GetAdminRank(targetid), level);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET adminlevel = %i WHERE uid = %i", level, PI[targetid][pID]);
 	mysql_tquery(connectionID, queryBuffer);
