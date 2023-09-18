@@ -265,7 +265,7 @@
 	PlayerTextDrawSetProportional(playerid, PhoneSettingsTDPage2[playerid][50], 1);
 	PlayerTextDrawSetSelectable(playerid, PhoneSettingsTDPage2[playerid][50], 0);
 
-	PhoneSettingsTDPage2[playerid][51] = CreatePlayerTextDraw(playerid, 395.000000, 352.000000, "Last Store Update: 10 Sept, 2023");
+	PhoneSettingsTDPage2[playerid][51] = CreatePlayerTextDraw(playerid, 395.000000, 352.000000, "Last Store Update: 18 Sept, 2023");
 	PlayerTextDrawFont(playerid, PhoneSettingsTDPage2[playerid][51], 1);
 	PlayerTextDrawLetterSize(playerid, PhoneSettingsTDPage2[playerid][51], 0.179162, 1.099995);
 	PlayerTextDrawTextSize(playerid, PhoneSettingsTDPage2[playerid][51], 511.000000, 120.000000);
