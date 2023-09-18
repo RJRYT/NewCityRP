@@ -24813,7 +24813,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 		else if(newkeys & KEY_LOOK_BEHIND && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
  		{
-		  	//callcmd::engine(playerid, "\1");
 		    callcmd::seatbelt(playerid, "\1");
 			PI[playerid][pLastPress] = gettime(); // Prevents spamming. Sometimes keys get messed up and register twice.
 		}
@@ -80566,7 +80565,7 @@ CMD:car(playerid, params[])
 	}
 	if(sscanf(params, "s[13]S()[128]", parametrs, arg))
 	{
-		SCM(playerid, COLOR_GRAD1, " | Lights | Trunk | Hood | Windows |");
+		SCM(playerid, COLOR_GRAD1, " | lights | trunk | hood | windows | engine | lock | neon |");
 	}
 	else if (!strcmp(parametrs, "engine", true))
 	{
@@ -80674,6 +80673,64 @@ CMD:car(playerid, params[])
 		    CarWindows[vehicleid] = 1;
 		    ShowActionBubble(playerid, " %s rolls up the vehicle windows of the %s.", GetRPName(playerid), GetVehicleName(vehicleid));
 		}
+	}
+	else if (!strcmp(parametrs, "lock", true))
+	{
+		callcmd::lock(playerid, "\1");
+	}
+	else if (!strcmp(parametrs, "neon", true))
+	{
+		new vehicleid = GetPlayerVehicleID(playerid);
+		if(!IsPlayerInAnyVehicle(playerid))
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You must be inside a vehicle to use this command.");
+		}
+		if(!VehicleInfo[vehicleid][vNeon])
+		{
+			return SCM(playerid, COLOR_SYNTAX, "This vehicle has no neon installed.");
+		}
+		if(PI[playerid][pCuffed])
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You cannot use this command while cuffed");
+		}
+		if(PI[playerid][pTied])
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You cannot use this command while tied.");
+		}
+		if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE && PI[playerid][pFaction] != VehicleInfo[vehicleid][vFactionType])
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Error:"WHITE" This vehicle doesn't belong to your faction.");
+		}
+		if(VehicleInfo[vehicleid][vGang] >= 1 && PI[playerid][pGang] != VehicleInfo[vehicleid][vGang])
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Error:"WHITE" This vehicle doesn't belong to your gang.");
+		}
+		if(VehicleInfo[vehicleid][vOwnerID] > 0 && !IsVehicleOwner(playerid, vehicleid) && PI[playerid][pVehicleKeys] != vehicleid)
+		{
+			return SCM(playerid, COLOR_SYNTAX, "Error:"WHITE" You do not have keys to this vehicle.");
+		}
+		if(!VehicleInfo[vehicleid][vNeonEnabled])
+		{
+			VehicleInfo[vehicleid][vNeonEnabled] = 1;
+			GameTextForPlayer(playerid, "~g~Neon activated", 3000, 3);
+
+			ShowActionBubble(playerid, "* %s presses a button to activate their neon tubes.", GetRPName(playerid));
+			//SCM(playerid, COLOR_AQUA, "Neon enabled. The tubes appear under your vehicle.");
+		}
+		else
+		{
+			VehicleInfo[vehicleid][vNeonEnabled] = 0;
+			GameTextForPlayer(playerid, "~r~Neon deactivated", 3000, 3);
+
+			ShowActionBubble(playerid, "* %s presses a button to deactivate their neon tubes.", GetRPName(playerid));
+			//SCM(playerid, COLOR_AQUA, "Neon disabled.");
+		}
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET neonenabled = %i WHERE id = %i", VehicleInfo[vehicleid][vNeonEnabled], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		ReloadVehicleNeon(vehicleid);
+		return 1;
 	}
 	
 	return 1;
