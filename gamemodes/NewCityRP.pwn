@@ -20078,9 +20078,10 @@ public OnGameModeInit()
 	#include "module/Map/maingarage.inc"
 	#include "module/Map/mining.inc"
 	#include "module/Map/policeext.inc"
+	#include "module/Map/tvagh.inc"
 	#include "module/Map/register.inc"
 
-	NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
+    NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
 	ApplyActorAnimation(NCRPSHOP, "PED", "IDLE_CHAT", 4.1, 1, 1, 1, 1, 1);
 	SetActorInvulnerable(NCRPSHOP, false);
 
@@ -90371,6 +90372,12 @@ RemoveBuildings(playerid)
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1656.250000, 16.421900, 0.250000);
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1636.234375, 16.421900, 0.250000);
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1619.054688, 16.421900, 0.250000);*/
+
+	//tva gang house
+	RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
+	RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
+	RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
+	RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
 }
 
 InstagramTextDraw(playerid)
