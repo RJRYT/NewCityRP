@@ -66784,10 +66784,6 @@ CMD:uptune(playerid, params[]) {
 	{
         return SCM(playerid, COLOR_RED, "Sorry! You cant modify job vehicles.");
 	}
-    if(VehicleInfo[vehicleid][vGang] >= 0)
-    {
-        return SCM(playerid, COLOR_RED, "Sorry! You cant modify gang owned vehicles.");
-	}
 	if(IsATwoWheeler(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "You Cant tune two wheelers.");
 	if(GetVehicleParams(vehicleid, VEHICLE_ENGINE))
 	{
