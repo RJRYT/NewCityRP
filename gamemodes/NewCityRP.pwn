@@ -1289,7 +1289,7 @@ stock Car_RemoveItem(carid, item[], quantity = 1)
 	return 0;
 }
 
-/*Car_RemoveAllItems(carid)
+Car_RemoveAllItems(carid)
 {
 	static
 	    query[64];
@@ -1307,7 +1307,7 @@ stock Car_RemoveItem(carid, item[], quantity = 1)
 	    VehicleInfo[carid][carAmmo][i] = 0;
 	}
 	return 1;
-}*/
+}
 
 Car_FriskTrunk(playerid, carid)
 {
@@ -67361,6 +67361,7 @@ CMD:unmod(playerid, params[])
 		VehicleInfo[vehicleid][vTrunk] = 0;
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
+		Car_RemoveAllItems(vehicleid);
 		SCM(playerid, COLOR_WHITE, "Stash has been removed from vehicle.");
 	}
 	else if(!strcmp(params, "gps", true))
@@ -67472,6 +67473,7 @@ CMD:aunmod(playerid, params[])
 		VehicleInfo[vehicleid][vTrunk] = 0;
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
+		Car_RemoveAllItems(vehicleid);
 		SCM(playerid, COLOR_WHITE, "Stash has been removed from vehicle.");
 	}
 	else if(!strcmp(params, "gps", true))
