@@ -66538,6 +66538,266 @@ CMD:unlock(playerid, params[]) {
 	}else SCM(playerid,COLOR_RED, "Vehicle Cant Unlocked, It have Upgraded Lock system.");
 	return 1;
 }
+
+CMD:upvehicle(playerid, params[])
+{
+	new vehicleid = GetPlayerVehicleID(playerid), option[8], param[32];
+	if(!isDeveloper(playerid))
+	{
+	    return 1;
+	}
+	if(!vehicleid)
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
+	}
+	if(VehicleInfo[vehicleid][vMethvehicle] == 1)
+         return SCM(playerid,COLOR_RED, "Sorry, This vehicle is upgraded to meth vehicle.");
+    if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE)
+	{
+		return SCM(playerid, COLOR_RED, "Sorry! You cant modify faction owned vehicles.");
+	}
+	if(VehicleInfo[vehicleid][vJob] >= 0)
+	{
+        return SCM(playerid, COLOR_RED, "Sorry! You cant modify job vehicles.");
+	}
+    
+	if(GetVehicleParams(vehicleid, VEHICLE_ENGINE))
+	{
+		return SCM(playerid, COLOR_SYNTAX, "The engine needs to be shut down before you upgrade this vehicle.");
+	}
+	if(!IsPlayerInRangeOfPoint(playerid, 5.0, 1582.320434,-2166.365234,13.659090) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1582.320434,-2166.365234,13.659090)&& !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.890380, -1837.990478, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.490234, -1828.360351, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.086425, -1820.359863, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.281616, -1815.920043, 13.473249) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.580322, -1826.470703, 13.488772))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not in range at mechanic warehouse.");
+	}
+	if(sscanf(params, "s[8]S()[32]", option, param))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [stash | neon | plate | gps | lock]");
+	}
+
+	if(!strcmp(option, "stash", true))
+	{
+	    if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	    {
+	        SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [stash] [confirm]");
+	        SM(playerid, COLOR_WHITE, "Your vehicle's stash level is at %i/3. Upgrading your stash will cost you $1000.", VehicleInfo[vehicleid][vTrunk]);
+	        return 1;
+		}
+		if(IsATwoWheeler(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "Cant add stash to two wheelers.");
+		if(VehicleInfo[vehicleid][vTrunk] >= 3)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle's stash is already at its maximum level.");
+		}
+		if(Inventory_Count(playerid, "white money") < 1000)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money to upgrade your trunk.");
+		}
+
+		VehicleInfo[vehicleid][vTrunk]++;
+
+		GivePlayerCash(playerid, -1000);
+		GameTextForPlayer(playerid, "~r~-$1000", 5000, 1);
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_YELLOW, "You have paid $1000 for stash level %i/3. '/vstash balance' to see your new capacities.", VehicleInfo[vehicleid][vTrunk]);
+		Log_Write("log_property", "%s (uid: %i) upgraded the stash of their %s (id: %i) to level %i/3.", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID], VehicleInfo[vehicleid][vTrunk]);
+	}
+	else if(!strcmp(option, "neon", true))
+	{
+	    if(isnull(param))
+	    {
+	        SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [neon] [color] (costs $3000)");
+			SCM(playerid, COLOR_GREY2, "List of colors: Red, Blue, Green, Yellow, Pink, White");
+			return 1;
+	    }
+	    if(Inventory_Count(playerid, "white money") < 3000)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "You need at least $30,000 to upgrade your neon.");
+		}
+		if(!VehicleHasWindows(vehicleid))
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle doesn't support neon.");
+		}
+
+		if(!strcmp(param, "red", true))
+		{
+		    SetVehicleNeon(vehicleid, 18647);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for red neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased red neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+		else if(!strcmp(param, "blue", true))
+		{
+		    SetVehicleNeon(vehicleid, 18648);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for blue neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased blue neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+		else if(!strcmp(param, "green", true))
+		{
+		    SetVehicleNeon(vehicleid, 18649);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for green neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased green neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+		else if(!strcmp(param, "yellow", true))
+		{
+		    SetVehicleNeon(vehicleid, 18650);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for yellow neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased yellow neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+		else if(!strcmp(param, "pink", true))
+		{
+		    SetVehicleNeon(vehicleid, 18651);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for pink neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased pink neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+		else if(!strcmp(param, "white", true))
+		{
+		    SetVehicleNeon(vehicleid, 18652);
+		    GivePlayerCash(playerid, -3000);
+			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
+
+			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for white neon. You can use /neon to toggle your neon.");
+			Log_Write("log_property", "%s (uid: %i) purchased white neon for their %s (id: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+		}
+	}
+	else if(!strcmp(option, "plate", true))
+	{
+	    if(isnull(param))
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [plate] [text] (costs $2000)");
+	    }
+	    if(!VehicleHasEngine(vehicleid))
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "This vehicle has no license plate. Therefore you can't buy this upgrade.");
+	    }
+
+	    strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+
+		SetVehicleNumberPlate(vehicleid, param);
+	    ResyncVehicle(vehicleid);
+
+	    GivePlayerCash(playerid, -2000);
+		GameTextForPlayer(playerid, "~r~-$2000", 5000, 1);
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", param, VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_YELLOW, "You have paid $2000 for license plate '%s'. Changes will take effect once vehicle is parked.", param);
+		Log_Write("log_property", "%s (uid: %i) paid $2000 to set the license plate of their %s (id: %i) to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID], param);
+	}
+	if(!strcmp(option, "lock", true))
+	{
+	    if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	    {
+	        SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [lock] [confirm]");
+			SM(playerid, COLOR_WHITE, "Upgrading your lock will cost you $5000.");
+	        return 1;
+		}
+		if(IsATwoWheeler(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "Cant add Lock to two wheelers.");
+		if(VehicleInfo[vehicleid][vLockUpgrade] >= 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle's lock is already upgraded.");
+		}
+		if(Inventory_Count(playerid, "white money") < 5000)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money to upgrade your Lock.");
+		}
+
+		VehicleInfo[vehicleid][vLockUpgrade] = 1;
+
+		GivePlayerCash(playerid, -5000);
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_YELLOW, "You have paid $5000 for upgrade lock.");
+		Log_Write("log_property", "%s (uid: %i) upgraded the lock of their %s (id: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+	}
+	if(!strcmp(option, "gps", true))
+	{
+	    if(isnull(param) || strcmp(param, "confirm", true) != 0)
+	    {
+	        SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [gps] [confirm]");
+	        SM(playerid, COLOR_WHITE, "Upgrading your GPS will cost you $5000.");
+	        return 1;
+		}
+		if(IsATwoWheeler(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "Cant add GPS to two wheelers.");
+		if(VehicleInfo[vehicleid][vGpsUpgrade] >= 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle's GPS is already upgraded.");
+		}
+		if(Inventory_Count(playerid, "white money") < 5000)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money to upgrade your GPS.");
+		}
+
+		VehicleInfo[vehicleid][vGpsUpgrade] = 1;
+
+		GivePlayerCash(playerid, -5000);
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_YELLOW, "You have paid $5000 for GPS Upgrade.");
+		Log_Write("log_property", "%s (uid: %i) upgraded the GPS of their %s (id: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID]);
+	}
+	return 1;
+}
+
+CMD:uptune(playerid, params[]) {
+	new vehicleid = GetPlayerVehicleID(playerid);
+	
+	if(!isDeveloper(playerid))
+	{
+	    return 1;
+	}
+	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
+	{
+        return SendClientMessage(playerid, COLOR_GREY, "You are not driving any vehicle.");
+	}
+	if(!vehicleid)
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
+	}
+	if(VehicleInfo[vehicleid][vMethvehicle] == 1)
+         return SCM(playerid,COLOR_RED, "Sorry, This vehicle is upgraded to meth vehicle.");
+    if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE)
+	{
+		return SCM(playerid, COLOR_RED, "Sorry! You cant modify faction owned vehicles.");
+	}
+	if(VehicleInfo[vehicleid][vJob] >= 0)
+	{
+        return SCM(playerid, COLOR_RED, "Sorry! You cant modify job vehicles.");
+	}
+    if(VehicleInfo[vehicleid][vGang] >= 0)
+    {
+        return SCM(playerid, COLOR_RED, "Sorry! You cant modify gang owned vehicles.");
+	}
+	if(IsATwoWheeler(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "You Cant tune two wheelers.");
+	if(GetVehicleParams(vehicleid, VEHICLE_ENGINE))
+	{
+		return SCM(playerid, COLOR_SYNTAX, "The engine needs to be shut down before you tune this vehicle.");
+	}
+	ShowPlayerDialog(playerid, DIALOG_TYPE_MAIN, DIALOG_STYLE_LIST, ""SVRCLR"Car Tuning Menu", "Hoods\nVents\nLights\nExhausts\nFront Bumpers\nRear Bumpers\nRoofs\nSpoilers\nSide Skirts\nBullbars\nWheels\nCar Stereo\nHydraulics\nNitrous Oxide", "Enter", "Close");
+	return 1;
+}
+
+
 CMD:tune(playerid, params[]) {
 	new vehicleid = GetPlayerVehicleID(playerid);
 	if(!IsPlayerInRangeOfPoint(playerid, 5.0, 1595.756347,-2166.425781,13.659090) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.890380, -1837.990478, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.490234, -1828.360351, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.086425, -1820.359863, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.281616, -1815.920043, 13.473249) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.580322, -1826.470703, 13.488772))
