@@ -21910,7 +21910,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
     }
     return 0;
 }
-public ClickDynamicPlayerTextdraw(playerid, PlayerText:playertextid)
+public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 {
 	#if !DIRECT_LOGIN
     if(playertextid == LoginScreen[playerid][16]) // login system
