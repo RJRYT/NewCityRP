@@ -67290,7 +67290,7 @@ CMD:unmod(playerid, params[])
 	}
 	if(isnull(params))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /unmod [color | paintjob | mods | neon]");
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /unmod [color | paintjob | mods | neon | stash | gps | lock]");
 	}
 
 	if(!strcmp(params, "color", true))
@@ -67352,7 +67352,39 @@ CMD:unmod(playerid, params[])
 
 	    SCM(playerid, COLOR_WHITE, "Neon has been removed from vehicle.");
 	}
-
+	else if(!strcmp(params, "stash", true))
+	{
+		if(VehicleInfo[vehicleid][vTrunk] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no stash which you can remove.");
+		}
+		VehicleInfo[vehicleid][vTrunk] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Stash has been removed from vehicle.");
+	}
+	else if(!strcmp(params, "gps", true))
+	{
+		if(VehicleInfo[vehicleid][vGpsUpgrade] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no gps system which you can remove.");
+		}
+		VehicleInfo[vehicleid][vGpsUpgrade] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Gps system has been removed from vehicle.");
+	}
+	else if(!strcmp(params, "lock", true))
+	{
+		if(VehicleInfo[vehicleid][vLockUpgrade] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no lock system which you can remove.");
+		}
+		VehicleInfo[vehicleid][vLockUpgrade] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Lock system has been removed from vehicle.");
+	}
 	return 1;
 }
 
@@ -67369,7 +67401,7 @@ CMD:aunmod(playerid, params[])
 	}
 	if(isnull(params))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /aunmod [color | paintjob | mods | neon]");
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /aunmod [color | paintjob | mods | neon | stash | gps | lock]");
 	}
 
 	if(!strcmp(params, "color", true))
@@ -67431,7 +67463,39 @@ CMD:aunmod(playerid, params[])
 
 	    SCM(playerid, COLOR_WHITE, "Neon has been removed from vehicle.");
 	}
-
+	else if(!strcmp(params, "stash", true))
+	{
+		if(VehicleInfo[vehicleid][vTrunk] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no stash which you can remove.");
+		}
+		VehicleInfo[vehicleid][vTrunk] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Stash has been removed from vehicle.");
+	}
+	else if(!strcmp(params, "gps", true))
+	{
+		if(VehicleInfo[vehicleid][vGpsUpgrade] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no gps system which you can remove.");
+		}
+		VehicleInfo[vehicleid][vGpsUpgrade] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Gps system has been removed from vehicle.");
+	}
+	else if(!strcmp(params, "lock", true))
+	{
+		if(VehicleInfo[vehicleid][vLockUpgrade] < 1)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "This vehicle has no lock system which you can remove.");
+		}
+		VehicleInfo[vehicleid][vLockUpgrade] = 0;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
+		mysql_tquery(connectionID, queryBuffer);
+		SCM(playerid, COLOR_WHITE, "Lock system has been removed from vehicle.");
+	}
 	return 1;
 }
 CMD:ps(playerid, params[])
