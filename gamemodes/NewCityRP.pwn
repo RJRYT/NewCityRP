@@ -19965,8 +19965,7 @@ public OnGameModeInit()
 
 	CreateDynamic3DTextLabel("'PRESS ([N])'\n"SVRCLR"(( To see the car dealership menu. ))",COLOR_GREY,  539.610778, -1293.428710, 17.242187,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
 	CreateDynamic3DTextLabel("'PRESS ([N])'\n"SVRCLR"(( To see the premium car dealership menu. ))",COLOR_GREY,  -1657.424316, 1207.594238, 7.250000,20, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
-	CreateDynamic3DTextLabel("'PRESS ([N])'\n"SVRCLR"(( To see the boat dealership menu. ))",COLOR_GREY,  154.190475, -1946.615112, 5.381053,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
-
+	
 	CreateDynamic3DTextLabel("'/bdobank'\n"SVRCLR"(( to see your bank account. ))",COLOR_GREY,  1561.443237, -1270.998291, 47.917938,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
 	CreateDynamic3DTextLabel("'/bdobank'\n"SVRCLR"(( to see your bank account. ))",COLOR_GREY,  1564.745239, -1271.001342, 47.917938,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
 	CreateDynamic3DTextLabel("'/bdobank'\n"SVRCLR"(( to see your bank account. ))",COLOR_GREY,  1568.093261, -1270.995239, 47.917938,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
