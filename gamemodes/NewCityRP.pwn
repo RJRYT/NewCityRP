@@ -1291,9 +1291,6 @@ stock Car_RemoveItem(carid, item[], quantity = 1)
 
 Car_RemoveAllItems(carid)
 {
-	static
-	    query[64];
-
 	for (new i = 0; i != MAX_CAR_STORAGE; i ++) {
         CarStorage[carid][i][cItemExists] = false;
         CarStorage[carid][i][cItemModel] = 0;
@@ -1302,10 +1299,6 @@ Car_RemoveAllItems(carid)
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM carstorage WHERE id = %d",VehicleInfo[carid][vID]);
 	mysql_tquery(connectionID, queryBuffer);
 
-	for (new i = 0; i < 5; i ++) {
-	    VehicleInfo[carid][carWeapons][i] = 0;
-	    VehicleInfo[carid][carAmmo][i] = 0;
-	}
 	return 1;
 }
 
