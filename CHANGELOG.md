@@ -62,3 +62,5 @@
 
 - Help menu rewritted
 - Gang, Faction & Job garages updated to private.(ie: Only access specific garage by specific type)
+- textdraw streamer plugin upgraded to latest
+- added option to unmod stash, gps, lock
