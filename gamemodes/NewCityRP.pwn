@@ -88526,17 +88526,17 @@ stock InitBottomBar(playerid)
 }
 stock RemovePlayerBottomBar(playerid)
 {
-	for(new i = 0;i<sizeof(PBottomBarPlayer);i++){
+	for(new i = 0;i<=sizeof(PBottomBarPlayer);i++){
 		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][i]);
 		PlayerTextDrawDestroy(playerid, PBottomBarPlayer[playerid][i]);
 	}
-	for(new i = 0; i < sizeof(PBottomBarGlobal); i++){
+	for(new i = 0; i <= sizeof(PBottomBarGlobal); i++){
 		TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
 	}
 }
 stock DestroyBottomBar()
 {
-	for(new i = 0; i < sizeof(PBottomBarGlobal); i++){
+	for(new i = 0; i <= sizeof(PBottomBarGlobal); i++){
 		TextDrawDestroy(PBottomBarGlobal[i]);
 	}
 }
