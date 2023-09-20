@@ -4845,6 +4845,8 @@ SetPlayerToSpawn(playerid)
 			GetPlayerPos(playerid, x, y, z);
 			SetPlayerPos(playerid, x, y, z + 5.0);
 	    }
+		SetFreezePos(playerid, PI[playerid][pPosX],PI[playerid][pPosY],PI[playerid][pPosZ]);
+		SetSpawnInfo(playerid, 0, PI[playerid][pSkin], PI[playerid][pPosX],PI[playerid][pPosY],PI[playerid][pPosZ], 1.0, -1, -1, -1, -1, -1, -1);
 	    SpawnPlayer(playerid);
 	}
 	PI[playerid][pACTime] = gettime() + 2;
@@ -38373,7 +38375,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 		case DIALOG_FACTIONSKINS:
 		{
-		    if((response) && PI[playerid][pFaction] >= 0 && IsPlayerInRangeOfLocker(playerid, PI[playerid][pFaction]))
+		    if(PI[playerid][pFaction] >= 0 && IsPlayerInRangeOfLocker(playerid, PI[playerid][pFaction]))
 		    {
 		        if(response)
 		        {
