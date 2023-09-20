@@ -169,4 +169,5 @@ public OnFilterScriptInit()
 	bogdan = CreateDynamicObject(19542, -55.203411, -1840.976318, 0.859324, 0.000000, 0.000000, 89.599975, -1, -1, -1, 300.00, 300.00); 
 	bogdan = CreateDynamicObject(19542, -148.378417, -1838.159912, 0.812137, 0.000000, 0.000000, 89.000022, -1, -1, -1, 300.00, 300.00); 
 	printf("[MAP]: NCRP Main map loaded in %i ms", GetTickCount() - currenttime);
+	return 1;
 }

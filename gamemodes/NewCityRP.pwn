@@ -3768,7 +3768,7 @@ AddReportToQueue(playerid, text[])
 	{
 	    if(!ReportInfo[i][rExists])
 	    {
-	        strcpy(ReportInfo[i][rText], text, 128);
+	        strcpy(ReportInfo[i][rText], text);
 
 	        ReportInfo[i][rExists] = 1;
 			ReportInfo[i][rAccepted] = 0;
@@ -3791,7 +3791,7 @@ AddDMReportToQueue(playerid, text[])
 	{
 	    if(!ReportInfo[i][rExists])
 	    {
-	        strcpy(ReportInfo[i][rText], text, 128);
+	        strcpy(ReportInfo[i][rText], text);
 
 	        ReportInfo[i][rExists] = 1;
 			ReportInfo[i][rAccepted] = 0;
@@ -5532,7 +5532,7 @@ SetFuelOwner(gsid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(GSInfo[gsid][gsOwner], "The State", MAX_PLAYER_NAME);
+	    strcpy(GSInfo[gsid][gsOwner], "The State");
 	    GSInfo[gsid][gsOwnerID] = 0;
 	    ReloadGSstation(gsid);
 	}
@@ -7010,7 +7010,7 @@ Namechange(playerid, oldname[], newname[])
     {
         if(HouseInfo[i][hExists] && !strcmp(HouseInfo[i][hOwner], oldname, false))
         {
-            strcpy(HouseInfo[i][hOwner], newname, MAX_PLAYER_NAME);
+            strcpy(HouseInfo[i][hOwner], newname);
             ReloadHouse(i);
         }
     }
@@ -7019,7 +7019,7 @@ Namechange(playerid, oldname[], newname[])
     {
         if(GarageInfo[i][gExists] && !strcmp(GarageInfo[i][gOwner], oldname, false))
         {
-            strcpy(GarageInfo[i][gOwner], newname, MAX_PLAYER_NAME);
+            strcpy(GarageInfo[i][gOwner], newname);
             ReloadGarage(i);
         }
     }
@@ -7028,7 +7028,7 @@ Namechange(playerid, oldname[], newname[])
     {
         if(BusinessInfo[i][bExists] && !strcmp(BusinessInfo[i][bOwner], oldname, false))
         {
-            strcpy(BusinessInfo[i][bOwner], newname, MAX_PLAYER_NAME);
+            strcpy(BusinessInfo[i][bOwner], newname);
             ReloadBusiness(i);
         }
     }
@@ -7037,7 +7037,7 @@ Namechange(playerid, oldname[], newname[])
     {
         if(LandInfo[i][lExists] && !strcmp(LandInfo[i][lOwner], oldname, false))
         {
-            strcpy(LandInfo[i][lOwner], newname, MAX_PLAYER_NAME);
+            strcpy(LandInfo[i][lOwner], newname);
             ReloadLand(i);
         }
     }
@@ -7047,7 +7047,7 @@ Namechange(playerid, oldname[], newname[])
     {
         if(IsValidVehicle(i) && VehicleInfo[i][vID] && !strcmp(VehicleInfo[i][vOwner], oldname, false))
         {
-            strcpy(VehicleInfo[i][vOwner], newname, MAX_PLAYER_NAME);
+            strcpy(VehicleInfo[i][vOwner], newname);
         }
     }
 
@@ -7070,7 +7070,7 @@ Namechange(playerid, oldname[], newname[])
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET username = '%s' WHERE uid = %i", newname, PI[playerid][pID]);
     mysql_tquery(connectionID, queryBuffer);
 
-	strcpy(PI[playerid][pUsername], newname, MAX_PLAYER_NAME);
+	strcpy(PI[playerid][pUsername], newname);
 
     SetPlayerName(playerid, newname);
     SavePlayerVariables(playerid);
@@ -7207,7 +7207,7 @@ RemoveFaction(factionid)
 
     for(new i = 0; i < MAX_FACTION_RANKS; i ++)
     {
-        strcpy(FactionRanks[factionid][i], "Unspecified", 32);
+        strcpy(FactionRanks[factionid][i], "Unspecified");
         FactionInfo[factionid][fPaycheck][i] = 0;
 	}
 
@@ -7285,9 +7285,9 @@ ReloadFaction(factionid)
 
 SetupFaction(factionid, name[], type)
 {
-    strcpy(FactionInfo[factionid][fName], name, 48);
-   	strcpy(FactionInfo[factionid][fShortName], "None", 24);
-	strcpy(FactionInfo[factionid][fLeader], "Pending", MAX_PLAYER_NAME);
+    strcpy(FactionInfo[factionid][fName], name);
+   	strcpy(FactionInfo[factionid][fShortName], "None");
+	strcpy(FactionInfo[factionid][fLeader], "Pending");
 
     FactionInfo[factionid][fType] = type;
     FactionInfo[factionid][fColor] = 0xFFFFFF00;
@@ -7313,7 +7313,7 @@ SetupFaction(factionid, name[], type)
 
     for(new i = 0; i < MAX_FACTION_RANKS; i ++)
     {
-        strcpy(FactionRanks[factionid][i], "Unspecified", 32);
+        strcpy(FactionRanks[factionid][i], "Unspecified");
         FactionInfo[factionid][fPaycheck][i] = 0;
 	}
 	for(new i = 0; i < MAX_FACTION_SKINS; i ++)
@@ -7403,9 +7403,9 @@ ReloadLocker(lockerid)
 
 SetupGang(gangid, name[])
 {
-	strcpy(GangInfo[gangid][gName], name, 32);
-	strcpy(GangInfo[gangid][gMOTD], "None", 128);
-	strcpy(GangInfo[gangid][gLeader], "Pending", MAX_PLAYER_NAME);
+	strcpy(GangInfo[gangid][gName], name);
+	strcpy(GangInfo[gangid][gMOTD], "None");
+	strcpy(GangInfo[gangid][gLeader], "Pending");
 
 	GangInfo[gangid][gSetup] = 1;
 	GangInfo[gangid][gColor] = 0xFFFFFF00;
@@ -7449,7 +7449,7 @@ SetupGang(gangid, name[])
 
 	for(new i = 0; i < 7; i ++)
     {
-        strcpy(GangRanks[gangid][i], "Unspecified", 32);
+        strcpy(GangRanks[gangid][i], "Unspecified");
 	}
 
 	for(new i = 0; i < 12; i ++)
@@ -7656,7 +7656,7 @@ RemoveGang(gangid)
 
     for(new i = 0; i < 7; i ++)
     {
-        strcpy(GangRanks[gangid][i], "Unspecified", 32);
+        strcpy(GangRanks[gangid][i], "Unspecified");
 	}
 
 	for(new i = 0; i < 14; i ++)
@@ -7941,7 +7941,7 @@ ReloadVehicle(vehicleid)
 	} else {
 	    new plate[15];
 	    format(plate, sizeof(plate), "NCRP%d", VehicleInfo[vehicleid][vID]);
-	    strcpy(VehicleInfo[vehicleid][vPlate], plate, 32);
+	    strcpy(VehicleInfo[vehicleid][vPlate], plate);
 	    SetVehicleNumberPlate(vehicleid, plate);
 	    ResyncVehicle(vehicleid);
 	}
@@ -7980,7 +7980,7 @@ DespawnVehicle(vehicleid, bool:save = true)
 
 ResetVehicle(vehicleid)
 { 
-	strcpy(VehicleInfo[vehicleid][vPlate], "UNREG", 32);
+	strcpy(VehicleInfo[vehicleid][vPlate], "UNREG");
 
 	if(VehicleInfo[vehicleid][vTimer] >= 0)
 	{
@@ -8069,7 +8069,7 @@ SetLandOwner(landid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(LandInfo[landid][lOwner], "Nobody", MAX_PLAYER_NAME);
+	    strcpy(LandInfo[landid][lOwner], "Nobody");
 	    LandInfo[landid][lOwnerID] = 0;
 	}
 	else
@@ -9103,7 +9103,7 @@ stock TerminateInfo(playerid, reason)
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET prisonedby = '%e', prisonreason = '%e' WHERE uid = %i", prisonbay, reasona, playerid);
 		mysql_tquery(connectionID, queryBuffer);
 
-		strcpy(PI[playerid][pPrisonReason], "Quitting During Arrest", 128);
+		strcpy(PI[playerid][pPrisonReason], "Quitting During Arrest");
 
 		Log_Write("log_punishments", "SERVER prisoned %s (uid: %i) for 15 minutes, reason: quitting during arrest", GetPlayerNameEx(playerid), PI[playerid][pID]);
 		SMA(COLOR_LIGHTRED, "AdmCmd: %s was prisoned for 15 minutes by NCRP AntiCheat, reason: Quitting During Arrest", GetRPName(playerid));
@@ -9767,7 +9767,7 @@ SetEntranceOwner(entranceid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(EntranceInfo[entranceid][eOwner], "Nobody", MAX_PLAYER_NAME);
+	    strcpy(EntranceInfo[entranceid][eOwner], "Nobody");
 	    EntranceInfo[entranceid][eOwnerID] = 0;
 	}
 	else
@@ -9878,7 +9878,7 @@ SetBusinessOwner(businessid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(BusinessInfo[businessid][bOwner], "Nobody", MAX_PLAYER_NAME);
+	    strcpy(BusinessInfo[businessid][bOwner], "Nobody");
 	    BusinessInfo[businessid][bOwnerID] = 0;
 	}
 	else
@@ -10086,7 +10086,7 @@ SetGarageOwner(garageid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(GarageInfo[garageid][gOwner], "Nobody", MAX_PLAYER_NAME);
+	    strcpy(GarageInfo[garageid][gOwner], "Nobody");
 	    GarageInfo[garageid][gOwnerID] = 0;
 	}
 	else
@@ -10413,7 +10413,7 @@ SetHouseOwner(houseid, playerid)
 {
 	if(playerid == INVALID_PLAYER_ID)
 	{
-	    strcpy(HouseInfo[houseid][hOwner], "Nobody", MAX_PLAYER_NAME);
+	    strcpy(HouseInfo[houseid][hOwner], "Nobody");
 	    HouseInfo[houseid][hOwnerID] = 0;
 	}
 	else
@@ -11250,7 +11250,7 @@ SetMusicStream(type, extraid, url[])
 				}
 			}
 
-			strcpy(PI[extraid][pBoomboxURL], url, 128);
+			strcpy(PI[extraid][pBoomboxURL], url);
 		}
 		case MUSIC_VEHICLE:
 		{
@@ -11271,7 +11271,7 @@ SetMusicStream(type, extraid, url[])
 				}
 			}
 
-			strcpy(vehicleStream[extraid], url, 128);
+			strcpy(vehicleStream[extraid], url);
 		}
 	}
 }
@@ -14831,7 +14831,7 @@ FUNCTION:OnHitmanPassport(playerid, name[], level, skinid)
 	}
 	else
 	{
-	    strcpy(PI[playerid][pNameChange], name, MAX_PLAYER_NAME);
+	    strcpy(PI[playerid][pNameChange], name);
 
 		PI[playerid][pFreeNamechange] = 2;
 		PI[playerid][pChosenLevel] = level;
@@ -14856,7 +14856,7 @@ FUNCTION:OnPlayerAttemptNameChange(playerid, name[])
 	}
 	else
 	{
-	    strcpy(PI[playerid][pNameChange], name, MAX_PLAYER_NAME);
+	    strcpy(PI[playerid][pNameChange], name);
 
 		if(PI[playerid][pFreeNamechange]) {
 			SM(playerid, COLOR_AQUA, "You have requested a namechange to "SVRCLR"%s{CCFFFF} for free, please wait for admin approval.", name);
@@ -15903,7 +15903,7 @@ FUNCTION:OnPlayerBuyClothingItem(playerid, name[], price, businessid, clothingid
 {
     new string[16];
 
-	strcpy(ClothingInfo[playerid][clothingid][cName], name, 32);
+	strcpy(ClothingInfo[playerid][clothingid][cName], name);
 
     ClothingInfo[playerid][clothingid][cID] = cache_insert_id(connectionID);
     ClothingInfo[playerid][clothingid][cExists] = 1;
@@ -16197,8 +16197,8 @@ FUNCTION:OnAdminSetAdminLevel(playerid, username[], level)
 }
 FUNCTION:OnAdminCreateTurf(playerid, turfid, name[], type, Float:minx, Float:miny, Float:maxx, Float:maxy, Float:height)
 {
-	strcpy(TurfInfo[turfid][tName], name, 32);
-	strcpy(TurfInfo[turfid][tCapturedBy], "Pending", MAX_PLAYER_NAME);
+	strcpy(TurfInfo[turfid][tName], name);
+	strcpy(TurfInfo[turfid][tCapturedBy], "Pending");
 
 	TurfInfo[turfid][tExists] = 1;
 	TurfInfo[turfid][tCapturedGang] = -1;
@@ -16219,7 +16219,7 @@ FUNCTION:OnAdminCreateTurf(playerid, turfid, name[], type, Float:minx, Float:min
 }
 FUNCTION:OnAdminCreateLand(playerid, landid, price, Float:minx, Float:miny, Float:maxx, Float:maxy, Float:height, Float:x, Float:y, Float:z)
 {
-	strcpy(LandInfo[landid][lOwner], "Nobody", MAX_PLAYER_NAME);
+	strcpy(LandInfo[landid][lOwner], "Nobody");
 
 	LandInfo[landid][lExists] = 1;
 	LandInfo[landid][lID] = cache_insert_id(connectionID);
@@ -16243,9 +16243,9 @@ FUNCTION:OnAdminCreateLand(playerid, landid, price, Float:minx, Float:miny, Floa
 }
 FUNCTION:OnAdminCreateEntrance(playerid, entranceid, name[], Float:x, Float:y, Float:z, Float:angle)
 {
-	strcpy(EntranceInfo[entranceid][eOwner], "Nobody", MAX_PLAYER_NAME);
-	strcpy(EntranceInfo[entranceid][eName], name, 40);
-	strcpy(EntranceInfo[entranceid][ePassword], "None", 64);
+	strcpy(EntranceInfo[entranceid][eOwner], "Nobody");
+	strcpy(EntranceInfo[entranceid][eName], name);
+	strcpy(EntranceInfo[entranceid][ePassword], "None");
 
 	EntranceInfo[entranceid][eExists] = 1;
 	EntranceInfo[entranceid][eID] = cache_insert_id(connectionID);
@@ -16284,7 +16284,7 @@ FUNCTION:OnAdminCreateEntrance(playerid, entranceid, name[], Float:x, Float:y, F
 }
 FUNCTION:OnAdminCreateBusiness(playerid, businessid, type, Float:x, Float:y, Float:z, Float:angle)
 {
-	strcpy(BusinessInfo[businessid][bOwner], "Nobody", MAX_PLAYER_NAME);
+	strcpy(BusinessInfo[businessid][bOwner], "Nobody");
     format(BusinessInfo[businessid][bName], 64, "Unamed Business");
 
 	BusinessInfo[businessid][bExists] = 1;
@@ -16337,7 +16337,7 @@ FUNCTION:OnAdminCreateBusiness(playerid, businessid, type, Float:x, Float:y, Flo
 }
 FUNCTION:OnAdminCreateGarage(playerid, garageid, type, Float:x, Float:y, Float:z, Float:angle)
 {
-	strcpy(GarageInfo[garageid][gOwner], "Nobody", MAX_PLAYER_NAME);
+	strcpy(GarageInfo[garageid][gOwner], "Nobody");
 
 	GarageInfo[garageid][gExists] = 1;
 	GarageInfo[garageid][gID] = cache_insert_id(connectionID);
@@ -16498,7 +16498,7 @@ FUNCTION:OnAdminCreateJG(playerid, jid, Float:x, Float:y, Float:z, Float:a, Floa
 
 FUNCTION:OnAdminCreateHouse(playerid, houseid, type, Float:x, Float:y, Float:z, Float:angle)
 {
-	strcpy(HouseInfo[houseid][hOwner], "Nobody", MAX_PLAYER_NAME);
+	strcpy(HouseInfo[houseid][hOwner], "Nobody");
 
 	HouseInfo[houseid][hExists] = 1;
 	HouseInfo[houseid][hID] = cache_insert_id(connectionID);
@@ -17663,7 +17663,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 				else
 				{
-				    strcpy(PI[extraid][pMarriedName], "Nobody", MAX_PLAYER_NAME);
+				    strcpy(PI[extraid][pMarriedName], "Nobody");
 				}
                 if(!PI[extraid][pAdminDuty])
 				{
@@ -18283,7 +18283,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 	    	{
 		        for(new r = 0; r < MAX_FACTION_RANKS; r ++)
 		        {
-		            strcpy(FactionRanks[i][r], "Unspecified", 32);
+		            strcpy(FactionRanks[i][r], "Unspecified");
 		        }
 		    }
 
@@ -18470,7 +18470,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 	    	{
 		        for(new r = 0; r < 7; r ++)
 		        {
-		            strcpy(GangRanks[i][r], "Unspecified", 32);
+		            strcpy(GangRanks[i][r], "Unspecified");
 		        }
 		    }
 
@@ -19533,10 +19533,10 @@ public OnGameModeInit()
 	#endif
     print("|========================================");
 
-    for(new i = 0; i < MAX_VEHICLES; i ++)
-	{
-	    ResetVehicle(i);
-	}
+    // for(new i = 0; i < MAX_VEHICLES; i ++)
+	// {
+	//     ResetVehicle(i);
+	// }
 	//flymode
 	// If any players are still in edit mode, boot them out before the filterscript unloads
 	for(new x; x<MAX_PLAYERS; x++)
@@ -23843,7 +23843,7 @@ public OnPlayerText(playerid, text[])
 						        }
 						    }
 
-							strcpy(PI[playerid][pEmergency], text, 128);
+							strcpy(PI[playerid][pEmergency], text);
 
                             PI[playerid][pEmergencyCall] = 120;
                             PI[playerid][pEmergencyType] = FACTION_POLICE;
@@ -23865,7 +23865,7 @@ public OnPlayerText(playerid, text[])
 						        }
 						    }
 
-						    strcpy(PI[playerid][pEmergency], text, 128);
+						    strcpy(PI[playerid][pEmergency], text);
 
 						    PI[playerid][pEmergencyCall] = 120;
 						    PI[playerid][pEmergencyType] = FACTION_MEDIC;
@@ -23902,7 +23902,7 @@ public OnPlayerText(playerid, text[])
 						        }
 						    }
 
-						    strcpy(PI[playerid][pEmergency], text, 128);
+						    strcpy(PI[playerid][pEmergency], text);
 
 						    PI[playerid][pEmergencyCall] = 120;
 						    PI[playerid][pEmergencyType] = FACTION_MECHANIC;
@@ -25715,7 +25715,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    {
 		        case 0:
 		        {
-			         CallLocalFunction("OnPlayerUseItem", "dds", playerid, itemid, string);
+			        CallLocalFunction("OnPlayerUseItem", "dds", playerid, itemid, string);
 		        }
 		        case 1:
 		        {
@@ -33491,7 +33491,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_tquery(connectionID, queryBuffer);
 			
 				GetPlayerName(playerid, PI[targetid][pPrisonedBy], MAX_PLAYER_NAME);
-				strcpy(PI[targetid][pPrisonReason], reason, 128);
+				strcpy(PI[targetid][pPrisonReason], reason);
 			
 				Log_Write("log_punishments", "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
 			    SMA(COLOR_RED, "NCPD: %s was prisoned for %i minutes by %s, reason: %s", GetRPName(targetid), minutes, GetRPName(playerid), reason);
@@ -39921,7 +39921,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		        PI[playerid][pPage] = 1;
 		        PI[playerid][pSearch] = 1;
 
-		        strcpy(PI[playerid][pGenre], inputtext, 32);
+		        strcpy(PI[playerid][pGenre], inputtext);
                 ShowDialogToPlayer(playerid, DIALOG_MP3RADIORESULTS);
 		    }
 		    else
@@ -42799,7 +42799,7 @@ stock g_mysql_NewToy(playerid, slotid)
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `clothing` (id, uid, name, modelid, boneid, attached, pos_x, pos_y, pos_z, rot_x, roy_y, rot_z, scale_x, scale_y, scale_z) VALUES ('%d', '%d', '%e', '%f', '%f', '%f', '%f', '%f', '%f', '%f', '%f', '%f', '%d', '%d', '%d')",
 	ClothingInfo[playerid][slotid][cID],
 	//PI[playerid][pId],
-	strcpy(ClothingInfo[playerid][slotid][cName], "Custom Toy", 32),
+	strcpy(ClothingInfo[playerid][slotid][cName], "Custom Toy"),
 	ClothingInfo[playerid][slotid][cModel],
 	ClothingInfo[playerid][slotid][cBone],
 	ClothingInfo[playerid][slotid][cAttached],
@@ -43906,7 +43906,7 @@ CMD:giveobject(playerid, params[])
 			ClothingInfo[giveplayerid][slot][cBone] = 1;
 			ClothingInfo[giveplayerid][slot][cID] = slot;
 			ClothingInfo[giveplayerid][slot][cExists] = 1;
-			strcpy(ClothingInfo[giveplayerid][slot][cName], "Custom Toy", 32);
+			strcpy(ClothingInfo[giveplayerid][slot][cName], "Custom Toy");
 			ClothingInfo[giveplayerid][slot][cAttached] = 0;
 			ClothingInfo[giveplayerid][slot][cAttachedIndex] = -1;
 			format(string, sizeof(string), "You have given %s object %d in slot %d", GetPlayerNameEx(giveplayerid), object, slot);
@@ -47919,7 +47919,7 @@ CMD:helpme(playerid, params[])
 	    return SM(playerid, COLOR_SYNTAX, "You can only submit one help request every 30 seconds. Please wait %i more seconds.", 30 - (gettime() - PI[playerid][pLastRequest]));
 	}
 
-	strcpy(PI[playerid][pHelpRequest], params, 128);
+	strcpy(PI[playerid][pHelpRequest], params);
 	SendHelperMessage(COLOR_AQUA, "Help Request from %s[%i]: %s > ", GetRPName(playerid), playerid, params);
     new string[128];
     format(string, sizeof(string), "```>  Help Request from %s[%i]: %s > ```", GetRPName(playerid), playerid, params);
@@ -48028,8 +48028,8 @@ CMD:accept(playerid, params[])
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET marriedto = %i WHERE uid = %i", PI[offeredby][pMarriedTo], PI[offeredby][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		strcpy(PI[playerid][pMarriedName], GetPlayerNameEx(offeredby), MAX_PLAYER_NAME);
-		strcpy(PI[offeredby][pMarriedName], GetPlayerNameEx(playerid), MAX_PLAYER_NAME);
+		strcpy(PI[playerid][pMarriedName], GetPlayerNameEx(offeredby));
+		strcpy(PI[offeredby][pMarriedName], GetPlayerNameEx(playerid));
 
 		PI[playerid][pMarriageOffer] = INVALID_PLAYER_ID;
 	}
@@ -48057,8 +48057,8 @@ CMD:accept(playerid, params[])
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET marriedto = -1 WHERE uid = %i", PI[offeredby][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		strcpy(PI[playerid][pMarriedName], "Nobody", MAX_PLAYER_NAME);
-		strcpy(PI[offeredby][pMarriedName], "Nobody", MAX_PLAYER_NAME);
+		strcpy(PI[playerid][pMarriedName], "Nobody");
+		strcpy(PI[offeredby][pMarriedName], "Nobody");
 
 		PI[playerid][pMarriageOffer] = INVALID_PLAYER_ID;
 	}
@@ -49103,7 +49103,7 @@ CMD:settitle(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /settitle [playerid] [name] [text ('none' to reset)]");
 		}
 
-		strcpy(PI[targetid][pCustomTitle], param, 64);
+		strcpy(PI[targetid][pCustomTitle], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET customtitle = '%e' WHERE uid = %i", param, PI[targetid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -49142,7 +49142,7 @@ CMD:setcallsign(playerid, params[])
 		return 1;
 	}
 
-	strcpy(PI[targetid][pCallSign], param, 64);
+	strcpy(PI[targetid][pCallSign], param);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET callsign = '%e' WHERE uid = %i", param, PI[targetid][pID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -49385,7 +49385,7 @@ CMD:sth(playerid, params[])
     SAM(COLOR_LIGHTRED, "AdmCmd: %s has sent report %i to helpers.", GetRPName(playerid), reportid);
 	SM(ReportInfo[reportid][rReporter], COLOR_YELLOW, "%s has redirected your report to all helpers online.", GetRPName(playerid));
 
-    strcpy(PI[ReportInfo[reportid][rReporter]][pHelpRequest], ReportInfo[reportid][rText], 128);
+    strcpy(PI[ReportInfo[reportid][rReporter]][pHelpRequest], ReportInfo[reportid][rText]);
 	SendHelperMessage(COLOR_AQUA, "Help Request from %s[%i]: %s > ", GetRPName(ReportInfo[reportid][rReporter]), ReportInfo[reportid][rReporter], ReportInfo[reportid][rText]);
 
 	PI[playerid][pLastRequest] = gettime();
@@ -50694,7 +50694,7 @@ CMD:dm(playerid, params[])
 		if(PI[playerid][pAdmin] == 1)
 		{
 		    SMA(COLOR_LIGHTRED, "AdmCmd: %s was DM Warned & Prisoned for %i minutes by an Admin (%i/5 Warnings)", GetRPName(targetid), minutes, PI[targetid][pDMWarnings]);
-		    strcpy(PI[targetid][pPrisonedBy], "Secret Admin", MAX_PLAYER_NAME);
+		    strcpy(PI[targetid][pPrisonedBy], "Secret Admin");
 		}
 		else
 		{
@@ -50705,7 +50705,7 @@ CMD:dm(playerid, params[])
         mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET prisonedby = '%e', prisonreason = 'DM' WHERE uid = %i", PI[targetid][pPrisonedBy], PI[targetid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		strcpy(PI[targetid][pPrisonReason], "DM", 128);
+		strcpy(PI[targetid][pPrisonReason], "DM");
 
 		GameTextForPlayer(targetid, "~w~Welcome to~n~~r~admin jail", 5000, 3);
 		SM(targetid, COLOR_WHITE, "You have been admin prisoned for %i minutes, reason: DM.", minutes);
@@ -51019,7 +51019,7 @@ CMD:adminname(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "The name specified is not supported by the SA-MP client.");
 	}
 
-	strcpy(PI[targetid][pAdminName], name, MAX_PLAYER_NAME);
+	strcpy(PI[targetid][pAdminName], name);
 
 	if(PI[playerid][pAdminDuty])
 	{
@@ -52851,7 +52851,7 @@ CMD:jail(playerid, params[])
 	mysql_tquery(connectionID, queryBuffer);
 
 	GetPlayerName(playerid, PI[targetid][pPrisonedBy], MAX_PLAYER_NAME);
-	strcpy(PI[targetid][pPrisonReason], reason, 128);
+	strcpy(PI[targetid][pPrisonReason], reason);
 
 	new szString[128];
 	format(szString, sizeof(szString), "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
@@ -53741,7 +53741,7 @@ CMD:editvehicle(playerid, params[])
 		    return SCM(playerid, COLOR_SYNTAX, "Usage: /editvehicle [vehicleid] [plate] [text]");
 		}
 
-		strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+		strcpy(VehicleInfo[vehicleid][vPlate], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", VehicleInfo[vehicleid][vPlate], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -54846,7 +54846,7 @@ CMD:event(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /event [jointext] [text]");
 		}
 
-		strcpy(EventInfo[eJoinText], param, 128);
+		strcpy(EventInfo[eJoinText], param);
 		SM(playerid, COLOR_AQUA, "You set the join text to '%s'.", param);
 	}
 	else if(!strcmp(option, "weapon", true))
@@ -55710,7 +55710,7 @@ CMD:setstat(playerid, params[])
 		if(IsPlayerConnected(value))
 		{
 			PI[targetid][pMarriedTo] = PI[value][pID];
-			strcpy(PI[targetid][pMarriedName], GetPlayerNameEx(value), MAX_PLAYER_NAME);
+			strcpy(PI[targetid][pMarriedName], GetPlayerNameEx(value));
 	    	SM(playerid, COLOR_WHITE, "You have set %s's marriage to %s.", GetRPName(targetid), GetRPName(value));
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET marriedto = %i WHERE uid = %i", PI[value][pID], PI[targetid][pID]);
@@ -55719,7 +55719,7 @@ CMD:setstat(playerid, params[])
 		else if(value == -1)
 		{
 			PI[targetid][pMarriedTo] = -1;
-			strcpy(PI[targetid][pMarriedName], "Nobody", MAX_PLAYER_NAME);
+			strcpy(PI[targetid][pMarriedName], "Nobody");
 	    	SM(playerid, COLOR_WHITE, "You have reset %s's marriage.", GetRPName(targetid));
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET marriedto = -1 WHERE uid = %i",  PI[targetid][pID]);
@@ -58935,7 +58935,7 @@ CMD:setmotd(playerid, params[])
 		}
 		else
 		{
-	    	strcpy(gServerMOTD, newval, 128);
+	    	strcpy(gServerMOTD, newval);
 	    	SAM(COLOR_YELLOW, "AdmCmd: %s has set the global MOTD to '%s'", GetRPName(playerid), gServerMOTD);
 		}
 	}
@@ -58949,7 +58949,7 @@ CMD:setmotd(playerid, params[])
 		}
 		else
 		{
-	    	strcpy(adminMOTD, newval, 128);
+	    	strcpy(adminMOTD, newval);
 	    	SAM(COLOR_LIGHTRED, "AdmCmd: %s has set the admin MOTD to '%s'", GetRPName(playerid), adminMOTD);
 		}
 	}
@@ -58962,7 +58962,7 @@ CMD:setmotd(playerid, params[])
 		}
 		else
 		{
-	    	strcpy(helperMOTD, newval, 128);
+	    	strcpy(helperMOTD, newval);
 	    	SAM(COLOR_LIGHTRED, "AdmCmd: %s has set the helper MOTD to '%s'", GetRPName(playerid), helperMOTD);
 		}
 	}
@@ -63017,7 +63017,7 @@ CMD:editentrance(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editentrance [entranceid] [name] [text]");
 		}
 
-		strcpy(EntranceInfo[entranceid][eName], name, 32);
+		strcpy(EntranceInfo[entranceid][eName], name);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE entrances SET name = '%e' WHERE id = %i", EntranceInfo[entranceid][eName], EntranceInfo[entranceid][eID]);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -63267,7 +63267,7 @@ CMD:editentrance(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editentrance [entranceid] [password] [text ('none' to reset)]");
 		}
 
-		strcpy(EntranceInfo[entranceid][ePassword], param, 64);
+		strcpy(EntranceInfo[entranceid][ePassword], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE entrances SET password = '%e' WHERE id = %i", EntranceInfo[entranceid][ePassword], EntranceInfo[entranceid][eID]);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -66294,7 +66294,7 @@ CMD:vipupgradecar(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "This vehicle has no license plate. Therefore you can't buy this upgrade.");
 	    }
 
-	    strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+	    strcpy(VehicleInfo[vehicleid][vPlate], param);
 
 		SetVehicleNumberPlate(vehicleid, param);
 	    ResyncVehicle(vehicleid);
@@ -66693,7 +66693,7 @@ CMD:upvehicle(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "This vehicle has no license plate. Therefore you can't buy this upgrade.");
 	    }
 
-	    strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+	    strcpy(VehicleInfo[vehicleid][vPlate], param);
 
 		SetVehicleNumberPlate(vehicleid, param);
 	    ResyncVehicle(vehicleid);
@@ -67005,7 +67005,7 @@ CMD:upgradevehicle(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "This vehicle has no license plate. Therefore you can't buy this upgrade.");
 	    }
 
-	    strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+	    strcpy(VehicleInfo[vehicleid][vPlate], param);
 
 		SetVehicleNumberPlate(vehicleid, param);
 	    ResyncVehicle(vehicleid);
@@ -68713,7 +68713,7 @@ CMD:editfaction(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editfaction [factionid] [name] [text]");
 		}
 
-		strcpy(FactionInfo[factionid][fName], param, 48);
+		strcpy(FactionInfo[factionid][fName], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE factions SET name = '%e' WHERE id = %i", param, factionid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -68728,7 +68728,7 @@ CMD:editfaction(playerid, params[])
 	        return SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /editfaction [factionid] [shortname] [text]");
 		}
 
-		strcpy(FactionInfo[factionid][fShortName], param, 24);
+		strcpy(FactionInfo[factionid][fShortName], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE factions SET shortname = '%e' WHERE id = %i", param, factionid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -68834,7 +68834,7 @@ CMD:editfaction(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Invalid rank.");
 		}
 
-	    strcpy(FactionRanks[factionid][rankid], rank, 32);
+	    strcpy(FactionRanks[factionid][rankid], rank);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO factionranks VALUES(%i, %i, '%e') ON DUPLICATE KEY UPDATE name = '%e'", factionid, rankid, rank, rank);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -68926,7 +68926,7 @@ CMD:editfaction(playerid, params[])
 			return 1;
 		}
 
-		strcpy(FactionInfo[factionid][fLeader], leader, MAX_PLAYER_NAME);
+		strcpy(FactionInfo[factionid][fLeader], leader);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE factions SET leader = '%e' WHERE id = %i", leader, factionid);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -69015,7 +69015,7 @@ CMD:purgefaction(playerid, params[])
 		}
 	}
 
-	strcpy(FactionInfo[factionid][fLeader], "Pending", MAX_PLAYER_NAME);
+	strcpy(FactionInfo[factionid][fLeader], "Pending");
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET faction = -1, factionrank = 0, division = -1 WHERE faction = %i", factionid);
 	mysql_tquery(connectionID, queryBuffer);
@@ -69823,7 +69823,7 @@ CMD:faction(playerid, params[])
 	    {
 	        return SCM(playerid, COLOR_GREY2, "Invalid rank.");
 		}
-	    strcpy(FactionRanks[PI[playerid][pFaction]][rankid], rank, 32);
+	    strcpy(FactionRanks[PI[playerid][pFaction]][rankid], rank);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO factionranks VALUES(%i, %i, '%e') ON DUPLICATE KEY UPDATE name = '%e'", PI[playerid][pFaction], rankid, rank, rank);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -69867,7 +69867,7 @@ CMD:division(playerid, params[])
 		{
 		    if(isnull(FactionDivisions[PI[playerid][pFaction]][i]))
 		    {
-		        strcpy(FactionDivisions[PI[playerid][pFaction]][i], param, 32);
+		        strcpy(FactionDivisions[PI[playerid][pFaction]][i], param);
 		        SM(playerid, COLOR_AQUA, "You have created division {FFA763}%s{CCFFFF}. The ID of this division is %i.", param, i);
 
 		        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO divisions VALUES(%i, %i, '%e')", PI[playerid][pFaction], i, param);
@@ -72337,7 +72337,7 @@ CMD:denyhit(playerid, params[])
 	}
 
 	PI[targetid][pContracted] = 0;
-    strcpy(PI[targetid][pContractBy], "Pending", MAX_PLAYER_NAME);
+    strcpy(PI[targetid][pContractBy], "Pending");
 
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET contracted = 0, contractby = 'Pending' WHERE uid = %i", PI[targetid][pID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -74610,7 +74610,7 @@ CMD:editgang(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editgang [gangid] [name] [text]");
 		}
 
-		strcpy(GangInfo[gangid][gName], param, 32);
+		strcpy(GangInfo[gangid][gName], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET name = '%e' WHERE id = %i", param, gangid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -74642,7 +74642,7 @@ CMD:editgang(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editgang [gangid] [motd] [text]");
 		}
 
-		strcpy(GangInfo[gangid][gMOTD], param, 128);
+		strcpy(GangInfo[gangid][gMOTD], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET motd = '%e' WHERE id = %i", param, gangid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -74661,7 +74661,7 @@ CMD:editgang(playerid, params[])
 			return 1;
 		}
 
-		strcpy(GangInfo[gangid][gLeader], leader, MAX_PLAYER_NAME);
+		strcpy(GangInfo[gangid][gLeader], leader);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET leader = '%e' WHERE id = %i", leader, gangid);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -74760,7 +74760,7 @@ CMD:editgang(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Invalid rank.");
 		}
 
-	    strcpy(GangRanks[gangid][rankid], rank, 32);
+	    strcpy(GangRanks[gangid][rankid], rank);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO gangranks VALUES(%i, %i, '%e') ON DUPLICATE KEY UPDATE name = '%e'", gangid, rankid, rank, rank);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -75701,7 +75701,7 @@ CMD:gang(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /gang [motd] [text]");
 		}
 
-		strcpy(GangInfo[PI[playerid][pGang]][gMOTD], param, 128);
+		strcpy(GangInfo[PI[playerid][pGang]][gMOTD], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET motd = '%e' WHERE id = %i", param, PI[playerid][pGang]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -75736,7 +75736,7 @@ CMD:gang(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "Invalid rank.");
 		}
 
-	    strcpy(GangRanks[PI[playerid][pGang]][rankid], rank, 32);
+	    strcpy(GangRanks[PI[playerid][pGang]][rankid], rank);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO gangranks VALUES(%i, %i, '%e') ON DUPLICATE KEY UPDATE name = '%e'", PI[playerid][pGang], rankid, rank, rank);
 	    mysql_tquery(connectionID, queryBuffer);
@@ -76163,8 +76163,8 @@ CMD:createpoint(playerid, params[])
 	    {
 			GetPlayerPos(playerid, PointInfo[i][pPointX], PointInfo[i][pPointY], PointInfo[i][pPointZ]);
 
-	        strcpy(PointInfo[i][pName], name, 32);
-	        strcpy(PointInfo[i][pCapturedBy], "Pending", MAX_PLAYER_NAME);
+	        strcpy(PointInfo[i][pName], name);
+	        strcpy(PointInfo[i][pCapturedBy], "Pending");
 
 	        PointInfo[i][pExists] = 1;
 	        PointInfo[i][pType] = type;
@@ -76244,7 +76244,7 @@ CMD:editpoint(playerid, params[])
             return SCM(playerid, COLOR_SYNTAX, "Usage: /editpoint [pointid] [name] [text]");
 		}
 
-		strcpy(PointInfo[pointid][pName], param, 32);
+		strcpy(PointInfo[pointid][pName], param);
 		ReloadPoint(pointid);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE points SET name = '%e' WHERE id = %i", PointInfo[pointid][pName], pointid);
@@ -76273,7 +76273,7 @@ CMD:editpoint(playerid, params[])
             return SCM(playerid, COLOR_SYNTAX, "Usage: /editpoint [pointid] [capturedby] [name]");
 		}
 
-		strcpy(PointInfo[pointid][pCapturedBy], param, MAX_PLAYER_NAME);
+		strcpy(PointInfo[pointid][pCapturedBy], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE points SET capturedby = '%e' WHERE id = %i", PointInfo[pointid][pCapturedBy], pointid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -76824,7 +76824,7 @@ CMD:createturf(playerid, params[])
 	PI[playerid][pTurfType] = type;
 	PI[playerid][pZoneType] = ZONETYPE_TURF;
 
-	strcpy(PI[playerid][pTurfName], name, 32);
+	strcpy(PI[playerid][pTurfName], name);
 	ShowPlayerDialog(playerid, DIALOG_CREATEZONE, DIALOG_STYLE_MSGBOX, "Turf creation system", "You have entered turf creation mode. In order to create a turf you need\nto mark four points around the area you want your turf to be in, forming\na square. You must make a square or your outcome won't be as expected.\n\nPress "SVRCLR"Confirm{A9C4E4} to begin turf creation.", "Confirm", "Cancel");
 	return 1;
 }
@@ -76932,7 +76932,7 @@ CMD:editturf(playerid, params[])
             return SCM(playerid, COLOR_SYNTAX, "Usage: /editturf [turfid] [name] [text]");
 		}
 
-		strcpy(TurfInfo[turfid][tName], param, 32);
+		strcpy(TurfInfo[turfid][tName], param);
 		ReloadTurf(turfid);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE turfs SET name = '%e' WHERE id = %i", TurfInfo[turfid][tName], turfid);
@@ -76948,7 +76948,7 @@ CMD:editturf(playerid, params[])
             return SCM(playerid, COLOR_SYNTAX, "Usage: /editturf [turfid] [capturedby] [name]");
 		}
 
-		strcpy(TurfInfo[turfid][tCapturedBy], param, MAX_PLAYER_NAME);
+		strcpy(TurfInfo[turfid][tCapturedBy], param);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE turfs SET capturedby = '%e' WHERE id = %i", TurfInfo[turfid][tCapturedBy], turfid);
 		mysql_tquery(connectionID, queryBuffer);
@@ -91582,7 +91582,7 @@ CMD:selfupgradecar(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "This vehicle has no license plate. Therefore you can't buy this upgrade.");
 	    }
 
-	    strcpy(VehicleInfo[vehicleid][vPlate], param, 32);
+	    strcpy(VehicleInfo[vehicleid][vPlate], param);
 
 		SetVehicleNumberPlate(vehicleid, param);
 	    ResyncVehicle(vehicleid);
