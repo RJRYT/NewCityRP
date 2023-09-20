@@ -126,6 +126,9 @@ new PlayerBar:IntroBar[MAX_PLAYERS][1];
 new Text:PBottomBarGlobal[13];
 new PlayerText:PBottomBarPlayer[MAX_PLAYERS][12];
 
+//flymode
+new noclipdata[MAX_PLAYERS][noclipenum];
+
 new PlayerText:PullDraw[MAX_PLAYERS][12];
 
 //Drug use effect
