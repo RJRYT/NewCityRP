@@ -124,7 +124,7 @@ new PlayerBar:IntroBar[MAX_PLAYERS][1];
 #endif
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
-new PlayerText:PBottomBarPlayer[MAX_PLAYERS][12];
+new PlayerText:PBottomBarPlayer[MAX_PLAYERS][13];
 
 //flymode
 new noclipdata[MAX_PLAYERS][noclipenum];

@@ -13062,6 +13062,7 @@ FUNCTION:SecondTimer()
 				{
 					if(GSInfo[gsid][gsStock] > 5000) {
 						VehicleInfo[vehicleid][vFuelstock] += (GSInfo[gsid][gsStock]-5000);
+						VehicleInfo[vehicleid][vFuelFilled] -= (GSInfo[gsid][gsStock]-5000);
 						GSInfo[gsid][gsStock] = 5000;
 					}
 					if(VehicleInfo[vehicleid][vFuelstock] > 0){
@@ -63503,7 +63504,7 @@ CMD:deliver(playerid, params[])
 	{
 		return SCM(playerid, COLOR_SYNTAX, "This business has maximum amount of products(500). Can't store more!");
 	}
-	if(BusinessInfo[businessid][bProducts] + products > 500)
+	if((BusinessInfo[businessid][bProducts] + products) > 500)
 	{
 		products = (BusinessInfo[businessid][bProducts] + products)-500;
 	}
