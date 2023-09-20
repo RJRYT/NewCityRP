@@ -63506,7 +63506,7 @@ CMD:deliver(playerid, params[])
 	}
 	if((BusinessInfo[businessid][bProducts] + products) > 500)
 	{
-		products = (BusinessInfo[businessid][bProducts] + products)-500;
+		products = 500-BusinessInfo[businessid][bProducts];
 	}
 	if(PI[playerid][pShipment] == BUSINESS_STORE) {
 		amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
