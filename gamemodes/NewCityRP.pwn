@@ -2911,18 +2911,21 @@ DeployObject(type, Float:x, Float:y, Float:z, Float:angle)
 
 IsAFarmerCar(carid)
 {
+	if(!IsValidVehicle(carid)) return 0;
 	if(VehicleInfo[carid][vJob] == JOB_FARMER) return 1;
 	return 0;
 }
 
 IsATrucker(carid)
 {
+	if(!IsValidVehicle(carid)) return 0;
 	if(VehicleInfo[carid][vJob] == JOB_COURIER) return 1;
 	return 0;
 }
 
 IsAFisher(carid)
 {
+	if(!IsValidVehicle(carid)) return 0;
 	if(VehicleInfo[carid][vJob] == JOB_FISHERMAN) return 1;
 	return 0;
 }
@@ -52068,13 +52071,13 @@ CMD:gotocar(playerid, params[])
 	}
 	
 	for(new i = (GetVehicleSeatCount(vehicleid) == 4) ? 2 : 1; i < GetVehicleSeatCount(vehicleid); i ++)
-		{
-              if(!IsSeatOccupied(vehicleid, i))
-	     {
-		         PutPlayerInVehicle(playerid, vehicleid, i);
-		         return 1;
-		 }
-	     }
+	{
+        if(!IsSeatOccupied(vehicleid, i))
+	    {
+		    PutPlayerInVehicle(playerid, vehicleid, i);
+		    return 1;
+		}
+	}
 	TeleportToVehicle(playerid, vehicleid);
 	SM(playerid, COLOR_GREY2, "Teleported to vehicle ID %i.", vehicleid);
 	return 1;
