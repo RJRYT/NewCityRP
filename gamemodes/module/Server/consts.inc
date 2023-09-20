@@ -1295,7 +1295,7 @@ new const g_aInventoryItems[][e_InventoryItems] = {
 	{"Spray Can", 365},
 	{"Water", 2958},
 	{"milk", 19569},
-    {"Sprunk", 13562},
+    {"Sprunk", 1546},
     {"Beer", 1544},
     {"Wine", 1517},
     {"Whiskey", 1512},

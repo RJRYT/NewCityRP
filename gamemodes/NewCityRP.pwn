@@ -295,7 +295,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 
         if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
 		{
-		    SetPlayerAttachedObject(playerid, 4, 13562, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+		    SetPlayerAttachedObject(playerid, 4, 1546, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
         PI[playerid][pThirst] += 10;
@@ -5475,6 +5475,7 @@ GetNearbyGGDp(playerid)
 
 ReloadGG(gid)
 {
+	if(gid < 0) return 1;
 	if(GGInfo[gid][gExists])
 	{
 	    DestroyDynamic3DTextLabel(GGInfo[gid][gText]);
@@ -5492,6 +5493,7 @@ ReloadGG(gid)
 		GGInfo[gid][gDpText] = CreateDynamic3DTextLabel(string2, COLOR_WHITE, GGInfo[gid][gDpPosx], GGInfo[gid][gDpPosy], GGInfo[gid][gDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		GGInfo[gid][gMapIcon] = CreateDynamicMapIcon(GGInfo[gid][gPosX], GGInfo[gid][gPosY], GGInfo[gid][gPosZ], 62, 1, -1, -1, -1, 500.0);
 	}
+	return 1;
 }
 
 GetNearbyFG(playerid)
@@ -5519,6 +5521,7 @@ GetNearbyFGDp(playerid)
 
 ReloadFG(fid)
 {
+	if(fid < 0) return 1;
 	if(FGInfo[fid][fExists])
 	{
 	    DestroyDynamic3DTextLabel(FGInfo[fid][fText]);
@@ -5534,6 +5537,7 @@ ReloadFG(fid)
 		FGInfo[fid][fText] = CreateDynamic3DTextLabel(string, COLOR_BLUE,FGInfo[fid][fPosX], FGInfo[fid][fPosY], FGInfo[fid][fPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		FGInfo[fid][fDpText] = CreateDynamic3DTextLabel(string2, COLOR_BLUE, FGInfo[fid][fDpPosx], FGInfo[fid][fDpPosy], FGInfo[fid][fDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 	}
+	return 1;
 }
 
 GetNearbyJG(playerid)
@@ -5561,6 +5565,7 @@ GetNearbyJGDp(playerid)
 
 ReloadJG(jid)
 {
+	if(jid < 0) return 1;
 	if(JGInfo[jid][jExists])
 	{
 	    DestroyDynamic3DTextLabel(JGInfo[jid][jText]);
@@ -5574,9 +5579,11 @@ ReloadJG(jid)
 		JGInfo[jid][jText] = CreateDynamic3DTextLabel(string, COLOR_YELLOW, JGInfo[jid][jPosX], JGInfo[jid][jPosY], JGInfo[jid][jPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		JGInfo[jid][jDpText] = CreateDynamic3DTextLabel(string2, COLOR_YELLOW, JGInfo[jid][jDpPosx], JGInfo[jid][jDpPosy], JGInfo[jid][jDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 	}
+	return 1;
 }
 ReloadGSstation(gsid)
 {
+	if(gsid < 0) return 1;
 	new string[120];
 	if(GSInfo[gsid][gsExists])
 	{
@@ -5590,6 +5597,7 @@ ReloadGSstation(gsid)
 		GSInfo[gsid][gsText] = CreateDynamic3DTextLabel(string, COLOR_WHITE, GSInfo[gsid][gsPosX], GSInfo[gsid][gsPosY], GSInfo[gsid][gsPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		GSInfo[gsid][gsMapIcon] = CreateDynamicMapIcon(GSInfo[gsid][gsPosX], GSInfo[gsid][gsPosY], GSInfo[gsid][gsPosZ], 36, 1, -1, -1, -1, 500.0);
 	}
+	return 1;
 }
 SetFuelOwner(gsid, playerid)
 {
@@ -5648,6 +5656,7 @@ GetNearbyPGDp(playerid)
 
 ReloadPG(atmid)
 {
+	if(atmid < 0) return 1;
 	if(PGInfo[atmid][aExists])
 	{
 	    DestroyDynamic3DTextLabel(PGInfo[atmid][aText]);
@@ -5662,6 +5671,7 @@ ReloadPG(atmid)
 		PGInfo[atmid][aDpText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"RED"[Y]", COLOR_TEAL, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aMapIcon] = CreateDynamicMapIcon(PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], 60, 1, -1, -1, -1, 500.0);
 	}
+	return 1;
 }
 
 ResetEvent()
@@ -9993,8 +10003,6 @@ ReloadBusiness(businessid)
         	}
 		}
 
-
-
         if(BusinessInfo[businessid][bType] == BUSINESS_STORE)
         {
         	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1274, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
@@ -12749,11 +12757,13 @@ FUNCTION:SecondTimer()
 		    if(GetPVarInt(i, "fueltd") == 1)
 		    {
 			    new gsid = GetNearbyGSstation(i);
-		        format(string, sizeof(string), "%d /5000",GSInfo[gsid][gsStock]);
-		        PlayerTextDrawSetString(i, FuelTD[i][28], string);
-		        
-		        format(string, sizeof(string), "$ %d/ltr",GSInfo[gsid][gsPrice]);
-		        PlayerTextDrawSetString(i, FuelTD[i][27], string);
+				if(gsid >= 0){
+					format(string, sizeof(string), "%d /5000",GSInfo[gsid][gsStock]);
+					PlayerTextDrawSetString(i, FuelTD[i][28], string);
+					
+					format(string, sizeof(string), "$ %d/ltr",GSInfo[gsid][gsPrice]);
+					PlayerTextDrawSetString(i, FuelTD[i][27], string);
+				}
 		    }
             if(PI[i][pCapturingPoint] >= 0)
 			{
@@ -15509,8 +15519,6 @@ FUNCTION:OnPlayerPgSpawnVehicle(playerid, parked)
    			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LOAD_CARTRUNK, vehicleid);
 
 			ReloadVehicle(vehicleid);
-            new pgid = GetNearbyPG(playerid);
-            ReloadPG(pgid); 
 		    if(!parked)
 			{
 			    SM(playerid, COLOR_AQUA, "You have spawned your "SVRCLR"%s{CCFFFF} which is located in {F7A763}%s{CCFFFF}. /findcar to track it.", GetVehicleName(vehicleid), GetVehicleZoneName(vehicleid));
@@ -15612,8 +15620,6 @@ FUNCTION:OnPlayerGangSpawnVehicle(playerid, parked)
 			adminVehicle{vehicleid} = false;
 
 			ReloadVehicle(vehicleid);
-            new ggid = GetNearbyGG(playerid);
-            ReloadGG(ggid);
 		    if(!parked)
 			{
 			    SM(playerid, COLOR_AQUA, "You have spawned gang vehicle "SVRCLR"%s{CCFFFF} which is located in {F7A763}%s{CCFFFF}.", GetVehicleName(vehicleid), GetVehicleZoneName(vehicleid));
@@ -15718,8 +15724,6 @@ FUNCTION:OnPlayerFactionSpawnVehicle(playerid, parked)
 			adminVehicle{vehicleid} = false;
 
 			ReloadVehicle(vehicleid);
-            new fgid = GetNearbyFG(playerid);
-            ReloadFG(fgid);
 		    if(!parked)
 			{
 			    SM(playerid, COLOR_AQUA, "You have spawned faction vehicle "SVRCLR"%s{CCFFFF} which is located in {F7A763}%s{CCFFFF}.", GetVehicleName(vehicleid), GetVehicleZoneName(vehicleid));
@@ -15816,8 +15820,6 @@ FUNCTION:OnPlayerJobSpawnVehicle(playerid, parked)
 			adminVehicle{vehicleid} = false;
 
 			ReloadVehicle(vehicleid);
-            new jgid = GetNearbyJG(playerid);
-            ReloadJG(jgid);
 		    if(!parked)
 			{
 			    SM(playerid, COLOR_AQUA, "You have spawned job vehicle "SVRCLR"%s{CCFFFF} which is located in {F7A763}%s{CCFFFF}.", GetVehicleName(vehicleid), GetVehicleZoneName(vehicleid));
@@ -36604,7 +36606,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "Sprunk") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 Sprunk, you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "Sprunk", 13562,amount);
+					new id = Inventory_Add(playerid, "Sprunk", 1546,amount);
 
 					if (id == -1)
 	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
@@ -62075,22 +62077,23 @@ CMD:editbiz(playerid, params[])
 	    if(sscanf(param, "i", type))
 	    {
 	        SM(playerid, COLOR_SYNTAX, "Usage: /editbiz [businessid] [type] [value (1-%i)]", sizeof(bizInteriors));
-	        SCM(playerid, COLOR_GREY2, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Ad Agency (7) Club/Bar");
+	        SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop");
 	        return 1;
 		}
 		if(!(1 <= type <= sizeof(bizInteriors)))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "Invalid type.");
 		}
+		type--;
 
-		BusinessInfo[businessid][bType] = type-1;
+		BusinessInfo[businessid][bType] = type;
 		BusinessInfo[businessid][bInterior] = bizInteriors[type][intID];
 		BusinessInfo[businessid][bIntX] = bizInteriors[type][intX];
 		BusinessInfo[businessid][bIntY] = bizInteriors[type][intY];
 		BusinessInfo[businessid][bIntZ] = bizInteriors[type][intZ];
 		BusinessInfo[businessid][bIntA] = bizInteriors[type][intA];
 
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET type = %i, int_x = '%f', int_y = '%f', int_z = '%f', int_a = '%f', interior = %i, world = %i WHERE id = %i", type-1, BusinessInfo[businessid][bIntX], BusinessInfo[businessid][bIntY], BusinessInfo[businessid][bIntZ], BusinessInfo[businessid][bIntA], BusinessInfo[businessid][bInterior], BusinessInfo[businessid][bWorld], BusinessInfo[businessid][bID]);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET type = %i, int_x = '%f', int_y = '%f', int_z = '%f', int_a = '%f', interior = %i, world = %i WHERE id = %i", type, BusinessInfo[businessid][bIntX], BusinessInfo[businessid][bIntY], BusinessInfo[businessid][bIntZ], BusinessInfo[businessid][bIntA], BusinessInfo[businessid][bInterior], BusinessInfo[businessid][bWorld], BusinessInfo[businessid][bID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 		ReloadBusiness(businessid);
