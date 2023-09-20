@@ -9090,7 +9090,7 @@ stock TerminateInfo(playerid, reason)
        	Reconnecting[playerid] = false;
        	SendRconCommand("reloadbans");
 	}
-    //if(IsPlayerNPC(playerid)) return 1;
+    if(IsPlayerNPC(playerid)) return 1;
 	
     DestroyDynamic3DTextLabel(PlayerLabel[playerid]);
 
@@ -11322,10 +11322,12 @@ GetNearbyBoombox(playerid)
 	return INVALID_PLAYER_ID;
 }
 
-stock NotifyPlayer(playerid, type, const string[], time = 7000) {
+stock NotifyPlayer(playerid, type, const str[], time = 7000) {
 	if (PI[playerid][pNotification]) {
 	    ShowNotificationTD(playerid, type, false);
 	}
+	new string[150];
+	strcpy(string, str);
 	switch(type)
 	{
 		case 1: //bank
@@ -20153,6 +20155,7 @@ public OnClientCheckResponse(playerid, type, arg, response)
 
 public OnPlayerConnect(playerid)
 {
+	if(IsPlayerNPC(playerid)) return true;
 	CreatePlayerTextDraws(playerid);
 	SampVoice(playerid);
 	Player_OnPlayerConnect(playerid);
@@ -20257,7 +20260,7 @@ public OnPlayerDisconnect(playerid, reason)
 public OnPlayerRequestClass(playerid, classid)
 {
     if(PI[playerid][pKicked]) return 0;
-    //if(IsPlayerNPC(playerid)) return 1;
+    if(IsPlayerNPC(playerid)) return 1;
 
 	if(!PI[playerid][pLogged])
 	{
@@ -81472,8 +81475,10 @@ NCRPV6Phone(playerid)
 	}
 	return 1;
 }
-stock ShowNCRPPhoneNotification(playerid, const msg[])
+stock ShowNCRPPhoneNotification(playerid, const msgs[])
 {
+	new msg[150];
+	strcpy(msg, msgs);
 	if(GetPVarInt(playerid,"NCRPV6PhoneBaseScreen") || GetPVarInt(playerid,"NCRPV6PhoneHomeScreen") || GetPVarInt(playerid,"NCRPV6PhoneLockScreen"))
 	{
 		if(GetPVarInt(playerid, "NCRPV6PhoneNotification") == 1)
@@ -88830,7 +88835,6 @@ DrivingQuestionsTextdraws(playerid)
 
 Player_OnPlayerConnect(playerid)
 {
-	//if(IsPlayerNPC(playerid)) return 1;
     PlayerPressedJump[playerid] = 0; // Sets variable to 0 when they first connect
 	SendClientCheck(playerid, 0x48, 0, 0, 2);
     SCM(playerid, COLOR_GREEN, "Connecting to "SERVER_NAME"'s Database.");
