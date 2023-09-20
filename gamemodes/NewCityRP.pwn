@@ -218,10 +218,11 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		    SetPlayerAttachedObject(playerid, 4, 2703, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
-        PI[playerid][pHunger] += 10;
+        PI[playerid][pHunger] += 15;
 	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
 	    PI[playerid][pHungerTimer] = 0;
 		Inventory_Remove(playerid, "Burger");
+		if(PI[playerid][pHunger] > 100) PI[playerid][pHunger] = 100;
     }
     else if (!strcmp(name, "banana", true))
 	{
@@ -237,6 +238,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
 	    PI[playerid][pHungerTimer] = 0;
 		Inventory_Remove(playerid, "banana");
+		if(PI[playerid][pHunger] > 100) PI[playerid][pHunger] = 100;
     }
     else if (!strcmp(name, "pizza", true))
 	{
@@ -252,6 +254,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
 	    PI[playerid][pHungerTimer] = 0;
 		Inventory_Remove(playerid, "Pizza");
+		if(PI[playerid][pHunger] > 100) PI[playerid][pHunger] = 100;
     }
     else if (!strcmp(name, "milk", true))
 	{
@@ -267,6 +270,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "milk");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
     }
     else if (!strcmp(name, "water", true))
 	{
@@ -275,14 +279,83 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 
         if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
 		{
-		    SetPlayerAttachedObject(playerid, 4, 1484, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+		    SetPlayerAttachedObject(playerid, 4, 2958, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
         PI[playerid][pThirst] += 10;
 	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "Water");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
     }
+	else if (!strcmp(name, "Sprunk", true))
+	{
+		if(PI[playerid][pThirst] >= 100)
+		     return SM(playerid, COLOR_RED, "You are not thirst now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 13562, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pThirst] += 10;
+	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
+		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_SPRUNK);
+	    PI[playerid][pThirstTimer] = 0;
+		Inventory_Remove(playerid, "Sprunk");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
+	}
+	else if (!strcmp(name, "Beer", true))
+	{
+		if(PI[playerid][pThirst] >= 100)
+		     return SM(playerid, COLOR_RED, "You are not thirst now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 1544, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pThirst] += 10;
+	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
+		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_BEER);
+	    PI[playerid][pThirstTimer] = 0;
+		Inventory_Remove(playerid, "Beer");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
+	}
+	else if (!strcmp(name, "Wine", true))
+	{
+		if(PI[playerid][pThirst] >= 100)
+		     return SM(playerid, COLOR_RED, "You are not thirst now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 1517, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pThirst] += 10;
+	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
+		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
+	    PI[playerid][pThirstTimer] = 0;
+		Inventory_Remove(playerid, "Wine");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
+	}
+	else if (!strcmp(name, "Whiskey", true))
+	{
+		if(PI[playerid][pThirst] >= 100)
+		     return SM(playerid, COLOR_RED, "You are not thirst now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 1512, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pThirst] += 10;
+	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
+		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
+	    PI[playerid][pThirstTimer] = 0;
+		Inventory_Remove(playerid, "Whiskey");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
+	}
     else if (!strcmp(name, "Repair Kit", true)) {
         callcmd::repairkit(playerid, "");
     }
@@ -1969,19 +2042,6 @@ LocateMethod(playerid, params[])
 	    PI[playerid][pCP] = CHECKPOINT_MISC;
 	    NavigateLocation(playerid, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 3.0);
 	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest restaurant to you.");
-	}
-	else if(!strcmp(params, "adagency", true))
-	{
-	    new businessid = GetClosestBusiness(playerid, BUSINESS_AGENCY);
-
-	    if(businessid == -1)
-	    {
-	        return SCM(playerid, COLOR_SYNTAX, "There are no businesses of this type to be found.");
-	    }
-
-	    PI[playerid][pCP] = CHECKPOINT_MISC;
-	    NavigateLocation(playerid, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 3.0);
-	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest advertisement agency to you.");
 	}
 	else if(!strcmp(params, "club", true))
 	{
@@ -9960,11 +10020,6 @@ ReloadBusiness(businessid)
         	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1314, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
         	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
         }
-        if(BusinessInfo[businessid][bType] == BUSINESS_AGENCY)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1210, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
         if(BusinessInfo[businessid][bType] == BUSINESS_BARCLUB)
         {
         	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1314, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
@@ -9989,7 +10044,6 @@ ReloadBusiness(businessid)
 		    case BUSINESS_CLOTHES: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 45, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_RESTAURANT: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 14, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_GYM: 			BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 54, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_AGENCY: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 58, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_BARCLUB: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 49, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_DEALERSHIP: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 55, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_TOOLSHOP: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 42, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
@@ -16332,8 +16386,6 @@ FUNCTION:OnAdminCreateBusiness(playerid, businessid, type, Float:x, Float:y, Flo
 			format(BusinessInfo[businessid][bMessage], 128, "Welcome to "WHITE"%s's{32CD32} %s (%i Products left). Type /buy to purchase from this business.", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bProducts]);
 		case BUSINESS_GYM:
 		    format(BusinessInfo[businessid][bMessage], 128, "Welcome to "WHITE"%s's{32CD32} %s. /buy to purchase a fighting style.", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType]);
-		case BUSINESS_AGENCY:
-			format(BusinessInfo[businessid][bMessage], 128, "Welcome to "WHITE"%s's{32CD32} %s. /(ad)vertise to make an advertisement.", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType]);
 	}
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET world = %i, name = '%e', message = '%e' WHERE id = %i", BusinessInfo[businessid][bWorld], BusinessInfo[businessid][bName], BusinessInfo[businessid][bMessage], BusinessInfo[businessid][bID]);
@@ -34590,7 +34642,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Advertisement Store\n7. Club\n8. Tools Shop", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Club\n7. Tools Shop", "Select", "Close");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
@@ -34689,10 +34741,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    case 4:
 				        LocateMethod(playerid,"Restaurant");
 				    case 5:
-				        LocateMethod(playerid,"AdAgency");
-				    case 6:
 				        LocateMethod(playerid,"Club");
-					case 7:
+					case 6:
 						LocateMethod(playerid, "toolshop");
 				}
 			}
@@ -36339,100 +36389,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				else if(BusinessInfo[businessid][bType] == BUSINESS_BARCLUB)
 				{
-				    switch(listitem)
-				    {
-				        case 0:
-				        {
-				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "RESTAURANT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
-				            PI[playerid][pBselected] =4;
-						}
-						case 1:
-				        {
-				            new price = BusinessInfo[businessid][bPrices][1];
-
-				            if(Inventory_Count(playerid, "white money") < price)
-	                        {
-	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
-	                        }
-
-	                        PI[playerid][pThirst] += 50;
-							PI[playerid][pThirstTimer] = 0;
-			        		if(PI[playerid][pThirst] > 100)
-							{
-								PI[playerid][pThirst] = 100;
-							}
-	                        GivePlayerCash(playerid, -price);
-	                        SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_SPRUNK);
-
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
-
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a can of sprunk.", GetRPName(playerid), price);
-						}
-						case 2:
-				        {
-				            new price = BusinessInfo[businessid][bPrices][2];
-
-				            if(Inventory_Count(playerid, "white money") < price)
-	                        {
-	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
-	                        }
-
-	                        GivePlayerCash(playerid, -price);
-	                        SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_BEER);
-
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
-
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a bottle of beer.", GetRPName(playerid), price);
-						}
-						case 3:
-				        {
-				            new price = BusinessInfo[businessid][bPrices][3];
-
-				            if(Inventory_Count(playerid, "white money") < price)
-	                        {
-	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
-	                        }
-
-	                        GivePlayerCash(playerid, -price);
-	                        SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
-
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
-
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a bottle of wine.", GetRPName(playerid), price);
-						}
-						case 4:
-				        {
-				            new price = BusinessInfo[businessid][bPrices][4];
-
-				            if(Inventory_Count(playerid, "white money") < price)
-	                        {
-	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
-	                        }
-
-	                        GivePlayerCash(playerid, -price);
-	                        SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
-
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
-
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a bottle of whiskey.", GetRPName(playerid), price);
-						}
-					}
+					ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "Club / Bar", "Enter the Amount", "Buy", "Exit");
+				    PI[playerid][pBselected] =listitem+5;
 				}
 	        }
 	    }
@@ -36594,6 +36552,186 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
 	                    PI[playerid][pBselected]=-1;
 		         }
+				 if(PI[playerid][pBselected]==5)
+		         {
+					new price = BusinessInfo[businessid][bPrices][0];
+	                new money = price *amount;
+			        if(Inventory_Count(playerid, "white money") < money)
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                }
+                    if(amount > BusinessInfo[businessid][bProducts])
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+	                }
+
+	                if (Inventory_Count(playerid, "water") >10)
+		                return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
+	
+					new id = Inventory_Add(playerid, "water", 1484,amount);
+
+					if (id == -1)
+	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                GivePlayerCash(playerid, -money);
+	
+					BusinessInfo[businessid][bCash] += money;
+	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+                    if(BusinessInfo[businessid][bProducts] < 0)
+	                {
+		                BusinessInfo[businessid][bProducts] = 0;
+		            }
+	
+	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+	                mysql_tquery(connectionID, queryBuffer);
+	
+	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+	                PI[playerid][pBselected]=-1;
+				 }
+				 if(PI[playerid][pBselected]==6)
+		         {
+					new price = BusinessInfo[businessid][bPrices][1];
+	                new money = price *amount;
+			        if(Inventory_Count(playerid, "white money") < money)
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                }
+                    if(amount > BusinessInfo[businessid][bProducts])
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+	                }
+
+	                if (Inventory_Count(playerid, "Sprunk") >10)
+		                return SCM(playerid, COLOR_RED,"You have 10 Sprunk, you can't buy anymore.");
+	
+					new id = Inventory_Add(playerid, "Sprunk", 13562,amount);
+
+					if (id == -1)
+	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                GivePlayerCash(playerid, -money);
+	
+					BusinessInfo[businessid][bCash] += money;
+	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+                    if(BusinessInfo[businessid][bProducts] < 0)
+	                {
+		                BusinessInfo[businessid][bProducts] = 0;
+		            }
+	
+	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+	                mysql_tquery(connectionID, queryBuffer);
+	
+	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d sprunk.", GetRPName(playerid), price, amount);
+	                PI[playerid][pBselected]=-1;
+				 }
+				 if(PI[playerid][pBselected]==7)
+		         {
+					new price = BusinessInfo[businessid][bPrices][2];
+	                new money = price *amount;
+			        if(Inventory_Count(playerid, "white money") < money)
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                }
+                    if(amount > BusinessInfo[businessid][bProducts])
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+	                }
+
+	                if (Inventory_Count(playerid, "Beer") >10)
+		                return SCM(playerid, COLOR_RED,"You have 10 Beer, you can't buy anymore.");
+	
+					new id = Inventory_Add(playerid, "Beer", 1544,amount);
+
+					if (id == -1)
+	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                GivePlayerCash(playerid, -money);
+	
+					BusinessInfo[businessid][bCash] += money;
+	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+                    if(BusinessInfo[businessid][bProducts] < 0)
+	                {
+		                BusinessInfo[businessid][bProducts] = 0;
+		            }
+	
+	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+	                mysql_tquery(connectionID, queryBuffer);
+	
+	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Beer.", GetRPName(playerid), price, amount);
+	                PI[playerid][pBselected]=-1;
+				 }
+				 if(PI[playerid][pBselected]==8)
+		         {
+					new price = BusinessInfo[businessid][bPrices][3];
+	                new money = price *amount;
+			        if(Inventory_Count(playerid, "white money") < money)
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                }
+                    if(amount > BusinessInfo[businessid][bProducts])
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+	                }
+
+	                if (Inventory_Count(playerid, "Wine") >10)
+		                return SCM(playerid, COLOR_RED,"You have 10 Wine, you can't buy anymore.");
+	
+					new id = Inventory_Add(playerid, "Wine", 1517,amount);
+
+					if (id == -1)
+	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                GivePlayerCash(playerid, -money);
+	
+					BusinessInfo[businessid][bCash] += money;
+	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+                    if(BusinessInfo[businessid][bProducts] < 0)
+	                {
+		                BusinessInfo[businessid][bProducts] = 0;
+		            }
+	
+	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+	                mysql_tquery(connectionID, queryBuffer);
+	
+	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Wine.", GetRPName(playerid), price, amount);
+	                PI[playerid][pBselected]=-1;
+				 }
+				 if(PI[playerid][pBselected]==9)
+		         {
+					new price = BusinessInfo[businessid][bPrices][4];
+	                new money = price *amount;
+			        if(Inventory_Count(playerid, "white money") < money)
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                }
+                    if(amount > BusinessInfo[businessid][bProducts])
+	                {
+	                    return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+	                }
+
+	                if (Inventory_Count(playerid, "Whiskey") >10)
+		                return SCM(playerid, COLOR_RED,"You have 10 Whiskey, you can't buy anymore.");
+	
+					new id = Inventory_Add(playerid, "Whiskey", 1512,amount);
+
+					if (id == -1)
+	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                GivePlayerCash(playerid, -money);
+	
+					BusinessInfo[businessid][bCash] += money;
+	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+                    if(BusinessInfo[businessid][bProducts] < 0)
+	                {
+		                BusinessInfo[businessid][bProducts] = 0;
+		            }
+	
+	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+	                mysql_tquery(connectionID, queryBuffer);
+	
+	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Whiskey.", GetRPName(playerid), price, amount);
+	                PI[playerid][pBselected]=-1;
+				 }
 		     }
 		    else{
 		        PI[playerid][pBselected]=-1;
@@ -61812,7 +61950,7 @@ CMD:createbiz(playerid, params[])
 	if(sscanf(params, "i", type))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /createbiz [type]");
-	    SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Ad Agency (7) Club/Bar (8) Dealership (9) Toolshop");
+	    SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop");
 	    return 1;
 	}
 	if(!(1 <= type <= sizeof(bizInteriors)))
@@ -88094,7 +88232,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Advertisement Store\n7. Club\n8. Tools Shop", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Club\n7. Tools Shop", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][41]) //gps general
 		{
