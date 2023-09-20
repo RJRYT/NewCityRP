@@ -68,3 +68,4 @@
 - Faction skin not save bug fixed
 - payment added in cloth shop (buy cloth by giving skin id)
 - in fuel job trailer will only remove if fuel in tank is zero
+- Faction vehicle tracking added in /faction
