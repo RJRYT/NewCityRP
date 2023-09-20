@@ -2203,6 +2203,9 @@ GetDate()
 
 	getdate(date[0], date[1], date[2]);
 	gettime(date[3], date[4]);
+	if(date[3]>12) date[3]-=12;
+	else if(date[3]==0) date[3]=12;
+	else date[3]-=1;
 
 	format(datestring, sizeof(datestring), "%i-%02d-%02d %02d:%02d", date[0], date[1], date[2], date[3], date[4]);
 	return datestring;
@@ -5253,7 +5256,9 @@ RefreshTime()
 	new hour, minute, string[12];
 
 	gettime(hour, minute);
-
+	if(hour>12) hour-=12;
+	else if(hour==0) hour=12;
+	else hour-=1;
     format(string, sizeof(string), "%02d:%02d", hour, minute);
 	TextDrawSetString(TimeTD, string);
 }
@@ -12596,6 +12601,9 @@ FUNCTION:SecondTimer()
 {
 	new hour, minute, boomboxid, string[180];
 	gettime(hour, minute);
+	if(hour>12) hour-=12;
+	else if(hour==0) hour=12;
+	else hour-=1;
 	foreach(new i : Player)
 	{
 		if(PI[i][pLogged] && !PI[i][pKicked])
@@ -19797,8 +19805,8 @@ public OnGameModeInit()
     SetActorVirtualWorld(ActorJob[0], 0);
     ApplyActorAnimation(ActorJob[0], "PED", "SEAT_down", 4.0, 0, 0, 0, 1, 1);
     
-    Create3DTextLabel("FUEL CONTAINER\n"GREEN"[N]", COLOR_WHITE, 256.859588, 1452.257080, 10.585937, 30,0, 0);
-    Create3DTextLabel("FUEL TAKE\n"GREEN"/takefuel", COLOR_WHITE, 258.932800, 1380.480834, 10.341966, 30,0, 0);
+    Create3DTextLabel("FUEL CONTAINER\n"GREEN"Press 'N' to spawn Fuel container", COLOR_WHITE, 256.859588, 1452.257080, 10.585937, 30,0, 0);
+    Create3DTextLabel("FUEL TAKE\n"GREEN"Use /takefuel to Load fuel to container", COLOR_WHITE, 258.932800, 1380.480834, 10.341966, 30,0, 0);
 
    //> > > > > > > > > > > yootools> > > > > > > > > > > > > */
   
@@ -20031,7 +20039,10 @@ public OnGameModeInit()
 
 
 	gettime(.hour = gHour);
- 	gettime(.hour = gWorldTime);
+	if(gHour>12) gHour-=12;
+	else if(gHour==0) gHour=12;
+	else gHour-=1;
+	gWorldTime = gHour;
 	SetWorldTime(gWorldTime);
 
 	for(new i = 0; i < MAX_LANDS; i ++)
@@ -20047,8 +20058,7 @@ public OnGameModeInit()
  	SetTimer("FoodTimer", 10000, true);
 	SetTimer("InjuredTimer", 5000, true);
 	SetTimer("LotteryUpdate", 2700000, true);
-	SetTimerEx("RandomFire", 7200000, true, "i", 1);
-	SetTimer("TDUpdates",7000,1); // Timer: 30000 = 30 Seconds
+	SetTimerEx("RandomFire", 7200000, true, "i", 1); // Timer: 30000 = 30 Seconds
 
 	// Misc
     LoadServerInfo();
@@ -20393,9 +20403,6 @@ public OnPlayerSpawn(playerid)
 	InitBottomBar(playerid);
     
     TextDrawShowForPlayer(playerid, Textdraw3);
-  
-    SetTimer("TDUpdates", 20000, true);
-
 	if(PI[playerid][pSetup])
 	{
 	    if(PI[playerid][pTutorial])
@@ -37555,6 +37562,35 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		        }
 		    }
 		}
+		case DIALOG_FINDFACTIONCAR:
+		{
+			if(response)
+		    {
+		        new count, garageid;
+		        for(new i = 1; i < MAX_VEHICLES; i ++)
+			 	{
+			 	    if((VehicleInfo[i][vID] > 0 && VehicleInfo[i][vFactionType] == FactionInfo[PI[playerid][pFaction]][fType]) && (count++ == listitem))
+			 	    {
+                        PI[playerid][pCP] = CHECKPOINT_MISC;
+			            if((garageid = GetVehicleGarage(i)) >= 1)
+			            {
+			                SetPlayerCheckpoint(playerid, GarageInfo[garageid][gPosX], GarageInfo[garageid][gPosY], GarageInfo[garageid][gPosZ], 3.0);
+			                SM(playerid, COLOR_YELLOW, "Faction vehicle %s is located in a garage. Checkpoint marked at the garage's location.", GetVehicleName(i));
+			            }
+			            else
+			            {
+			                new Float:x, Float:y, Float:z;
+
+			                GetVehiclePos(i, x, y, z);
+			                SetPlayerCheckpoint(playerid, x, y, z, 3.0);
+			                SM(playerid, COLOR_YELLOW, "Faction vehicle %s is located in %s. Checkpoint marked at the location.", GetVehicleName(i), GetZoneName(x, y, z));
+			            }
+
+			            return 1;
+		            }
+				}
+			}
+		}
 		case DIALOG_FINDCAR:
 		{
 		    if(response)
@@ -47742,7 +47778,9 @@ CMD:time(playerid, params[])
 
 	getdate(date[0], date[1], date[2]);
 	gettime(date[3], date[4], date[5]);
-
+	if(date[3]>12) date[3]-=12;
+	else if(date[3]==0) date[3]=12;
+	else date[3]-=1;
 	switch(date[1])
 	{
 	    case 1: string = "January";
@@ -64701,6 +64739,9 @@ stock ShowStatsDialog(playerid, targetid)
 		new string[128], date[6];
 		getdate(date[0], date[1], date[2]);
 		gettime(date[3], date[4], date[5]);
+		if(date[3]>12) date[3]-=12;
+		else if(date[3]==0) date[3]=12;
+		else date[3]-=1;
 
 		switch(date[1])
 		{
@@ -64763,6 +64804,9 @@ CMD:quickstats(playerid, params[])
 
 	getdate(date[0], date[1], date[2]);
 	gettime(date[3], date[4], date[5]);
+	if(date[3]>12) date[3]-=12;
+	else if(date[3]==0) date[3]=12;
+	else date[3]-=1;
 
 	switch(date[1])
 	{
@@ -69572,7 +69616,7 @@ CMD:faction(playerid, params[])
 	if(sscanf(params, "s[14]S()[32]", option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /faction [option]");
-	    SCM(playerid, COLOR_WHITE, "Available options: Invite, Kick, Rank, RankName, Roster, Online, Offlinekick, Respawncars, Skin");
+	    SCM(playerid, COLOR_WHITE, "Available options: Invite, Kick, Rank, RankName, Roster, Online, Offlinekick, Respawncars, Listcars, Skin");
 	    return 1;
 	}
 	if(!strcmp(option, "invite", true))
@@ -69734,6 +69778,28 @@ CMD:faction(playerid, params[])
 
      	SendFactionMessage(PI[playerid][pFaction], COLOR_FACTIONCHAT, "(( %s %s has respawned all unoccupied faction vehicles. ))", FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], GetRPName(playerid));
         SAM(COLOR_YELLOW, "AdmWarning: %s[%i] has respawned their faction vehicles.", GetRPName(playerid), playerid);
+	}
+	else if(!strcmp(option, "listcars", true))
+	{
+		new string[128], count;
+		string = "#\tModel\tLocation";
+		for(new i = 1; i < MAX_VEHICLES; i ++)
+		{
+			if(IsValidVehicle(i) && VehicleInfo[i][vID] > 0 && VehicleInfo[i][vFactionType] == FactionInfo[PI[playerid][pFaction]][fType])
+			{
+				format(string, sizeof(string), "%s\n%i\t%s\t%s", string, count + 1, GetVehicleName(i), GetVehicleZoneName(i));
+				count++;
+			}
+		}
+
+		if(!count)
+		{
+			SCM(playerid, COLOR_SYNTAX, "There have no faction vehicles spawned at the moment.");
+		}
+		else
+		{
+			ShowPlayerDialog(playerid, DIALOG_FINDFACTIONCAR, DIALOG_STYLE_TABLIST_HEADERS, "Choose a vehicle to track.", string, "Select", "Cancel");
+		}
 	}
 	else if(!strcmp(option, "offlinekick", true))
 	{
@@ -81275,6 +81341,9 @@ stock UpdatePhoneTime(playerid)
 	new string[180], string2[180];
 	new date[3];
 	gettime(date[0], date[1], date[2]);
+	if(date[0]>12) date[0]-=12;
+	else if(date[0]==0) date[0]=12;
+	else date[0]-=1;
 	format(string2, sizeof(string2), "%02d:%02d", date[0], date[1]);
 	switch(PhoneInfo[playerid][TimeFormat])
 	{
@@ -88738,6 +88807,9 @@ stock UpdateBottomBar(playerid)
 	new string[180];
     new date[3];
     gettime(date[0], date[1], date[2]);
+	if(date[0]>12) date[0]-=12;
+	else if(date[0]==0) date[0]=12;
+	else date[0]-=1;
 	format(string, sizeof(string), "%02d:%02d", date[0], date[1]);
 	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][0], string);
 
