@@ -88719,7 +88719,7 @@ stock InitBottomBar(playerid)
 }
 stock RemovePlayerBottomBar(playerid)
 {
-	for(new i = 0;i<=sizeof(PBottomBarPlayer)-1;i++){
+	for(new i = 0;i<=12;i++){
 		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][i]);
 		PlayerTextDrawDestroy(playerid, PBottomBarPlayer[playerid][i]);
 	}
