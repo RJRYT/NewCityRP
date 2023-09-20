@@ -5058,7 +5058,7 @@ SendPaycheck(playerid)
 	}
 
 	interest = (PI[playerid][pBank] / 1300) * rate;
-	if(rate == 0) interest = 500;
+	if(rate == 0) interest = 1;
 	new rent = 0, renting = -1;
     new total = paycheck + interest;
 
@@ -5082,7 +5082,7 @@ SendPaycheck(playerid)
 	    total += FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]];
 	}
     new tax = (total / 300) * gTax;
-    PI[playerid][pBank] -= tax;
+    total -= tax;
 	SM(playerid, COLOR_GREY2, ""BLUE"Interest: "WHITE"+$%i "RED"(Rate:"WHITE" %.1f)", interest, floatdiv(float(rate), 10));
 	SM(playerid, COLOR_GREY2, ""BLUE"Income Tax: "WHITE"-$%i "RED"("WHITE"%i "RED"Percent)", tax, gTax);
     
@@ -5118,25 +5118,6 @@ SendPaycheck(playerid)
 	} else {
 		SM(playerid, COLOR_GREY2, ""BLUE"New Balance: "WHITE"$%i", PI[playerid][pBank] + total);
 	}
-	if(g_Meats < 1)
-    {
-        g_Meats = 850;
-		StoreServerData();
-        SM(playerid, COLOR_GREEN, "Hy MeatChoppers: The new load of meat is unloaded for chop.");
-    }
-    if(g_Crops < 1)
-    {
-        g_Crops = 850;
-		StoreServerData();
-        SM(playerid, COLOR_GREEN, "Hy Farmers: Your crops are exported, Refill The stock.");
-    }
-    if(g_Fish < 1)
-    {
-        g_Fish = 1000;
-		StoreServerData();
-        SM(playerid, COLOR_GREEN, "Hy Fisherman: Your fishes are exported, Refill The stock.");
-    }
-	//SM(playerid, COLOR_AQUA, "You have played %i/25 minutes this hour and earned your paycheck.", PI[playerid][pMinutes]);
 	if(rent == -1)
 	{
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET rentinghouse = 0 WHERE uid = %i", PI[playerid][pID]);
@@ -5180,9 +5161,6 @@ SendPaycheck(playerid)
 
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 1, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
     mysql_tquery(connectionID, queryBuffer);
-
-    gTotalHours++;
-    SaveServerInfo();
 }
 
 HangupCall(playerid, reason)
@@ -13984,8 +13962,10 @@ FUNCTION:MinuteTimer()
 {
 	new hour;
 	gettime(.hour = hour);
+	if(hour>12) hour-=12;
+	else if(hour==0) hour=12;
+	else hour-=1;
 	RefreshTime();
-	SetTimer("PickupUnhide", 100, 0);
 	if(gHour != hour)
 	{
 	    SMA(COLOR_WHITE, "The server time is now: %02d:00.", hour);
@@ -14128,6 +14108,26 @@ FUNCTION:MinuteTimer()
 
 			}
 		}
+		if(g_Meats < 1)
+		{
+			g_Meats = 850;
+			StoreServerData();
+			SMA(COLOR_GREEN, "Hy MeatChoppers: The new load of meat is unloaded for chop.");
+		}
+		if(g_Crops < 1)
+		{
+			g_Crops = 850;
+			StoreServerData();
+			SMA(COLOR_GREEN, "Hy Farmers: Your crops are exported, Refill The stock.");
+		}
+		if(g_Fish < 1)
+		{
+			g_Fish = 1000;
+			StoreServerData();
+			SMA(COLOR_GREEN, "Hy Fisherman: Your fishes are exported, Refill The stock.");
+		}
+		gTotalHours++;
+		SaveServerInfo();
 
 	    SetWorldTime(hour);
 
