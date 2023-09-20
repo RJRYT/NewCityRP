@@ -464,132 +464,6 @@ FUNCTION:RemoveAttachedObject(playerid, slot)
 	}
 	return 1;
 }
-//flymode
-stock GetMoveDirectionFromKeys(ud, lr)
-{
-	new direction = 0;
-
-    if(lr < 0)
-	{
-		if(ud < 0) 		direction = MOVE_FORWARD_LEFT; 	// Up & Left key pressed
-		else if(ud > 0) direction = MOVE_BACK_LEFT; 	// Back & Left key pressed
-		else            direction = MOVE_LEFT;          // Left key pressed
-	}
-	else if(lr > 0) 	// Right pressed
-	{
-		if(ud < 0)      direction = MOVE_FORWARD_RIGHT;  // Up & Right key pressed
-		else if(ud > 0) direction = MOVE_BACK_RIGHT;     // Back & Right key pressed
-		else			direction = MOVE_RIGHT;          // Right key pressed
-	}
-	else if(ud < 0) 	direction = MOVE_FORWARD; 	// Up key pressed
-	else if(ud > 0) 	direction = MOVE_BACK;		// Down key pressed
-
-	return direction;
-}
-
-stock CancelFlyMode(playerid)
-{
-	DeletePVar(playerid, "FlyMode");
-	CancelEdit(playerid);
-	TogglePlayerSpectating(playerid, false);
-
-	DestroyPlayerObject(playerid, noclipdata[playerid][flyobject]);
-	noclipdata[playerid][cameramode] = CAMERA_MODE_NONE;
-	return 1;
-}
-
-stock MoveCamera(playerid)
-{
-	new Float:FV[3], Float:CP[3];
-	GetPlayerCameraPos(playerid, CP[0], CP[1], CP[2]);          // 	Cameras position in space
-    GetPlayerCameraFrontVector(playerid, FV[0], FV[1], FV[2]);  //  Where the camera is looking at
-
-	if(noclipdata[playerid][accelmul] <= 1) noclipdata[playerid][accelmul] += ACCEL_RATE;
-
-	new Float:speed = MOVE_SPEED * noclipdata[playerid][accelmul];
-
-	new Float:X, Float:Y, Float:Z;
-	GetNextCameraPosition(noclipdata[playerid][mode], CP, FV, X, Y, Z);
-	MovePlayerObject(playerid, noclipdata[playerid][flyobject], X, Y, Z, speed);
-
-	noclipdata[playerid][lastmove] = GetTickCount();
-	return 1;
-}
-
-stock GetNextCameraPosition(move_mode, Float:CP[3], Float:FV[3], &Float:X, &Float:Y, &Float:Z)
-{
-    
-    #define OFFSET_X (FV[0]*6000.0)
-	#define OFFSET_Y (FV[1]*6000.0)
-	#define OFFSET_Z (FV[2]*6000.0)
-	switch(move_mode)
-	{
-		case MOVE_FORWARD:
-		{
-			X = CP[0]+OFFSET_X;
-			Y = CP[1]+OFFSET_Y;
-			Z = CP[2]+OFFSET_Z;
-		}
-		case MOVE_BACK:
-		{
-			X = CP[0]-OFFSET_X;
-			Y = CP[1]-OFFSET_Y;
-			Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_LEFT:
-		{
-			X = CP[0]-OFFSET_Y;
-			Y = CP[1]+OFFSET_X;
-			Z = CP[2];
-		}
-		case MOVE_RIGHT:
-		{
-			X = CP[0]+OFFSET_Y;
-			Y = CP[1]-OFFSET_X;
-			Z = CP[2];
-		}
-		case MOVE_BACK_LEFT:
-		{
-			X = CP[0]+(-OFFSET_X - OFFSET_Y);
- 			Y = CP[1]+(-OFFSET_Y + OFFSET_X);
-		 	Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_BACK_RIGHT:
-		{
-			X = CP[0]+(-OFFSET_X + OFFSET_Y);
- 			Y = CP[1]+(-OFFSET_Y - OFFSET_X);
-		 	Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_FORWARD_LEFT:
-		{
-			X = CP[0]+(OFFSET_X  - OFFSET_Y);
-			Y = CP[1]+(OFFSET_Y  + OFFSET_X);
-			Z = CP[2]+OFFSET_Z;
-		}
-		case MOVE_FORWARD_RIGHT:
-		{
-			X = CP[0]+(OFFSET_X  + OFFSET_Y);
-			Y = CP[1]+(OFFSET_Y  - OFFSET_X);
-			Z = CP[2]+OFFSET_Z;
-		}
-	}
-}
-
-stock FlyMode(playerid)
-{
-	
-	new Float:X, Float:Y, Float:Z;
-	GetPlayerPos(playerid, X, Y, Z);
-	noclipdata[playerid][flyobject] = CreatePlayerObject(playerid, 19300, X, Y, Z, 0.0, 0.0, 0.0);
-
-	
-	TogglePlayerSpectating(playerid, true);
-	AttachCameraToPlayerObject(playerid, noclipdata[playerid][flyobject]);
-
-	SetPVarInt(playerid, "FlyMode", 1);
-	noclipdata[playerid][cameramode] = CAMERA_MODE_FLY;
-	return 1;
-}
 
 stock HoldWeapon(playerid, weaponid)
 {
@@ -2155,7 +2029,7 @@ IsAMotorBike(carid)
 }
 FUNCTION:FlasherFunc() {
 	new panelsx,doorsx,lightsx,tiresx;
-	for (new p=0; p<MAX_VEHICLES; p++)
+	for (new p=1; p<MAX_VEHICLES; p++)
 	{
 		if (Flasher[p] == 1)
 		{
@@ -3089,7 +2963,7 @@ GetVehicleCranePrice(vehicleid, bool:extras = true)
 
 GetVehicleLinkedID(id)
 {
-    for(new i=0; i<MAX_VEHICLES; i++)
+    for(new i=1; i<MAX_VEHICLES; i++)
     {
         if(VehicleInfo[i][vID] == id)
         {
@@ -7043,7 +6917,7 @@ Namechange(playerid, oldname[], newname[])
     }
 
 
-    for(new i = 0; i < MAX_VEHICLES; i ++)
+    for(new i = 1; i < MAX_VEHICLES; i ++)
     {
         if(IsValidVehicle(i) && VehicleInfo[i][vID] && !strcmp(VehicleInfo[i][vOwner], oldname, false))
         {
@@ -7708,7 +7582,7 @@ GetGangVehicles(gangid)
 {
 	new count;
 
-    for(new i = 0; i < MAX_VEHICLES; i ++)
+    for(new i = 1; i < MAX_VEHICLES; i ++)
 	{
 	    if(IsValidVehicle(i) && VehicleInfo[i][vID] > 0 && VehicleInfo[i][vGang] == gangid)
 	    {
@@ -12625,7 +12499,7 @@ FUNCTION:SecondTimer()
 			}
 
 		    new Float:vhp;
-			for(new vehicleid; vehicleid<MAX_VEHICLES;vehicleid++)
+			for(new vehicleid = 1; vehicleid<MAX_VEHICLES;vehicleid++)
 			{
 				if(GetVehicleModel(vehicleid) == 0) continue; //only returns 0 when vehicle is invalid (not spawned)
 				GetVehicleHealth(vehicleid,vhp);
@@ -15144,7 +15018,7 @@ FUNCTION:OnPlayerSpawnVehicle(playerid, parked)
 	}
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15250,7 +15124,7 @@ FUNCTION:OnPlayerSpawnImpoundVehicle(playerid, parked)
 	}
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15363,7 +15237,7 @@ FUNCTION:OnPlayerPgSpawnVehicle(playerid, parked)
 	
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15472,7 +15346,7 @@ FUNCTION:OnPlayerGangSpawnVehicle(playerid, parked)
 	
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15573,7 +15447,7 @@ FUNCTION:OnPlayerFactionSpawnVehicle(playerid, parked)
 	}
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15680,7 +15554,7 @@ FUNCTION:OnPlayerJobSpawnVehicle(playerid, parked)
 	
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -15789,7 +15663,7 @@ FUNCTION:OnPlayerSSpawnVehicle(playerid, parked)
     }
 	else
 	{
-        for(new i = 0; i < MAX_VEHICLES; i ++)
+        for(new i = 1; i < MAX_VEHICLES; i ++)
 	    {
 	        if(IsValidVehicle(i) && VehicleInfo[i][vID] == cache_get_field_content_int(0, "id"))
 	        {
@@ -19533,16 +19407,11 @@ public OnGameModeInit()
 	#endif
     print("|========================================");
 
-    // for(new i = 0; i < MAX_VEHICLES; i ++)
-	// {
-	//     ResetVehicle(i);
-	// }
-	//flymode
-	// If any players are still in edit mode, boot them out before the filterscript unloads
-	for(new x; x<MAX_PLAYERS; x++)
+    for(new i = 1; i < MAX_VEHICLES; i ++)
 	{
-		if(noclipdata[x][cameramode] == CAMERA_MODE_FLY) CancelFlyMode(x);
+	    ResetVehicle(i);
 	}
+
 	mysql_tquery(connectionID, "TRUNCATE TABLE shots");
 	mysql_tquery(connectionID, "SELECT * FROM houses", "OnQueryFinished", "ii", THREAD_LOAD_HOUSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM furniture", "OnQueryFinished", "ii", THREAD_LOAD_FURNITURE, 0);
@@ -19575,7 +19444,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
 	UploadAntiCheatSettings();
-	for(new x=0; x<MAX_VEHICLES; x++)
+	for(new x=1; x<MAX_VEHICLES; x++)
 	{
 		Flasher[x] = 0;
 		FlasherState[x] = 0;
@@ -20161,15 +20030,6 @@ public OnPlayerConnect(playerid)
 	Player_OnPlayerConnect(playerid);
 	ServerTextdraws(playerid);
 	RemoveBuildings(playerid);
-
-	//flymode
-	noclipdata[playerid][cameramode] 	= CAMERA_MODE_NONE;
-	noclipdata[playerid][lrold]	   	 	= 0;
-	noclipdata[playerid][udold]   		= 0;
-	noclipdata[playerid][mode]   		= 0;
-	noclipdata[playerid][lastmove]   	= 0;
-	noclipdata[playerid][accelmul]   	= 0.0;
-
 
 	gConnections++;
 	gOnline += 1;
@@ -23102,40 +22962,6 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 
 public OnPlayerUpdate(playerid)
 {
-//flymode
-    if(noclipdata[playerid][cameramode] == CAMERA_MODE_FLY)
-	{
-		new keys,ud,lr;
-		GetPlayerKeys(playerid,keys,ud,lr);
-
-		if(noclipdata[playerid][mode] && (GetTickCount() - noclipdata[playerid][lastmove] > 100))
-		{
-		    // If the last move was > 100ms ago, process moving the object the players camera is attached to
-		    MoveCamera(playerid);
-		}
-
-		// Is the players current key state different than their last keystate?
-		if(noclipdata[playerid][udold] != ud || noclipdata[playerid][lrold] != lr)
-		{
-			if((noclipdata[playerid][udold] != 0 || noclipdata[playerid][lrold] != 0) && ud == 0 && lr == 0)
-			{   // All keys have been released, stop the object the camera is attached to and reset the acceleration multiplier
-				StopPlayerObject(playerid, noclipdata[playerid][flyobject]);
-				noclipdata[playerid][mode]      = 0;
-				noclipdata[playerid][accelmul]  = 0.0;
-			}
-			else
-			{   // Indicates a new key has been pressed
-
-			    // Get the direction the player wants to move as indicated by the keys
-				noclipdata[playerid][mode] = GetMoveDirectionFromKeys(ud, lr);
-
-				// Process moving the object the players camera is attached to
-				MoveCamera(playerid);
-			}
-		}
-		noclipdata[playerid][udold] = ud; noclipdata[playerid][lrold] = lr; // Store current keys pressed for comparison next update
-	    return 0;
-	    }
     if(PI[playerid][pKicked]) return 0;
 	if(!PI[playerid][pLogged]) return 1;
 	static id;
@@ -54448,27 +54274,6 @@ CMD:fixpveh(playerid, params[])
     return 1;
 }
 
-//flymode
-CMD:flymode(playerid, params[])
-{
-    if(PI[playerid][pAdmin] < 6)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
-	}
-	if(IsPlayerInAnyVehicle(playerid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Exit from vehicle and use again that command ");
-	}
-	// if(!IsPlayerSpawned(playerid))
-	// {
-	//     return SCM(playerid, COLOR_SYNTAX, "you can't use in specating mode");
-	// }
-    // Place the player in and out of edit mode
-	if(GetPVarType(playerid, "FlyMode")) CancelFlyMode(playerid);
-	else FlyMode(playerid);
-	return 1;
-}
-
 CMD:fixveh(playerid, params[])
 {
     if(PI[playerid][pAdmin] < 7)
@@ -77230,7 +77035,7 @@ CMD:serverstats(playerid, params[])
 	for(new i = 0; i < MAX_HOUSES; i ++) 	 if(HouseInfo[i][hExists]) 		houses++;
 	for(new i = 0; i < MAX_BUSINESSES; i ++) if(BusinessInfo[i][bExists]) 	businesses++;
 	for(new i = 0; i < MAX_GARAGES; i ++) 	 if(GarageInfo[i][gExists]) 	garages++;
-	for(new i = 0; i < MAX_VEHICLES; i ++) 	 if(IsValidVehicle(i)) 			vehicles++;
+	for(new i = 1; i < MAX_VEHICLES; i ++) 	 if(IsValidVehicle(i)) 			vehicles++;
 	for(new i = 0; i < MAX_LANDS; i ++) 	 if(LandInfo[i][lExists]) 		lands++;
 	for(new i = 0; i < MAX_ENTRANCES; i ++)  if(EntranceInfo[i][eExists]) 	entrances++;
 	for(new i = 0; i < MAX_TURFS; i ++) 	 if(TurfInfo[i][tExists]) 		turfs++;

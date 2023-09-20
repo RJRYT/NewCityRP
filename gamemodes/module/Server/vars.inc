@@ -252,9 +252,6 @@ new PlayerText:DrivingQuestion10[MAX_PLAYERS][8];
 new Usingphone[MAX_PLAYERS];
 new UsingDriversTest[MAX_PLAYERS];
 
-//flymode
-new noclipdata[MAX_PLAYERS][noclipenum];
-
 new SpeedData[MAX_SPEED_CAMERAS][speedData];
 new GateData[MAX_GATES][gateData];
 new ObjectData[MAX_MAPOBJECTS][objectData];
