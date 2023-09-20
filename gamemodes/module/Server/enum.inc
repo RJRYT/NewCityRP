@@ -1777,6 +1777,7 @@ enum vEnum
 	vUpgradeEngin1,
 	vMethvehicle,
 	vFuelstock,
+	vFuelFilled,
 	vEngineStatus
 };
 enum carStorage {

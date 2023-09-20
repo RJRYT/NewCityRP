@@ -7165,7 +7165,7 @@ RemoveFaction(factionid)
 	    {
 			ResetPlayerWeaponsEx(i);
 	        SM(i, COLOR_LIGHTRED, "The faction you were apart of has been deleted by an administrator.");
-            SetPlayerSkin(i, 230);
+            SetScriptSkin(i, 230);
 
 	        PI[i][pFaction] = -1;
 	        PI[i][pFactionRank] = 0;
@@ -13054,21 +13054,34 @@ FUNCTION:SecondTimer()
 				new vehicleid = GetPlayerVehicleID(i);
 				VehicleInfo[vehicleid][vFuelstock] -= 5;
 				GSInfo[gsid][gsStock] +=5;
+				VehicleInfo[vehicleid][vFuelFilled] += 5;
 
 				if(VehicleInfo[vehicleid][vFuelstock] <= 0 || PI[i][pAddFTime] <=0 || GSInfo[gsid][gsStock]>=5000 || GetVehicleParams(vehicleid, VEHICLE_ENGINE))
 				{
-				    new trailerid = GetVehicleTrailer(vehicleid);
-				    new amount = RateFuel + Random(1000, 2000);
-					DetachTrailerFromVehicle(trailerid);
-					DestroyVehicle(trailerid);
-					PI[i][pAddFTime] =0;
-					PI[i][pContainer] =0;
-					VehicleInfo[vehicleid][vFuelstock] = 0;
+					if(GSInfo[gsid][gsStock] > 5000) {
+						VehicleInfo[vehicleid][vFuelstock] += (GSInfo[gsid][gsStock]-5000);
+						GSInfo[gsid][gsStock] = 5000;
+					}
+					if(VehicleInfo[vehicleid][vFuelstock] > 0){
+						SM(i, COLOR_AQUA, "[GAS Station]: Gas station refilled successfully. Fuel tank has still %dl fuel, Goto another gas station to refill.", VehicleInfo[vehicleid][vFuelstock]);
+					}else{
+						new trailerid = GetVehicleTrailer(vehicleid);
+						DetachTrailerFromVehicle(trailerid);
+						DestroyVehicle(trailerid);
+						PI[i][pContainer] =0;
+					}
+				    new amount = RateFuel + Random(100, 200)+VehicleInfo[vehicleid][vFuelFilled];
 					if(GetPlayerState(i) == PLAYER_STATE_DRIVER)
 					{
-					    GivePlayerCash(i, amount);
-					    SM(i, COLOR_AQUA, "Added Fuel.You Got %i", amount);
+						GSInfo[gsid][gsCash] -= amount;
+					    AddToPaycheck(i, amount);
+					    SM(i, COLOR_AQUA, "[GAS Station]: Gas station refilled successfully. You Got $%i for %iL fuel", amount, VehicleInfo[vehicleid][vFuelFilled]);
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gasstation SET stock = %i, cash = %i WHERE id = %i", GSInfo[gsid][gsStock], GSInfo[gsid][gsCash], GSInfo[gsid][gsID]);
+	                	mysql_tquery(connectionID, queryBuffer);
 					}
+					PI[i][pAddFTime] =0;
+					VehicleInfo[vehicleid][vFuelFilled] = 0;
 					amount = 0;
 				}
 			}
@@ -17791,7 +17804,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 					{
 			         	ResetPlayerWeaponsEx(extraid);
 				        SM(extraid, COLOR_LIGHTRED, "You were either kicked from the faction while offline or it was deleted.");
-			            SetPlayerSkin(extraid, 230);
+			            SetScriptSkin(extraid, 230);
 
 				        PI[extraid][pFaction] = -1;
 				        PI[extraid][pFactionRank] = 0;
@@ -36613,7 +36626,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 						if(PI[playerid][pVIPPackage] == 0)
 						{
-						    new price = 50;
+						    new price = BusinessInfo[businessid][bPrices][0];
 
 							GivePlayerCash(playerid, -price);
 
@@ -36631,11 +36644,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                        SCM(playerid, COLOR_VIP, "Donator perk: You changed your clothes free of charge.");
 						}
 
-						SetPlayerSkin(playerid, skinid);
-	                    PI[playerid][pSkin] = skinid;
-
-	                    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
-	                    mysql_tquery(connectionID, queryBuffer);
+						SetScriptSkin(playerid, skinid);
 		            }
 		        }
 			}
@@ -36689,11 +36698,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         SCM(playerid, COLOR_VIP, "Donator perk: You changed your clothes free of charge.");
 					}
 
-					SetPlayerSkin(playerid, skinid);
-                    PI[playerid][pSkin] = skinid;
-
-                    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
-                    mysql_tquery(connectionID, queryBuffer);
+					SetScriptSkin(playerid, skinid);
 	            }
 			}
 	    }
@@ -37847,7 +37852,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i, clothes = -1 WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
 							    mysql_tquery(connectionID, queryBuffer);
 
-							    SetPlayerSkin(playerid, PI[playerid][pSkin]);
+							    SetScriptSkin(playerid, PI[playerid][pSkin]);
 							    ShowActionBubble(playerid, " %s switches back to their old outfit.", GetRPName(playerid));
 							}
 							else
@@ -37908,7 +37913,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i, clothes = -1 WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
 							    mysql_tquery(connectionID, queryBuffer);
 
-							    SetPlayerSkin(playerid, PI[playerid][pSkin]);
+							    SetScriptSkin(playerid, PI[playerid][pSkin]);
 							    ShowActionBubble(playerid, " %s switches back to their old outfit.", GetRPName(playerid));
 							}
 							else
@@ -37977,7 +37982,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i, clothes = -1 WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
 							    mysql_tquery(connectionID, queryBuffer);
 
-							    SetPlayerSkin(playerid, PI[playerid][pSkin]);
+							    SetScriptSkin(playerid, PI[playerid][pSkin]);
 							    ShowActionBubble(playerid, " %s switches back to their old outfit.", GetRPName(playerid));
 							}
 							else
@@ -38438,12 +38443,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		            SCM(playerid, COLOR_SYNTAX, "Invalid skin.");
 		            return ShowPlayerDialog(playerid, DIALOG_HITMANCLOTHES, DIALOG_STYLE_INPUT, "Change clothes", "Please input the ID of the skin you wish to purchase.\n(( List of skins: http://wiki.sa-mp.net/wiki/Skins:All ))", "Submit", "Cancel");
 		        }
-
-		        PI[playerid][pSkin] = skinid;
-		        SetPlayerSkin(playerid, skinid);
-
-                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i WHERE uid = %i", PI[playerid][pSkin], PI[playerid][pID]);
-				mysql_tquery(connectionID, queryBuffer);
+		        SetScriptSkin(playerid, skinid);
 
 				GameTextForPlayer(playerid, "~w~Clothes changed for free", 3000, 3);
 		    }
@@ -51266,12 +51266,7 @@ CMD:setskin(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is either not spawned, or spectating.");
 	}
 
-	PI[targetid][pSkin] = skinid;
-
-	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET skin = %i WHERE uid = %i", skinid, PI[targetid][pID]);
-	mysql_tquery(connectionID, queryBuffer);
-
-	SetPlayerSkin(targetid, skinid);
+	SetScriptSkin(targetid, skinid);
 	SM(playerid, COLOR_GREY2, "%s's skin set to ID %i.", GetRPName(targetid), skinid);
 	return 1;
 }
@@ -63501,20 +63496,27 @@ CMD:deliver(playerid, params[])
     }
 
 	products = (GetJobLevel(playerid, JOB_COURIER) * 20) + 50;
-
+	if(BusinessInfo[businessid][bProducts] >= 500)
+	{
+		return SCM(playerid, COLOR_SYNTAX, "This business has maximum amount of products(500). Can't store more!");
+	}
+	if(BusinessInfo[businessid][bProducts] + products > 500)
+	{
+		products = (BusinessInfo[businessid][bProducts] + products)-500;
+	}
 	if(PI[playerid][pShipment] == BUSINESS_STORE) {
 		amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
   	} else if(PI[playerid][pShipment] == BUSINESS_GUNSHOP) {
-	  	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
+	  	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 29;
     } else if(PI[playerid][pShipment] == BUSINESS_CLOTHES) {
-		amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
+		amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 19;
   	} else if(PI[playerid][pShipment] == BUSINESS_RESTAURANT) {
-	  	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
+	  	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 34;
  	} else if(PI[playerid][pShipment] == BUSINESS_BARCLUB) {
-	 	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 20;
+	 	amount = (GetJobLevel(playerid, JOB_COURIER) * 2) + 43;
     }
 
-	amount += RateTrucker;
+	amount += (RateTrucker+products);
 
 	SM(playerid, COLOR_AQUA, "You have earned "SVRCLR"$%i{33CCFF} on your paycheck for delivering %i products.", amount, products);
 	AddToPaycheck(playerid, amount);
@@ -68742,7 +68744,7 @@ CMD:purgefaction(playerid, params[])
 	    {
 	        ResetPlayerWeaponsEx(i);
 	        SM(i, COLOR_LIGHTRED, "The faction you were apart of has been purged by an administrator.");
-            SetPlayerSkin(i, 230);
+            SetScriptSkin(i, 230);
 
 	        PI[i][pFaction] = -1;
 	        PI[i][pFactionRank] = 0;
@@ -68817,7 +68819,7 @@ CMD:setfaction(playerid, params[])
 	if(factionid == -1)
 	{
      	ResetPlayerWeaponsEx(targetid);
-        SetPlayerSkin(targetid, 230);
+        SetScriptSkin(targetid, 230);
 
         PI[targetid][pFaction] = -1;
         PI[targetid][pFactionRank] = 0;
@@ -69369,7 +69371,7 @@ CMD:faction(playerid, params[])
 		new szString[128];
 		format(szString, sizeof(szString), "%s (uid: %i) kicked %s (uid: %i) from %s (id: %i) as rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[targetid][pFaction]][PI[targetid][pFactionRank]], PI[targetid][pFactionRank]);
 		ResetPlayerWeaponsEx(targetid);
-        SetPlayerSkin(targetid, 230);
+        SetScriptSkin(targetid, 230);
 
         PI[targetid][pFaction] = -1;
         PI[targetid][pFactionRank] = 0;
@@ -69445,7 +69447,7 @@ CMD:faction(playerid, params[])
 		new szString[128];
 		format(szString, sizeof(szString), "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], PI[playerid][pFactionRank]);
 	    ResetPlayerWeaponsEx(playerid);
-        SetPlayerSkin(playerid, 230);
+        SetScriptSkin(playerid, 230);
 
         PI[playerid][pFaction] = -1;
         PI[playerid][pFactionRank] = 0;
@@ -75400,7 +75402,7 @@ CMD:gang(playerid, params[])
 		new szString[128];
 		format(szString, sizeof(szString), "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang], GangRanks[PI[playerid][pGang]][PI[playerid][pGangRank]], PI[playerid][pGangRank]);
 	    PI[playerid][pGang] = -1;
-	    SetPlayerSkin(playerid, 230);
+	    SetScriptSkin(playerid, 230);
 		PI[playerid][pGangRank] = 0;
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gang = -1, gangrank = 0 WHERE uid = %i", PI[playerid][pID]);
