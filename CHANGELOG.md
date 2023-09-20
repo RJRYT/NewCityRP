@@ -64,3 +64,7 @@
 - Gang, Faction & Job garages updated to private.(ie: Only access specific garage by specific type)
 - textdraw streamer plugin upgraded to latest
 - added option to unmod stash, gps, lock
+- Business products limited to 500
+- Faction skin not save bug fixed
+- payment added in cloth shop (buy cloth by giving skin id)
+- in fuel job trailer will only remove in fuel in tank is zero
