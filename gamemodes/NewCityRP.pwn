@@ -20210,18 +20210,6 @@ public OnGameModeExit()
 	return 1;
 }
 
-public OnClientCheckResponse(playerid, type, arg, response)
-{
-    switch(type)
-    {
-        case 0x48:
-        {
-            SetPVarInt(playerid, "NotAndroid", 1);
-        }
-    }
-    return 1;
-}
-
 public OnPlayerConnect(playerid)
 {
 	if(IsPlayerNPC(playerid)) return true;
@@ -89099,7 +89087,6 @@ DrivingQuestionsTextdraws(playerid)
 Player_OnPlayerConnect(playerid)
 {
     PlayerPressedJump[playerid] = 0; // Sets variable to 0 when they first connect
-	SendClientCheck(playerid, 0x48, 0, 0, 2);
     SCM(playerid, COLOR_GREEN, "Connecting to "SERVER_NAME"'s Database.");
 	Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);

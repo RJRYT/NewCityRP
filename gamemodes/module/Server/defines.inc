@@ -123,8 +123,6 @@
 //ANDROID
 #define IsPlayerAndroid(%0)                 GetPVarInt(%0, "NotAndroid") == 0
 
-native SendClientCheck(playerid, type, arg, offset, size);
-forward OnClientCheckResponse(playerid, type, arg, response);
 // ---------------------------------------
 #undef SSCANF_Join
 #undef SSCANF_Leave
