@@ -41,17 +41,11 @@ public OnPlayerCommandText(playerid, cmdtext[])
 
 public OnClientCheckResponse(playerid, type, arg, response)
 {
-    printf("OnClientCheckResponse: %d:- %d, %s, %s",playerid, type, arg, response);
     switch(type)
     {
         case 0x48:
         {
             SetPVarInt(playerid, "NotAndroid", 1);
-            SendClientMessage(playerid, 0xC2A2DAFF, "[Server]: You are loggined in a mobile");
-        }
-        default:
-        {
-            SendClientMessage(playerid, 0xC2A2DAFF, "[Server]: You are loggined in a Computer");
         }
     }
     return 1;
