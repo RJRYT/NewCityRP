@@ -4108,6 +4108,7 @@ FUNCTION:GiveFine(playerid, amount)
 {
 	if(amount <= 0) return 0;
 	new balance = 0, money = GetPlayerCash(playerid), str[500];
+	AddToTaxVault(amount);
 	if(amount > money){
 		balance = amount - money;
 	    GivePlayerCash(playerid, -money);
@@ -15204,6 +15205,7 @@ FUNCTION:OnPlayerBuyPhoneNumber(playerid, number)
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    GivePlayerCash(playerid, -100000);
+		AddToTaxVault(100000);
 	    GameTextForPlayer(playerid, "~r~-$100000", 5000, 1);
 
 	    SM(playerid, COLOR_WHITE, "You paid $100000 to change your phone number to %i.", number);
@@ -15417,6 +15419,7 @@ FUNCTION:OnPlayerSpawnImpoundVehicle(playerid, parked)
 			else{
 			     NotifyPlayer(playerid, 1, "You have paid $5000 to Release The Vehicle");
 			     GivePlayerCash(playerid, -5000);
+				 AddToTaxVault(5000);
 			}
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM carstorage WHERE id = %i", VehicleInfo[vehicleid][vID]);
    			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LOAD_CARTRUNK, vehicleid);
@@ -20393,6 +20396,7 @@ public FCNPC_OnReachDestination(npcid)
 
 			SM(playerid, COLOR_AQUA, "You have paid "SVRCLR"$4000{F7A763} to "CYAN"[NCRP]Vale_Service "YELLOW" for  the delivery of %s", GetVehicleName(vehicleid));
 			GivePlayerCash(playerid, -4000);
+			AddToTaxVault(4000);
 			ShowActionBubble(npcid, "Thanks bro. See you later");
 			FCNPC_GoTo(npcid, 154.893173, -169.326202, 1.578125, FCNPC_MOVE_TYPE_WALK, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5, 250);
 		}else{
@@ -20930,6 +20934,7 @@ public OnPlayerEnterCheckpoint(playerid)
 			        SCM(playerid, COLOR_AQUA, "You successfully passed your drivers test and received your license!");
 
 			        GivePlayerCash(playerid, -100);
+					AddToTaxVault(100);
 			        new id = Inventory_Add(playerid, "Driving License", 1581);
 	
 					if (id == -1)
@@ -24609,6 +24614,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         		return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
         	}
         	GivePlayerCash(playerid, -2500);
+			AddToTaxVault(2500);
 		    SCM(playerid, COLOR_WHITE, "You paid 2500 to mechanic and you get a repairkit.");
 		    new id = Inventory_Add(playerid, "Repair Kit", 920, 1);
 			if (id == -1) SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
@@ -35272,6 +35278,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new payfine = PI[playerid][pSrFine];
 					PI[playerid][pSrFine] = 0;
 					GivePlayerCash(playerid, -payfine);
+					AddToTaxVault(payfine);
 					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET srfine = %i WHERE uid = %i", PI[playerid][pSrFine], PI[playerid][pID]);
 	                mysql_tquery(connectionID, queryBuffer);
 				}
@@ -35280,6 +35287,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new payfine = PI[playerid][pBrFine];
 					PI[playerid][pBrFine] = 0;
 					GivePlayerCash(playerid, -payfine);
+					AddToTaxVault(payfine);
 					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET brfine = %i WHERE uid = %i", PI[playerid][pBrFine], PI[playerid][pID]);
 	                mysql_tquery(connectionID, queryBuffer);
 				}
@@ -35288,6 +35296,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new payfine = PI[playerid][pIdFine];
 					PI[playerid][pIdFine] = 0;
 					GivePlayerCash(playerid, -payfine);
+					AddToTaxVault(payfine);
 					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET idfine = %i WHERE uid = %i", PI[playerid][pIdFine], PI[playerid][pID]);
 	                mysql_tquery(connectionID, queryBuffer);
 				}
@@ -35296,6 +35305,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new payfine = PI[playerid][pIpFine];
 					PI[playerid][pIpFine] = 0;
 					GivePlayerCash(playerid, -payfine);
+					AddToTaxVault(payfine);
 					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET ipfine = %i WHERE uid = %i", PI[playerid][pIpFine], PI[playerid][pID]);
 	                mysql_tquery(connectionID, queryBuffer);
 				}
@@ -35304,6 +35314,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new payfine = PI[playerid][pPiFine];
 					PI[playerid][pPiFine] = 0;
 					GivePlayerCash(playerid, -payfine);
+					AddToTaxVault(payfine);
 					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET pifine = %i WHERE uid = %i", PI[playerid][pPiFine], PI[playerid][pID]);
 	                mysql_tquery(connectionID, queryBuffer);
 				}
@@ -37662,6 +37673,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    	    GameTextForPlayer(playerid, string, 5000, 1);
 
 					GivePlayerCash(playerid, -vehicleArray[listitem][carPrice]);
+					AddToTaxVault(vehicleArray[listitem][carPrice]);
 					PI[playerid][pGangCar] = 0;
 					
 
@@ -39117,6 +39129,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                mysql_tquery(connectionID, queryBuffer);
 
 	                GivePlayerCash(playerid, -100000);
+					AddToTaxVault(100000);
 	                GameTextForPlayer(playerid, "~r~-$100000", 5000, 1);
 	                SendClientMessageEx(playerid, COLOR_GREEN, "You paid $100,000 to upgrade your land to level %i/5. Your land can now have up to %i objects.", LandInfo[landid][lLevel], GetLandObjectCapacity(LandInfo[landid][lLevel]));
 	            }
@@ -41763,6 +41776,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						mysql_tquery(connectionID, queryBuffer);
 
 						GivePlayerCash(playerid, -50000);
+						AddToTaxVault(50000);
 						SCM(playerid, COLOR_AQUA, "You have spent 500 GP & $50000 on an "SVRCLR"NPC drug dealer{CCFFFF}. '/gang npc' to edit your drug dealer.");
 						Log_Write("log_gang", "%s (uid: %i) spent 500 GP & $50000 on an NPC drug dealer for %s (id: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 					}
@@ -41792,6 +41806,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						mysql_tquery(connectionID, queryBuffer);
 
 						GivePlayerCash(playerid, -50000);
+						AddToTaxVault(50000);
 						SCM(playerid, COLOR_AQUA, "You have spent 500 GP & $50000 on an "SVRCLR"NPC arms dealer{CCFFFF}. '/gang npc' to edit your arms dealer.");
 						Log_Write("log_gang", "%s (uid: %i) spent 500 GP & $50000 on an NPC arm dealer for %s (id: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 					}
@@ -41807,6 +41822,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 
 						GivePlayerCash(playerid, -100000);
+						AddToTaxVault(100000);
 						GiveGangPoints(PI[playerid][pGang], -4500);
 
 						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO flags VALUES(null, %i, 'Gang point redemption', NOW(), 'Gang mapping (up to 50 objects)')", PI[playerid][pID]);
@@ -41827,6 +41843,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 
 						GivePlayerCash(playerid, -100000);
+						AddToTaxVault(100000);
 						GiveGangPoints(PI[playerid][pGang], -5000);
 
 						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO flags VALUES(null, %i, 'Gang point redemption', NOW(), 'Custom gang interior')", PI[playerid][pID]);
@@ -41857,6 +41874,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 								mysql_tquery(connectionID, queryBuffer);
 
 								GivePlayerCash(playerid, -75000);
+								AddToTaxVault(75000);
 								ReloadGang(PI[playerid][pGang]);
 
 								SM(playerid, COLOR_YELLOW, "You have spent 6000 GP & $75000 for gang level 2/3. Your gang can now have %i members & %i gang vehicles.", GetGangMemberLimit(PI[playerid][pGang]), GetGangVehicleLimit(PI[playerid][pGang]));
@@ -41881,6 +41899,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 								mysql_tquery(connectionID, queryBuffer);
 
 								GivePlayerCash(playerid, -100000);
+								AddToTaxVault(100000);
 								ReloadGang(PI[playerid][pGang]);
 
 								SM(playerid, COLOR_YELLOW, "You have spent 12000 GP & $100000 for gang level 3/3. Your gang can now have %i members & %i gang vehicles.", GetGangMemberLimit(PI[playerid][pGang]), GetGangVehicleLimit(PI[playerid][pGang]));
@@ -43302,6 +43321,7 @@ CMD:buycure(playerid, params[])
 	}
 	PI[playerid][pBoughtCure] = gettime();
 	GivePlayerCash(playerid, -100000);
+	AddToTaxVault(100000);
 	PI[playerid][pVials] += 5;
 	SendClientMessageEx(playerid, COLOR_CYAN, "You have purchased a vial of the cure for $100,000. Use it with /curevirus.");
 	return 1;
@@ -46883,6 +46903,7 @@ CMD:mademethveh(playerid)
      VehicleInfo[vehicleid][vMethvehicle] = 1;
      SCM(playerid, COLOR_SYNTAX," Vehicle Upgraded to Methvehicle");
      GivePlayerCash(playerid, -100000);
+	 AddToTaxVault(100000);
      mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET methveh =%i WHERE id = %i", VehicleInfo[vehicleid][vMethvehicle], VehicleInfo[vehicleid][vID]);
 	 mysql_tquery(connectionID, queryBuffer);
      return 1;
@@ -57907,6 +57928,7 @@ CMD:buyhouse(playerid, params[])
 
 	SetHouseOwner(houseid, playerid);
 	GivePlayerCash(playerid, -HouseInfo[houseid][hPrice]);
+	AddToTaxVault(HouseInfo[houseid][hPrice]);
 	SM(playerid, COLOR_YELLOW, "You paid $%i to make this house yours! /househelp for a list of commands.", HouseInfo[houseid][hPrice]);
 	Log_Write("log_property", "%s (uid: %i) purchased %s (id: %i) for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], type, HouseInfo[houseid][hID], HouseInfo[houseid][hPrice]);
 	return 1;
@@ -58556,6 +58578,7 @@ CMD:upgradehouse(playerid, params[])
 		GameTextForPlayer(playerid, string, 5000, 1);
 
 		GivePlayerCash(playerid, -cost);
+		AddToTaxVault(cost);
 		ReloadHouse(houseid);
 
 		if(HouseInfo[houseid][hLevel] == 1)
@@ -60775,6 +60798,7 @@ CMD:buygarage(playerid, params[])
 
 	SetGarageOwner(garageid, playerid);
 	GivePlayerCash(playerid, -GarageInfo[garageid][gPrice]);
+	AddToTaxVault(GarageInfo[garageid][gPrice]);
 
 	SM(playerid, COLOR_YELLOW, "You paid $%i to make this garage yours! /garagehelp for a list of commands.", GarageInfo[garageid][gPrice]);
     Log_Write("log_property", "%s (uid: %i) purchased %s garage (id: %i) for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], garageInteriors[GarageInfo[garageid][gType]][intName], GarageInfo[garageid][gID], GarageInfo[garageid][gPrice]);
@@ -62341,6 +62365,7 @@ CMD:buybiz(playerid, params[])
 
 	SetBusinessOwner(businessid, playerid);
 	GivePlayerCash(playerid, -BusinessInfo[businessid][bPrice]);
+	AddToTaxVault(BusinessInfo[businessid][bPrice]);
 	SM(playerid, COLOR_YELLOW, "You paid $%i for this %s. /bizhelp for a list of commands.", BusinessInfo[businessid][bPrice], bizInteriors[BusinessInfo[businessid][bType]][intType]);
 	Log_Write("log_property", "%s (uid: %i) purchased %s (id: %i) for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bID], BusinessInfo[businessid][bPrice]);
 	return 1;
@@ -66389,6 +66414,7 @@ CMD:vipupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vTrunk]++;
 
 		GivePlayerCash(playerid, -1000);
+		AddToTaxVault(1000);
 		GameTextForPlayer(playerid, "~r~-$1000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
@@ -66418,6 +66444,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18647);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for red neon. You can use /neon to toggle your neon.");
@@ -66427,6 +66454,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18648);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for blue neon. You can use /neon to toggle your neon.");
@@ -66436,6 +66464,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18649);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for green neon. You can use /neon to toggle your neon.");
@@ -66445,6 +66474,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18650);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for yellow neon. You can use /neon to toggle your neon.");
@@ -66454,6 +66484,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18651);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for pink neon. You can use /neon to toggle your neon.");
@@ -66463,6 +66494,7 @@ CMD:vipupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18652);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for white neon. You can use /neon to toggle your neon.");
@@ -66486,6 +66518,7 @@ CMD:vipupgradecar(playerid, params[])
 	    ResyncVehicle(vehicleid);
 
 	    GivePlayerCash(playerid, -2000);
+		AddToTaxVault(2000);
 		GameTextForPlayer(playerid, "~r~-$2000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", param, VehicleInfo[vehicleid][vID]);
@@ -66515,6 +66548,7 @@ CMD:vipupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vLockUpgrade] = 1;
 
 		GivePlayerCash(playerid, -5000);
+		AddToTaxVault(5000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -66543,6 +66577,7 @@ CMD:vipupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vGpsUpgrade] = 1;
 
 		GivePlayerCash(playerid, -5000);
+		AddToTaxVault(5000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -66788,6 +66823,7 @@ CMD:upvehicle(playerid, params[])
 		VehicleInfo[vehicleid][vTrunk]++;
 
 		GivePlayerCash(playerid, -1000);
+		AddToTaxVault(1000);
 		GameTextForPlayer(playerid, "~r~-$1000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
@@ -66817,6 +66853,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18647);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for red neon. You can use /neon to toggle your neon.");
@@ -66826,6 +66863,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18648);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for blue neon. You can use /neon to toggle your neon.");
@@ -66835,6 +66873,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18649);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for green neon. You can use /neon to toggle your neon.");
@@ -66844,6 +66883,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18650);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for yellow neon. You can use /neon to toggle your neon.");
@@ -66853,6 +66893,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18651);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for pink neon. You can use /neon to toggle your neon.");
@@ -66862,6 +66903,7 @@ CMD:upvehicle(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18652);
 		    GivePlayerCash(playerid, -3000);
+			AddToTaxVault(3000);
 			GameTextForPlayer(playerid, "~r~-$3000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $3000 for white neon. You can use /neon to toggle your neon.");
@@ -66885,6 +66927,7 @@ CMD:upvehicle(playerid, params[])
 	    ResyncVehicle(vehicleid);
 
 	    GivePlayerCash(playerid, -2000);
+		AddToTaxVault(2000);
 		GameTextForPlayer(playerid, "~r~-$2000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", param, VehicleInfo[vehicleid][vID]);
@@ -66914,6 +66957,7 @@ CMD:upvehicle(playerid, params[])
 		VehicleInfo[vehicleid][vLockUpgrade] = 1;
 
 		GivePlayerCash(playerid, -5000);
+		AddToTaxVault(5000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -66942,6 +66986,7 @@ CMD:upvehicle(playerid, params[])
 		VehicleInfo[vehicleid][vGpsUpgrade] = 1;
 
 		GivePlayerCash(playerid, -5000);
+		AddToTaxVault(5000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -71671,6 +71716,7 @@ FUNCTION:autorevives(playerid)
     SendClientMessage(playerid, COLOR_RED, "You will revive with in a few mins.");
     PI[playerid][pLastDoctor] = gettime();
     GivePlayerCash(playerid, -5000);
+	AddToTaxVault(5000);
     return 1;
 }
 FUNCTION:autorevive(playerid)
@@ -71747,6 +71793,7 @@ FUNCTION:botrevive(playerid)
     SCM(playerid, COLOR_YELLOW, "___________________________________________");
 	SAM(COLOR_LIGHTRED, "AdmCmd:NCRP Doctor has revived %s.", GetRPName(playerid));
 	GivePlayerCash(playerid, -5000);
+	AddToTaxVault(5000);
 }
 FUNCTION:UseBandage(playerid)
 {
@@ -73606,6 +73653,7 @@ CMD:buyland(playerid, params[])
 
     SetLandOwner(landid, playerid);
 	GivePlayerCash(playerid, -LandInfo[landid][lPrice]);
+	AddToTaxVault(LandInfo[landid][lPrice]);
 
 	SM(playerid, COLOR_YELLOW, "You paid $%i for this land! /landhelp to see the available commands for your land.", LandInfo[landid][lPrice]);
 	Log_Write("log_property", "%s (uid: %i) purchased a land (id: %i) in %s for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], LandInfo[landid][lID], GetPlayerZoneName(playerid), LandInfo[landid][lPrice]);
@@ -73960,6 +74008,7 @@ CMD:paytickets(playerid, params[])
 
     VehicleInfo[vehicleid][vTickets] -= amount;
 	GivePlayerCash(playerid, -amount);
+	AddToTaxVault(amount);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET tickets = %i WHERE id = %i", VehicleInfo[vehicleid][vTickets], VehicleInfo[vehicleid][vID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -91626,6 +91675,7 @@ CMD:selftune(playerid, params[]) {
         return 1;
 	}
 	GivePlayerCash(playerid, -10000);
+	AddToTaxVault(10000);
 	GameTextForPlayer(playerid, "~r~-$10000", 5000, 1);
 	ShowPlayerDialog(playerid, DIALOG_TYPE_MAIN, DIALOG_STYLE_LIST, ""SVRCLR"Car Tuning Menu", "Hoods\nVents\nLights\nExhausts\nFront Bumpers\nRear Bumpers\nRoofs\nSpoilers\nSide Skirts\nBullbars\nWheels\nCar Stereo\nHydraulics\nNitrous Oxide", "Enter", "Close");
 	return 1;
@@ -91705,6 +91755,7 @@ CMD:selfupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vTrunk]++;
 
 		GivePlayerCash(playerid, -10000);
+		AddToTaxVault(10000);
         GameTextForPlayer(playerid, "~r~-$10000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET trunk = %i WHERE id = %i", VehicleInfo[vehicleid][vTrunk], VehicleInfo[vehicleid][vID]);
@@ -91734,6 +91785,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18647);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(30000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for red neon. You can use /neon to toggle your neon.");
@@ -91743,6 +91795,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18648);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(10000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for blue neon. You can use /neon to toggle your neon.");
@@ -91752,6 +91805,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18649);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(10000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for green neon. You can use /neon to toggle your neon.");
@@ -91761,6 +91815,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18650);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(10000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for yellow neon. You can use /neon to toggle your neon.");
@@ -91770,6 +91825,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18651);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(10000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for pink neon. You can use /neon to toggle your neon.");
@@ -91779,6 +91835,7 @@ CMD:selfupgradecar(playerid, params[])
 		{
 		    SetVehicleNeon(vehicleid, 18652);
 		    GivePlayerCash(playerid, -30000);
+			AddToTaxVault(10000);
 			GameTextForPlayer(playerid, "~r~-$30000", 5000, 1);
 
 			SCM(playerid, COLOR_YELLOW, "You have paid $30000 for white neon. You can use /neon to toggle your neon.");
@@ -91802,6 +91859,7 @@ CMD:selfupgradecar(playerid, params[])
 	    ResyncVehicle(vehicleid);
 
 	    GivePlayerCash(playerid, -20000);
+		AddToTaxVault(20000);
 		GameTextForPlayer(playerid, "~r~-$20000", 5000, 1);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET plate = '%e' WHERE id = %i", param, VehicleInfo[vehicleid][vID]);
@@ -91831,6 +91889,7 @@ CMD:selfupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vLockUpgrade] = 1;
 
 		GivePlayerCash(playerid, -10000);
+		AddToTaxVault(10000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET lockSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vLockUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -91859,6 +91918,7 @@ CMD:selfupgradecar(playerid, params[])
 		VehicleInfo[vehicleid][vGpsUpgrade] = 1;
 
 		GivePlayerCash(playerid, -10000);
+		AddToTaxVault(10000);
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET gpsSystem = %i WHERE id = %i", VehicleInfo[vehicleid][vGpsUpgrade], VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
