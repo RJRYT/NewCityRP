@@ -44013,7 +44013,21 @@ CMD:flip(playerid, params[])
 	SendClientMessage(playerid, COLOR_GREY3, "vehicle fliped");
  	return 1;
 }
-
+CMD:nearplayer(playerid, params[])
+{
+	new car;
+	if(!isDeveloper(playerid)) return -1;
+	if(sscanf(params, "i", car))
+	{
+	    return SendClientMessage(playerid, COLOR_GREY3, "[Usage]: /nearplayer [carid]");
+	}
+	if(GetNearbyPlayer(car) == INVALID_PLAYER_ID){
+		SM(playerid, -1, "No player near vehicle %d", car);
+	}else{
+		SM(playerid, -1, "Player %d is near vehicle %d",GetNearbyPlayer(car), car);
+	}
+	return 1;
+}
 CMD:upbrake(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
