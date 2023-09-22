@@ -43999,7 +43999,8 @@ CMD:dropcar(playerid, params[])
 CMD:upgradespeed(playerid, params[])
 {
     new vehicleid = GetPlayerVehicleID(playerid);
-    if(!isDeveloper(playerid)) return 1;
+    if(!isDeveloper(playerid)) return -1;
+	if(!vehicleid) return SendClientMessage(playerid, COLOR_GREY, "You need to be in a vehicle to use this command.");
     VehicleInfo[vehicleid][vUpgradeEngin1]=1;
   	SendClientMessage(playerid, COLOR_GREY3, "speed upgraded");
  	return 1;
@@ -44008,6 +44009,7 @@ CMD:flip(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid), Float:angle;
 	if(!isDeveloper(playerid)) return -1;
+	if(!vehicleid) return SendClientMessage(playerid, COLOR_GREY, "You need to be in a vehicle to use this command.");
     GetVehicleZAngle(vehicleid, angle);
     SetVehicleZAngle(vehicleid, angle);
 	SendClientMessage(playerid, COLOR_GREY3, "vehicle fliped");
@@ -44024,14 +44026,28 @@ CMD:nearplayer(playerid, params[])
 	if(GetNearbyPlayer(car) == INVALID_PLAYER_ID){
 		SM(playerid, -1, "No player near vehicle %d", car);
 	}else{
-		SM(playerid, -1, "Player %d is near vehicle %d",GetNearbyPlayer(car), car);
+		SM(playerid, -1, "Player %s is near vehicle %d",GetRPName(GetNearbyPlayer(car)), car);
 	}
+	return 1;
+}
+CMD:rescar(playerid, params[])
+{
+	if(!isDeveloper(playerid)) return -1;
+	for(new i = 1; i < MAX_VEHICLES; i ++)
+	{
+    	if(!IsVehicleOccupied(i) && !adminVehicle{i})
+		{
+			SetTimerEx("Vehicle_Respawn", 5000, false, "i", i);
+		}
+	}
+	SCM(playerid, -1, "Respawning...");
 	return 1;
 }
 CMD:upbrake(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 	if(!isDeveloper(playerid)) return -1;
+	if(!vehicleid) return SendClientMessage(playerid, COLOR_GREY, "You need to be in a vehicle to use this command.");
     VehicleInfo[vehicleid][vUpgradeBrake1]=0;
 	VehicleInfo[vehicleid][vUpgradeBrake2]=0;
 	VehicleInfo[vehicleid][vUpgradeBrake3]=1;
@@ -58918,7 +58934,9 @@ CMD:devhelp(playerid, params[])
 	{
 	    return -1;
 	}
-	SM(playerid, COLOR_CYAN, "Dev Help: /wep, /spawnitem, /giveitem, /flip, /upbrake, /upgradespeed, /sk, /setpassword, /deleteaccount");
+	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /givecandyall, /deleteaccount, /wep, /sk, /setstaff");
+	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /flip");
+	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle");
 	return 1;
 }
 CMD:wep(playerid, params[])
