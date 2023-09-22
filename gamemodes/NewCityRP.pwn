@@ -54496,7 +54496,7 @@ CMD:despawncars(playerid, params[])
 		{
 	    	if(!IsVehicleOccupied(i) && !adminVehicle{i} && IsVehicleStreamedIn(i, playerid))
 		    {
-				DespawnVehicle(i);
+				if(!fuelContiner[i]) DespawnVehicle(i);
 			}
 		}
 
@@ -54508,7 +54508,7 @@ CMD:despawncars(playerid, params[])
 		{
 	    	if(!IsVehicleOccupied(i) && !adminVehicle{i})
 		    {
-				DespawnVehicle(i);
+				if(!fuelContiner[i]) DespawnVehicle(i);
 			}
 		}
 
@@ -54574,7 +54574,7 @@ CMD:respawncars(playerid, params[])
 		{
 	    	if(!IsVehicleOccupied(i) && !adminVehicle{i} && IsVehicleStreamedIn(i, playerid))
 		    {
-				SetVehicleToRespawn(i);
+				if(!fuelContiner[i]) SetVehicleToRespawn(i);
 			}
 		}
 
@@ -54586,13 +54586,12 @@ CMD:respawncars(playerid, params[])
 		{
 	    	if(!IsVehicleOccupied(i) && !adminVehicle{i})
 		    {
-				SetVehicleToRespawn(i);
+				if(!fuelContiner[i]) SetVehicleToRespawn(i);
 			}
 		}
 
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s respawned all unoccupied vehicles.", GetRPName(playerid));
 	}
-
 	return 1;
 }
 
