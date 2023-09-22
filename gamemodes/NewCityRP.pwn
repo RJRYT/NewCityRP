@@ -8561,6 +8561,7 @@ FUNCTION:Speed_Load()
 
 	    Speed_Refresh(i);
 	}
+	printf("[DATA] : %i Speed camera loaded", (rows < MAX_SPEED_CAMERAS) ? (rows) : (MAX_SPEED_CAMERAS));
 	return 1;
 }
 
@@ -9069,6 +9070,7 @@ FUNCTION:Vendor_Load()
 	    VendorData[i][vendorObject] = CreateDynamicObject(VendorData[i][vendorModel], VendorData[i][vendorPosX], VendorData[i][vendorPosY], VendorData[i][vendorPosZ], 0.0, 0.0, VendorData[i][vendorAngle], VendorData[i][vendorWorld], VendorData[i][vendorInterior], .streamdistance = 100.0);
 	    RenderVendor(i);
 	}
+	printf("[DATA] : %i Vendors loaded", (rows < MAX_VENDOR) ? (rows) : (MAX_VENDOR));
 	return 1;
 }
 FUNCTION:Gate_Load()
@@ -9113,6 +9115,7 @@ FUNCTION:Gate_Load()
 
 	    GateData[i][gateObject] = CreateDynamicObject(GateData[i][gateModel], GateData[i][gatePos][0], GateData[i][gatePos][1], GateData[i][gatePos][2], GateData[i][gatePos][3], GateData[i][gatePos][4], GateData[i][gatePos][5], GateData[i][gateWorld], GateData[i][gateInterior]);
 	}
+	printf("[DATA] : %i gates loaded", (rows < MAX_GATES) ? (rows) : (MAX_GATES));
 	return 1;
 }
 
