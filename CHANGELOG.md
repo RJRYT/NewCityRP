@@ -72,3 +72,5 @@
 - Business Type Ad Agency removed
 - Added bar items in Inventory(Sprunk, Beer, Wine, Whiskey)
 - speed camera editing option added.(/editspeed)
+- Auto vehicle respawn/despawn system added
+- Fuel worker job bug fixed
