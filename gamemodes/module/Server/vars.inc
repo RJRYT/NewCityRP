@@ -380,6 +380,7 @@ new CarStorage[MAX_VEHICLES][MAX_CAR_STORAGE][carStorage];
 new adminVehicle[MAX_VEHICLES char];
 new vehicleFuel[MAX_VEHICLES] = {100, ...};
 new vehicleSiren[MAX_VEHICLES] = {INVALID_OBJECT_ID, ...};
+new fuelContiner[MAX_VEHICLES] = {false, ...};
 new vehicleStream[MAX_VEHICLES][128];
 new vehicleColors[MAX_VEHICLES][2];
 new bool:chattingWith[MAX_PLAYERS][MAX_PLAYERS char];

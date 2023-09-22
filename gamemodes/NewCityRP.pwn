@@ -13141,6 +13141,7 @@ FUNCTION:SecondTimer()
 						new trailerid = GetVehicleTrailer(vehicleid);
 						DetachTrailerFromVehicle(trailerid);
 						DestroyVehicle(trailerid);
+						fuelContiner[trailerid] = false;
 						PI[i][pContainer] =0;
 					}
 				    new amount = RateFuel + Random(100, 200)+VehicleInfo[vehicleid][vFuelFilled];
@@ -14522,7 +14523,9 @@ FUNCTION:Vehicle_Respawn(carid)
 	{
 		if(IsAFisher(carid)){
 			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) SetVehicleToRespawn(carid);
-		}else SetVehicleToRespawn(carid);
+		}else{
+			if(!fuelContiner[carid]) SetVehicleToRespawn(carid);
+		}
 	}
 	return 1;
 }
@@ -14532,7 +14535,9 @@ FUNCTION:Vehicle_Despawn(carid)
 	{
 		if(IsAFisher(carid)){
 			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) DespawnVehicle(carid);
-		}else DespawnVehicle(carid);
+		}else {
+			if(!fuelContiner[carid]) DespawnVehicle(carid);
+		}
 	}
 	return 1;
 }
@@ -24410,7 +24415,8 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		{
 		    if(PI[playerid][pContainer] ==0)
 		    {
-				AddStaticVehicleEx(584, 279.053436, 1351.480590, 10.585937, 90, 0, 0, -1);
+				new vehid = AddStaticVehicleEx(584, 279.053436, 1351.480590, 10.585937, 90, 0, 0, -1);
+				fuelContiner[vehid] = true;
 			    SCM(playerid, COLOR_SYNTAX, "Container Spawned.");
 			    PI[playerid][pContainer] =1;
 		    }
