@@ -23210,7 +23210,7 @@ public OnPlayerUpdate(playerid)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET tickets = %i WHERE id = %i", VehicleInfo[vehicled][vTickets], VehicleInfo[vehicled][vID]);
 			mysql_tquery(connectionID, queryBuffer);
-			PI[playerid][pSpeedTime] = 5;
+			PI[playerid][pSpeedTime] = 15;
 		}
 	}
 	if(TurfStarted == 1)
@@ -57253,7 +57253,7 @@ CMD:createspeed(playerid, params[])
 
 CMD:gotospeed(playerid, params[])
 {
-	new houseid;
+	new sid;
 
     if(PI[playerid][pAdmin] < 6)
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
@@ -57262,19 +57262,82 @@ CMD:gotospeed(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
 	}
-	if(sscanf(params, "i", houseid))
+	if(sscanf(params, "i", sid))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gotogate [gateid]");
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gotospeed [id]");
 	}
-	if(!(0 <= houseid < MAX_SPEED_CAMERAS) || !SpeedData[houseid][speedExists])
+	if(!(0 <= sid < MAX_SPEED_CAMERAS) || !SpeedData[sid][speedExists])
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Invalid gate.");
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid speed.");
 	}
 	NotifyPlayer(playerid, 5, "~w~You are Teleported.");
-	SetPlayerPos(playerid, SpeedData[houseid][speedPos][0] - (2.5 * floatsin(-SpeedData[houseid][speedPos][3], degrees)), SpeedData[houseid][speedPos][1] - (2.5 * floatcos(-SpeedData[houseid][speedPos][3], degrees)), SpeedData[houseid][speedPos][2]);
+	SetPlayerPos(playerid, SpeedData[sid][speedPos][0] - (2.5 * floatsin(-SpeedData[sid][speedPos][3], degrees)), SpeedData[sid][speedPos][1] - (2.5 * floatcos(-SpeedData[sid][speedPos][3], degrees)), SpeedData[sid][speedPos][2]);
 	SetPlayerInterior(playerid, 0);
 	SetPlayerVirtualWorld(playerid, 0);
 	SetCameraBehindPlayer(playerid);
+	return 1;
+}
+
+CMD:editspeed(playerid, params[])
+{
+	new sid, option[10], param[32];
+
+	if(PI[playerid][pAdmin] < 6)
+	    return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+
+	if(!PI[playerid][pAdminDuty] && PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
+	}
+	if(sscanf(params, "is[10]S()[32]", sid, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editspeed [speedid] [option]");
+	    SCM(playerid, COLOR_WHITE, "Available options: position, limit, range");
+	    return 1;
+	}
+	if(!(0 <= sid < MAX_SPEED_CAMERAS) || !SpeedData[sid][speedExists])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid speed.");
+	}
+	if(!strcmp(option, "position", true))
+	{
+		new Float:x, Float:y, Float:z, Float:angle;
+
+		GetPlayerPos(playerid, x, y, z);
+		GetPlayerFacingAngle(playerid, angle);
+		SpeedData[sid][speedPos][0] = x + (1.5 * floatsin(-angle, degrees));
+	    SpeedData[sid][speedPos][1] = y + (1.5 * floatcos(-angle, degrees));
+	    SpeedData[sid][speedPos][2] = z - 1.2;
+	    SpeedData[sid][speedPos][3] = angle;
+
+		Speed_Save(sid);
+	    Speed_Refresh(sid);
+		SM(playerid, COLOR_AQUA, "You've changed the position of speed camera %i to your position.", sid);
+	}
+	if(!strcmp(option, "limit", true))
+	{
+		new limit;
+	    if(sscanf(param, "i", limit))
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editspeed [speedid] [limit] [Speed limit]");
+		}
+		SpeedData[sid][speedLimit] = limit;
+		Speed_Save(sid);
+	    Speed_Refresh(sid);
+		SM(playerid, COLOR_AQUA, "You've changed the speed limit of speed camera %i to %i mph.", sid, limit);
+	}
+	if(!strcmp(option, "range", true))
+	{
+		new range;
+	    if(sscanf(param, "i", range))
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editspeed [speedid] [range] [Speed range]");
+		}
+		SpeedData[sid][speedRange] = range;
+		Speed_Save(sid);
+	    Speed_Refresh(sid);
+		SM(playerid, COLOR_AQUA, "You've changed the speed range of speed camera %i to %i m.", sid, range);
+	}
 	return 1;
 }
 
@@ -57778,7 +57841,7 @@ CMD:dynamichelp(playerid, params[])
     SCM(playerid, SERVER_COLOR, "Turfs:"WHITE" /createturf, /turfcancel, /editturf, /removeturf, /gototurf.");
 	SCM(playerid, SERVER_COLOR, "Fires:"WHITE" /randomfire, /killfire, /spawnfire,");
 	SCM(playerid, SERVER_COLOR, "Gates:"WHITE" /creategate, /destroygate, /editgate, /gotogate.");
-	SCM(playerid, SERVER_COLOR, "SpeedCameras:"WHITE" /createspeed, /destroyspeed, /gotospeed.");
+	SCM(playerid, SERVER_COLOR, "SpeedCameras:"WHITE" /createspeed, /destroyspeed, /gotospeed, /editspeed.");
 	SCM(playerid, SERVER_COLOR, "Atms:"WHITE" /createatm, /removeatm, /gotoatm.");
 	SCM(playerid, SERVER_COLOR, "Lands:"WHITE" /createland, /landcancel, /removeland, /gotoland, /asellland, /removelandobjects.");
 	SCM(playerid, SERVER_COLOR, "Fuel Station:"WHITE" /removefuel, /createfuel, /editfuel, /fuelmenu, /gotofuel.");
