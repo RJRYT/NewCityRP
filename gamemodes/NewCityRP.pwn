@@ -2265,7 +2265,6 @@ GetDate()
 	gettime(date[3], date[4]);
 	if(date[3]>12) date[3]-=12;
 	else if(date[3]==0) date[3]=12;
-	else date[3]-=1;
 
 	format(datestring, sizeof(datestring), "%i-%02d-%02d %02d:%02d", date[0], date[1], date[2], date[3], date[4]);
 	return datestring;
@@ -5300,7 +5299,6 @@ RefreshTime()
 	gettime(hour, minute);
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
-	else hour-=1;
     format(string, sizeof(string), "%02d:%02d", hour, minute);
 	TextDrawSetString(TimeTD, string);
 }
@@ -12666,7 +12664,6 @@ FUNCTION:SecondTimer()
 	gettime(hour, minute);
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
-	else hour-=1;
 	foreach(new i : Player)
 	{
 		if(PI[i][pLogged] && !PI[i][pKicked])
@@ -13988,7 +13985,6 @@ FUNCTION:MinuteTimer()
 	gettime(hour,minuite,second);
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
-	else hour-=1;
 	RefreshTime();
 	if(hour != 12 && minuite == 00){
 		SMA(COLOR_RED, "ATTENTION!");
@@ -20177,7 +20173,6 @@ public OnGameModeInit()
 	gettime(.hour = gHour);
 	if(gHour>12) gHour-=12;
 	else if(gHour==0) gHour=12;
-	else gHour-=1;
 	gWorldTime = gHour;
 	SetWorldTime(gWorldTime);
 
@@ -48044,7 +48039,6 @@ CMD:time(playerid, params[])
 	gettime(date[3], date[4], date[5]);
 	if(date[3]>12) date[3]-=12;
 	else if(date[3]==0) date[3]=12;
-	else date[3]-=1;
 	switch(date[1])
 	{
 	    case 1: string = "January";
@@ -65074,7 +65068,6 @@ stock ShowStatsDialog(playerid, targetid)
 		gettime(date[3], date[4], date[5]);
 		if(date[3]>12) date[3]-=12;
 		else if(date[3]==0) date[3]=12;
-		else date[3]-=1;
 
 		switch(date[1])
 		{
@@ -65139,7 +65132,6 @@ CMD:quickstats(playerid, params[])
 	gettime(date[3], date[4], date[5]);
 	if(date[3]>12) date[3]-=12;
 	else if(date[3]==0) date[3]=12;
-	else date[3]-=1;
 
 	switch(date[1])
 	{
@@ -81699,7 +81691,6 @@ stock UpdatePhoneTime(playerid)
 	gettime(date[0], date[1], date[2]);
 	if(date[0]>12) date[0]-=12;
 	else if(date[0]==0) date[0]=12;
-	else date[0]-=1;
 	format(string2, sizeof(string2), "%02d:%02d", date[0], date[1]);
 	switch(PhoneInfo[playerid][TimeFormat])
 	{
@@ -89165,7 +89156,6 @@ stock UpdateBottomBar(playerid)
     gettime(date[0], date[1], date[2]);
 	if(date[0]>12) date[0]-=12;
 	else if(date[0]==0) date[0]=12;
-	else date[0]-=1;
 	format(string, sizeof(string), "%02d:%02d", date[0], date[1]);
 	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][0], string);
 
