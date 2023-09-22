@@ -8544,9 +8544,7 @@ FUNCTION:OnSpeedCreated(speedid)
 }
 FUNCTION:Speed_Load()
 {
-	static
-	    rows,
-	    fields;
+	static rows, fields;
 
 	cache_get_data(rows, fields, connectionID);
 
@@ -19711,6 +19709,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
+	mysql_tquery(connectionID, "SELECT * FROM `speedcameras`", "Speed_Load", "");
 	UploadAntiCheatSettings();
 	for(new x=1; x<MAX_VEHICLES; x++)
 	{
@@ -51077,7 +51076,7 @@ CMD:wepres(playerid, params[])
 
 CMD:god(playerid, params[])
 {
-    if(PI[playerid][pAdmin] >= 8)
+    if(isDeveloper(playerid))
 	{
         SetScriptHealth(playerid, 300);
         SetScriptArmour(playerid, 300);
@@ -51093,7 +51092,7 @@ CMD:god(playerid, params[])
 
 CMD:godmode(playerid, params[])
 {
-    if (strcmp(PI[playerid][pCustomTitle], "Developer", true) != 0) return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+    if (!isDeveloper(playerid)) return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
 	if(PI[playerid][pGodMod] == 0)
 	{
 	    SavePlayerVariables(playerid);
@@ -51120,7 +51119,7 @@ CMD:setgodmode(playerid, params[])
 {
     new targetid;
     
-    if (strcmp(PI[playerid][pCustomTitle], "developer", true) != 0) return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+    if (!isDeveloper(playerid)) return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
 	if(sscanf(params, "u", targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /setgodmode [playerid]");
@@ -58935,8 +58934,8 @@ CMD:devhelp(playerid, params[])
 	    return -1;
 	}
 	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /givecandyall, /deleteaccount, /wep, /sk, /setstaff");
-	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /flip");
-	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle");
+	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /flip, /god");
+	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle, /godmode, /setgodmode");
 	return 1;
 }
 CMD:wep(playerid, params[])
