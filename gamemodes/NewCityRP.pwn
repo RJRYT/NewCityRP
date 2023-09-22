@@ -22176,13 +22176,18 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	if(playertextid == FuelTD[playerid][31]) // addfuel
 	{
 	    new vehicleid = GetPlayerVehicleID(playerid);
+		new gsid = GetNearbyGSstation(playerid);
+		if(GSInfo[gsid][gsStock] >= 5000)
+	    {
+	        return SCM(playerid, COLOR_RED,"[Gas Station]: Fuel reservoir is full.");
+	    }
 	    if(!PlayerHasJob(playerid, JOB_FUELWORKER))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You can't use this command as you're not a FUELWORKER.");
 		}
 		if(PI[playerid][pAddFTime] >0)
 		{
-		     return SCM(playerid, COLOR_RED,"fuel refueling is in progress.");
+		    return SCM(playerid, COLOR_RED,"fuel refueling is in progress.");
 		}
 		if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
 	    {
@@ -64562,11 +64567,11 @@ CMD:refueltd(playerid, params[])
 	}
 	if(GSInfo[gsid][gsStock] <=0)
 	{
-	      return SCM(playerid, COLOR_SYNTAX, "Out of Stock ");
+	    return SCM(playerid, COLOR_SYNTAX, "Out of Stock ");
 	}
 	if(Inventory_Count(playerid, "white money") < GSInfo[gsid][gsPrice])
 	{
-	     return SCM(playerid, COLOR_SYNTAX, "You dont Have enough cash ");
+	    return SCM(playerid, COLOR_SYNTAX, "You dont Have enough cash ");
 	}
 	if(!VehicleHasEngine(vehicleid))
 	{
