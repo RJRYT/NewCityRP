@@ -7826,6 +7826,24 @@ GetVehicleGarage(vehicleid)
 	return -1;
 }
 
+GetNearbyPlayer(vehicleid)
+{
+	new Float:x, Float:y, Float:z;
+	foreach(new i : Player)
+	{
+		if(IsVehicleStreamedIn(vehicleid, i))
+	    {
+			GetVehiclePos(vehicleid, x, y, z);
+
+	        if(IsPlayerInRangeOfPoint(i, 5.0, x, y, z))
+	        {
+	            return i;
+			}
+		}
+	}
+	return INVALID_PLAYER_ID;
+}
+
 GetNearbyVehicle(playerid)
 {
 	new Float:x, Float:y, Float:z;
@@ -13964,14 +13982,51 @@ FUNCTION:SecondTimer()
 }
 FUNCTION:MinuteTimer()
 {
-	new hour;
-	gettime(.hour = hour);
+	new minuite,second,hour;
+	gettime(hour,minuite,second);
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
 	else hour-=1;
 	RefreshTime();
-	if(gHour != hour)
-	{
+	if(hour != 12 && minuite == 00){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "All unoccupied vehicles will respawn in 5 min. Park your vehicle off road.");
+	}
+	if(hour != 12 && minuite == 4){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "All unoccupied vehicles will respawn in 1 min. Park your vehicle off road.");
+	}
+	if(hour != 12 && minuite == 5){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "Respawning unoccupied vehicles...");
+		for(new i = 1; i < MAX_VEHICLES; i ++)
+		{
+	    	if(!IsVehicleOccupied(i) && !adminVehicle{i})
+		    {
+				SetTimerEx("Vehicle_Respawn", 5000, false, "i", i);
+			}
+		}
+	}
+	if(hour == 11 && minuite == 55){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "All unoccupied vehicles will despawn in 5 min.");
+	}
+	if(hour == 11 && minuite == 59){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "All unoccupied vehicles will despawn in 1 min.");
+	}
+	if(hour == 12 && minuite == 00){
+		SMA(COLOR_RED, "ATTENTION!");
+		SMA(COLOR_RED, "Despawning unoccupied vehicles...");
+		for(new i = 1; i < MAX_VEHICLES; i ++)
+		{
+	    	if(!IsVehicleOccupied(i) && VehicleInfo[i][vID]>0)
+		    {
+				SetTimerEx("Vehicle_Despawn", 5000, false, "i", i);
+			}
+		}
+	}
+	if(gHour != hour){
 	    SMA(COLOR_WHITE, "The server time is now: %02d:00.", hour);
     	foreach(new i : Player)
 	    {
@@ -14140,9 +14195,7 @@ FUNCTION:MinuteTimer()
 
 	    gCharityHealth = 0;
 	    gCharityArmor = 0;
-	}
-	else
-	{
+	}else{
 	    foreach(new i : Player)
 		{
 		    if(PI[i][pPotPlanted] && PI[i][pPotTime] > 0)
@@ -14154,11 +14207,8 @@ FUNCTION:MinuteTimer()
 		            PI[i][pPotGrams]++;
 		        }
 		    }
-		    if(PI[i][pLogged] && PI[i][pAFKTime] < 100000000)
+		    if(PI[i][pLogged] && PI[i][pAFKTime] < 900)
 		    {
-				//new amount = 35 * min(PI[i][pLevel], 21);
-		        //AddToPaycheck(i, amount);
-
 		        PI[i][pMinutes]++;
 			}
 		}
@@ -14467,6 +14517,26 @@ FUNCTION:KickPlayer(playerid)
 	    PI[playerid][pKicked] = 0;
 	    Kick(playerid);
 	}
+}
+FUNCTION:Vehicle_Respawn(carid)
+{
+	if(!IsVehicleOccupied(carid) && !adminVehicle{carid})
+	{
+		if(IsAFisher(carid)){
+			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) SetVehicleToRespawn(carid);
+		}else SetVehicleToRespawn(carid);
+	}
+	return 1;
+}
+FUNCTION:Vehicle_Despawn(carid)
+{
+	if(!IsVehicleOccupied(carid) && !adminVehicle{carid})
+	{
+		if(IsAFisher(carid)){
+			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) DespawnVehicle(carid);
+		}else DespawnVehicle(carid);
+	}
+	return 1;
 }
 FUNCTION:DespawnTimer(vehicleid)
 {
@@ -19663,8 +19733,7 @@ public OnGameModeInit()
     SetTimer("SpeedTimer",1000,true);
     
 	// auto save
-	foreach(new i : Player)
-	SetTimerEx("autosave", 8000, false, "i", i);
+	foreach(new i : Player) SetTimerEx("autosave", 8000, false, "i", i);
     
    
 	//Streamer_TickRate(100);
@@ -81431,8 +81500,7 @@ CMD:car(playerid, params[])
 }
 FUNCTION:autosave()
 {
-    foreach(new i : Player)
-    SavePlayerVariables(i);
+    foreach(new i : Player) SavePlayerVariables(i);
     return 1;
 }
 
