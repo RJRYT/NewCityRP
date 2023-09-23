@@ -106,12 +106,12 @@
     SetObjectMaterial(tmpobjid, 1, 14548, "ab_cargo_int", "metal_frame", 0x00000000);
     tmpobjid = CreateObject(3077, 1215.230224, -1368.718627, 12.319521, 0.000000, 0.000000, 90.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_church_grass_alt", 0x00000000);
-    SetObjectMaterialText(tmpobjid, "CGC", 0, 50, "Calibri", 50, 1, 0xFFFC0000, 0xFFFFFFFF, 1);
+    SetObjectMaterialText(tmpobjid, "NCRP", 0, 50, "Calibri", 50, 1, 0xFFFC0000, 0xFFFFFFFF, 1);
     tmpobjid = CreateObject(3438, 1245.200805, -1306.967651, 12.447475, 0.000000, 0.000000, 0.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 2887, "a51_spotlight", "dts_spotlight", 0x00000000);
     tmpobjid = CreateObject(3077, 1246.230224, -1317.718627, 12.319521, 0.000000, 0.000000, 90.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_church_grass_alt", 0x00000000);
-    SetObjectMaterialText(tmpobjid, "CGC PARK [ parking available ]", 0, 130, "Wingdings", 37, 1, 0xFFFC0000, 0xFFFFFFFF, 1);
+    SetObjectMaterialText(tmpobjid, "NCRP PARK [ parking available ]", 0, 130, "Wingdings", 37, 1, 0xFFFC0000, 0xFFFFFFFF, 1);
     tmpobjid = CreateObject(18769, 1226.004760, -1300.888305, 11.322808, 0.000000, 0.000000, 0.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 3653, "beachapts_lax", "Ind_Roadskank", 0x00000000);
     tmpobjid = CreateObject(18769, 1245.984741, -1300.888305, 11.322810, 0.000000, 0.150000, 0.000000, 300.00); 
@@ -139,7 +139,7 @@
     tmpobjid = CreateObject(2395, 1241.245727, -1294.706665, 9.246871, 0.000000, 0.000000, 90.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     tmpobjid = CreateObject(2691, 1241.293701, -1312.396728, 15.826869, 0.000000, 0.000000, 180.000000, 300.00); 
-    SetObjectMaterialText(tmpobjid, "CGC PARK", 0, 50, "courier", 27, 1, 0xFF000000, 0x00000000, 1);
+    SetObjectMaterialText(tmpobjid, "NCRP PARK", 0, 50, "courier", 27, 1, 0xFF000000, 0x00000000, 1);
     tmpobjid = CreateObject(2395, 1245.085205, -1376.883178, 9.246871, -0.000001, -0.000001, -179.999984, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     tmpobjid = CreateObject(2395, 1245.085205, -1380.483154, 9.246871, -0.000001, -0.000001, -179.999984, 300.00); 
@@ -159,7 +159,7 @@
     tmpobjid = CreateObject(2395, 1221.185180, -1381.583129, 9.246871, -0.000001, 0.000001, -89.999969, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     tmpobjid = CreateObject(2691, 1221.137207, -1363.893066, 15.826869, 0.000001, 0.000001, 0.000006, 300.00); 
-    SetObjectMaterialText(tmpobjid, "CGC PARK", 0, 50, "courier", 27, 1, 0xFF000000, 0x00000000, 1);
+    SetObjectMaterialText(tmpobjid, "NCRP PARK", 0, 50, "courier", 27, 1, 0xFF000000, 0x00000000, 1);
     tmpobjid = CreateObject(2395, 1222.685424, -1360.487670, 12.082801, 270.100006, 0.000000, 181.000000, 300.00); 
     SetObjectMaterial(tmpobjid, 0, 7088, "casinoshops1", "fakestone1_LA", 0x00000000);
     tmpobjid = CreateObject(2395, 1226.385375, -1360.427734, 12.082801, 270.100006, 0.000000, 181.000000, 300.00); 
