@@ -2056,6 +2056,58 @@ LocateMethod(playerid, params[])
 	    NavigateLocation(playerid, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 3.0);
 	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest club/bar to you.");
 	}
+	else if(!strcmp(params, "publicgarage", true))
+	{
+	    new garageid = GetClosestGarage(playerid, PUBLIC_GARAGE);
+
+	    if(garageid == -1)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "There are no Public garage found.");
+	    }
+
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, PGInfo[garageid][aPosX], PGInfo[garageid][aPosY], PGInfo[garageid][aPosZ], 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest public garage to you.");
+	}
+	else if(!strcmp(params, "factiongarage", true))
+	{
+	    new garageid = GetClosestGarage(playerid, FACTION_GARAGE);
+
+	    if(garageid == -1)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "There are no Faction garage found which you can access.");
+	    }
+
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, FGInfo[garageid][fPosX], FGInfo[garageid][fPosY], FGInfo[garageid][fPosZ], 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest faction garage to you.");
+	}
+	else if(!strcmp(params, "ganggarage", true))
+	{
+	    new garageid = GetClosestGarage(playerid, GANG_GARAGE);
+
+	    if(garageid == -1)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "There are no gang garage found which you can access.");
+	    }
+
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, GGInfo[garageid][gPosX], GGInfo[garageid][gPosY], GGInfo[garageid][gPosZ], 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest gang garage to you.");
+	}
+	else if(!strcmp(params, "jobgarage", true))
+	{
+	    new garageid = GetClosestGarage(playerid, JOB_GARAGE);
+
+	    if(garageid == -1)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "There are no job garage found which you can access.");
+	    }
+
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, JGInfo[garageid][jPosX], JGInfo[garageid][jPosY], JGInfo[garageid][jPosZ], 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest job garage to you.");
+	}
 	return 1;
 }
 
@@ -4837,6 +4889,14 @@ ShowDialogToPlayer(playerid, dialogid)
 		case DIALOG_LOCATE:
 		{
 		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Businesses\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles", "{3dcc3f}Select", "{3dcc3f}Close");
+		}
+		case DIALOG_LOCATEOTHERS:
+		{
+		    ShowPlayerDialog(playerid, DIALOG_LOCATEOTHERS, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination(Others)", "{FF66FF}1.{3dcc3f} Points\n{FF66FF}2.{3dcc3f} Turfs\n{FF66FF}3.{3dcc3f} Own Properties\n{FF66FF}4.{3dcc3f} Garages\n{FF66FF}5.{3dcc3f} Fuel Station\n{FF66FF}6.{3dcc3f} Own vehicles", "{3dcc3f}Select", "{3dcc3f}Close");
+		}
+		case DIALOG_LOCATEPROPERTIES:
+		{
+			ShowPlayerDialog(playerid, DIALOG_LOCATEPROPERTIES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Properties)", "{FF66FF}1.{3dcc3f} Business\n{FF66FF}2.{3dcc3f} House\n{FF66FF}3.{3dcc3f} Garage", "{3dcc3f}Select", "{3dcc3f}Back");
 		}
 		case DIALOG_TOP: {
 			ShowPlayerDialog(playerid, DIALOG_TOP, DIALOG_STYLE_TABLIST, SERVER_DIALOG, ""RED"Top 10 Criminal in the City.\n"GREEN"Top 10 Addict in the City.", "Select", "Close");
@@ -9893,11 +9953,71 @@ IsEntranceOwner(playerid, entranceid)
 	return (EntranceInfo[entranceid][eOwnerID] == PI[playerid][pID]) || (EntranceInfo[entranceid][eOwnerID] > 0 && PI[playerid][pAdminDuty]);
 }
 
+GetClosestGarage(playerid, type)
+{
+	new Float:distance[2] = {99999.0, 0.0}, index = -1;
+	switch(type){
+		case PUBLIC_GARAGE:{
+			for(new i = 0; i < MAX_PGARAGE; i ++){
+				if(PGInfo[i][aExists]){
+					distance[1] = GetPlayerDistanceFromPoint(playerid, PGInfo[i][aPosX], PGInfo[i][aPosY], PGInfo[i][aPosZ]);
+					if(distance[0] > distance[1]){
+						distance[0] = distance[1];
+						index = i;
+					}
+				}
+			}
+		}
+		case GANG_GARAGE:{
+			for(new i = 0; i < MAX_GANGGARAGE; i ++){
+				if(GGInfo[i][gExists] && PI[playerid][pGang] != -1 && PI[playerid][pGang] == GGInfo[i][gGang]){
+					distance[1] = GetPlayerDistanceFromPoint(playerid, GGInfo[i][gPosX], GGInfo[i][gPosY], GGInfo[i][gPosZ]);
+					if(distance[0] > distance[1]){
+						distance[0] = distance[1];
+						index = i;
+					}
+				}
+			}
+		}
+		case FACTION_GARAGE:{
+			for(new i = 0; i < MAX_FACTIONGARAGE; i ++){
+				if(FGInfo[i][fExists] && PI[playerid][pFaction] != -1 && PI[playerid][pFaction] == FGInfo[i][fFaction]){
+					distance[1] = GetPlayerDistanceFromPoint(playerid, FGInfo[i][fPosX], FGInfo[i][fPosY], FGInfo[i][fPosZ]);
+					if(distance[0] > distance[1]){
+						distance[0] = distance[1];
+						index = i;
+					}
+				}
+			}
+		}
+		case JOB_GARAGE:{
+			for(new i = 0; i < MAX_JOBGARAGE; i ++){
+				if(JGInfo[i][jExists] && PI[playerid][pJob] != -1 && (PI[playerid][pJob] == JGInfo[i][jJob] || PI[playerid][pSecondJob] == JGInfo[i][jJob])){
+					distance[1] = GetPlayerDistanceFromPoint(playerid, JGInfo[i][jPosX], JGInfo[i][jPosY], JGInfo[i][jPosZ]);
+					if(distance[0] > distance[1]){
+						distance[0] = distance[1];
+						index = i;
+					}
+				}
+			}
+		}
+		case OWN_GARAGE:{
+			for(new i = 0; i < MAX_GARAGES; i ++){
+				if(GarageInfo[i][gExists] && IsGarageOwner(playerid, i)){
+					distance[1] = GetPlayerDistanceFromPoint(playerid, GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ]);
+					if(distance[0] > distance[1]){
+						distance[0] = distance[1];
+						index = i;
+					}
+				}
+			}
+		}
+	}
+	return index;
+}
 GetClosestBusiness(playerid, type)
 {
-	new
-	    Float:distance[2] = {99999.0, 0.0},
-	    index = -1;
+	new Float:distance[2] = {99999.0, 0.0}, index = -1;
 
 	for(new i = 0; i < MAX_BUSINESSES; i ++)
 	{
@@ -34706,6 +34826,212 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_tquery(connectionID, queryBuffer, "OnVerifyRemoveVehicle", "ii", playerid, targetid);
 		    }
 		}
+		case DIALOG_LOCATEPROPERTIES:
+		{
+			if(response)
+			{
+				switch(listitem)
+				{
+					case 0: //business
+					{
+						new string[10 * MAX_BUSINESSES];
+					    for(new i = 0; i < MAX_BUSINESSES; i ++)
+						{
+						    if(BusinessInfo[i][bExists] && IsBusinessOwner(playerid, i)){
+					    		format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f} %s (Location: %s) Status: %s\n", string, i+1, bizInteriors[BusinessInfo[i][bType]][intType], GetZoneName(BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ]), ((gettime() - BusinessInfo[i][bTimestamp]) > 1209600) ? "{4287f5}Inactive" : "{4287f5}Active");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_BUSINESS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own business)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Their is no owned business to locate.");
+						}
+					}
+					case 1: //house
+					{
+						new string[MAX_HOUSES];
+					    for(new i = 0; i < MAX_HOUSES; i ++)
+						{
+						    if(HouseInfo[i][hExists] && IsHouseOwner(playerid, i)){
+								new type[20];
+								if(HouseInfo[houseid][hType] == -1) type = "Custom house";
+								else strcpy(type, houseInteriors[HouseInfo[i][hType]][intClass]);
+					    		format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f} %s (Location: %s) Status: %s\n", string, i+1, type, GetZoneName(HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ]), ((gettime() - HouseInfo[i][hTimestamp]) > 1209600) ? "{4287f5}Inactive" : "{4287f5}Active");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_HOUSE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own house)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Their is no owned house to locate.");
+						}
+					}
+					case 2: //garage
+					{
+						new string[2*MAX_GARAGES];
+					    for(new i = 0; i < MAX_GARAGES; i ++)
+						{
+						    if(GarageInfo[i][gExists] && IsGarageOwner(playerid, i)){
+					    		format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f} %s garage (Location: %s) Status: %s\n", string, i+1, garageInteriors[GarageInfo[i][gType]][intName], GetZoneName(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ]), ((gettime() - GarageInfo[i][gTimestamp]) > 1209600) ? "{4287f5}Inactive" : "{4287f5}Active");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_GARAGE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own garage)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Their is no owned garage to locate.");
+						}
+					}
+				}
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
+				else ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
+			}
+		}
+		case DIALOG_LOCATEP_BUSINESS:
+		{
+			if(response)
+			{
+				new count;
+				for(new i = 1; i < MAX_BUSINESSES; i ++)
+			 	{
+					if((BusinessInfo[i][bExists] && IsBusinessOwner(playerid, i)) && (count++ == listitem)){
+						PI[playerid][pCP] = CHECKPOINT_MISC;
+						SetPlayerCheckpoint(playerid, BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ], 3.0);
+						SM(playerid, COLOR_YELLOW, "Your business is located in %s. Checkpoint marked at the location.", GetZoneName(BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ]));
+						return 1;
+					}
+				}
+			}else ShowDialogToPlayer(playerid, DIALOG_LOCATEPROPERTIES);
+		}
+		case DIALOG_LOCATEP_HOUSE:
+		{
+			if(response)
+			{
+				new count;
+				for(new i = 1; i < MAX_HOUSES; i ++)
+			 	{
+					if((HouseInfo[i][hExists] && IsHouseOwner(playerid, i)) && (count++ == listitem)){
+						PI[playerid][pCP] = CHECKPOINT_MISC;
+						SetPlayerCheckpoint(playerid, HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ], 3.0);
+						SM(playerid, COLOR_YELLOW, "Your house is located in %s. Checkpoint marked at the location.", GetZoneName(HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ]));
+						return 1;
+					}
+				}
+			}else ShowDialogToPlayer(playerid, DIALOG_LOCATEPROPERTIES);
+		}
+		case DIALOG_LOCATEP_GARAGE:
+		{
+			if(response)
+			{
+				new count;
+				for(new i = 1; i < MAX_GARAGES; i ++)
+			 	{
+					if((GarageInfo[i][gExists] && IsGarageOwner(playerid, i)) && (count++ == listitem)){
+						PI[playerid][pCP] = CHECKPOINT_MISC;
+						SetPlayerCheckpoint(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ], 3.0);
+						SM(playerid, COLOR_YELLOW, "Your garage is located in %s. Checkpoint marked at the location.", GetZoneName(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ]));
+						return 1;
+					}
+				}
+			}else ShowDialogToPlayer(playerid, DIALOG_LOCATEPROPERTIES);
+		}
+		case DIALOG_LOCATEGARAGES:
+		{
+			if(response)
+			{
+				switch(listitem)
+				{
+					case 0: LocateMethod(playerid, "publicgarage");
+					case 1: LocateMethod(playerid, "factiongarage");
+					case 2: LocateMethod(playerid, "jobgarage");
+					case 3: LocateMethod(playerid, "ganggarage");
+				}
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
+				else ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
+			}
+		}
+		case DIALOG_LOCATEFUEL:
+		{
+			if(response)
+			{
+			    if(GSInfo[listitem][gsExists])
+			    {
+	                PI[playerid][pCP] = CHECKPOINT_MISC;
+				    SetPlayerCheckpoint(playerid, GSInfo[listitem][gsPosX], GSInfo[listitem][gsPosY], GSInfo[listitem][gsPosZ], 3.0);
+				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the %s fuel station.", GetZoneName(GSInfo[listitem][gsPosX], GSInfo[listitem][gsPosY], GSInfo[listitem][gsPosZ]));
+			    }
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
+				else ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
+			}
+		}
+		case DIALOG_LOCATEOTHERS:
+		{
+			if(response)
+      		{
+				switch(listitem)
+				{
+					case 0: // Find Points
+					{
+					    new string[34 * MAX_POINTS];
+					    for(new x = 0; x < MAX_POINTS; x++)
+						{
+						    if(PointInfo[x][pExists]) {
+					    		strcat(string, PointInfo[x][pName]);
+								strcat(string, "\n");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
+						}
+					}
+					case 1: //Find turfs
+					{
+						new string[34 * MAX_TURFS];
+					    for(new x = 0; x < MAX_TURFS; x++)
+						{
+						    if(TurfInfo[x][tExists]) {
+					    		strcat(string, TurfInfo[x][tName]);
+								strcat(string, "\n");
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
+						}
+					}
+					case 2: //own property
+					{
+						ShowDialogToPlayer(playerid, DIALOG_LOCATEPROPERTIES);
+					}
+					case 3: //Garages
+					{
+						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "{3dcc3f}Select", "{3dcc3f}Back");
+					}
+					case 4: //Fuel stations
+					{
+						new string[100 * MAX_GSSTATION];
+					    for(new x = 0; x < MAX_GSSTATION; x++){
+						    if(GSInfo[x][gsExists]) {
+								format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f} %s (Owner: %s)\n", string, x+1, GetZoneName(GSInfo[x][gsPosX], GSInfo[x][gsPosY], GSInfo[x][gsPosZ]), GSInfo[x][gsOwner]);
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
+						}
+					}
+					case 5: //Own vehicles
+					{
+						callcmd::findcar(playerid, "");
+					}
+				}
+			}
+		}
 		case DIALOG_LOCATE:
 		{
   			if(response)
@@ -34714,15 +35040,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 				    case 0: // JOBS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Back");
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Back");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Back");
 				    }
 					case 3: // Find Points
 					{
@@ -34735,9 +35061,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Close");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Back");
 						} else {
-          					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
 					}
 					case 4: //Find turfs
@@ -34751,26 +35077,36 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Close");
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Back");
 						} else {
-          					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
 					}
 					case 5: //own property
 					{
-
+						ShowDialogToPlayer(playerid, DIALOG_LOCATEPROPERTIES);
 					}
 					case 6: //Garages
 					{
-
+						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "{3dcc3f}Select", "{3dcc3f}Back");
 					}
 					case 7: //Fuel stations
 					{
-
+						new string[100 * MAX_GSSTATION];
+					    for(new x = 0; x < MAX_GSSTATION; x++){
+						    if(GSInfo[x][gsExists]) {
+								format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f}%s (Owner: %s)\n", string, x+1, GetZoneName(GSInfo[x][gsPosX], GSInfo[x][gsPosY], GSInfo[x][gsPosZ]), GSInfo[x][gsOwner]);
+							}
+						}
+						if(strlen(string) > 2) {
+							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+						} else {
+          					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
+						}
 					}
 					case 8: //Own vehicles
 					{
-
+						callcmd::findcar(playerid, "");
 					}
 				}
       		}
@@ -34814,6 +35150,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 15:
 						LocateMethod(playerid,"fuelworker");
 				}
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
 			}
 		}
 		case DIALOG_LOCATELIST2:
@@ -34837,6 +35175,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 6:
 						LocateMethod(playerid, "toolshop");
 				}
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
 			}
 		}
 		case DIALOG_LOCATELIST3:
@@ -34918,6 +35258,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Premium Dealership.");
 					}
 				}
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
 			}
 		}
 		case DIALOG_SONGS:
@@ -34964,6 +35306,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    SetPlayerCheckpoint(playerid, TurfInfo[listitem][tMinX], TurfInfo[listitem][tMinY], TurfInfo[listitem][tHeight], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", TurfInfo[listitem][tName]);
 			    }
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
+				else ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
 			}
 		}
 		case DIALOG_LOCATEPOINTS:
@@ -34976,6 +35321,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    SetPlayerCheckpoint(playerid, PointInfo[listitem][pPointX], PointInfo[listitem][pPointY], PointInfo[listitem][pPointZ], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", PointInfo[listitem][pName]);
 			    }
+			}else{
+				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
+				else ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
 			}
 		}
 		case DIALOG_ATMDEPOSIT:
@@ -66494,7 +66842,7 @@ CMD:findcar(playerid, params[])
 
 	if(!count)
 	{
-	    SCM(playerid, COLOR_SYNTAX, "You have no vehicles spawned at the moment.");
+	    NotifyPlayer(playerid, 5, "~r~You have no vehicles spawned at the moment.");
 	}
 	else
 	{
@@ -88464,19 +88812,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			new string[34 * MAX_POINTS];
-			for(new x = 0; x < MAX_POINTS; x++)
-			{
-			   if(PointInfo[x][pExists]) {
-			  		strcat(string, PointInfo[x][pName]);
-					strcat(string, "\n");
-				}
-			}
-			if(strlen(string) > 2) {
-				ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "Select Destination", string, "Select", "Close");
-			} else {
-        		ShowNCRPPhoneNotification(playerid, "Unable to locate any new locations.");
-			}
+			ShowDialogToPlayer(playerid, DIALOG_LOCATEOTHERS);
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][47]) //share location enter id
 		{
