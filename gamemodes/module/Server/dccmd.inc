@@ -426,7 +426,7 @@ DCMD:setstatus(author, channel, params[])
 
 DCMD:setupdc(author, channel, params[])
 {
-	new username[MAX_PLAYER_NAME], discord[32 + 1],tag[8],dcid[36];
+	new username[MAX_PLAYER_NAME], discord[32 + 1],dcid[36];
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
 	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
@@ -441,15 +441,14 @@ DCMD:setupdc(author, channel, params[])
 	DCC_GetChannelId(channel, ch, sizeof(ch));
     new DCC_User:user = DCC_FindUserById(dcid);
     DCC_GetUserName(user, discord);
-    DCC_GetUserDiscriminator(user, tag);
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username FROM users WHERE username = '%e'", username);
-	mysql_tquery(connectionID, queryBuffer, "Setupdc", "sssss", username,dcid,discord,tag,ch);
+	mysql_tquery(connectionID, queryBuffer, "Setupdc", "ssss", username,dcid,discord,ch);
 	return 1;
 }
 /*
 DCMD:verify(author, channel, params[])
 {
-	new username[MAX_PLAYER_NAME], discord[32 + 1],tag[8],dcid[21];
+	new username[MAX_PLAYER_NAME], discord[32 + 1],dcid[21];
 	new DCC_Guild:guild = DCC_FindGuildById(Dcc_Guild);
     new DCC_Role:role = DCC_FindRoleById(Dcc_WhRole);
 	new bool:hasRole;
@@ -465,7 +464,6 @@ DCMD:verify(author, channel, params[])
 		return 1;
 	}
     DCC_GetUserName(author, discord);
-    DCC_GetUserDiscriminator(author, tag);
     DCC_GetUserId(author, dcid, sizeof(dcid));
     DCC_HasGuildMemberRole(guild, author, role, hasRole);
 	if(hasRole)
@@ -477,13 +475,13 @@ DCMD:verify(author, channel, params[])
 	DCC_GetChannelId(channel, ch, sizeof(ch));
 	//if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "`Please give me a valid discord user id`");
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username, locked FROM users WHERE username = '%e'", username);
-	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "sssss", username,dcid,discord,tag,ch);
+	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "ssss", username,dcid,discord,ch);
 	return 1;
 }*/
 
 DCMD:link(author, channel, params[])
 {
-	new username[MAX_PLAYER_NAME], discord[32 + 1],tag[8],dcid[36];
+	new username[MAX_PLAYER_NAME], discord[32 + 1],dcid[36];
 	new DCC_Guild:guild = DCC_FindGuildById(Dcc_Guild);
     new DCC_Role:role = DCC_FindRoleById(Dcc_WhRole);
     new DCC_Role:StaffRole = DCC_FindRoleById(Dcc_StaffRole);
@@ -510,7 +508,6 @@ DCMD:link(author, channel, params[])
 	}
 	new DCC_User:user = DCC_FindUserById(dcid);
     DCC_GetUserName(user, discord);
-    DCC_GetUserDiscriminator(user, tag);
     DCC_HasGuildMemberRole(guild, user, role, hasRole);
 	if(hasRole)
     {
@@ -521,7 +518,7 @@ DCMD:link(author, channel, params[])
 	DCC_GetChannelId(channel, ch, sizeof(ch));
 	if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "`Please give me a valid discord user id`");
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username, locked FROM users WHERE username = '%e'", username);
-	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "sssss", username,dcid,discord,tag,ch);
+	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "ssss", username,dcid,discord,ch);
 	return 1;
 }
 
@@ -572,7 +569,7 @@ DCMD:pinfo(author, channel, params[])
 	}
 	format(footer, sizeof(footer), "New City Roleplay | Checked by %s | %s", username, GetDate());
 	format(title, sizeof(title), "Info of %s", GetRPName(targetid));
-	format(str, sizeof(str), "```\nName: %s (%i)\nDiscordName: %s#%s\nPlayer Id: %d\nIp: %s\nLocation: %s\n```", GetRPName(targetid), targetid, PI[targetid][pDiscordName], PI[targetid][pDiscordTag], PI[targetid][pID], GetPlayerIP(targetid), GetPlayerZoneName(targetid));
+	format(str, sizeof(str), "```\nName: %s (%i)\nDiscordName: %s\nPlayer Id: %d\nIp: %s\nLocation: %s\n```", GetRPName(targetid), targetid, PI[targetid][pDiscordName], PI[targetid][pID], GetPlayerIP(targetid), GetPlayerZoneName(targetid));
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);

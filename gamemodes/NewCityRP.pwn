@@ -1445,8 +1445,7 @@ FUNCTION:WireHide(playerid)
 {
 	for(new i = 0; i < 3; i ++)
 	{
-        new targetid;
-		PlayerTextDrawHide(targetid, WireTD[playerid][i]);
+		PlayerTextDrawHide(playerid, WireTD[playerid][i]);
 	}
     return 1;
 }
@@ -4888,15 +4887,15 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOCATE:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Businesses\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles", "{3dcc3f}Select", "{3dcc3f}Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Businesses\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles", "Select", "{3dcc3f}Close");
 		}
 		case DIALOG_LOCATEOTHERS:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATEOTHERS, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination(Others)", "{FF66FF}1.{3dcc3f} Points\n{FF66FF}2.{3dcc3f} Turfs\n{FF66FF}3.{3dcc3f} Own Properties\n{FF66FF}4.{3dcc3f} Garages\n{FF66FF}5.{3dcc3f} Fuel Station\n{FF66FF}6.{3dcc3f} Own vehicles", "{3dcc3f}Select", "{3dcc3f}Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATEOTHERS, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination(Others)", "{FF66FF}1.{3dcc3f} Points\n{FF66FF}2.{3dcc3f} Turfs\n{FF66FF}3.{3dcc3f} Own Properties\n{FF66FF}4.{3dcc3f} Garages\n{FF66FF}5.{3dcc3f} Fuel Station\n{FF66FF}6.{3dcc3f} Own vehicles", "Select", "{3dcc3f}Close");
 		}
 		case DIALOG_LOCATEPROPERTIES:
 		{
-			ShowPlayerDialog(playerid, DIALOG_LOCATEPROPERTIES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Properties)", "{FF66FF}1.{3dcc3f} Business\n{FF66FF}2.{3dcc3f} House\n{FF66FF}3.{3dcc3f} Garage", "{3dcc3f}Select", "{3dcc3f}Back");
+			ShowPlayerDialog(playerid, DIALOG_LOCATEPROPERTIES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Properties)", "{FF66FF}1.{3dcc3f} Business\n{FF66FF}2.{3dcc3f} House\n{FF66FF}3.{3dcc3f} Garage", "Select", "Back");
 		}
 		case DIALOG_TOP: {
 			ShowPlayerDialog(playerid, DIALOG_TOP, DIALOG_STYLE_TABLIST, SERVER_DIALOG, ""RED"Top 10 Criminal in the City.\n"GREEN"Top 10 Addict in the City.", "Select", "Close");
@@ -17021,7 +17020,7 @@ FUNCTION:OnDCUnbanUser(username[], channel[])
 
 	return 1;
 }
-FUNCTION:Setupdc(username[], dcid[], discord[], tag[], channel[])
+FUNCTION:Setupdc(username[], dcid[], discord[], channel[])
 {
 	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
@@ -17032,14 +17031,14 @@ FUNCTION:Setupdc(username[], dcid[], discord[], tag[], channel[])
 	}
 	else
     {
-	     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET dcsetup = 1, discordname = '%s', discordtag = '%s', discordid = '%s' WHERE username = '%e'", discord, tag, dcid, username);
+	     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET dcsetup = 1, discordname = '%s', discordid = '%s' WHERE username = '%e'", discord, dcid, username);
 	     mysql_tquery(connectionID, queryBuffer);
 
-	     SAM(COLOR_LIGHTRED, "DISCORD: NCRP bot has set %s's discord account.  user id -> %s  discord name -> %s  discord tag -> %s`", username, dcid, discord, tag);
+	     SAM(COLOR_LIGHTRED, "DISCORD: NCRP bot has set %s's discord account.  user id -> %s  discord name -> %s`", username, dcid, discord);
 
 		#if defined USE_DC_CONNECTOR
 	     new string[1208];
-	     format(string, sizeof(string), "`AdmCmd: NCRP BOT has set %s's discord account.\nuser id = %s\ndiscord name = %s\ndiscord tag = %s`", username, dcid, discord, tag);
+	     format(string, sizeof(string), "`AdmCmd: NCRP BOT has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
 		 #endif
 	}
@@ -17060,7 +17059,7 @@ FUNCTION:DCC_FindAccount(userid[], ch[])
         return SendMessageToDiscord(ch, str);
     }
 }
-FUNCTION:LinkDiscord(username[], dcid[], discord[], tag[], channel[])
+FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
 {
 	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
@@ -17074,12 +17073,12 @@ FUNCTION:LinkDiscord(username[], dcid[], discord[], tag[], channel[])
 	}
 	else
     {
-	     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 1, dcsetup = 1, discordname = '%s', discordtag = '%s', discordid = '%s' WHERE username = '%e'", discord, tag, dcid, username);
+	     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 1, dcsetup = 1, discordname = '%s', discordid = '%s' WHERE username = '%e'", discord, dcid, username);
 	     mysql_tquery(connectionID, queryBuffer);
 
 		#if defined USE_DC_CONNECTOR
 	     new string[1208];
-	     format(string, sizeof(string), "`"SERVER_BOT" has set %s's discord account.\nuser id = %s\ndiscord name = %s\ndiscord tag = %s`", username, dcid, discord, tag);
+	     format(string, sizeof(string), "`"SERVER_BOT" has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
 	     format(string, sizeof(string), "%s", username);
 	     DCC_AddGuildMemberRole(guild, user, role);
@@ -17886,7 +17885,6 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				PI[extraid][pLotteryB] = cache_get_field_content_int(0, "LotteryB");
 				PI[extraid][pMarriedTo] = cache_get_field_content_int(0, "marriedto");
 				PI[extraid][pNationalID] = cache_get_field_content_int(0, "nationalid");
-				cache_get_field_content(0, "discordtag", PI[extraid][pDiscordTag], connectionID, 8);
 				cache_get_field_content(0, "discordname", PI[extraid][pDiscordName], connectionID, 16);
 				cache_get_field_content(0, "discordid", PI[extraid][pDiscordId], connectionID, 36);
 
@@ -25822,7 +25820,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(listitem == 4)
 			{
 			    new str[250];
-			    format(str, sizeof(str), "Name: %s \nAge: %d \nId: %d\nLocation: %s \nDiscord Name: %s#%s", PI[playerid][pUsername], PI[playerid][pAge], playerid, GetPlayerZoneName(playerid), PI[playerid][pDiscordName], PI[playerid][pDiscordTag]);
+			    format(str, sizeof(str), "Name: %s \nAge: %d \nId: %d\nLocation: %s \nDiscord Name: %s", PI[playerid][pUsername], PI[playerid][pAge], playerid, GetPlayerZoneName(playerid), PI[playerid][pDiscordName]);
 			    ShowPlayerDialog(playerid, DIALOG_SETTINGS_UPDATE, DIALOG_STYLE_MSGBOX, "Your Information", str, "Reload", "Exit");
 			}
 		}
@@ -25832,20 +25830,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	    if(response)
 	    {
 			#if defined USE_DC_CONNECTOR
-	        new name[33], tag[8];
+	        new name[33];
 	        new DCC_User:user = DCC_FindUserById(PI[playerid][pDiscordId]);
     		DCC_GetUserName(user, name);
-    		DCC_GetUserDiscriminator(user, tag);
 			
     		PI[playerid][pDiscordName] = name;
-    		PI[playerid][pDiscordTag] = tag;
 
-            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET discordname = '%s', discordtag = '%s' WHERE uid = '%d'", name, tag, PI[playerid][pID]);
+            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET discordname = '%s' WHERE uid = '%d'", name, PI[playerid][pID]);
 	     	mysql_tquery(connectionID, queryBuffer);
 			#endif
 	    
 	        new str[250];
-	    	format(str, sizeof(str), "Name: %s \nAge: %d \nId: %d\nLocation: %s \nDiscord Name: %s#%s", PI[playerid][pUsername], PI[playerid][pAge], playerid, GetPlayerZoneName(playerid), PI[playerid][pDiscordName], PI[playerid][pDiscordTag]);
+	    	format(str, sizeof(str), "Name: %s \nAge: %d \nId: %d\nLocation: %s \nDiscord Name: %s", PI[playerid][pUsername], PI[playerid][pAge], playerid, GetPlayerZoneName(playerid), PI[playerid][pDiscordName]);
 		    ShowPlayerDialog(playerid, DIALOG_SETTINGS_UPDATE, DIALOG_STYLE_MSGBOX, "Your Information", str, "Reload", "Exit");
 	    }
 	}
@@ -34842,7 +34838,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEP_BUSINESS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own business)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_BUSINESS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own business)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Their is no owned business to locate.");
 						}
@@ -34860,7 +34856,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEP_HOUSE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own house)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_HOUSE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own house)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Their is no owned house to locate.");
 						}
@@ -34875,7 +34871,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEP_GARAGE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own garage)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEP_GARAGE, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Own garage)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Their is no owned garage to locate.");
 						}
@@ -34982,7 +34978,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -34998,7 +34994,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -35009,7 +35005,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					case 3: //Garages
 					{
-						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "{3dcc3f}Select", "{3dcc3f}Back");
+						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "Select", "Back");
 					}
 					case 4: //Fuel stations
 					{
@@ -35020,7 +35016,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -35040,15 +35036,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 				    case 0: // JOBS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Back");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "Select", "Back");
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Back");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "Select", "Back");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Back");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "Select", "Back");
 				    }
 					case 3: // Find Points
 					{
@@ -35061,7 +35057,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -35077,7 +35073,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -35088,7 +35084,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					case 6: //Garages
 					{
-						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "{3dcc3f}Select", "{3dcc3f}Back");
+						ShowPlayerDialog(playerid, DIALOG_LOCATEGARAGES, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Garages)", "{FF66FF}1.{3dcc3f} Public garage\n{FF66FF}2.{3dcc3f} Faction Garage\n{FF66FF}3.{3dcc3f} Job Garage\n{FF66FF}4.{3dcc3f} Gang Garage", "Select", "Back");
 					}
 					case 7: //Fuel stations
 					{
@@ -35099,7 +35095,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "{3dcc3f}Select", "{3dcc3f}Back");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEFUEL, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Fuel stations)", string, "Select", "Back");
 						} else {
           					NotifyPlayer(playerid, 5, "~r~Unable to locate any new locations.");
 						}
@@ -88791,21 +88787,21 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][39]) //gps businesses
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][41]) //gps general
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
@@ -92470,7 +92466,7 @@ CMD:reportdc(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /reportdc [bug that you have encountered no text limit]");
 	}
 	new szString[2000];
-	format(szString, sizeof(szString), "> **Submitted by:**\n`%s`\n%s#%s ( <@%s> )\n> **From:**\n`%s`\n`New City Roleplay`\n> **Issue:**\n```\n%s\n```", PI[playerid][pUsername], PI[playerid][pDiscordName], PI[playerid][pDiscordTag], PI[playerid][pDiscordId], GetPlayerZoneName(playerid), params);
+	format(szString, sizeof(szString), "> **Submitted by:**\n`%s`\n%s ( <@%s> )\n> **From:**\n`%s`\n`New City Roleplay`\n> **Issue:**\n```\n%s\n```", PI[playerid][pUsername], PI[playerid][pDiscordName], PI[playerid][pDiscordId], GetPlayerZoneName(playerid), params);
     SendEmbedMsg(reportlog, "NEW REPORT || NCRP", szString);
 	SCM(playerid, COLOR_GREEN, "You have submitted the report to discord.");
 	return 1;

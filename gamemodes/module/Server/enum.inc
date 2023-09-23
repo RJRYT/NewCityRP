@@ -912,7 +912,6 @@ enum pEnum
 	pLocked,
 	pUsername[MAX_PLAYER_NAME],
 	pDiscordName[33],
-	pDiscordTag[8],
 	pDiscordId[36],
 	pVoiceChat,
 	pID,
