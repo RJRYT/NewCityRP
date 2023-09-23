@@ -24430,7 +24430,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 	}
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	if(newkeys & KEY_WALK && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if(!PRESSED(KEY_SPRINT) && (newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
 	    OpenInventory(playerid);
 	}
