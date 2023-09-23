@@ -34854,7 +34854,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 						    if(HouseInfo[i][hExists] && IsHouseOwner(playerid, i)){
 								new type[20];
-								if(HouseInfo[houseid][hType] == -1) type = "Custom house";
+								if(HouseInfo[i][hType] == -1) type = "Custom house";
 								else strcpy(type, houseInteriors[HouseInfo[i][hType]][intClass]);
 					    		format(string, sizeof(string), "%s{FF66FF}%i.{3dcc3f} %s (Location: %s) Status: %s\n", string, i+1, type, GetZoneName(HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ]), ((gettime() - HouseInfo[i][hTimestamp]) > 1209600) ? "{4287f5}Inactive" : "{4287f5}Active");
 							}
@@ -34927,7 +34927,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			 	{
 					if((GarageInfo[i][gExists] && IsGarageOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-						SetPlayerCheckpoint(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ], 3.0);
+						SetPlayerCheckpoint(playerid, GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ], 3.0);
 						SM(playerid, COLOR_YELLOW, "Your garage is located in %s. Checkpoint marked at the location.", GetZoneName(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ]));
 						return 1;
 					}
