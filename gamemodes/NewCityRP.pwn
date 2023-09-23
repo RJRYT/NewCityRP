@@ -4836,7 +4836,7 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOCATE:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "List of Destination", "1. Job Sites\n2. Businesses\n3. General Areas\n4. Points\n5. Turfs", "Select", "Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Businesses\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles", "{3dcc3f}Select", "{3dcc3f}Close");
 		}
 		case DIALOG_TOP: {
 			ShowPlayerDialog(playerid, DIALOG_TOP, DIALOG_STYLE_TABLIST, SERVER_DIALOG, ""RED"Top 10 Criminal in the City.\n"GREEN"Top 10 Addict in the City.", "Select", "Close");
@@ -34714,15 +34714,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 				    case 0: // JOBS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination(Jobs)", "1. Pizzaman\n2. Trucker\n3. Fisherman\n4. Bodyguard\n5. Arms Dealer\n6. Miner\n7. Taxi Driver\n8. Drug Dealer\n9. Lawyer\n10. Detective\n11. Thief\n12. Construction Worker\n13. Farmer\n14. Garbage Man\n15. Meat Chopper\n16. Fuel Worker", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Close");
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Club\n7. Tools Shop", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Close");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination(General)", "1. Employment\n2. Yoo Toolz\n3. Illegal Job\n4. City Hall\n5. Bank\n6. Police Department\n7. Medical & Fire Department\n8. DMV\n9. Mechanic\n10. VIP Lounge\n11. Car Dealership\n12. Premium Dealership", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Close");
 				    }
 					case 3: // Find Points
 					{
@@ -34735,7 +34735,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "Select Destination(Points)", string, "Select", "Close");
+							ShowPlayerDialog(playerid, DIALOG_LOCATEPOINTS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Points)", string, "{3dcc3f}Select", "{3dcc3f}Close");
 						} else {
           					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
 						}
@@ -34751,10 +34751,26 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 						}
 						if(strlen(string) > 2) {
-							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "Select Destination(Turfs)", string, "Select", "Close");
+							ShowPlayerDialog(playerid, DIALOG_LOCATETURFS, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Turfs)", string, "{3dcc3f}Select", "{3dcc3f}Close");
 						} else {
           					SCM(playerid, COLOR_WHITE, "Unable to locate any new locations.");
 						}
+					}
+					case 5: //own property
+					{
+
+					}
+					case 6: //Garages
+					{
+
+					}
+					case 7: //Fuel stations
+					{
+
+					}
+					case 8: //Own vehicles
+					{
+
 					}
 				}
       		}
@@ -34936,13 +34952,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		             	SM(i, SERVER_COLOR, "> Now the song %s is playing.", inputtext);
 		            }
 		        }
-		    }
-		}
- 		case DIALOG_LOCATELISTC:
-		{
-		    if(response)
-		    {
-				LocateMethod(playerid, inputtext);
 		    }
 		}
 		case DIALOG_LOCATETURFS:
@@ -88434,21 +88443,21 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "Select Destination(Jobs)", "1. Pizzaman\n2. Trucker\n3. Fisherman\n4. Bodyguard\n5. Arms Dealer\n6. Miner\n7. Taxi Driver\n8. Drug Dealer\n9. Lawyer\n10. Detective\n11. Thief\n12. Construction Worker\n13. Farmer\n14. Garbage Man\n15. Meat Chopper\n16. Fuel Worker", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST1, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Jobs)", "{FF66FF}1.{3dcc3f} Pizzaman\n{FF66FF}2.{3dcc3f} Trucker\n{FF66FF}3.{3dcc3f} Fisherman\n{FF66FF}4.{3dcc3f} Bodyguard\n{FF66FF}5.{3dcc3f} Arms Dealer\n{FF66FF}6.{3dcc3f} Miner\n{FF66FF}7.{3dcc3f} Taxi Driver\n{FF66FF}8.{3dcc3f} Drug Dealer\n{FF66FF}9.{3dcc3f} Lawyer\n{FF66FF}10.{3dcc3f} Detective\n{FF66FF}11.{3dcc3f} Thief\n{FF66FF}12.{3dcc3f} Construction Worker\n{FF66FF}13.{3dcc3f} Farmer\n{FF66FF}14.{3dcc3f} Garbage Man\n{FF66FF}15.{3dcc3f} Meat Chopper\n{FF66FF}16.{3dcc3f} Fuel Worker", "{3dcc3f}Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][39]) //gps businesses
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "Select Destination(Business)", "1. 24/7\n2. Ammunation\n3. Clothing Store\n4. Gymnasium\n5. Restaurant\n6. Club\n7. Tools Shop", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "{3dcc3f}Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][41]) //gps general
 		{
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "Select Destination(General)", "1. Employment\n2. Yoo Toolz\n3. Illegal Job\n4. City Hall\n5. Bank\n6. Police Department\n7. Medical & Fire Department\n8. DMV\n9. Mechanic\n10. VIP Lounge\n11. Car Dealership\n12. Premium Dealership", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "{3dcc3f}Select", "{3dcc3f}Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
