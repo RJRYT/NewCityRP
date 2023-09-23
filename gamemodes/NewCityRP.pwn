@@ -34891,7 +34891,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				new count;
-				for(new i = 1; i < MAX_BUSINESSES; i ++)
+				for(new i = 0; i < MAX_BUSINESSES; i ++)
 			 	{
 					if((BusinessInfo[i][bExists] && IsBusinessOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
@@ -34907,7 +34907,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				new count;
-				for(new i = 1; i < MAX_HOUSES; i ++)
+				for(new i = 0; i < MAX_HOUSES; i ++)
 			 	{
 					if((HouseInfo[i][hExists] && IsHouseOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
@@ -34923,7 +34923,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				new count;
-				for(new i = 1; i < MAX_GARAGES; i ++)
+				for(new i = 0; i < MAX_GARAGES; i ++)
 			 	{
 					if((GarageInfo[i][gExists] && IsGarageOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
