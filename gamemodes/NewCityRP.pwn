@@ -22007,7 +22007,6 @@ public HideGivenDamageFeed(playerid)
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
 	OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
-	ShowTakenDamgeFeed(playerid, amount);
     return 1;
 }
 public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
@@ -22042,7 +22041,8 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 			}
 			if(IsLawEnforcement(playerid) )
             {
-                return SCM(issuerid, COLOR_SYNTAX, "You can't taze law enforcement.");
+                SCM(issuerid, COLOR_SYNTAX, "You can't taze law enforcement.");
+				return 0;
 	        }
 			if(!IsPlayerInRangeOfPlayer(issuerid, playerid, 10.0))
 			{
@@ -22068,17 +22068,6 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 			SendProximityMessage(issuerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s aims their tazer full of electricity at %s and stuns them.", GetRPName(issuerid), GetRPName(playerid));
 			return 0;
 		}
-		if(enabledGSafeZone)
-		{
-			NotifyPlayer(issuerid, 5, "~r~Global safezone system enabled. ~w~You cant attack.");
-			SetPlayerArmedWeapon(issuerid, 0);
-		    return 0;
-		}
-		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
-			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
-			SetPlayerArmedWeapon(issuerid, 0);
-		    return 0;
-		}
 		if(gettime() - PI[playerid][pLastUpdate] >= 3)
 		{
 		    NotifyPlayer(issuerid, 5, "~w~He is AFK bro!");
@@ -22094,6 +22083,17 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 		if(PI[playerid][pGodMod] == 1)
 		{
 		    NotifyPlayer(issuerid, 5, "~p~You cant damage Developer  ~g~lol");
+			SetPlayerArmedWeapon(issuerid, 0);
+		    return 0;
+		}
+		if(enabledGSafeZone)
+		{
+			NotifyPlayer(issuerid, 5, "~r~Global safezone system enabled. ~w~You cant attack.");
+			SetPlayerArmedWeapon(issuerid, 0);
+		    return 0;
+		}
+		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
+			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
@@ -22155,8 +22155,9 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
  
         
 	RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
+	ShowTakenDamgeFeed(playerid, amount);
 	return 1;
-}
+} 
 
 FUNCTION:OnPlayerDamageDone(playerid, Float:amount, issuerid, weapon, bodypart)
 {
