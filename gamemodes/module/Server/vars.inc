@@ -307,6 +307,9 @@ new PlayerText:HackingScreen[MAX_PLAYERS][24];
 new MaxCapCount[2] = {  2 , 1 };
 
 new enabledpurge = 0;
+new enabledClearchat = 0;
+new enabledGSafeZone = 0;
+new allowOneWeapon = -1;
 new enabledOOC;
 new enabledNewbie = 1;
 new enabledVip = 1;

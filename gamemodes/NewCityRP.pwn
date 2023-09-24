@@ -14143,6 +14143,9 @@ FUNCTION:MinuteTimer()
 			}
 		}
 	}
+	if(minuite == 30 && enabledClearchat){
+		foreach(new i : Player) ClearAllChat(i);
+	}
 	if(gHour != hour){
 	    SMA(COLOR_WHITE, "The server time is now: %02d:00.", hour);
     	foreach(new i : Player)
@@ -22003,9 +22006,9 @@ public HideGivenDamageFeed(playerid)
 }
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
-	OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
-	ShowTakenDamgeFeed(playerid, amount);
-    return 1;
+	new dmgrtn = OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
+	if(dmgrtn) ShowTakenDamgeFeed(playerid, amount);
+    return dmgrtn;
 }
 public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
 {
@@ -22065,19 +22068,33 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 			SendProximityMessage(issuerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s aims their tazer full of electricity at %s and stuns them.", GetRPName(issuerid), GetRPName(playerid));
 			return 0;
 		}
+		if(enabledGSafeZone)
+		{
+			NotifyPlayer(issuerid, 5, "~r~Global safezone system enabled. ~w~You cant attack.");
+			SetPlayerArmedWeapon(issuerid, 0);
+		    return 0;
+		}
+		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
+			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
+			SetPlayerArmedWeapon(issuerid, 0);
+		    return 0;
+		}
 		if(gettime() - PI[playerid][pLastUpdate] >= 3)
 		{
 		    NotifyPlayer(issuerid, 3, "~w~He is AFK bro!");
+			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
 		if(PI[playerid][pAdminDuty])
 		{
 		    NotifyPlayer(issuerid, 3, "~y~You cant damage an Admin");
+			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
 		if(PI[playerid][pGodMod] == 1)
 		{
 		    NotifyPlayer(issuerid, 3, "~p~You cant damage Developer  ~g~lol");
+			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
 		if(PI[issuerid][pFreezeTimer] != -1)
@@ -23469,6 +23486,10 @@ public OnPlayerUpdate(playerid)
 	{
 		SetPlayerArmedWeapon(playerid, 0);
 	}
+	if(enabledGSafeZone)
+	{
+		SetPlayerArmedWeapon(playerid, 0);
+	}
     if (GetPlayerWeapon(playerid) > 1 && (PI[playerid][pHoldWeapon] > 0 ))
 	    SetPlayerArmedWeapon(playerid, 0);
 	
@@ -24430,7 +24451,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 	}
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	if(!PRESSED(KEY_SPRINT) && (newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if(!(newkeys & KEY_SPRINT) && (newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
 	    OpenInventory(playerid);
 	}
@@ -32341,6 +32362,71 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					RconMenu(playerid);
 				}
+				case 6:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					NotifyPlayer(playerid, 5, "~g~Not yet ready");
+				}
+				case 7:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					if(enabledClearchat){
+						enabledClearchat = 0;
+						NotifyPlayer(playerid, 5, "~g~Auto clear chat is disabled.");
+					}else{
+						enabledClearchat = 1;
+						NotifyPlayer(playerid, 5, "~g~Auto clear chat is enabled.");
+					}
+				}
+				case 8:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					if(enabledGSafeZone){
+						enabledGSafeZone = 0;
+						NotifyPlayer(playerid, 5, "~g~Global safezone is disabled.");
+						SMA(COLOR_GREEN, "[Server] Global safezone system has disabled by an Administrator");
+					}else{
+						enabledGSafeZone = 1;
+						NotifyPlayer(playerid, 5, "~g~Global safezone is enabled.");
+						SMA(COLOR_GREEN, "[Server] Global safezone system has enabled by an Administrator");
+					}
+				}
+				case 9:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_INPUTWEPID, DIALOG_STYLE_INPUT, "Allow one weapon", "Enter a valid weapon id: ", "Change", "Disable");
+				}
+			}
+		}
+	}
+	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
+		if (response)
+		{
+			new wepid = strval(inputtext);
+			if(!(0 <= wepid <= 46)){
+				NotifyPlayer(playerid, 5, "~r~Invalid weapon id");
+				return 1;
+			}
+			allowOneWeapon = wepid;
+			SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has set only weapon %s can use from now.", GetRPName(playerid), GetWeaponNameEx(wepid));
+		}else{
+			if(allowOneWeapon == -1){
+				NotifyPlayer(playerid, 5, "~g~This feature is already disabled.");
+			}else{
+				allowOneWeapon = -1;
+				NotifyPlayer(playerid, 5, "~g~Allow one weapon feature disabled.");
 			}
 		}
 	}
@@ -51579,6 +51665,9 @@ stock AdminStarterMenu(playerid)
 	strcat(string, "\nRANDOM NAME\t{F7A763}Enable/Disable Server random name system{FFFFFF}");
 	strcat(string, "\nRCON SUPPORT\t{F7A763}Rcon command manage{FFFFFF}");
 	strcat(string, "\nSQL ENTRY\t{F7A763}Enter an sql query{FFFFFF}");
+	strcat(string, "\nTOGGLE CLEAR CHAT\t{F7A763}Toggle auto cleat chat feature{FFFFFF}");
+	strcat(string, "\nGLOBAL SAFEZONE\t{F7A763}Toggle global safezone feature{FFFFFF}");
+	strcat(string, "\nALLOW SINGLE WEAPON\t{F7A763}Toggle single weapon feature{FFFFFF}");
 	ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_HOME, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
 }
 stock RconMenu(playerid)
