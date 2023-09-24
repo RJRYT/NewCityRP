@@ -22006,9 +22006,9 @@ public HideGivenDamageFeed(playerid)
 }
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
-	new dmgrtn = OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
-	if(dmgrtn) ShowTakenDamgeFeed(playerid, amount);
-    return dmgrtn;
+	OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
+	ShowTakenDamgeFeed(playerid, amount);
+    return 1;
 }
 public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
 {
@@ -22081,19 +22081,19 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 		}
 		if(gettime() - PI[playerid][pLastUpdate] >= 3)
 		{
-		    NotifyPlayer(issuerid, 3, "~w~He is AFK bro!");
+		    NotifyPlayer(issuerid, 5, "~w~He is AFK bro!");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
 		if(PI[playerid][pAdminDuty])
 		{
-		    NotifyPlayer(issuerid, 3, "~y~You cant damage an Admin");
+		    NotifyPlayer(issuerid, 5, "~y~You cant damage an Admin");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
 		if(PI[playerid][pGodMod] == 1)
 		{
-		    NotifyPlayer(issuerid, 3, "~p~You cant damage Developer  ~g~lol");
+		    NotifyPlayer(issuerid, 5, "~p~You cant damage Developer  ~g~lol");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
