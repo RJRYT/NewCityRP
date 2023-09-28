@@ -15087,6 +15087,7 @@ FUNCTION:OnPlayerAttemptBuyVehicle(playerid, index)
 
 	        AddPointMoney(POINT_AUTOEXPORT, percent(vehicleArray[index][carPrice], 3));
     	    GivePlayerCash(playerid, -vehicleArray[index][carPrice]);
+			AddToTaxVault(vehicleArray[index][carPrice]);
 
 	        format(string, sizeof(string), "~r~-$%i", vehicleArray[index][carPrice]);
     	    GameTextForPlayer(playerid, string, 5000, 1);
