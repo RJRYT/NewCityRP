@@ -20357,7 +20357,6 @@ public OnGameModeInit()
 	#include "module/Map/maingarage.inc"
 	#include "module/Map/mining.inc"
 	#include "module/Map/policeext.inc"
-	#include "module/Map/tvagh.inc"
 	#include "module/Map/register.inc"
 
     NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
@@ -91131,6 +91130,54 @@ RemoveBuildings(playerid)
 	RemoveBuildingForPlayer(playerid, 5929, 1230.890, -1337.979, 12.539, 0.250);
 	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1317.739, 12.296, 0.250);
 	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1335.050, 12.296, 0.250);
+
+	//tg gh mapping
+	RemoveBuildingForPlayer(playerid, 3873, -2081.909, -859.945, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 3874, -2081.909, -859.945, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 3873, -2081.909, -911.179, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 3874, -2081.909, -911.179, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 3873, -2081.909, -808.718, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 3874, -2081.909, -808.718, 48.523, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -754.242, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -754.328, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -768.250, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -767.789, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -781.390, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -794.937, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -781.796, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -795.335, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -813.968, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -827.515, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -808.476, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -822.023, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -835.562, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -841.054, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -854.593, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -865.296, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -862.648, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -876.617, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -890.156, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -878.843, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -892.382, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -903.703, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -917.242, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -905.921, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -917.242, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -930.789, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -944.328, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -930.789, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -944.328, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2129.409, -957.867, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 673, -2153.510, -957.867, 31.015, 0.250);
+	RemoveBuildingForPlayer(playerid, 669, -2000.849, -990.125, 31.437, 0.250);
+	RemoveBuildingForPlayer(playerid, 11364, -2073.709, -859.945, 30.570, 0.250);
+	RemoveBuildingForPlayer(playerid, 11141, -2073.709, -859.945, 30.570, 0.250);
+	RemoveBuildingForPlayer(playerid, 10939, -2073.709, -859.945, 30.570, 0.250);
+	RemoveBuildingForPlayer(playerid, 11370, -2073.709, -859.945, 30.570, 0.250);
+	RemoveBuildingForPlayer(playerid, 703, -2023.729, -728.773, 31.156, 0.250);
+	RemoveBuildingForPlayer(playerid, 705, -2053.620, -726.093, 31.445, 0.250);
+	RemoveBuildingForPlayer(playerid, 703, -2054.040, -992.710, 31.054, 0.250);
+	RemoveBuildingForPlayer(playerid, 671, -2060.590, -995.312, 31.257, 0.250);
 
 	//ferriswell
     RemoveBuildingForPlayer(playerid, 6463, 389.7734, -2028.4688, 19.8047, 0.5);
