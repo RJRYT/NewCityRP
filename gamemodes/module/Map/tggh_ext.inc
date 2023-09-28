@@ -1,3 +1,5 @@
+    //gate: 980, -2003.056030
+    //back gate: 
     //Objects////////////////////////////////////////////////////////////////////////////////////////////////////////
     new object_world = -1, object_int = -1;
     tmpobjid = CreateDynamicObject(7885, -2085.551025, -860.229003, 31.160999, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 800.00, 800.00); 
@@ -10,7 +12,7 @@
     tmpobjid = CreateDynamicObject(7313, -2000.015014, -860.062744, 37.893215, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00); 
     SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
     SetDynamicObjectMaterial(tmpobjid, 1, 10765, "airportgnd_sfse", "black64", 0x00000000);
-    SetDynamicObjectMaterialText(tmpobjid, 0, "- |- Vip - Home -| -", 120, "Arial", 80, 0, 0xFFFFFFFF, 0xFF000000, 1);
+    SetDynamicObjectMaterialText(tmpobjid, 0, "TG GH", 120, "Arial", 80, 0, 0xFFFFFFFF, 0xFF000000, 1);
     tmpobjid = CreateDynamicObject(2745, -2059.629882, -850.338012, 32.380001, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 800.00, 800.00); 
     SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     SetDynamicObjectMaterial(tmpobjid, 1, 10765, "airportgnd_sfse", "white", 0x00000000);

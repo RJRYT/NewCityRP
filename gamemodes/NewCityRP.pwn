@@ -14106,15 +14106,15 @@ FUNCTION:MinuteTimer()
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
 	RefreshTime();
-	if(hour != 12 && minuite == 00){
+	if(hour != 12 && minuite == 1){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "All unoccupied vehicles will respawn in 5 min. Park your vehicle off road.");
 	}
-	if(hour != 12 && minuite == 4){
+	if(hour != 12 && minuite == 5){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "All unoccupied vehicles will respawn in 1 min. Park your vehicle off road.");
 	}
-	if(hour != 12 && minuite == 5){
+	if(hour != 12 && minuite == 6){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "Respawning unoccupied vehicles...");
 		for(new i = 1; i < MAX_VEHICLES; i ++)
@@ -14125,15 +14125,15 @@ FUNCTION:MinuteTimer()
 			}
 		}
 	}
-	if(hour == 11 && minuite == 55){
+	if(hour == 11 && minuite == 56){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "All unoccupied vehicles will despawn in 5 min.");
 	}
-	if(hour == 11 && minuite == 59){
+	if(hour == 12 && minuite == 00){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "All unoccupied vehicles will despawn in 1 min.");
 	}
-	if(hour == 12 && minuite == 00){
+	if(hour == 12 && minuite == 1){
 		SMA(COLOR_RED, "ATTENTION!");
 		SMA(COLOR_RED, "Despawning unoccupied vehicles...");
 		for(new i = 1; i < MAX_VEHICLES; i ++)
@@ -14144,7 +14144,10 @@ FUNCTION:MinuteTimer()
 			}
 		}
 	}
-	if(minuite == 30 && enabledClearchat){
+	if(minuite == 15 && enabledClearchat){
+		foreach(new i : Player) ClearAllChat(i);
+	}
+	if(minuite == 45 && enabledClearchat){
 		foreach(new i : Player) ClearAllChat(i);
 	}
 	if(gHour != hour){
