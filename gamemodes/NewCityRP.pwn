@@ -23209,11 +23209,12 @@ FUNCTION:OnPlayerSelectionMenuResponse(playerid, extraid, response, listitem, mo
 
 		        if(businessid >= 0 && BusinessInfo[businessid][bType] == BUSINESS_CLOTHES)
 		        {
+					new price = BusinessInfo[businessid][bPrices][0];
 		            if(BusinessInfo[businessid][bProducts] <= 0)
 		            {
 		                return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
 		            }
-		            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < 50)
+		            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < price)
 	                {
 	                    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy new clothes.");
 	                }
@@ -23224,7 +23225,6 @@ FUNCTION:OnPlayerSelectionMenuResponse(playerid, extraid, response, listitem, mo
 
 					if(PI[playerid][pVIPPackage] == 0)
 					{
-					    new price = BusinessInfo[businessid][bPrices][0];
 
 						GivePlayerCash(playerid, -price);
 
@@ -37264,12 +37264,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if(listitem==1)
 				{
 					new businessid = GetInsideBusiness(playerid);
+					new price = BusinessInfo[businessid][bPrices][0];
 
 		            if(BusinessInfo[businessid][bProducts] <= 0)
 		            {
 		                return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
 		            }
-		            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < 50)
+		            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < price)
 	                {
 	                    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy new clothes.");
 	                }
@@ -37290,8 +37291,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 						if(PI[playerid][pVIPPackage] == 0)
 						{
-						    new price = BusinessInfo[businessid][bPrices][0];
-
 							GivePlayerCash(playerid, -price);
 
 							BusinessInfo[businessid][bCash] += price;
@@ -37318,12 +37317,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        if(response)
 	        {
 	            new businessid = GetInsideBusiness(playerid);
+				new price = BusinessInfo[businessid][bPrices][0];
 
 	            if(BusinessInfo[businessid][bProducts] <= 0)
 	            {
 	                return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
 	            }
-	            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < 50)
+	            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < price)
                 {
                     return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy new clothes.");
                 }
@@ -37344,8 +37344,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 					if(PI[playerid][pVIPPackage] == 0)
 					{
-					    new price = 50;
-
 						GivePlayerCash(playerid, -price);
 
 						BusinessInfo[businessid][bCash] += price;
