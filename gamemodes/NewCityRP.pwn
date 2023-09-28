@@ -20358,6 +20358,8 @@ public OnGameModeInit()
 	#include "module/Map/mining.inc"
 	#include "module/Map/policeext.inc"
 	#include "module/Map/register.inc"
+	#include "module/Map/tggh_ext.inc"
+	#include "module/Map/tggh_int.inc"
 
     NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
 	ApplyActorAnimation(NCRPSHOP, "PED", "IDLE_CHAT", 4.1, 1, 1, 1, 1, 1);
