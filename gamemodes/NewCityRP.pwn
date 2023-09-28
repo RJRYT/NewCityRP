@@ -22006,28 +22006,18 @@ public HideGivenDamageFeed(playerid)
 }
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 {
-	OnPlayerDamage(playerid, Float:amount, issuerid, weaponid, bodypart);
-    return 1;
-}
-public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
-{
-	ShowGivenDamgeFeed(playerid, amount);
-	return 1;
-}
-FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
-{
 	if(playerid != INVALID_PLAYER_ID && issuerid != INVALID_PLAYER_ID && !FCNPC_IsValid(issuerid))
 	{
-		if((22 <= weapon <= 36) && !PlayerHasWeapon(issuerid, weapon, true) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
+		if((22 <= weaponid <= 36) && !PlayerHasWeapon(issuerid, weaponid, true) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
 		{
 		    new string[48];
-			format(string, sizeof(string), "Weapon hacks (%s)", GetWeaponNameEx(weapon));
+			format(string, sizeof(string), "Weapon hacks (%s)", GetWeaponNameEx(weaponid));
 
 			SMA(COLOR_LIGHTRED, "AdmCmd: %s was auto-kicked by %s, reason: %s", GetRPName(issuerid), SERVER_BOT, string);
 			Kick(issuerid);
 		    return 0;
 		}
-		if((weapon == 23) && ((IsLawEnforcement(issuerid) || GetFactionType(issuerid) == FACTION_GOVERNMENT) && PI[issuerid][pTazer] && GetPlayerState(issuerid) == PLAYER_STATE_ONFOOT) && amount > 5.0)
+		if((weaponid == 23) && ((IsLawEnforcement(issuerid) || GetFactionType(issuerid) == FACTION_GOVERNMENT) && PI[issuerid][pTazer] && GetPlayerState(issuerid) == PLAYER_STATE_ONFOOT) && amount > 5.0)
 		{
 			if(PI[playerid][pAdminDuty])
 			{
@@ -22092,7 +22082,7 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
-		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
+		if(allowOneWeapon >= 0 && weaponid != allowOneWeapon){
 			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
@@ -22126,7 +22116,7 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
 				}
 				case BODY_PART_HEAD:
 				{
-					if((weapon == 34)) // Sniper
+					if((weaponid == 34)) // Sniper
 					{
 						DamagePlayer(playerid, 300);
 						SCM(playerid, COLOR_SYNTAX, "You have been shot in the head and is now bleeding.");
@@ -22143,21 +22133,25 @@ FUNCTION:OnPlayerDamage(&playerid, &Float:amount, &issuerid, &weapon, &bodypart)
     }
     if(bodypart == BODY_PART_TORSO)
     {
-    	if(weapon)
+    	if(weaponid)
     	{
-    		switch(weapon)
+    		switch(weaponid)
 	    	{
-	    		case 0 .. 9: RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
-	    		case 22 .. 38: RecordDamage(issuerid, playerid, weapon, bodypart, amount, 1);
+	    		case 0 .. 9: RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 0);
+	    		case 22 .. 38: RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 1);
 	    	}
     	}
     }
- 
         
-	RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
+	RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 0);
 	ShowTakenDamgeFeed(playerid, amount);
 	return 1;
-} 
+}
+public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
+{
+	ShowGivenDamgeFeed(playerid, amount);
+	return 1;
+}
 
 FUNCTION:OnPlayerDamageDone(playerid, Float:amount, issuerid, weapon, bodypart)
 {
