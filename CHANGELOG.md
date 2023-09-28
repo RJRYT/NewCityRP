@@ -75,3 +75,7 @@
 - Auto vehicle respawn/despawn system added
 - Fuel worker job bug fixed
 - /locate command rebuild
+
+### ---------------------update by boss--------------------------
+
+- valet cash debit from bank too like /fine
