@@ -4178,27 +4178,6 @@ FUNCTION:GiveFine(playerid, amount)
  	return 1;
 }
 
-GiveValetfine(playerid,amount)
-{
-		new  balance = 0, money = GetPlayerCash(playerid), str[500];
-			
-	    if(amount > money){
-		    balance = amount - money;
-	        GivePlayerCash(playerid, -money);
-            PI[playerid][pBank] -= balance;
-            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
-            mysql_tquery(connectionID, queryBuffer);
-            format(str, sizeof(str), "you have fined. %i$ has taken from your wallet and %i$ has debited from your bank.", money, balance);
-   		    NotifyPlayer(playerid, 4, str);
-   		    return 1;
-	    } else {
- 	        GivePlayerCash(playerid, -amount);
- 	        format(str, sizeof(str), "you have fined. %i$ has taken from your wallet.", amount);
-   		    NotifyPlayer(playerid, 4, str);
- 	    }
-		return 1;
-}
-
 GivePlayerCash(playerid, amount)
 {
 	if(PI[playerid][pLogged])
@@ -20597,7 +20576,7 @@ public FCNPC_OnReachDestination(npcid)
 			SetPlayerColor(npcid,COLOR_WHITE);
 
 			SM(playerid, COLOR_AQUA, "You have paid "SVRCLR"$4000{F7A763} to "CYAN"[NCRP]Vale_Service "YELLOW" for  the delivery of %s", GetVehicleName(vehicleid));
-			GiveValetfine(playerid, 4000);
+			GivePlayerCash(playerid, -4000);
 			AddToTaxVault(4000);
 			ShowActionBubble(npcid, "Thanks bro. See you later");
 			FCNPC_GoTo(npcid, 154.893173, -169.326202, 1.578125, FCNPC_MOVE_TYPE_WALK, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5, 250);
