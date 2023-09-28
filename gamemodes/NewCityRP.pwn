@@ -21152,6 +21152,9 @@ public OnPlayerEnterCheckpoint(playerid)
 			else if(PI[playerid][pMiningRock] == 4) // Gold
 			{
 			    cost = RateMiner + random(400);
+   				PI[playerid][pRareTime] = 10000;
+				GivePlayerGold(playerid, 1);
+				SCM(playerid, COLOR_WHITE, "Wow! You got a gold block.");
 			}
 			else if(PI[playerid][pMiningRock] == 5) // Diamond
 			{
