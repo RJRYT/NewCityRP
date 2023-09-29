@@ -21236,26 +21236,26 @@ public OnPlayerEnterCheckpoint(playerid)
 
 	        if(PI[playerid][pMiningRock] == 1)
 			{
-	            cost = RateMiner + random(100);
+	            cost = RateMiner + random(100)+10;
 			}
 			else if(PI[playerid][pMiningRock] == 2)
 			{
-			    cost = RateMiner + random(200);
+			    cost = RateMiner + random(100)+50;
 			}
 			else if(PI[playerid][pMiningRock] == 3) // Musgravite
 			{
-			    cost = RateMiner + random(300);
+			    cost = RateMiner + random(100)+75;
 			}
 			else if(PI[playerid][pMiningRock] == 4) // Gold
 			{
-			    cost = RateMiner + random(400);
+			    cost = RateMiner + random(100)+400;
    				PI[playerid][pRareTime] = 10000;
 				GivePlayerGold(playerid, 1);
 				SCM(playerid, COLOR_WHITE, "Wow! You got a gold block.");
 			}
 			else if(PI[playerid][pMiningRock] == 5) // Diamond
 			{
-			    cost = RateMiner + random(500);
+			    cost = RateMiner + random(100)+700;
 			    GivePlayerDiamond(playerid, 1);
    				PI[playerid][pRareTime] = 18000;
 				SCM(playerid, COLOR_WHITE, "BINGO!, It's a freakin' diamond, we're going to be damn rich!");
