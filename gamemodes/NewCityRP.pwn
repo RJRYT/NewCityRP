@@ -379,8 +379,9 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 22);
+		Inventory_Remove(playerid, weapon);
 	}
-	if (!strcmp(weapon, "M4", true))
+	else if (!strcmp(weapon, "M4", true))
 	{
 	    if (!Inventory_HasItem(playerid, "M4"))
 	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
@@ -392,8 +393,9 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 31);
+		Inventory_Remove(playerid, weapon);
 	}
-	if (!strcmp(weapon, "MP5", true))
+	else if (!strcmp(weapon, "MP5", true))
 	{
 	    if (!Inventory_HasItem(playerid, "MP5"))
 	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
@@ -405,6 +407,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 29);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Desert Eagle", true))
 	{
@@ -418,6 +421,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 24);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Shotgun", true))
 	{
@@ -431,6 +435,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 25);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Micro SMG", true))
 	{
@@ -444,6 +449,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 28);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Tec-9", true))
 	{
@@ -457,19 +463,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 32);
-	}
-	else if (!strcmp(weapon, "MP5", true))
-	{
-	    if (!Inventory_HasItem(playerid, "MP5"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 29))
-	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 29);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "AK-47", true))
 	{
@@ -483,6 +477,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 30);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Rifle", true))
 	{
@@ -496,6 +491,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 33);
+		Inventory_Remove(playerid, weapon);
 	}
 	else if (!strcmp(weapon, "Sniper", true))
 	{
@@ -509,6 +505,7 @@ stock EquipWeapon(playerid, weapon[])
 		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
 
 		HoldWeapon(playerid, 34);
+		Inventory_Remove(playerid, weapon);
 	}
 	return 1;
 }
@@ -726,6 +723,80 @@ GiveWeaponToPlayer(playerid, weaponid, ammo)
 
 	return GivePlayerWeapon(playerid, weaponid, ammo);
 }
+stock AddWeaponToInv(playerid, weaponid)
+{
+	new id = -1;
+	switch (weaponid){
+	    case 22:{
+		    id = Inventory_Add(playerid, "Colt 45", 346);
+		}
+		case 24:{
+		    id = Inventory_Add(playerid, "Desert Eagle", 348);
+		}
+		case 25:{
+		    id = Inventory_Add(playerid, "Shotgun", 349);
+		}
+		case 28:{
+		    id = Inventory_Add(playerid, "Micro SMG", 352);
+		}
+		case 29:{
+		    id = Inventory_Add(playerid, "MP5", 353);
+		}
+		case 31:{
+		    id = Inventory_Add(playerid, "M4",356);
+		}
+		case 32:{
+		    id = Inventory_Add(playerid, "Tec-9", 372);
+		}
+		case 30:{
+		    id = Inventory_Add(playerid, "AK-47", 355);
+		}
+		case 33:{
+		    id = Inventory_Add(playerid, "Rifle", 357);
+		}
+	    case 34:{
+		    id = Inventory_Add(playerid, "Sniper", 358);
+		}
+	}
+	return id;
+}
+stock DropWeapon(playerid, weaponid)
+{
+	new Float:x, Float:y, Float:z;
+	GetPlayerPos(playerid, x, y, z);
+	switch (weaponid){
+	    case 22:{
+		    DropItem("Colt 45", GetRPName(playerid), 346, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 24:{
+			DropItem("Desert Eagle", GetRPName(playerid), 348, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 25:{
+			DropItem("Shotgun", GetRPName(playerid), 349, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 28:{
+			DropItem("Micro SMG", GetRPName(playerid), 352, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 29:{
+			DropItem("MP5", GetRPName(playerid), 353, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 31:{
+			DropItem("M4", GetRPName(playerid), 356, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 32:{
+			DropItem("Tec-9", GetRPName(playerid), 372, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 30:{
+			DropItem("AK-47", GetRPName(playerid), 355, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+		case 33:{
+			DropItem("Rifle", GetRPName(playerid), 357, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+	    case 34:{
+			DropItem("Sniper", GetRPName(playerid), 358, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		}
+	}
+}
 stock MagUse(playerid)
 {
     if (PI[playerid][pUsedMagazine])
@@ -759,7 +830,7 @@ stock MagUse(playerid)
 				GiveWeaponToPlayer(playerid, weaponid, 150);
 			}
 			case 29:
-	   	{
+	   		{
 		        HoldWeapon(playerid, 0);
 				PlayReloadAnimation(playerid, weaponid);
 				GiveWeaponToPlayer(playerid, weaponid, 150);
@@ -20596,13 +20667,11 @@ public OnPlayerDisconnect(playerid, reason)
 	    GetPlayerWeaponData(playerid, i, weapon, ammo);
 	    if(weapon)
 	    {
+			AddWeaponToInv(playerid, weapon);
 	        amt++;
 		}
 	}
-    if (PI[playerid][pUsedMagazine]){
-		new id = Inventory_Add(playerid, "Magazine", 2039, amt);
-		if (id == -1) return 1;
-	}
+	Inventory_Add(playerid, "Magazine", 2039, amt);
 	PI[playerid][pUsedMagazine] = 0;
     //SavePlayerWeapons(playerid);
     Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
@@ -24849,8 +24918,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 						id = Inventory_Add(playerid, "Magazine", 2039);
 						if( id == -1) SCM(playerid, COLOR_AQUA, "No inventory slot.");
 					}
+					ShowActionBubble(playerid, " %s puts away their empty %s.", GetRPName(playerid), GetWeaponNameEx(PI[playerid][pHoldWeapon]));
+					DropWeapon(playerid, PI[playerid][pHoldWeapon]);
 					HoldWeapon(playerid, 0);
-					ShowActionBubble(playerid, " %s puts away their empty weapon.", GetRPName(playerid));
 				}
 			}
 		}
