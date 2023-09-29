@@ -81,3 +81,4 @@
 - meth cook time increased
 - tg gang house added
 - gang leader and co-leader limited
+- Weapon system updated(v2)(ammo and gun still remain when rejoin)
