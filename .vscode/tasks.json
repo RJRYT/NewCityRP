@@ -6,7 +6,8 @@
         {
             "label": "start samp",
             "type": "shell",
-            "command": "./samp-server.exe"
+            "command": "./samp-server.exe",
+            "problemMatcher": []
         }
     ]
 }
