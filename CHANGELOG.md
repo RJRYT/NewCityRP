@@ -76,6 +76,8 @@
 - Fuel worker job bug fixed
 - /locate command rebuild
 
-### ---------------------update by boss--------------------------
+### ---------------------V6.04.5--------------------------
 
-- valet cash debit from bank too like /fine
+- meth cook time increased
+- tg gang house added
+- gang leader and co-leader limited
