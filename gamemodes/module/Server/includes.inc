@@ -20,7 +20,7 @@
 #include <SKY>
 #include <colandreas>
 #include <mapandreas>
-//#include <weapon-config> 
+#include <weapon-config> 
 #include <tp>
 #include <FCNPC>
 #include <textdraw-streamer>

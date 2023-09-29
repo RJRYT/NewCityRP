@@ -19953,6 +19953,12 @@ public OnGameModeInit()
 	ManualVehicleEngineAndLights();
 	FCNPC_UseCrashLog(true);
 
+	SetVehiclePassengerDamage(true);
+	SetVehicleUnoccupiedDamage(true);
+    SetDisableSyncBugs(true);
+	SetCustomVendingMachines(true);
+	SetDamageFeed(false);
+
 	ShowNameTags(1);
 	SetNameTagDrawDistance(4.0);
     ShowPlayerMarkers(1);
@@ -20514,6 +20520,7 @@ public OnPlayerConnect(playerid)
 	Player_OnPlayerConnect(playerid);
 	ServerTextdraws(playerid);
 	RemoveBuildings(playerid);
+	EnableHealthBarForPlayer(playerid, false);
 
 	//flymode
 	noclipdata[playerid][cameramode] 	= CAMERA_MODE_NONE;
@@ -22111,20 +22118,21 @@ public HideGivenDamageFeed(playerid)
     gl_DamageGiven[playerid]=false;
     gl_DmgGivenCount[playerid] =0;
 }
-public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
+
+public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &bodypart)
 {
 	if(playerid != INVALID_PLAYER_ID && issuerid != INVALID_PLAYER_ID && !FCNPC_IsValid(issuerid))
 	{
-		if((22 <= weaponid <= 36) && !PlayerHasWeapon(issuerid, weaponid, true) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
+		if((22 <= weapon <= 36) && !PlayerHasWeapon(issuerid, weapon, true) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
 		{
 		    new string[48];
-			format(string, sizeof(string), "Weapon hacks (%s)", GetWeaponNameEx(weaponid));
+			format(string, sizeof(string), "Weapon hacks (%s)", GetWeaponNameEx(weapon));
 
 			SMA(COLOR_LIGHTRED, "AdmCmd: %s was auto-kicked by %s, reason: %s", GetRPName(issuerid), SERVER_BOT, string);
 			Kick(issuerid);
 		    return 0;
 		}
-		if((weaponid == 23) && ((IsLawEnforcement(issuerid) || GetFactionType(issuerid) == FACTION_GOVERNMENT) && PI[issuerid][pTazer] && GetPlayerState(issuerid) == PLAYER_STATE_ONFOOT) && amount > 5.0)
+		if((weapon == 23) && ((IsLawEnforcement(issuerid) || GetFactionType(issuerid) == FACTION_GOVERNMENT) && PI[issuerid][pTazer] && GetPlayerState(issuerid) == PLAYER_STATE_ONFOOT) && amount > 5.0)
 		{
 			if(PI[playerid][pAdminDuty])
 			{
@@ -22189,7 +22197,7 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
 		}
-		if(allowOneWeapon >= 0 && weaponid != allowOneWeapon){
+		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
 			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
 			SetPlayerArmedWeapon(issuerid, 0);
 		    return 0;
@@ -22223,7 +22231,7 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 				}
 				case BODY_PART_HEAD:
 				{
-					if((weaponid == 34)) // Sniper
+					if((weapon == 34)) // Sniper
 					{
 						DamagePlayer(playerid, 300);
 						SCM(playerid, COLOR_SYNTAX, "You have been shot in the head and is now bleeding.");
@@ -22240,27 +22248,23 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
     }
     if(bodypart == BODY_PART_TORSO)
     {
-    	if(weaponid)
+    	if(weapon)
     	{
-    		switch(weaponid)
+    		switch(weapon)
 	    	{
-	    		case 0 .. 9: RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 0);
-	    		case 22 .. 38: RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 1);
+	    		case 0 .. 9: RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
+	    		case 22 .. 38: RecordDamage(issuerid, playerid, weapon, bodypart, amount, 1);
 	    	}
     	}
     }
         
-	RecordDamage(issuerid, playerid, weaponid, bodypart, amount, 0);
+	RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
 	ShowTakenDamgeFeed(playerid, amount);
-	return 1;
-}
-public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
-{
-	ShowGivenDamgeFeed(playerid, amount);
+	ShowGivenDamgeFeed(issuerid, amount);
 	return 1;
 }
 
-FUNCTION:OnPlayerDamageDone(playerid, Float:amount, issuerid, weapon, bodypart)
+public OnPlayerDamageDone(playerid, Float:amount, issuerid, weapon, bodypart)
 {
 	if(playerid != INVALID_PLAYER_ID && issuerid != INVALID_PLAYER_ID) // motherfucker caused us to start out with bed rep BIATCH
 	{
@@ -23133,10 +23137,7 @@ stock IsPlayerSpawned(playerid)
 
 	return false;
 }
-stock DamagePlayer(playerid, amount)
-{
-	SetScriptHealth(playerid, -amount);
-}
+
 public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ)
 {
 	if(hittype == BULLET_HIT_TYPE_PLAYER && hitid != INVALID_PLAYER_ID)
