@@ -293,13 +293,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		if(PI[playerid][pThirst] >= 100)
 		     return SM(playerid, COLOR_RED, "You are not thirst now");
 
-        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
-		{
-		    SetPlayerAttachedObject(playerid, 4, 1546, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
-		}
         PI[playerid][pThirst] += 10;
-	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_SPRUNK);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "Sprunk");
@@ -310,13 +304,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		if(PI[playerid][pThirst] >= 100)
 		     return SM(playerid, COLOR_RED, "You are not thirst now");
 
-        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
-		{
-		    SetPlayerAttachedObject(playerid, 4, 1544, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
-		}
         PI[playerid][pThirst] += 10;
-	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_BEER);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "Beer");
@@ -327,13 +315,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		if(PI[playerid][pThirst] >= 100)
 		     return SM(playerid, COLOR_RED, "You are not thirst now");
 
-        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
-		{
-		    SetPlayerAttachedObject(playerid, 4, 1517, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
-		}
         PI[playerid][pThirst] += 10;
-	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "Wine");
@@ -344,13 +326,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		if(PI[playerid][pThirst] >= 100)
 		     return SM(playerid, COLOR_RED, "You are not thirst now");
 
-        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
-		{
-		    SetPlayerAttachedObject(playerid, 4, 1512, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
-		}
         PI[playerid][pThirst] += 10;
-	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_WINE);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "Whiskey");
