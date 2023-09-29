@@ -3073,6 +3073,7 @@ IsATrucker(carid)
 IsAFisher(carid)
 {
 	if(!IsValidVehicle(carid)) return 0;
+	if(carid > MAX_VEHICLES) return 0;
 	if(VehicleInfo[carid][vJob] == JOB_FISHERMAN) return 1;
 	return 0;
 }
