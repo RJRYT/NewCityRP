@@ -14013,7 +14013,7 @@ FUNCTION:SecondTimer()
 					    }
 					    else
 					    {
-					        PI[i][pCookTime] = 15;
+					        PI[i][pCookTime] = 30;
 						}
                     }
                 }
@@ -47431,15 +47431,15 @@ CMD:cookmeth(playerid)
         return SendClientMessage(playerid, COLOR_GREY, "You are not driving any vehicle.");
 	}
     if(VehicleInfo[vehicleid][vMethvehicle] !=1)
-         return SCM(playerid,COLOR_RED, "This vehicle is not upgraded to meth vehicle.");
+        return SCM(playerid,COLOR_RED, "This vehicle is not upgraded to meth vehicle.");
          
     if (!Inventory_HasItem(playerid, "baking soda"))
-	        return SCM(playerid,COLOR_RED, "You don't have baking soda.");
+	    return SCM(playerid,COLOR_RED, "You don't have baking soda.");
 	
 	if (!Inventory_HasItem(playerid, "muriatic acid"))
-	        return SCM(playerid,COLOR_RED, "You don't have muriatic acid.");
+	    return SCM(playerid,COLOR_RED, "You don't have muriatic acid.");
     if (!Inventory_HasItem(playerid, "Ephedrine"))
-	        return SCM(playerid,COLOR_RED, "You don't have Ephedrine.");
+	    return SCM(playerid,COLOR_RED, "You don't have Ephedrine.");
 	if(PI[playerid][pCookMeth] == 1)
 	{
 	    ResetCooking(playerid);
@@ -47470,7 +47470,7 @@ CMD:cookmeth(playerid)
 	}
 	
 	PI[playerid][pCookMeth] = 1;
-	PI[playerid][pCookTime] = 15;
+	PI[playerid][pCookTime] = 30;
 	PI[playerid][pCookGrams] = 0;
 	if(!IsValidDynamicObject(methsmoke[vehicleid]))
 	{
@@ -47500,7 +47500,7 @@ FUNCTION:CookEnd(playerid)
 	    else
 	    {
 	        SCM(playerid, COLOR_SYNTAX, "Cooking restarted.");
-	        PI[playerid][pCookTime] = 10;
+	        PI[playerid][pCookTime] = 20;
 	        PI[playerid][pCookMeth] = 1;
 	    }
 		return 1;
@@ -75046,7 +75046,7 @@ CMD:seizeplant(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "You need baking soda in order to cook meth. Go buy some at 24/7.");
 		}
 		PI[playerid][pCookMeth] = 1;
-		PI[playerid][pCookTime] = 15;
+		PI[playerid][pCookTime] = 30;
 		PI[playerid][pCookGrams] = 0;
 
 		SCM(playerid, COLOR_YELLOW, "You have started cooking meth. 2 gram of ephedrine will turn into 2 gram of meth every 15 seconds.");
