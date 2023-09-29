@@ -1441,6 +1441,103 @@ Car_ShowTrunk(playerid, carid)
 	ShowPlayerDialog(playerid, DIALOG_CARTRUNK, DIALOG_STYLE_LIST, title, string,"Select", "Cancel");
 	return 1;
 }
+
+//gangrank
+FUNCTION:OnPlayerCheckGangLeader(playerid, targetid, rankid, gangid)
+{
+	if(cache_get_row_count(connectionID))
+	{
+		new row = cache_get_row_count(connectionID);
+		if(rankid == 6)
+		{
+			if(row >= 1)
+			{
+				SM(playerid, COLOR_ERROR, "The following players are on leader position on gang %s.", GangInfo[gangid][gName]);
+				new rows, fields, name[24];
+				cache_get_data(rows, fields, connectionID);
+				for (new i = 0; i < rows; i ++)
+				{
+					cache_get_field_content(i, "username", name);
+					SM(playerid, COLOR_AQUA, "%d. %s", i+1, name);
+				}
+				SCM(playerid, COLOR_SYNTAX, "So, remove them to add new leader.");
+				SCM(playerid, COLOR_SYNTAX, "Reason: Only 1 player are allowed as leader in gangs.");
+				return 1;
+			} 
+			else 
+			{
+				{
+				PI[targetid][pGang] = gangid;
+				PI[targetid][pGangRank] = rankid;
+
+				SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"%s{CCFFFF} in %s.", GetRPName(playerid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+				SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has made %s a %s in %s.", GetRPName(playerid), GetRPName(targetid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gang = %i, gangrank = %i WHERE uid = %i", gangid, rankid, PI[targetid][pID]);
+				mysql_tquery(connectionID, queryBuffer);
+				GetPlayerName(targetid, GangInfo[gangid][gLeader], MAX_PLAYER_NAME);
+
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET leader = '%e' WHERE id = %i", GangInfo[gangid][gLeader], gangid);
+				mysql_tquery(connectionID, queryBuffer);
+			}
+			}
+			if(rankid == 5)
+		{
+			if(row >= 2)
+			{
+				SM(playerid, COLOR_ERROR, "The following players are on Co leader position on gang %s.", GangInfo[gangid][gName]);
+				new rows, fields, name[24];
+				cache_get_data(rows, fields, connectionID);
+				for (new i = 0; i < rows; i ++)
+				{
+					cache_get_field_content(i, "username", name);
+					SM(playerid, COLOR_AQUA, "%d. %s", i+1, name);
+				}
+				SCM(playerid, COLOR_ERROR, "So, remove them to add new co leader.");
+				SCM(playerid, COLOR_ERROR, "Reason: Only 2 players are allowed as co leader in gangs.");
+				return 1;
+			}
+			else 
+			{
+				PI[targetid][pGang] = gangid;
+				PI[targetid][pGangRank] = rankid;
+
+				SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"%s{CCFFFF} in %s.", GetRPName(playerid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+				SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has made %s a %s in %s.", GetRPName(playerid), GetRPName(targetid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gang = %i, gangrank = %i WHERE uid = %i", gangid, rankid, PI[targetid][pID]);
+				mysql_tquery(connectionID, queryBuffer);
+			}
+		}
+	}
+            else 
+	{
+		if(rankid == 6)
+		{
+			PI[targetid][pGang] = gangid;
+			PI[targetid][pGangRank] = rankid;
+
+			SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"%s{CCFFFF} in %s.", GetRPName(playerid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+			SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has made %s a %s in %s.", GetRPName(playerid), GetRPName(targetid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gang = %i, gangrank = %i WHERE uid = %i", gangid, rankid, PI[targetid][pID]);
+			mysql_tquery(connectionID, queryBuffer);
+			GetPlayerName(targetid, GangInfo[gangid][gLeader], MAX_PLAYER_NAME);
+
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET leader = '%e' WHERE id = %i", GangInfo[gangid][gLeader], gangid);
+			mysql_tquery(connectionID, queryBuffer);
+		}
+		else if(rankid == 5)
+		{
+			PI[targetid][pGang] = gangid;
+			PI[targetid][pGangRank] = rankid;
+
+			SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"%s{CCFFFF} in %s.", GetRPName(playerid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+			SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has made %s a %s in %s.", GetRPName(playerid), GetRPName(targetid), GangRanks[gangid][rankid], GangInfo[gangid][gName]);
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gang = %i, gangrank = %i WHERE uid = %i", gangid, rankid, PI[targetid][pID]);
+			mysql_tquery(connectionID, queryBuffer);
+		}
+		}
+	}
+	return 1;
+}
 FUNCTION:WireHide(playerid)
 {
 	for(new i = 0; i < 3; i ++)
@@ -51526,8 +51623,8 @@ CMD:god(playerid, params[])
 {
     if(isDeveloper(playerid))
 	{
-        SetScriptHealth(playerid, 300);
-        SetScriptArmour(playerid, 300);
+        SetScriptHealth(playerid, 100);
+        //SetScriptArmour(playerid, 300);
         PI[playerid][pHunger] = 100;
 	    PI[playerid][pHungerTimer] = 0;
         PI[playerid][pThirst] = 100;
@@ -76463,7 +76560,15 @@ CMD:gang(playerid, params[])
 		    return SCM(playerid, COLOR_SYNTAX, "That player has a higher rank than you.");
 		}
 
-		PI[targetid][pGangRank] = rankid;
+		if(rankid > 4)
+	    {
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username FROM users WHERE gang = %i AND gangrank = %i", PI[playerid][pGang], rankid);
+		    mysql_tquery(connectionID, queryBuffer, "OnPlayerCheckGangLeader", "iiii", playerid, targetid, rankid, PI[playerid][pGang]);
+			return 1;
+		}
+
+
+		// PI[targetid][pGangRank] = rankid;
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gangrank = %i WHERE uid = %i", rankid, PI[targetid][pID]);
 		mysql_tquery(connectionID, queryBuffer);

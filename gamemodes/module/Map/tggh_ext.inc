@@ -324,7 +324,7 @@ tmpobjid = CreateObject(2774, -2120.431640, -997.568725, 26.922555, 0.000000, 0.
 SetObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
 SetObjectMaterial(tmpobjid, 1, 16640, "a51", "ws_stationfloor", 0x00000000);
 SetObjectMaterial(tmpobjid, 2, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
-tmpobjid = CreateObject(2774, -2126.151611, -997.768798, 26.922555, 0.000000, 0.~000000, 0.000000, 270.00); 
+tmpobjid = CreateObject(2774, -2126.151611, -997.768798, 26.922555, 0.000000, 0.000000, 0.000000, 270.00); 
 SetObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
 SetObjectMaterial(tmpobjid, 1, 16640, "a51", "ws_stationfloor", 0x00000000);
 SetObjectMaterial(tmpobjid, 2, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
