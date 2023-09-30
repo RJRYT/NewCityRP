@@ -13867,7 +13867,7 @@ FUNCTION:SecondTimer()
 
 			    if(IsPlayerInBankRobbery(i) && PI[i][pLootTime] <= 0)
 			    {
-			        new amount = random(100000) + 2000000;
+			        new amount = random(100000) + 200000;
 
 			        ClearAnimations(i, 1);
 
@@ -13889,11 +13889,11 @@ FUNCTION:SecondTimer()
 						PI[i][pLootTime] = 0;
 						RobberyInfo[rBstarted] = 0;
 					} else {
-						PI[i][pLootTime] = 5;
+						PI[i][pLootTime] = 10;
 						NotifyPlayer(i, 5, "Looting business vault...");
 					}
 
-			        new amount = random(70000) + 25000;
+			        new amount = random(7000) + 10000;
 
 			        ClearAnimations(i, 1);
 
@@ -46030,7 +46030,7 @@ CMD:robhbiz(playerid, params[])
 		}
 	}
 
-	PI[playerid][pLootTime] = 5;
+	PI[playerid][pLootTime] = 10;
 	NotifyPlayer(playerid, 5, "~w~Looting businesses vault...");
 
  	ShowActionBubble(playerid, "* %s points his gun at the clerk and attempts to rob the business shop.", GetRPName(playerid));
@@ -46104,7 +46104,7 @@ CMD:robobiz(playerid, params[])
 		}
 	}
 
-	PI[playerid][pLootTime] = 5;
+	PI[playerid][pLootTime] = 10;
 	NotifyPlayer(playerid, 5, "~w~Looting business vault...");
 
  	ShowActionBubble(playerid, "* %s points his gun at the clerk and attempts to rob the business shop.", GetRPName(playerid));
@@ -46143,6 +46143,9 @@ CMD:robhouse(playerid, params[])
 	if(PI[playerid][pDuty] == 1)
 	{
 	    return SCM(playerid, COLOR_GREY2, "You can't rob the house while on-duty.");
+	}
+	if((HouseInfo[houseid][hCash] - 10000) < 5000){
+        return SCM(playerid, COLOR_GREY2, "You can't!  the vault is empty");
 	}
 
 	foreach(new i : Player)
