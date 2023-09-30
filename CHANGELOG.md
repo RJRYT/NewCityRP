@@ -85,3 +85,4 @@
 - Biz Robbery looting time increased to 10 s
 - Biz robbery Loot decreased
 - tax(withdraw/deposit) updated(location bug)
+- Job salary preview on employment

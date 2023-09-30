@@ -20151,9 +20151,11 @@ public OnGameModeInit()
 
 	CreateDynamic3DTextLabel("Drivers Test\nCost: $100\n"SVRCLR"(( Type '/taketest' to begin. ))", COLOR_GREY, 2047.542602, -1899.466308, 13.546875, 10.0);
 
-    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"(( Press "CYAN"N"SVRCLR" to join a job))", COLOR_GREY, 1297.124755, -1264.294311, 13.593937, 10.0);
-    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"(( Press "CYAN"N"SVRCLR" to quit a job))", COLOR_GREY, 1290.772827, -1263.995361, 13.593937, 10.0);
-    CreateDynamic3DTextLabel("ILLEGAL JOB\n"SVRCLR"(( Press "CYAN"N"SVRCLR" to join a job))", COLOR_GREY, 1403.702636, -1298.728637, 13.554285, 10.0);
+    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to join a job", COLOR_GREY, 1297.124755, -1264.294311, 13.593937, 10.0);
+    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to quit a job", COLOR_GREY, 1290.772827, -1263.995361, 13.593937, 10.0);
+    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to view current job salary", COLOR_GREY, 1294.777343, -1268.346069, 13.593937, 10.0);
+    CreateDynamic3DTextLabel("ILLEGAL JOB\n"SVRCLR"Press "RED"N"SVRCLR" to join a job", COLOR_GREY, 1403.702636, -1298.728637, 13.554285, 10.0);
+
     ActorJob[0] = CreateActor(294, 1403.702636, -1298.728637, 13.554285, 264.94);
     ApplyActorAnimation(ActorJob[0], "SMOKING", "F_smklean_loop", 4.1, 1, 1, 1, 1, 1);
    
@@ -24862,7 +24864,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		{
 			callcmd::buyvehicle(playerid, "");
 		}
-		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1297.124755, -1264.294311, 13.593937))
+		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1297.124755, -1264.294311, 13.593937))
 	    {
 	        if(PI[playerid][pNationalID] <= 0)
 	        {
@@ -24874,7 +24876,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	        }
             ShowPlayerDialog(playerid, DIALOG_JOBJOIN, DIALOG_STYLE_LIST, "Join Job", "Pizzaman\nTrucker\nFisherman\nMiner\nTaxi Driver\nGarbageman\nFarmer\nConstruction\nFuelWorker", "JOIN", "Cancel");
 		}
-		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1290.772827, -1263.995361, 13.593937))
+		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1290.772827, -1263.995361, 13.593937))
 		{
 	    	if(PI[playerid][pJob] == JOB_NONE)
 	    	{
@@ -24886,6 +24888,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 			SM(playerid, COLOR_AQUA, "You have quit your job as a "SVRCLR"%s{CCFFFF}.", GetJobName(PI[playerid][pJob]));
 			PI[playerid][pJob] = JOB_NONE;
+		}
+		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1294.777343, -1268.346069, 13.593937))
+		{
+	    	new string[512];
+			format(string, sizeof(string), ""YELLOW"Hello Sir\n\n"CYAN"The minimum salary of each jobs are as follows. \n\n"CYAN"Job name\tMinimum salary\n"YELLOW"> "CYAN"Mining \t"GREEN"%d/-\n"YELLOW"> "CYAN"Garbage collector \t"GREEN"%d/-\n"YELLOW"> "CYAN"Fishing \t"GREEN"%d/-\n"YELLOW"> "CYAN"Meat chop \t"GREEN"%d/-\n"YELLOW"> "CYAN"Trucker \t"GREEN"%d/-\n"YELLOW"> "CYAN"Pizzaman \t"GREEN"%d/-\n"YELLOW"> "CYAN"Farmer \t"GREEN"%d/-\n"YELLOW"> "CYAN"Construction \t"GREEN"%d/-\n"YELLOW"> "CYAN"Fuel Worker \t"GREEN"%d/-\n", RateMiner, RateGarbage, RateFishing, RateChop, RateTrucker, RatePizza, RateFarmer, RateConstruction, RateFuel);
+        	ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, ""GREEN"Employment", string,"Close", "");
 		}
 		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1403.726562, -1298.497558, 13.554258))
 	    {
