@@ -22246,29 +22246,34 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 		{
 		    NotifyPlayer(issuerid, 5, "~w~He is AFK bro!");
 			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
 		    return 0;
 		}
 		if(PI[playerid][pAdminDuty])
 		{
 		    NotifyPlayer(issuerid, 5, "~y~You cant damage an Admin");
 			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
 		    return 0;
 		}
 		if(PI[playerid][pGodMod] == 1)
 		{
 		    NotifyPlayer(issuerid, 5, "~p~You cant damage Developer  ~g~lol");
 			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
 		    return 0;
 		}
 		if(enabledGSafeZone)
 		{
 			NotifyPlayer(issuerid, 5, "~r~Global safezone system enabled. ~w~You cant attack.");
 			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
 		    return 0;
 		}
 		if(allowOneWeapon >= 0 && weapon != allowOneWeapon){
 			NotifyPlayer(issuerid, 5, "~r~Server is currently not allowed to damage players using this weapon.");
 			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
 		    return 0;
 		}
 		if(PI[issuerid][pFreezeTimer] != -1)
