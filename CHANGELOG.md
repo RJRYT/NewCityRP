@@ -82,3 +82,6 @@
 - tg gang house added
 - gang leader and co-leader limited
 - Weapon system updated(v2)(ammo and gun still remain when rejoin)
+- Biz Robbery looting time increased to 10 s
+- Biz robbery Loot decreased
+- tax(withdraw/deposit) updated(location bug)

@@ -22310,7 +22310,7 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 						DamagePlayer(playerid, 300);
 						SCM(playerid, COLOR_SYNTAX, "You have been shot in the head and is now bleeding.");
 					}
-					GivePlayerHealth(playerid, -15);
+					amount += 10;
 				}
 			}
 		}
