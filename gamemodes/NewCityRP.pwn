@@ -13425,7 +13425,7 @@ FUNCTION:SecondTimer()
 						GSInfo[gsid][gsStock] = 5000;
 					}
 					if(VehicleInfo[vehicleid][vFuelstock] > 0){
-						SM(i, COLOR_AQUA, "[GAS Station]: Gas station refilled successfully. Fuel tank has still %dl fuel, Goto another gas station to refill.", VehicleInfo[vehicleid][vFuelstock]);
+						SM(i, COLOR_AQUA, "[GAS Station]: Gas station refilled successfully. Fuel tank has still %dL fuel, Goto another gas station to refill.", VehicleInfo[vehicleid][vFuelstock]);
 					}else{
 						new trailerid = GetVehicleTrailer(vehicleid);
 						DetachTrailerFromVehicle(trailerid);
