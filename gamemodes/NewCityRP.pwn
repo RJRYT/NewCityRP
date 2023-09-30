@@ -73183,7 +73183,7 @@ CMD:taxwithdraw(playerid, params[])
 	{
 	    return SM(playerid, COLOR_SYNTAX, "You need to be at least rank %i+ to use this command.", FactionInfo[PI[playerid][pFaction]][fRankCount] - 1);
 	}
-	if(IsPlayerInRangeOfPoint(playerid, 10.0, 1667.4260, -972.6691, 683.6873) || IsPlayerInRangeOfPoint(playerid, 10.0, 1387.738403, -30.444166, 1000.931030) || IsPlayerInRangeOfPoint(playerid, 10.0, -2666.701904, 796.444946, 1500.968750))
+	if(!IsPlayerInRangeOfPoint(playerid, 10.0, 1667.4260, -972.6691, 683.6873) && !IsPlayerInRangeOfPoint(playerid, 10.0, 1387.738403, -30.444166, 1000.931030) && !IsPlayerInRangeOfPoint(playerid, 10.0, -2666.701904, 796.444946, 1500.968750))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not in range of the bank.");
 	}
@@ -73226,7 +73226,7 @@ CMD:taxdeposit(playerid, params[])
 	{
 	    return SM(playerid, COLOR_SYNTAX, "You need to be at least rank %i+ to use this command.", FactionInfo[PI[playerid][pFaction]][fRankCount] - 1);
 	}
-	if(IsPlayerInRangeOfPoint(playerid, 10.0, 1667.4260, -972.6691, 683.6873) || IsPlayerInRangeOfPoint(playerid, 10.0, 1387.738403, -30.444166, 1000.931030) || IsPlayerInRangeOfPoint(playerid, 10.0, -2666.701904, 796.444946, 1500.968750))
+	if(!IsPlayerInRangeOfPoint(playerid, 10.0, 1667.4260, -972.6691, 683.6873) && !IsPlayerInRangeOfPoint(playerid, 10.0, 1387.738403, -30.444166, 1000.931030) && !IsPlayerInRangeOfPoint(playerid, 10.0, -2666.701904, 796.444946, 1500.968750))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not in range of the bank.");
 	}
