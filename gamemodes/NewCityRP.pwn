@@ -22314,6 +22314,8 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 				}
 			}
 		}
+		ShowTakenDamgeFeed(playerid, amount);
+		ShowGivenDamgeFeed(issuerid, amount);
 	}
 	if(GetHealth(playerid) < 49.0 && !IsPlayerNPC(playerid) && !pBlood[playerid])
 	{
@@ -22333,8 +22335,6 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
     }
         
 	RecordDamage(issuerid, playerid, weapon, bodypart, amount, 0);
-	ShowTakenDamgeFeed(playerid, amount);
-	ShowGivenDamgeFeed(issuerid, amount);
 	return 1;
 }
 
