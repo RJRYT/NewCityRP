@@ -58524,6 +58524,10 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of fuel station ID %i.", id);
 	}
+	if((id = Speed_Nearest(playerid)) >= 0)
+	{
+	    SM(playerid, COLOR_GREY2, "You are in range of speed camera ID %i.", id);
+	}
 	return 1;
 }
 
