@@ -14813,25 +14813,17 @@ FUNCTION:KickPlayer(playerid)
 }
 FUNCTION:Vehicle_Respawn(carid)
 {
-	if(!IsVehicleOccupied(carid) && !adminVehicle{carid})
+	if(!IsVehicleOccupied(carid) && !adminVehicle{carid} && !fuelContiner[carid] && GetNearbyPlayer(carid) == INVALID_PLAYER_ID)
 	{
-		if(IsAFisher(carid)){
-			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) SetVehicleToRespawn(carid);
-		}else{
-			if(!fuelContiner[carid]) SetVehicleToRespawn(carid);
-		}
+		SetVehicleToRespawn(carid);
 	}
 	return 1;
 }
 FUNCTION:Vehicle_Despawn(carid)
 {
-	if(!IsVehicleOccupied(carid) && !adminVehicle{carid})
+	if(!IsVehicleOccupied(carid) && !adminVehicle{carid} && !fuelContiner[carid] && GetNearbyPlayer(carid) == INVALID_PLAYER_ID)
 	{
-		if(IsAFisher(carid)){
-			if(GetNearbyPlayer(carid) == INVALID_PLAYER_ID) DespawnVehicle(carid);
-		}else {
-			if(!fuelContiner[carid]) DespawnVehicle(carid);
-		}
+		DespawnVehicle(carid);
 	}
 	return 1;
 }
