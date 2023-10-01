@@ -86,3 +86,5 @@
 - Biz robbery Loot decreased
 - tax(withdraw/deposit) updated(location bug)
 - Job salary preview on employment
+- Intro bug fixed
+- Auto respawn/despawn system updated
