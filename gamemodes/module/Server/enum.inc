@@ -917,6 +917,7 @@ enum pEnum
 	pVoiceChat,
 	pID,
 	pLogged,
+	pOnLoginPage,
 	pKicked,
 	pLoginTries,
 	pSetup,

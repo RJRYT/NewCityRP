@@ -20684,7 +20684,7 @@ public OnPlayerRequestClass(playerid, classid)
     if(PI[playerid][pKicked]) return 0;
     if(IsPlayerNPC(playerid)) return 1;
 
-	if(!PI[playerid][pLogged])
+	if(!PI[playerid][pLogged] && PI[playerid][pOnLoginPage])
 	{
 		PlayAudioStreamForPlayer(playerid, RandomSong[random(sizeof(RandomSong))]);
 	    ClearChat(playerid);
@@ -20697,6 +20697,7 @@ public OnPlayerRequestClass(playerid, classid)
 		SetPlayerColor(playerid, 0xFFFFFF00);
 
 		#if !NO_INTRO
+		PI[playerid][pOnLoginPage] = 0;
         IntroBar[playerid][0] = CreatePlayerProgressBar(playerid, 216.000000, 229.000000, 187.000000, 2.000000, 16777215, 100.000000, 0);
 	    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 6.000000);
 
@@ -89958,6 +89959,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pEngine] = 0;
 	PI[playerid][pID] = 0;
 	PI[playerid][pLogged] = 0;
+	PI[playerid][pOnLoginPage] = 1;
 	PI[playerid][pKicked] = 0;
 	PI[playerid][pLoginTries] = 0;
 	PI[playerid][pSetup] = 0;
