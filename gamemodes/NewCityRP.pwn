@@ -35162,7 +35162,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			 	{
 					if((BusinessInfo[i][bExists] && IsBusinessOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-						SetPlayerCheckpoint(playerid, BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ], 3.0);
+						NavigateLocation(playerid, BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ], 3.0);
 						SM(playerid, COLOR_YELLOW, "Your business is located in %s. Checkpoint marked at the location.", GetZoneName(BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ]));
 						return 1;
 					}
@@ -35178,7 +35178,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			 	{
 					if((HouseInfo[i][hExists] && IsHouseOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-						SetPlayerCheckpoint(playerid, HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ], 3.0);
+						NavigateLocation(playerid, HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ], 3.0);
 						SM(playerid, COLOR_YELLOW, "Your house is located in %s. Checkpoint marked at the location.", GetZoneName(HouseInfo[i][hPosX], HouseInfo[i][hPosY], HouseInfo[i][hPosZ]));
 						return 1;
 					}
@@ -35194,7 +35194,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			 	{
 					if((GarageInfo[i][gExists] && IsGarageOwner(playerid, i)) && (count++ == listitem)){
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-						SetPlayerCheckpoint(playerid, GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ], 3.0);
+						NavigateLocation(playerid, GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ], 3.0);
 						SM(playerid, COLOR_YELLOW, "Your garage is located in %s. Checkpoint marked at the location.", GetZoneName(GarageInfo[i][gPosX], GarageInfo[i][gPosY], GarageInfo[i][gPosZ]));
 						return 1;
 					}
@@ -35224,7 +35224,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    if(GSInfo[listitem][gsExists])
 			    {
 	                PI[playerid][pCP] = CHECKPOINT_MISC;
-				    SetPlayerCheckpoint(playerid, GSInfo[listitem][gsPosX], GSInfo[listitem][gsPosY], GSInfo[listitem][gsPosZ], 3.0);
+				    NavigateLocation(playerid, GSInfo[listitem][gsPosX], GSInfo[listitem][gsPosY], GSInfo[listitem][gsPosZ], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the %s fuel station.", GetZoneName(GSInfo[listitem][gsPosX], GSInfo[listitem][gsPosY], GSInfo[listitem][gsPosZ]));
 			    }
 			}else{
@@ -35570,7 +35570,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    if(TurfInfo[listitem][tExists])
 			    {
 	                PI[playerid][pCP] = CHECKPOINT_MISC;
-				    SetPlayerCheckpoint(playerid, TurfInfo[listitem][tMinX], TurfInfo[listitem][tMinY], TurfInfo[listitem][tHeight], 3.0);
+				    NavigateLocation(playerid, TurfInfo[listitem][tMinX], TurfInfo[listitem][tMinY], TurfInfo[listitem][tHeight], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", TurfInfo[listitem][tName]);
 			    }
 			}else{
@@ -35585,7 +35585,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    if(PointInfo[listitem][pExists])
 			    {
 	                PI[playerid][pCP] = CHECKPOINT_MISC;
-				    SetPlayerCheckpoint(playerid, PointInfo[listitem][pPointX], PointInfo[listitem][pPointY], PointInfo[listitem][pPointZ], 3.0);
+				    NavigateLocation(playerid, PointInfo[listitem][pPointX], PointInfo[listitem][pPointY], PointInfo[listitem][pPointZ], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", PointInfo[listitem][pName]);
 			    }
 			}else{
@@ -38447,7 +38447,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			            if((garageid = GetVehicleGarage(i)) >= 1)
 			            {
-			                SetPlayerCheckpoint(playerid, GarageInfo[garageid][gPosX], GarageInfo[garageid][gPosY], GarageInfo[garageid][gPosZ], 3.0);
+			                NavigateLocation(playerid, GarageInfo[garageid][gPosX], GarageInfo[garageid][gPosY], GarageInfo[garageid][gPosZ], 3.0);
 			                SM(playerid, COLOR_YELLOW, "Your %s is located in a garage. Checkpoint marked at the garage's location.", GetVehicleName(i));
 			            }
 			            else
