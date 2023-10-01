@@ -25560,8 +25560,10 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 }
 public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 {
-    if ((extraid == MODEL_SELECTION_INVENTORY && response) && InventoryData[playerid][index][invExists])
+    if (extraid == MODEL_SELECTION_INVENTORY && response)
 	{
+		if(index >= MAX_INVENTORY) return 1;
+		if(!InventoryData[playerid][index][invExists]) return 1;
 	    new name[48],id = -1,Str[320];
 	
 		strunpack(name, InventoryData[playerid][index][invItem]);
@@ -44692,6 +44694,7 @@ CMD:upgradebrake(playerid, params[])
 	{
 	    return SendClientMessage(playerid, COLOR_GREY3, "[Usage]: /upgradebrake [brake1-3]");
 	}
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
     {
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -47200,6 +47203,7 @@ CMD:vfrisk(playerid, params[])
 	{
 		return SCM(playerid, COLOR_GREY2, "You can't use this command while off-duty.");
 	}
+	if(!IsValidVehicle(id)) return NotifyPlayer(playerid, 5, "~r~You are not in range of any vehicle.");
 	if(adminVehicle{id})
         return NotifyPlayer(playerid, 5, "~w~This is a ~g~admin spawned vehicle.");
     if(!VehicleInfo[id][vTrunk])
@@ -50977,29 +50981,29 @@ CMD:spec(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_WHITE, "You need to be admin on-duty in order to use this command, /aduty.");
 	}
-	if(sscanf(params, "u", targetid))
+	if(sscanf(params, "d", targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /spec [playerid/off]");
-	}
-	if(PI[targetid][pGodMod] == 1)
-	{
-	     return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"That Player is in godmode.");
-	}
-	if(PI[targetid][pAdmin] > PI[playerid][pAdmin])
-	{
-		 return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"His admin level higher than you.");
 	}
 	if(!IsPlayerConnected(targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
 	}
-	if(targetid == playerid)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You can't spectate yourself.");
-	}
 	if(!IsPlayerSpawned(targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is either not spawned, or spectating.");
+	}
+	if(PI[targetid][pGodMod] == 1)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"That Player is in godmode.");
+	}
+	if(PI[targetid][pAdmin] > PI[playerid][pAdmin])
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"His admin level higher than you.");
+	}
+	if(targetid == playerid)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't spectate yourself.");
 	}
 
 	SavePlayerVariables(playerid);
@@ -64932,7 +64936,7 @@ CMD:selfrepair(playerid, params[])
 CMD:repair(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid), Float:health;
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -64945,7 +64949,7 @@ CMD:repair(playerid, params[])
 	{
 		return SM(playerid, COLOR_SYNTAX, "You can only repair a vehicle every 20 seconds. Please wait %i more seconds.", 20 - (gettime() - PI[playerid][pLastRepair]));
 	}
-	if(!vehicleid)
+	if(!IsValidVehicle(vehicleid))
 	{
 		return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
 	}
@@ -64978,7 +64982,7 @@ CMD:repair(playerid, params[])
 CMD:refill(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
     if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command unless you're a Mechanic.");
@@ -65027,7 +65031,7 @@ CMD:refill(playerid, params[])
 CMD:nos(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
     if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command unless you're a Mechanic.");
@@ -65062,7 +65066,7 @@ CMD:nos(playerid, params[])
 CMD:hyd(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
     if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command unless you're a Mechanic.");
@@ -65094,6 +65098,7 @@ CMD:tow(playerid, params[])
 	{
 		return SCM(playerid, COLOR_SYNTAX, "You must be in a tow truck to use this command.");
 	}
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
  	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC) && !IsLawEnforcement(playerid))
  	{
 		return SCM(playerid, COLOR_SYNTAX, "You must be a Mechanic or a Law Enforcement Officer to use this command.");
@@ -65130,6 +65135,7 @@ CMD:tow(playerid, params[])
 CMD:impound(playerid)
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
     if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC) && GetFactionType(playerid) != FACTION_POLICE)
     {
         return SCM(playerid, COLOR_WHITE, "Error:"WHITE" You can't use this command as you aren't a mechanic.");
@@ -65162,6 +65168,7 @@ CMD:impound(playerid)
 */
 CMD:untow(playerid, params[])
 {
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC) && !IsLawEnforcement(playerid))
  	{
 		return SCM(playerid, COLOR_SYNTAX, "You must be a Mechanic or a Law Enforcement Officer to use this command.");
@@ -67531,6 +67538,7 @@ CMD:stopp(playerid, params[])
 }
 CMD:unlock(playerid, params[]) {
 	new vehicleid = GetNearbyVehicle(playerid);
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -67826,6 +67834,7 @@ CMD:tune(playerid, params[]) {
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not in range of the tuning place.");
 	}
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -67868,7 +67877,7 @@ CMD:tune(playerid, params[]) {
 CMD:upgradevehicle(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid), option[8], param[32];
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -68100,7 +68109,7 @@ CMD:upgradevehicle(playerid, params[])
 CMD:neon(playerid, params[])
 {
     new vehicleid = GetPlayerVehicleID(playerid);
-
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -68109,7 +68118,7 @@ CMD:neon(playerid, params[])
 	{
 		return SCM(playerid, COLOR_GREY2, "You can't use this command while off-duty.");
 	}
-	if(!vehicleid)
+	if(!IsValidVehicle(vehicleid))
 	{
 		return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
 	}
@@ -68544,6 +68553,7 @@ CMD:backpack(playerid, params[])
 CMD:unmod(playerid, params[])
 {
     new vehicleid = GetPlayerVehicleID(playerid);
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must be a mechanic to use this command.");
@@ -68800,6 +68810,7 @@ CMD:colorcar(playerid, params[])
 	if(VehicleInfo[vehicleid][vJob] >= 0){
         return SCM(playerid, COLOR_RED, "Sorry! You cant change color of job vehicles.");
 	}
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] == FACTION_MECHANIC)){
 		if(Inventory_Count(playerid, "Spray Can") <= 0){
 			return SCM(playerid, COLOR_SYNTAX, "You don't have spraycan.");
@@ -68874,12 +68885,15 @@ CMD:paintcar(playerid, params[])
 	if(VehicleInfo[vehicleid][vOwnerID] > 0 || VehicleInfo[vehicleid][vGang] >= 0)
 	{
 		VehicleInfo[vehicleid][vPaintjob] = paintjobid;
+		VehicleInfo[vehicleid][vColor1] = 1;
+	    VehicleInfo[vehicleid][vColor2] = 1;
 
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET paintjob = %i WHERE id = %i", paintjobid, VehicleInfo[vehicleid][vID]);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET paintjob = %i, color1 = 1, color2 = 1 WHERE id = %i", paintjobid, VehicleInfo[vehicleid][vID]);
 		mysql_tquery(connectionID, queryBuffer);
 	}
 	ShowActionBubble(playerid, "* %s uses their spraycan to spray their vehicle a different color.", GetRPName(playerid));
 	ChangeVehiclePaintjob(vehicleid, paintjobid);
+	ChangeVehicleColor(vehicleid, 1, 1);
 	PlayerPlaySound(playerid, 1134, 0.0, 0.0, 0.0);
 
 	return 1;
@@ -72961,6 +72975,7 @@ CMD:injuries(playerid, params[])
 
 CMD:news(playerid, params[])
 {
+	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
     if(FactionInfo[PI[playerid][pFaction]][fType] != FACTION_NEWS)
     {
         return SCM(playerid, COLOR_SYNTAX, "You are not a news reporter.");
