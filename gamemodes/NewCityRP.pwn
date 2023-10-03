@@ -21174,6 +21174,26 @@ public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 		SendClientMessageEx(playerid, COLOR_GREY, "You cannot enter this vehicle. This is a Ems Doctor vehicle.");
 	    ClearAnimations(playerid);
 	}
+	if(PI[playerid][pMethUsed] >= 1)
+	{
+	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+		ClearAnimations(playerid);
+	}
+	if(PI[playerid][pWeedUsed] >= 1)
+	{
+	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+		ClearAnimations(playerid);
+	}
+	if(PI[playerid][pDrugsUsed] >= 4)
+	{
+	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+		ClearAnimations(playerid);
+	}
+	if(PI[playerid][pShitDrugUsed] >= 6)
+	{
+	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+		ClearAnimations(playerid);
+	}
 	
 	ExBJck[playerid] = 0;
 	return 1;
@@ -75235,13 +75255,15 @@ CMD:usemeth(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't consume anymore drugs right now.");
 	}
+	if (IsPlayerInAnyVehicle(playerid))
+ 		return SCM(playerid, COLOR_SYNTAX,"You must exit the vehicle first.");
 	if (!Inventory_HasItem(playerid, "meth"))
-	        return SCM(playerid,COLOR_RED, "You don't have this item.");
+	    return SCM(playerid,COLOR_RED, "You don't have this item.");
 	
     if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
     {
-		  SetPlayerAttachedObject(playerid, 4, 3027, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-		  SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		SetPlayerAttachedObject(playerid, 4, 3027, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+		SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 	}
     ApplyAnimation(playerid, "SMOKING", "M_smk_in", 4.1, 0, 0, 0, 0, 0);
     PI[playerid][pMethUsed] +=1;
@@ -75277,13 +75299,15 @@ CMD:useweed(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't consume anymore drugs right now.");
 	}
+	if (IsPlayerInAnyVehicle(playerid))
+ 		return SCM(playerid, COLOR_SYNTAX,"You must exit the vehicle first.");
 	if (!Inventory_HasItem(playerid, "Pachila"))
-	        return SCM(playerid,COLOR_RED, "You don't have this item.");
+	    return SCM(playerid,COLOR_RED, "You don't have this item.");
 	
     if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
     {
-		  SetPlayerAttachedObject(playerid, 4, 3027, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
-		  SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		SetPlayerAttachedObject(playerid, 4, 3027, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+		SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 	}
     ApplyAnimation(playerid, "SMOKING", "M_smk_in", 4.1, 0, 0, 0, 0, 0);
     PI[playerid][pWeedUsed] +=1;
@@ -75315,6 +75339,8 @@ CMD:usedrug(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The administrator has chosen to disable healing in this event.");
 	}
+	if (IsPlayerInAnyVehicle(playerid))
+ 		return SCM(playerid, COLOR_SYNTAX,"You must exit the vehicle first.");
 	if(isnull(params))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /usedrug [meth | painkillers | pot | crack | opium]");
