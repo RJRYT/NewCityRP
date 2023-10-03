@@ -5287,7 +5287,7 @@ SendPaycheck(playerid)
 	}
 
 	interest = (PI[playerid][pBank] / 1300) * rate;
-	if(rate == 0) interest = 1;
+	if(rate == 0) interest = 100;
 	new rent = 0, renting = -1;
     new total = paycheck + interest;
 
@@ -21383,7 +21383,7 @@ public OnPlayerEnterCheckpoint(playerid)
 					}
 			    }
 
-                if(Inventory_Count(playerid, "Materials") + 10000 > GetPlayerCapacity(CAPACITY_MATERIALS))
+                if(Inventory_Count(playerid, "Materials") + 8000 > GetPlayerCapacity(CAPACITY_MATERIALS))
 				{
 	    			return SM(playerid, COLOR_SYNTAX, "You currently have %i/%i materials. You can't carry anymore until you upgrade your inventory skill.", Inventory_Count(playerid, "Materials"), GetPlayerCapacity(CAPACITY_MATERIALS));
 				}
@@ -21398,11 +21398,11 @@ public OnPlayerEnterCheckpoint(playerid)
 			    {
 			        GiveGangPoints(PI[playerid][pGang], 1);
 				}
-		 	   	GivePlayerMaterials(playerid, 10000);
+		 	   	GivePlayerMaterials(playerid, 8000);
 		    	PI[playerid][pSmuggleMats] = 0;
 		    	PI[playerid][pCP] = CHECKPOINT_NONE;
 
-			    SCM(playerid, COLOR_AQUA, "You have dropped off your load and collected 10,000 materials from the depot.");
+			    SCM(playerid, COLOR_AQUA, "You have dropped off your load and collected 8,000 materials from the depot.");
 		    	DisablePlayerCheckpoint(playerid);
 			}
 	    }
@@ -64818,16 +64818,16 @@ CMD:getmats(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You must cancel your active checkpoint first. /cancelcp to cancel it.");
 	}
-	if(Inventory_Count(playerid, "white money") < 5000)
+	if(Inventory_Count(playerid, "white money") < 10000)
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "You need at least $5000 in cash to smuggle materials.");
+	    return SCM(playerid, COLOR_SYNTAX, "You need at least $10000 in cash to smuggle materials.");
 	}
 
 	PI[playerid][pCP] = CHECKPOINT_MATS;
 	PI[playerid][pSmuggleTime] = gettime();
 
-	GivePlayerCash(playerid, -5000);
-	SCM(playerid, COLOR_AQUA, "You paid $5000 for a load of materials. Head your way them to the depot to collect them.");
+	GivePlayerCash(playerid, -10000);
+	SCM(playerid, COLOR_AQUA, "You paid $10000 for a load of materials. Head your way them to the depot to collect them.");
 
 	if(IsPlayerInRangeOfPoint(playerid, 3.0, 588.2175,-1527.5143,15.1826))
 	{
