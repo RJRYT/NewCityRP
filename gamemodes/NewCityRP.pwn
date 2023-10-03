@@ -23632,15 +23632,23 @@ public OnPlayerUpdate(playerid)
 			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 		}
 	}
+	if(IsLawEnforcement(playerid)){
+  		if(!PlayerHasWeapon(playerid, 25)){
+  		    for(new i = 0; i < 13; i ++){
+	    		new weapon, ammo;
+    			GetPlayerWeaponData(playerid, i, weapon, ammo);
+				if(weapon == 25){
+                    RemovePlayerWeapon(playerid, 25);
+				}
+			}
+  		}
+	}
 	for(new i = 0; i < 13; i ++){
 		new weapon, ammo;
     	GetPlayerWeaponData(playerid, i, weapon, ammo);
-		if(ammo < 1 && !PI[playerid][pHoldWeapon]) {
+		if(weapon && ammo < 1 && !PI[playerid][pHoldWeapon]) {
 			RemovePlayerWeapon(playerid, weapon);
 			AddWeaponToInv(playerid, weapon);
-		}
-		if(IsLawEnforcement(playerid) && !PlayerHasWeapon(playerid, 25) && weapon == 25){
-			RemovePlayerWeapon(playerid, 25);
 		}
 	}
 	new keys, ud, lr, string[128];
