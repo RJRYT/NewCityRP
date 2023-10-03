@@ -5252,9 +5252,6 @@ FUNCTION:SavePlayerVariables(playerid)
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET hunger = %i, hungertimer = %i, thirst = %i, thirsttimer = %i, Lottery = %i, LotteryB = %i, comserv = %i where uid = %i", PI[playerid][pHunger], PI[playerid][pHungerTimer], PI[playerid][pThirst], PI[playerid][pThirstTimer], PI[playerid][pLottery],PI[playerid][pLotteryB],PI[playerid][pComserv],PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET candy = %i WHERE uid = %i", PI[playerid][pCandy], PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
-
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET thiefcooldown = %i WHERE uid = %i", PI[playerid][pThiefCooldown], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
@@ -17853,7 +17850,6 @@ FUNCTION:OnQueryFinished(threadid, extraid)
                 PI[extraid][pReportWarns] = cache_get_field_content_int(0, "reportwarns");
                 PI[extraid][pFightStyle] = cache_get_field_content_int(0, "fightstyle");
                 PI[extraid][pDirtyCash] = cache_get_field_content_int(0, "dirtycash");
-				PI[extraid][pCandy] = cache_get_field_content_int(0, "candy");
 				PI[extraid][pThiefSkill] = cache_get_field_content_int(0, "thiefskill");
 				PI[extraid][pThiefCooldown] = cache_get_field_content_int(0, "thiefcooldown");
 
@@ -50110,7 +50106,7 @@ CMD:adminhelp(playerid, params[])
 		{
 		    strcat(str, "\n\n"WHITE"[EA]"SVRCLR" /makehelper, /omakeadmin, /omakehelper, /setmotd, /forceaduty, /olistadmins ,/setstat");
 		    strcat(str, "\n"WHITE"[EA]"SVRCLR" /olisthelpers, /sellinactive, /changelist, /fixplayerid, /reloadlands, /dynamichelp");
-            strcat(str, "\n"WHITE"[EA]"SVRCLR" /givemoney, /givemoneyall, /givecandy, /givecandyall, /givediamonds, /givediamondsall");
+            strcat(str, "\n"WHITE"[EA]"SVRCLR" /givemoney, /givemoneyall, /givediamonds, /givediamondsall");
             strcat(str, "\n"WHITE"[EA]"SVRCLR" /givepveh, /givebackpack, /setdonator, /editvehicle, /edithouse, /editbiz, /editgate");
             strcat(str, "\n"WHITE"[EA]"SVRCLR" /createhouse, /creategate, /createbiz, /createdoor, /creategarage, /setstat");
 		}
@@ -50164,32 +50160,6 @@ CMD:givediamonds(playerid, params[])
 	return 1;
 }
 
-CMD:givecandy(playerid, params[])
-{
-	new targetid, reason[128];
-
-	if(PI[playerid][pAdmin] < 6)
-	{
-	    return SendClientMessage(playerid, COLOR_GREY, "You are not authorized to use this command.");
-	}
-	if(sscanf(params, "us", targetid, reason))
-	{
-	    return SendClientMessage(playerid, COLOR_GREY3, "[Usage]: /givediamonds [playerid] [reason]");
-	}
-	if(!IsPlayerConnected(targetid))
-	{
-	    return SendClientMessage(playerid, COLOR_GREY, "The player specified is disconnected.");
-	}
-	if(!PI[targetid][pLogged])
-	{
-	    return SendClientMessage(playerid, COLOR_GREY, "That player hasn't logged in yet.");
-	}
-
-	PI[targetid][pCandy]++;
-	SendClientMessageToAllEx(COLOR_LIGHTRED, "AdmCmd: %s has given a candy to %s, reason: %s", GetRPName(playerid), GetRPName(targetid), reason);
-	return 1;
-}
-
 CMD:givediamondsall(playerid, params[])
 {
 	if(PI[playerid][pAdmin] < 6)
@@ -50205,26 +50175,7 @@ CMD:givediamondsall(playerid, params[])
 		}
 	}
 
-	SendClientMessageToAllEx(COLOR_LIGHTRED, "AdmCmd: %s has given a credits to every player online.", GetRPName(playerid));
-	return 1;
-}
-
-CMD:givecandyall(playerid, params[])
-{
-	if(!isDeveloper(playerid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "THIS COMMAND ONLY FOR DEV.");
-	}
-
-	foreach(new i : Player)
-	{
-	    if(PI[i][pLogged])
-		{
-		    PI[i][pCandy]++;
-		}
-	}
-
-	SendClientMessageToAllEx(COLOR_LIGHTRED, "AdmCmd: %s has given a candy to every player online.", GetRPName(playerid));
+	SendClientMessageToAllEx(COLOR_LIGHTRED, "AdmCmd: %s has given diamonds to every player online.", GetRPName(playerid));
 	return 1;
 }
 
@@ -59569,9 +59520,9 @@ CMD:devhelp(playerid, params[])
 	{
 	    return -1;
 	}
-	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /givecandyall, /deleteaccount, /wep, /sk, /setstaff");
-	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /flip, /god");
-	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle, /godmode, /setgodmode");
+	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /deleteaccount, /wep, /sk, /setstaff, /flip, /god");
+	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /godmode");
+	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle, /setgodmode");
 	return 1;
 }
 CMD:wep(playerid, params[])
@@ -90007,7 +89958,6 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pReportWarns] = 0;
 	PI[playerid][pFightStyle] = 0;
 	PI[playerid][pDirtyCash] = 0;
-	PI[playerid][pCandy] = 0;
 
 	PI[playerid][pPhone] = 0;
 	PI[playerid][pJob] = JOB_NONE;

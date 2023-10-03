@@ -1416,7 +1416,6 @@ enum pEnum
 	pRobbingHouse,
 	pLastCarolTime,
 	pLastHouseCarol,
-	pCandy,
 	pConstructionWork,
 	pThiefSkill,
 	pThiefCooldown,
