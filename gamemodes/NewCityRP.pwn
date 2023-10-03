@@ -376,7 +376,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 22);
 		Inventory_Remove(playerid, weapon);
@@ -390,7 +390,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 31);
 		Inventory_Remove(playerid, weapon);
@@ -404,7 +404,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 29);
 		Inventory_Remove(playerid, weapon);
@@ -418,7 +418,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 24);
 		Inventory_Remove(playerid, weapon);
@@ -432,7 +432,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 25);
 		Inventory_Remove(playerid, weapon);
@@ -446,7 +446,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 28);
 		Inventory_Remove(playerid, weapon);
@@ -460,7 +460,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 32);
 		Inventory_Remove(playerid, weapon);
@@ -474,7 +474,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 30);
 		Inventory_Remove(playerid, weapon);
@@ -488,7 +488,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 33);
 		Inventory_Remove(playerid, weapon);
@@ -502,7 +502,7 @@ stock EquipWeapon(playerid, weapon[])
 	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
 
 		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it in).");
 
 		HoldWeapon(playerid, 34);
 		Inventory_Remove(playerid, weapon);
@@ -760,7 +760,7 @@ stock AddWeaponToInv(playerid, weaponid)
 	}
 	return id;
 }
-stock DropWeapon(playerid, weaponid)
+/*stock DropWeapon(playerid, weaponid)
 {
 	new Float:x, Float:y, Float:z;
 	GetPlayerPos(playerid, x, y, z);
@@ -796,7 +796,7 @@ stock DropWeapon(playerid, weaponid)
 			DropItem("Sniper", GetRPName(playerid), 358, 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 		}
 	}
-}
+}*/
 stock MagUse(playerid)
 {
     if (PI[playerid][pUsedMagazine])
@@ -9596,6 +9596,15 @@ stock TerminateInfo(playerid, reason)
 	        PI[i][pAcceptedEMS] = INVALID_PLAYER_ID;
 	    }
 	}
+	if(gNpc[Vale_Id][E_Client] == playerid)
+	{
+		FCNPC_RemoveFromVehicle(Vale_Id);
+		DespawnVehicle(gNpc[Vale_Id][E_Vehicle]);
+		gNpc[Vale_Id][E_OnDuty] = false;
+		gNpc[Vale_Id][E_Client] = -1;
+		gNpc[Vale_Id][E_Vehicle] = -1;
+		SetPlayerColor(Vale_Id,COLOR_WHITE);
+	}
 	
 	if(PI[playerid][pTutorial])
 	{
@@ -16198,6 +16207,7 @@ FUNCTION:AutoResetValeOnDuty(vale)
 		if(FCNPC_GetVehicleID(vale) == INVALID_VEHICLE_ID)
 		{
 			gNpc[vale][E_OnDuty] = false;
+			SetPlayerColor(vale,COLOR_WHITE);
 		}
 	}
 }
@@ -16257,7 +16267,7 @@ FUNCTION:OnPlayerSSpawnVehicle(playerid, parked)
 				SM(playerid, COLOR_AQUA, "Your vehicle will deliver with in a few mins.");
 				gNpc[Vale_Id][E_Client] = playerid;
 				gNpc[Vale_Id][E_Vehicle] = vehicleid;
-				SetTimerEx("AutoResetValeOnDuty", 1000*60*2, false, "i", Vale_Id); //2 minute
+				SetTimerEx("AutoResetValeOnDuty", 1000*60*10, false, "i", Vale_Id); //10 minute
 			}
 		    ResetVehicle(vehicleid);
 
@@ -20570,6 +20580,14 @@ public OnGameModeExit()
 	{
 	    gDoubleXP = 0;
 	}
+	gNpc[Vale_Id][E_OnDuty] = false;
+	gNpc[Vale_Id][E_Client] = -1;
+	gNpc[Vale_Id][E_MoveStage] = -1;
+	gNpc[Doc_Id][E_OnDuty] = false;
+	gNpc[Doc_Id][E_Client] = -1;
+	gNpc[Doc_Id][E_Vehicle] = -1;
+	FCNPC_Destroy(Vale_Id);
+	FCNPC_Destroy(Doc_Id);
 	return 1;
 }
 
@@ -20658,7 +20676,7 @@ public OnPlayerDisconnect(playerid, reason)
 	    if(weapon)
 	    {
 			AddWeaponToInv(playerid, weapon);
-	        amt++;
+			if(ammo > GetWeaponClipSize(weapon)) amt++;
 		}
 	}
 	Inventory_Add(playerid, "Magazine", 2039, amt);
@@ -20731,7 +20749,7 @@ public FCNPC_OnVehicleEntryComplete(npcid, vehicleid, seatid)
 }
 public FCNPC_OnReachDestination(npcid)
 {
-	if(npcid == Vale_Id){
+	if(npcid == Vale_Id && FCNPC_GetVehicleID(npcid)){
 		new Float:x, Float:y, Float:z;
 		FCNPC_GetPosition(npcid, x, y, z);
 		new playerid = gNpc[npcid][E_Client], vehicleid = gNpc[npcid][E_Vehicle];
@@ -23265,7 +23283,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		    RemovePlayerWeapon(playerid, weaponid);
 		    HoldWeapon(playerid, weaponid);
 		    new str[300];
-		    format(str, sizeof(str), "~w~The weapon ~p~%s~w~ is out of ammo~n~~w~Use~g~ magazine~w~ to reload or press~g~ N~w~ to throw out.", GetWeaponNameEx(weaponid));
+		    format(str, sizeof(str), "~w~The weapon ~p~%s~w~ is out of ammo~n~~w~Use~g~ magazine~w~ to reload or press~g~ N~w~ to put in.", GetWeaponNameEx(weaponid));
 		    NotifyPlayer(playerid, 6, str);
 		    PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = 0;
 		}
@@ -23614,16 +23632,16 @@ public OnPlayerUpdate(playerid)
 			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 		}
 	}
-	if(IsLawEnforcement(playerid)){
-  		if(!PlayerHasWeapon(playerid, 25)){
-  		    for(new i = 0; i < 13; i ++){
-	    		new weapon, ammo;
-    			GetPlayerWeaponData(playerid, i, weapon, ammo);
-				if(weapon == 25){
-                    RemovePlayerWeapon(playerid, 25);
-				}
-			}
-  		}
+	for(new i = 0; i < 13; i ++){
+		new weapon, ammo;
+    	GetPlayerWeaponData(playerid, i, weapon, ammo);
+		if(ammo < 1 && !PI[playerid][pHoldWeapon]) {
+			RemovePlayerWeapon(playerid, weapon);
+			AddWeaponToInv(playerid, weapon);
+		}
+		if(IsLawEnforcement(playerid) && !PlayerHasWeapon(playerid, 25) && weapon == 25){
+			RemovePlayerWeapon(playerid, 25);
+		}
 	}
 	new keys, ud, lr, string[128];
 	GetPlayerKeys(playerid, keys, ud, lr);
@@ -24920,8 +24938,8 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 						id = Inventory_Add(playerid, "Magazine", 2039);
 						if( id == -1) SCM(playerid, COLOR_AQUA, "No inventory slot.");
 					}
-					ShowActionBubble(playerid, " %s puts away their empty %s.", GetRPName(playerid), GetWeaponNameEx(PI[playerid][pHoldWeapon]));
-					DropWeapon(playerid, PI[playerid][pHoldWeapon]);
+					ShowActionBubble(playerid, " %s puts in their empty %s.", GetRPName(playerid), GetWeaponNameEx(PI[playerid][pHoldWeapon]));
+					AddWeaponToInv(playerid, PI[playerid][pHoldWeapon]);
 					HoldWeapon(playerid, 0);
 				}
 			}
@@ -91831,6 +91849,8 @@ CMD:resetvale(playerid)
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
     gNpc[Vale_Id][E_OnDuty] = false;
+	SetPlayerColor(Vale_Id,COLOR_WHITE);
+	NotifyPlayer(playerid, 3, "~g~ Done.");
     return 1;
 }
 CMD:resetdoc(playerid)
@@ -91840,6 +91860,7 @@ CMD:resetdoc(playerid)
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
     gNpc[Doc_Id][E_OnDuty] = false;
+	NotifyPlayer(playerid, 3, "~g~ Done.");
     return 1;
 }
 
