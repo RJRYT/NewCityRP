@@ -23663,16 +23663,16 @@ public OnPlayerUpdate(playerid)
 			}
   		}
 	}
-	if(!PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID){
-		for(new i = 0; i < 13; i ++){
-			new weapon, ammo;
-			GetPlayerWeaponData(playerid, i, weapon, ammo);
-			if(weapon && ammo < 1 && !PI[playerid][pHoldWeapon]) {
-				RemovePlayerWeapon(playerid, weapon);
-				AddWeaponToInv(playerid, weapon);
-			}
-		}
-	}
+	// if(!PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID){
+	// 	for(new i = 0; i < 13; i ++){
+	// 		new weapon, ammo;
+	// 		GetPlayerWeaponData(playerid, i, weapon, ammo);
+	// 		if(weapon && ammo < 1 && !PI[playerid][pHoldWeapon]) {
+	// 			RemovePlayerWeapon(playerid, weapon);
+	// 			AddWeaponToInv(playerid, weapon);
+	// 		}
+	// 	}
+	// }
 	new keys, ud, lr, string[128];
 	GetPlayerKeys(playerid, keys, ud, lr);
 	if(PI[playerid][pHospital] && GetPlayerAnimationIndex(playerid) != 385) ApplyAnimation(playerid, "CRACK", "crckdeth2", 4.0, 1, 0, 0, 0, 0, 1);
