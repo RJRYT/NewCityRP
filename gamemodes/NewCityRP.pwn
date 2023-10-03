@@ -1110,7 +1110,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 {
 	new
 		itemid = Inventory_GetItemID(playerid, item);
-
+	if(!quantity) return -1;
 	if (itemid == -1)
 	{
 	    itemid = Inventory_GetFreeID(playerid);
