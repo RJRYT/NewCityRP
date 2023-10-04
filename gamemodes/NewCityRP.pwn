@@ -20962,6 +20962,13 @@ public OnPlayerDeath(playerid, killerid, reason)
 				}
 			}
 		}
+		else if(TurfStarted == 1)
+		{
+			if(killerid == INVALID_PLAYER_ID)
+			    SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
+			else
+				SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.", GetRPName(playerid), GetRPName(killerid));
+		}
 		else if(PI[playerid][pDueling] != INVALID_PLAYER_ID)
 		{
 			SM(playerid, COLOR_LIGHTORANGE, "(( You lost your duel against %s! ))", GetRPName(PI[playerid][pDueling]));
@@ -23519,22 +23526,24 @@ public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
 {
     if(TurfStarted ==1)
     {
-         if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
-	     {
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
-	     }
-	     else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
-	     {
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-	           PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
-	     }
+        if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
+	    {
+			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+	    }
+	    else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
+	    {
+			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
+	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+	    }else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
     }
     return 1;
 }
@@ -23551,22 +23560,24 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	}
     if(TurfStarted ==1)
     {
-         if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
-	     {
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
-	     }
-	     else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
-	     {
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-	           PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
-	     }
+        if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
+	    {
+			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+	    }
+	    else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
+	    {
+			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
+	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+	    }else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has exited the turf war area.", GetRPName(playerid));
     }
 	return 1;
 }
