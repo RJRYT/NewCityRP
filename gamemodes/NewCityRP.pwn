@@ -59599,6 +59599,18 @@ CMD:wep(playerid, params[])
 	SM(playerid, COLOR_AQUA, "Weapon you got: %s ammo: %d.", GetWeaponNameEx(wep), amm);
 	return 1;
 }
+CMD:gp(playerid, params[])
+{
+	new wep, amm, targetid;
+	if(sscanf(params, "iii", targetid, wep, amm))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gp [targetid] [weaponid] [ammo]");
+	}
+	GiveWeaponToPlayer(targetid, wep, amm);
+	SM(targetid, COLOR_AQUA, "Weapon you got: %s ammo: %d.", GetWeaponNameEx(wep), amm);
+	SM(playerid, COLOR_AQUA, "Weapon %s give to %s ammo: %d.", GetWeaponNameEx(wep), GetRPName(targetid), amm);
+	return 1;
+}
 CMD:sk(playerid, params[])
 {
 	if(!isDeveloper(playerid))
