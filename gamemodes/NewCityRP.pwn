@@ -20868,6 +20868,29 @@ public OnPlayerSpawn(playerid)
 	{
 	    SetPlayerInPaintball(playerid, PI[playerid][pPaintball]);
 	}
+	else if(TurfStarted == 1)
+	{
+	    if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
+		{
+		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
+		    PI[playerid][pInjured] =0;
+		    TogglePlayerControllable(playerid, 1);
+			SetScriptHealth(playerid, 50.0);
+			ClearAnimations(playerid, 1);
+			ShowDeathTD(playerid, false);
+			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
+		}
+	    if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
+		{
+		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
+		    PI[playerid][pInjured] =0;
+		    TogglePlayerControllable(playerid, 1);
+			SetScriptHealth(playerid, 50.0);
+			ClearAnimations(playerid, 1);
+			ShowDeathTD(playerid, false);
+			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
+		}
+	}
 	else
 	{
 	    PI[playerid][pJoinedEvent] = 0;
@@ -23524,9 +23547,10 @@ stock ShowDeathTD(playerid, bool:show)
 
 public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
 {
+	printf("OnPlayerEnterDynamicArea(playerid: %d, areaid: %d)", playerid, areaid);
     if(TurfStarted ==1)
     {
-        if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
+        if(PI[playerid][pGang] == WarTeam1)
 	    {
 			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
 	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
@@ -23535,7 +23559,7 @@ public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
 	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
 	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
 	    }
-	    else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
+	    else if(PI[playerid][pGang] == WarTeam2)
 	    {
 			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
 	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
@@ -23550,6 +23574,7 @@ public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
 
 public OnPlayerLeaveDynamicArea(playerid, areaid)
 {
+	printf("OnPlayerLeaveDynamicArea(playerid: %d, areaid: %d)", playerid, areaid);
 	if(gettime() - PI[playerid][pLastDeath] > 10 && (areaid == area_paintball[0] || areaid == area_paintball[1]))
 	{
 	    if(PI[playerid][pPaintball] == 3 || PI[playerid][pPaintball] == 4)
@@ -23560,7 +23585,7 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	}
     if(TurfStarted ==1)
     {
-        if(PI[playerid][pGang] == WarTeam1 && PI[playerid][pAdmin] < 7)
+        if(PI[playerid][pGang] == WarTeam1)
 	    {
 			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
 	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
@@ -23569,7 +23594,7 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
 	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
 	    }
-	    else if(PI[playerid][pGang] == WarTeam2 && PI[playerid][pAdmin] < 7)
+	    else if(PI[playerid][pGang] == WarTeam2)
 	    {
 			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
 	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
@@ -23638,29 +23663,6 @@ public OnPlayerUpdate(playerid)
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET tickets = %i WHERE id = %i", VehicleInfo[vehicled][vTickets], VehicleInfo[vehicled][vID]);
 			mysql_tquery(connectionID, queryBuffer);
 			PI[playerid][pSpeedTime] = 15;
-		}
-	}
-	if(TurfStarted == 1)
-	{
-	    if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
-		{
-		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
-		    PI[playerid][pInjured] =0;
-		    TogglePlayerControllable(playerid, 1);
-			SetScriptHealth(playerid, 50.0);
-			ClearAnimations(playerid, 1);
-			ShowDeathTD(playerid, false);
-			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
-		}
-	    if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
-		{
-		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
-		    PI[playerid][pInjured] =0;
-		    TogglePlayerControllable(playerid, 1);
-			SetScriptHealth(playerid, 50.0);
-			ClearAnimations(playerid, 1);
-			ShowDeathTD(playerid, false);
-			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 		}
 	}
 	if(IsLawEnforcement(playerid)){
@@ -35307,7 +35309,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 1: //Find turfs
 					{
 						new string[34 * MAX_TURFS];
-					    for(new x = 0; x < MAX_TURFS; x++)
+					    for(new x = 1; x < MAX_TURFS; x++)
 						{
 						    if(TurfInfo[x][tExists]) {
 					    		strcat(string, TurfInfo[x][tName]);
@@ -35386,7 +35388,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 4: //Find turfs
 					{
 						new string[34 * MAX_TURFS];
-					    for(new x = 0; x < MAX_TURFS; x++)
+					    for(new x = 1; x < MAX_TURFS; x++)
 						{
 						    if(TurfInfo[x][tExists]) {
 					    		strcat(string, TurfInfo[x][tName]);
@@ -35617,10 +35619,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(response)
 			{
-			    if(TurfInfo[listitem][tExists])
+			    if(TurfInfo[listitem+1][tExists])
 			    {
 	                PI[playerid][pCP] = CHECKPOINT_MISC;
-				    NavigateLocation(playerid, TurfInfo[listitem][tMinX], TurfInfo[listitem][tMinY], TurfInfo[listitem][tHeight], 3.0);
+				    NavigateLocation(playerid, TurfInfo[listitem+1][tMinX], TurfInfo[listitem+1][tMinY], TurfInfo[listitem+1][tHeight], 3.0);
 				    SM(playerid, COLOR_WHITE, "Checkpoint marked at the location of %s.", TurfInfo[listitem][tName]);
 			    }
 			}else{
@@ -50984,7 +50986,7 @@ CMD:spec(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_WHITE, "You need to be admin on-duty in order to use this command, /aduty.");
 	}
-	if(sscanf(params, "d", targetid))
+	if(sscanf(params, "u", targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /spec [playerid/off]");
 	}
