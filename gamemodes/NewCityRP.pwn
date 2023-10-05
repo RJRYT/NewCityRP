@@ -20024,7 +20024,6 @@ public OnPlayerConnect(playerid)
 	Player_OnPlayerConnect(playerid);
 	ServerTextdraws(playerid);
 	RemoveBuildings(playerid);
-	EnableHealthBarForPlayer(playerid, false);
 
 	//flymode
 	noclipdata[playerid][cameramode] 	= CAMERA_MODE_NONE;
