@@ -20625,7 +20625,6 @@ public OnPlayerDisconnect(playerid, reason)
 	new string[150];
     format(string, sizeof(string), "> %s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
-	TerminateInfo(playerid, reason);
 	RemovePlayerBottomBar(playerid);
 	ResetNCRPV6PhoneVars(playerid);
 	PI[playerid][pConstructionWork] = 0;
@@ -20668,19 +20667,21 @@ public OnPlayerDisconnect(playerid, reason)
     {
        SvRemoveKey(playerid, 0x5A);
     }
-    new amt = 0;
-    for(new i = 0; i < 13; i ++)
-	{
-	    new weapon, ammo;
-	    GetPlayerWeaponData(playerid, i, weapon, ammo);
-	    if(weapon)
-	    {
-			AddWeaponToInv(playerid, weapon);
-			if(ammo > GetWeaponClipSize(weapon)) amt++;
+	if(!PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID){
+		new amt = 0;
+		for(new i = 0; i < 13; i ++)
+		{
+			new weapon, ammo;
+			GetPlayerWeaponData(playerid, i, weapon, ammo);
+			if(weapon)
+			{
+				AddWeaponToInv(playerid, weapon);
+				if(ammo > GetWeaponClipSize(weapon)) amt++;
+			}
 		}
+		Inventory_Add(playerid, "Magazine", 2039, amt);
+		PI[playerid][pUsedMagazine] = 0;
 	}
-	Inventory_Add(playerid, "Magazine", 2039, amt);
-	PI[playerid][pUsedMagazine] = 0;
     //SavePlayerWeapons(playerid);
     Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);
@@ -20689,6 +20690,7 @@ public OnPlayerDisconnect(playerid, reason)
 	Bit_Off(arrPlayerBits[playerid], carlic_bitState);
 	Bit_Off(arrPlayerBits[playerid], idcard_bitState);
 	Bit_Off(arrPlayerBits[playerid], taketest_bitState);
+	TerminateInfo(playerid, reason);
 	gOnline -= 1;
 	return true;
 }
