@@ -4761,12 +4761,12 @@ SavePlayerWeapons(playerid)
 	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
 	{
 		// Saving weapons.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun0 = %i, Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i WHERE uid = %i",
+	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
 	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
 		// Saving ammo.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo0 = %i, Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i WHERE uid = %i",
+	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
 	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
@@ -17504,11 +17504,11 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				PI[extraid][pDrugBenzodioxol] = cache_get_field_content_int(0, "drugbenzodioxol");
 
                 for (new i = 0; i < 13; i ++) {
-			            format(queryBuffer, sizeof(queryBuffer), "Gun%d", i + 1);
-			            PI[extraid][pGuns][i] = cache_get_field_content_int(0, queryBuffer);
+			        format(queryBuffer, sizeof(queryBuffer), "Gun%d", i + 1);
+			        PI[extraid][pGuns][i] = cache_get_field_content_int(0, queryBuffer);
 
-			            format(queryBuffer, sizeof(queryBuffer), "Ammo%d", i + 1);
-			            PI[extraid][pAmmo][i] = cache_get_field_content_int(0, queryBuffer);
+			        format(queryBuffer, sizeof(queryBuffer), "Ammo%d", i + 1);
+		            PI[extraid][pAmmo][i] = cache_get_field_content_int(0, queryBuffer);
 			    }
 				TogglePlayerControllable(extraid, 0);
 				SetTimerEx("UnfreezePlayerEx", 5000, false, "i", extraid);
