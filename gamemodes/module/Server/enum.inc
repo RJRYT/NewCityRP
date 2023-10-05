@@ -632,7 +632,7 @@ enum
 	TRUNK_CAPACITY_SPRAYCAN,
 	TRUNK_CAPACITY_FUELCAN,
 	TRUNK_CAPACITY_CIGARS,
-	TRUNK_CAPACITY_MAGAZINE,
+	TRUNK_CAPACITY_WINE,
 	TRUNK_CAPACITY_WEAPONS
 };
 
@@ -975,10 +975,6 @@ enum pEnum
 	pCapacity,
 	pStorageSelect,
 	pStorageItem,
-	pHoldWeapon,
-	pUsedMagazine,
-	pGuns[13],
-	pAmmo[13],
 	pGiveItem,
 	
 	
@@ -1057,7 +1053,8 @@ enum pEnum
 	pVIPPackage,
 	pVIPTime,
 	pVIPCooldown,
-	pWeapons[13],
+	pGuns[13],
+	pAmmo[13],
 	pTempWeapons[13],
 	
 	pFaction,
