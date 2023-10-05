@@ -88,3 +88,4 @@
 - Job salary preview on employment
 - Intro bug fixed
 - Auto respawn/despawn system updated
+- craftgun materials requirement increased

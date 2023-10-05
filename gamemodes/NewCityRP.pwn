@@ -20673,7 +20673,7 @@ public OnPlayerDisconnect(playerid, reason)
 		{
 			new weapon, ammo;
 			GetPlayerWeaponData(playerid, i, weapon, ammo);
-			if(weapon)
+			if(weapon && PlayerHasWeapon(playerid, weapon))
 			{
 				AddWeaponToInv(playerid, weapon);
 				if(ammo > GetWeaponClipSize(weapon)) amt++;
@@ -81342,15 +81342,15 @@ CMD:craftgun(playerid, params[])
 	if(sscanf(params, "s[14]S()[32]", option, param))
 	{
 		SCM(playerid, COLOR_SYNTAX, "Usage: /craftgun [weapon]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [4500], Tec9 [5000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [6000] , AK47[7000], 9mm[3000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [8000], Sniper [15000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Katana [5500], Knife [3500]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [45000], Tec9 [50000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [60000] , AK47[70000], 9mm[30000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [80000], Sniper [95000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Katana [15000], Knife [15000]");
 		return 1;
 	}
 	if(!strcmp(option, "bat", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 50)
+		if(Inventory_Count(playerid, "Materials") < 1000)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
@@ -81364,13 +81364,13 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "BaseBall Bat", 336);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -50);
+   			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Bat.");
 		}
 	}
 	if(!strcmp(option, "shovel", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 50)
+		if(Inventory_Count(playerid, "Materials") < 1000)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
@@ -81384,15 +81384,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "Shovel", 337);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -50);
+   			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Shovel.");
 		}
 	}
 	if(!strcmp(option, "katana", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 500)
+		if(Inventory_Count(playerid, "Materials") < 15000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Katana"))
 		{
@@ -81404,15 +81404,15 @@ CMD:craftgun(playerid, params[])
   		  	new id = Inventory_Add(playerid, "Katana", 339);
   		  	if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -500);
+   			GivePlayerMaterials(playerid, -15000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Katana.");
 		}
 	}
 	if(!strcmp(option, "knife", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 3500)
+		if(Inventory_Count(playerid, "Materials") < 17000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 17000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Knife"))
 		{
@@ -81424,15 +81424,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "Knife", 335);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -3500);
+   			GivePlayerMaterials(playerid, -17000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Knife.");
 		}
 	}
 	if(!strcmp(option, "9mm", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 3000)
+		if(Inventory_Count(playerid, "Materials") < 30000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 30000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Colt 45"))
 		{
@@ -81444,15 +81444,15 @@ CMD:craftgun(playerid, params[])
    		    new id = Inventory_Add(playerid, "Colt 45", 346);
    		    if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   		    GivePlayerMaterials(playerid, -3000);
+   		    GivePlayerMaterials(playerid, -30000);
    		    SM(playerid, COLOR_YELLOW, "You have crafted your self a 9mm Pistol");
 		}
 	}
 	if(!strcmp(option, "shotgun", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 4500)
+		if(Inventory_Count(playerid, "Materials") < 45000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 4500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 45000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Shotgun"))
 		{
@@ -81464,15 +81464,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "Shotgun", 349);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -4500);
+   			GivePlayerMaterials(playerid, -45000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Shotgun");
 		}
 	}
 	if(!strcmp(option, "mp5", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 6000)
+		if(Inventory_Count(playerid, "Materials") < 60000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 6000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 60000 materials");
 		}
 		if(Inventory_HasItem(playerid, "MP5"))
 		{
@@ -81484,15 +81484,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "MP5", 353);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -6000);
+   			GivePlayerMaterials(playerid, -60000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a mp5.");
 		}
 	}
 	if(!strcmp(option, "tec9", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 5000)
+		if(Inventory_Count(playerid, "Materials") < 50000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 5000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 50000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Tec-9"))
 		{
@@ -81504,15 +81504,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "Tec-9", 372);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -5000);
+   			GivePlayerMaterials(playerid, -50000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Tec9.");
 		}
 	}
 	if(!strcmp(option, "m4a1", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 8000)
+		if(Inventory_Count(playerid, "Materials") < 80000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 8000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 80000 materials");
 		}
 		if(Inventory_HasItem(playerid, "M4"))
 		{
@@ -81524,15 +81524,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "M4",356);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -8000);
+   			GivePlayerMaterials(playerid, -80000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a M4A1");
 		}
 	}
 	if(!strcmp(option, "ak47", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 7000)
+		if(Inventory_Count(playerid, "Materials") < 70000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 7000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 70000 materials");
 		}
 		if(Inventory_HasItem(playerid, "AK-47"))
 		{
@@ -81544,15 +81544,15 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "AK-47", 355);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -7000);
+   			GivePlayerMaterials(playerid, -70000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a AK47");
 		}
 	}
 	if(!strcmp(option, "sniper", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 15000)
+		if(Inventory_Count(playerid, "Materials") < 95000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 95000 materials");
 		}
 		if(Inventory_HasItem(playerid, "Sniper"))
 		{
@@ -81564,7 +81564,7 @@ CMD:craftgun(playerid, params[])
    			new id = Inventory_Add(playerid, "Sniper", 358);
    			if (id == -1)
 		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -15000);
+   			GivePlayerMaterials(playerid, -95000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Sniper");
 		}
 	}
