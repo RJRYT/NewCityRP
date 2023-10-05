@@ -506,7 +506,6 @@ stock TakeWeponsFromHand(playerid)
 SetWeapons(playerid)
 {
 	ResetPlayerWeapons(playerid);
-	printf("SetWeapons(%d)",playerid);
 	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i] > 0 && PI[playerid][pAmmo][i] > 0) {
 	    GiveWeaponToPlayer(playerid, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
 	}
