@@ -506,27 +506,27 @@ stock TakeWeponsFromHand(playerid)
 SetWeapons(playerid)
 {
 	ResetPlayerWeapons(playerid);
-
+	printf("SetWeapons(%d)",playerid);
 	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i] > 0 && PI[playerid][pAmmo][i] > 0) {
 	    GiveWeaponToPlayer(playerid, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
 	}
 	return 1;
 }
-stock UpdateWeapons(playerid)
-{
-	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i])
-    {
-		if ((i == 2 && PI[playerid][pTazer]))
-		    continue;
+// stock UpdateWeapons(playerid)
+// {
+// 	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i])
+//     {
+// 		if ((i == 2 && PI[playerid][pTazer]))
+// 		    continue;
 
-        GetPlayerWeaponData(playerid, i, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
+//         GetPlayerWeaponData(playerid, i, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
 
-        if (PI[playerid][pGuns][i] != 0 && !PI[playerid][pAmmo][i]) {
-            PI[playerid][pGuns][i] = 0;
-		}
-	}
-	return 1;
-}
+//         if (PI[playerid][pGuns][i] != 0 && !PI[playerid][pAmmo][i]) {
+//             PI[playerid][pGuns][i] = 0;
+// 		}
+// 	}
+// 	return 1;
+// }
 
 //Navigation system
 stock Float:Nav_Pointangle(playerid, Float:xa, Float:ya, Float:xb, Float:yb)
@@ -4770,7 +4770,7 @@ SavePlayerWeapons(playerid)
 	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		UpdateWeapons(playerid);
+		//UpdateWeapons(playerid);
 	}
 }
 
@@ -20283,7 +20283,7 @@ public OnPlayerSpawn(playerid)
 	{
 	    if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
 		{
-		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
+		    SetFreezePos(playerid, 343.0, -1801.4, 4.7);
 		    PI[playerid][pInjured] =0;
 		    TogglePlayerControllable(playerid, 1);
 			SetScriptHealth(playerid, 50.0);
@@ -20293,7 +20293,7 @@ public OnPlayerSpawn(playerid)
 		}
 	    if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
 		{
-		    SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
+		    SetFreezePos(playerid, 343.0, -1801.4, 4.7);
 		    PI[playerid][pInjured] =0;
 		    TogglePlayerControllable(playerid, 1);
 			SetScriptHealth(playerid, 50.0);
