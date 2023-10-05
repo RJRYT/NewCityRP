@@ -20051,7 +20051,6 @@ public OnPlayerDisconnect(playerid, reason)
     format(string, sizeof(string), "> %s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
 	RemovePlayerBottomBar(playerid);
-	ResetNCRPV6PhoneVars(playerid);
 	PI[playerid][pConstructionWork] = 0;
 	PI[playerid][pGodMod] = 0;
 	Usingphone[playerid] = 0;
@@ -20101,6 +20100,7 @@ public OnPlayerDisconnect(playerid, reason)
 	Bit_Off(arrPlayerBits[playerid], idcard_bitState);
 	Bit_Off(arrPlayerBits[playerid], taketest_bitState);
 	TerminateInfo(playerid, reason);
+	ResetNCRPV6PhoneVars(playerid);
 	gOnline -= 1;
 	return true;
 }
