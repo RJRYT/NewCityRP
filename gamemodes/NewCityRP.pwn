@@ -12889,7 +12889,7 @@ FUNCTION:SecondTimer()
 						fuelContiner[trailerid] = false;
 						PI[i][pContainer] =0;
 					}
-				    new amount = RateFuel + Random(100, 200)+VehicleInfo[vehicleid][vFuelFilled];
+				    new amount = RateFuel * VehicleInfo[vehicleid][vFuelFilled];
 					if(GetPlayerState(i) == PLAYER_STATE_DRIVER)
 					{
 						GSInfo[gsid][gsCash] -= amount;
