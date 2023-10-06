@@ -21661,7 +21661,7 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 {
 	if(playerid != INVALID_PLAYER_ID && issuerid != INVALID_PLAYER_ID && !FCNPC_IsValid(issuerid))
 	{
-		if((22 <= weapon <= 36) && !PlayerHasWeapon(issuerid, weapon, true) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
+		if((22 <= weapon <= 36) && (!PlayerHasWeapon(issuerid, weapon, true) && !PlayerHasWeapon(issuerid, weapon)) && PI[issuerid][pAdmin] < 2 && !PI[issuerid][pKicked])
 		{
 		    new string[48];
 			format(string, sizeof(string), "Weapon hacks (%s)", GetWeaponNameEx(weapon));
@@ -22745,7 +22745,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		}
 	}
 
-	if(!PlayerHasWeapon(playerid, weaponid, true) && PI[playerid][pAdmin] < 2 && !PI[playerid][pKicked] && gettime() > PI[playerid][pACTime] && !FCNPC_IsValid(playerid))
+	if((!PlayerHasWeapon(playerid, weaponid, true) && !PlayerHasWeapon(playerid, weaponid)) && PI[playerid][pAdmin] < 2 && !PI[playerid][pKicked] && gettime() > PI[playerid][pACTime] && !FCNPC_IsValid(playerid))
 	{
 	    new
 	        string[48];
@@ -23223,7 +23223,7 @@ public OnPlayerUpdate(playerid)
 		// Weapon hacks
 		if((gAnticheat) && PI[playerid][pAdmin] < 2 && !FCNPC_IsValid(playerid))
 		{
-			if(PI[playerid][pCurrentWeapon] > 1 && !PlayerHasWeapon(playerid, PI[playerid][pCurrentWeapon], true) && !PI[playerid][pKicked])
+			if(PI[playerid][pCurrentWeapon] > 1 && (!PlayerHasWeapon(playerid, PI[playerid][pCurrentWeapon], true) && !PlayerHasWeapon(playerid, PI[playerid][pCurrentWeapon])) && !PI[playerid][pKicked])
 			{
 			    PI[playerid][pACWarns]++;
 
@@ -52830,7 +52830,7 @@ CMD:listguns(playerid, params[])
 
 	    if(weapon)
 	    {
-	        if(!PlayerHasWeapon(targetid, weapon)) {
+	        if((!PlayerHasWeapon(targetid, weapon) && !PlayerHasWeapon(targetid, weapon, true))) {
 		        SM(playerid, COLOR_GREY2, "-> %s {FFD700}(Desynced){C8C8C8}", GetWeaponNameEx(weapon));
 	    	} else {
             	SM(playerid, COLOR_GREY2, "-> %s", GetWeaponNameEx(weapon));
