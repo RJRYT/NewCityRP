@@ -1056,7 +1056,7 @@ enum pEnum
 	pGuns[13],
 	pAmmo[13],
 	pTempWeapons[13],
-	
+	pIsOnTurfWar,
 	pFaction,
 	pFactionRank,
 	pGang,

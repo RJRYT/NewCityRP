@@ -12372,7 +12372,7 @@ FUNCTION:NonPlayerSecondTimer()
 			GangZoneStopFlashForAll(TurfInfo[WarTurf][tGangZone]);
 			WarTurf = 0;
          }
-    }
+    } 
 	if(RobberyInfo[rVaulttime] > 0)
 	{
  		RobberyInfo[rVaulttime] --;
@@ -13028,10 +13028,7 @@ FUNCTION:SecondTimer()
 
 					if(!enabledpurge)
 					{
-						TextDrawHideForPlayer(i, Wasted[0]);
-						TextDrawHideForPlayer(i, Wasted[1]);
-						TextDrawHideForPlayer(i, Wasted[2]);
-						TextDrawHideForPlayer(i, Wasted[3]);
+						ShowDeathTD(i, false);
 						if(PI[i][pDelivered])
 						{
 							SCM(i, COLOR_DOCTOR, "You have been billed $1500 for your stay. Your items is safed!");
@@ -13066,10 +13063,7 @@ FUNCTION:SecondTimer()
 							ResetPlayerWeaponsEx(i);
 							Inventory_DeadReset(i);
 							TogglePlayerControllable(i, 1);
-							TextDrawHideForPlayer(i, Wasted[0]);
-							TextDrawHideForPlayer(i, Wasted[1]);
-							TextDrawHideForPlayer(i, Wasted[2]);
-							TextDrawHideForPlayer(i, Wasted[3]);
+							ShowDeathTD(i, false);
 						}
 					} else SCM(i, COLOR_DOCTOR, "You have been discharged for free for the purge event. (( Type /purgeme to refill your weapons. ))");
 
@@ -13092,10 +13086,7 @@ FUNCTION:SecondTimer()
                     PI[i][pBandage] = 0;
 					PI[i][pHospital] = 0;
 		            PI[i][pHospitalTime] = 0;
-		            TextDrawHideForPlayer(i, Wasted[0]);
-					TextDrawHideForPlayer(i, Wasted[1]);
-					TextDrawHideForPlayer(i, Wasted[2]);
-					TextDrawHideForPlayer(i, Wasted[3]);
+		            ShowDeathTD(i, false);
 		        }
 			}
 			if(PI[i][pRefuel] != INVALID_VEHICLE_ID && GetPlayerState(i) == PLAYER_STATE_DRIVER)
@@ -20235,14 +20226,13 @@ FUNCTION:TeleportTurfKnockPlayer(playerid)
 {
 	SM(playerid, COLOR_AQUA, "[WAR]: You are teleported to mall");
 	SetFreezePos(playerid, 343.0, -1801.4, 4.7);
+	SavePlayerVariables(playerid);
 	PI[playerid][pInjured] =0;
-	TogglePlayerControllable(playerid, 1);
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
 	ShowDeathTD(playerid, false);
 	ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
-	TogglePlayerControllable(playerid, 0);
-	SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
+	return 1;
 }
 
 public OnPlayerSpawn(playerid)
@@ -20290,23 +20280,22 @@ public OnPlayerSpawn(playerid)
 	{
 	    SetPlayerInPaintball(playerid, PI[playerid][pPaintball]);
 	}
-	else if(TurfStarted == 1)
-	{
-	    if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
-		{
-		    TeleportTurfKnockPlayer(playerid);
-		}
-	    if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
-		{
-		    TeleportTurfKnockPlayer(playerid);
-		}
-	}
 	else
 	{
 	    PI[playerid][pJoinedEvent] = 0;
 
 	    if(PI[playerid][pInjured])
 	    {
+			if(TurfStarted == 1){
+				if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
+				{
+					return TeleportTurfKnockPlayer(playerid);
+				}
+				if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
+				{
+					return TeleportTurfKnockPlayer(playerid);
+				}
+			}
 			if(IsPlayerInAnyVehicle(playerid))
 			{
 				ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
@@ -20315,10 +20304,7 @@ public OnPlayerSpawn(playerid)
 	        SetScriptArmour(playerid, 0.0);
 	        ApplyAnimation(playerid, "WUZI",  "CS_Dead_Guy", 4.1, 1, 0, 0, 1, 0, 1);
 
-            for(new i = 0; i < 4; i++)
-            {
-            	TextDrawShowForPlayer(playerid, Wasted[i]);
-            }
+            ShowDeathTD(playerid, true);
             SCM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You are badly injured. You can wait for an ambulance or /helpsasi or enter \"/accept death\".");
 	        SM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You were hurt %i times, use /dmg %i for more details.", pTemp[playerid][pDamagesCount], playerid);
 	        //SCM(playerid, COLOR_DOCTOR, "If you wish to accept your death and go to hospital use /accept death.");
@@ -20397,10 +20383,22 @@ public OnPlayerDeath(playerid, killerid, reason)
 		}
 		else if(TurfStarted == 1)
 		{
-			if(killerid == INVALID_PLAYER_ID)
-			    SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
-			else
-				SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.", GetRPName(playerid), GetRPName(killerid));
+			if(killerid == INVALID_PLAYER_ID){
+				if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])) {
+					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
+					TeleportTurfKnockPlayer(playerid);
+				}
+			}else{
+				if(IsPlayerInDynamicArea(killerid, TurfInfo[WarTurf][tArea])) {
+					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.", GetRPName(playerid), GetRPName(killerid));
+					TeleportTurfKnockPlayer(playerid);
+				}else{
+					if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
+						SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.(Out of zone)", GetRPName(playerid), GetRPName(killerid));
+						TeleportTurfKnockPlayer(playerid);
+					}
+				}
+			}
 		}
 		else if(PI[playerid][pDueling] != INVALID_PLAYER_ID)
 		{
@@ -20438,10 +20436,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 				}
 				else
 				{
-					for(new i = 0; i < 4; i++)
-					{
-						TextDrawShowForPlayer(playerid, Wasted[i]);
-					}
+					ShowDeathTD(playerid, true);
 					if(IsPlayerInAnyVehicle(playerid))
 					{
 						ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
@@ -22937,50 +22932,22 @@ stock ShowDeathTD(playerid, bool:show)
 	{
 	    PI[playerid][pInjured] = 1;
 		for(new i = 0; i < 4; i++)
-            {
-            	TextDrawShowForPlayer(playerid, Wasted[i]);
-            }
+        {
+        	TextDrawShowForPlayer(playerid, Wasted[i]);
+        }
 	}
 	else if(show == false)
 	{
 	   PI[playerid][pInjured] = 0;
 	   for(new i = 0; i < 4; i++)
-	      {
-	            TextDrawHideForPlayer(playerid, Wasted[i]);
-	      }
-	}
-}
-
-public OnPlayerEnterDynamicArea(playerid, areaid)
-{
-	printf("OnPlayerEnterDynamicArea(playerid: %d, areaid: %d)", playerid, areaid);
-    if(TurfStarted ==1)
-    {
-        if(PI[playerid][pGang] == WarTeam1)
 	    {
-			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+	        TextDrawHideForPlayer(playerid, Wasted[i]);
 	    }
-	    else if(PI[playerid][pGang] == WarTeam2)
-	    {
-			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-	        PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
-	    }else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
-    }
-    return 1;
+	}
 }
 
 public OnPlayerLeaveDynamicArea(playerid, areaid)
 {
-	printf("OnPlayerLeaveDynamicArea(playerid: %d, areaid: %d)", playerid, areaid);
 	if(gettime() - PI[playerid][pLastDeath] > 10 && (areaid == area_paintball[0] || areaid == area_paintball[1]))
 	{
 	    if(PI[playerid][pPaintball] == 3 || PI[playerid][pPaintball] == 4)
@@ -22989,27 +22956,6 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	    	SetScriptHealth(playerid, 0.0);
 		}
 	}
-    if(TurfStarted ==1)
-    {
-        if(PI[playerid][pGang] == WarTeam1)
-	    {
-			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
-	    }
-	    else if(PI[playerid][pGang] == WarTeam2)
-	    {
-			SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-	        PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
-	    }else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has exited the turf war area.", GetRPName(playerid));
-    }
 	return 1;
 }
 
@@ -23097,7 +23043,7 @@ public OnPlayerUpdate(playerid)
 	}
 	if(PI[playerid][pTazedTime]>0)
 	{
-	     ShowActionBubble(playerid, "*{C2A2DA}ID = %i", playerid);
+	    ShowActionBubble(playerid, "*{C2A2DA}ID = %i", playerid);
 	}
 	if((GetPlayerAnimationIndex(playerid) != 1209) && ((PI[playerid][pInjured] && GetVehicleModel(GetPlayerVehicleID(playerid)) != 416) || (PI[playerid][pTazedTime] > 0 && PI[playerid][pDraggedBy] == INVALID_PLAYER_ID)))
 	{
@@ -23484,6 +23430,51 @@ public OnPlayerUpdate(playerid)
 		}
 
 	    PI[playerid][pAnimation] = index;
+	}
+	if(TurfStarted == 1)
+    {
+		if(PI[playerid][pIsOnTurfWar] == 0 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
+			if(PI[playerid][pGang] == WarTeam1)
+			{
+				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+			}
+			else if(PI[playerid][pGang] == WarTeam2)
+			{
+				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
+			PI[playerid][pIsOnTurfWar] = 1;
+		}
+		if(PI[playerid][pIsOnTurfWar] == 1 && !IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
+			if(PI[playerid][pGang] == WarTeam1)
+			{
+				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+			}
+			else if(PI[playerid][pGang] == WarTeam2)
+			{
+				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has exited the turf war area.", GetRPName(playerid));
+			PI[playerid][pIsOnTurfWar] = 0;
+		}
 	}
 	
 	PI[playerid][pLastUpdate] = gettime();
@@ -51460,10 +51451,7 @@ FUNCTION:revivetime(targetid, playerid, step)
     PI[targetid][pThirstTimer] = 0;
     PI[targetid][pBrokenLeg] = 0;
 	PI[targetid][pPoisonTime] = 0;
-    for(new i = 0; i < 4; i++)
-	      {
-	      TextDrawHideForPlayer(targetid, Wasted[i]);
-	       }
+    ShowDeathTD(targetid, false);
        
     GameTextForPlayer(targetid, "REVIVED", 1000, 3);
     SCM(targetid, COLOR_YELLOW, "_______________|REVIVE BILL|_______________");
@@ -51655,10 +51643,7 @@ CMD:revivenear(playerid, params[])
             TogglePlayerControllable(i, 1);
 			SetScriptHealth(i, 100.0);
 			ClearAnimations(i, 1);
-			for(new j = 0; j < 4; j++)
-			{
-				TextDrawHideForPlayer(i, Wasted[j]);
-			}
+			ShowDeathTD(i, false);
 		    SendClientMessage(i, COLOR_WHITE, "An admin has revived everyone nearby.");
 		}
 	}
@@ -71713,10 +71698,7 @@ FUNCTION:autorevive(playerid)
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
     DestroyActor(PI[playerid][pDeathActor]);
-	TextDrawHideForPlayer(playerid, Wasted[0]);
-	TextDrawHideForPlayer(playerid, Wasted[1]);
-	TextDrawHideForPlayer(playerid, Wasted[2]);
-	TextDrawHideForPlayer(playerid, Wasted[3]);
+	ShowDeathTD(playerid, false);
 	if(PI[playerid][pAcceptedEMS] != INVALID_PLAYER_ID)
 	{
 	    SM(PI[playerid][pAcceptedEMS], COLOR_YELLOW, "Your patient %s has somehow found the strength to get up.", GetRPName(playerid));
@@ -71756,10 +71738,7 @@ FUNCTION:botrevive(playerid)
 	ShowActionBubble(Doc_Id, "You are Ok, be aware of your life");
     FCNPC_ClearAnimations(Doc_Id);
 	FCNPC_EnterVehicle(Doc_Id, Doc_Veh, 0);
-	TextDrawHideForPlayer(playerid, Wasted[0]);
-	TextDrawHideForPlayer(playerid, Wasted[1]);
-	TextDrawHideForPlayer(playerid, Wasted[2]);
-	TextDrawHideForPlayer(playerid, Wasted[3]);
+	ShowDeathTD(playerid, false);
 	
 	if(PI[playerid][pAcceptedEMS] != INVALID_PLAYER_ID)
 	{
@@ -71845,10 +71824,7 @@ CMD:z(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is not injured.");
 	}
-	for(new i = 0; i < 4; i++)
-	{
-		TextDrawHideForPlayer(targetid, Wasted[i]);
-	}
+	ShowDeathTD(targetid, false);
 
 	PI[targetid][pInjured] = 0;
 	PI[targetid][pHunger] = 100;
@@ -71981,11 +71957,8 @@ CMD:deliverpatient(playerid, params[])
 	else
 	{
 		SCM(targetid, COLOR_DOCTOR, "You have been billed $200 for your stay. You also keep all of your weapons!");
-	}/*
-	for(new i = 0; i < 4; i++)
-	{
-		TextDrawHideForPlayer(playerid, Wasted[i]);
-	}*/
+	}
+	//ShowDeathTD(playerid, false);
 	new rand = random(sizeof(hospitalspawns));
 	SetFreezePos(targetid, hospitalspawns[rand][0], hospitalspawns[rand][1], hospitalspawns[rand][2]);
 	SetPlayerFacingAngle(targetid, 6001.25);
@@ -89500,6 +89473,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pThirstTimer] = 0;
 	PI[playerid][pLottery] = 0;
 	PI[playerid][pLotteryB] = 0;
+	PI[playerid][pIsOnTurfWar] = 0;
 
     for(new i = 0; i < MAX_PLAYERS; i ++)
 	{
