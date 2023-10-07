@@ -19955,6 +19955,18 @@ public OnGameModeInit()
 	#include "module/Map/tggh_int.inc"
 	#include "module/Map/tvagh.inc"
 
+	#include library\MAP\bank
+	#include library\MAP\bankparking
+	#include library\MAP\news
+	#include library\MAP\other
+	#include library\MAP\centralrinok
+	#include library\MAP\simple_house
+	#include library\MAP\employment
+	#include library\MAP\hospital
+	#include library\MAP\Police
+	#include library\MAP\hospital2
+	#include library\MAP\lsvip
+
     NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
 	ApplyActorAnimation(NCRPSHOP, "PED", "IDLE_CHAT", 4.1, 1, 1, 1, 1, 1);
 	SetActorInvulnerable(NCRPSHOP, false);
