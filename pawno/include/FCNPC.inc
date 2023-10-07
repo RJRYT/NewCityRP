@@ -13,7 +13,7 @@
 #pragma library FCNPC
 
 // Version
-#define FCNPC_INCLUDE_VERSION 202
+#define FCNPC_INCLUDE_VERSION 207
 
 public FCNPC_IncludeVersion = FCNPC_INCLUDE_VERSION;
 #pragma unused FCNPC_IncludeVersion
@@ -67,6 +67,7 @@ public FCNPC_IncludeVersion = FCNPC_INCLUDE_VERSION;
 #define FCNPC_INVALID_RECORD_ID    (-1)
 
 // Callbacks
+forward FCNPC_OnInit();
 forward FCNPC_OnCreate(npcid);
 forward FCNPC_OnDestroy(npcid);
 forward FCNPC_OnSpawn(npcid);
