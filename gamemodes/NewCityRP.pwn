@@ -69784,6 +69784,10 @@ CMD:faction(playerid, params[])
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "That player is already apart of a faction.");
 		}
+		if(PI[targetid][pLevel] < 2)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "That player is a level 1 player. cant invite him");
+		}
 		if(PI[targetid][pGang] >= 0)
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "That player is apart of a gang and therefore can't join a faction.");
@@ -75711,6 +75715,10 @@ CMD:gang(playerid, params[])
 		if(PI[targetid][pGang] != -1)
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "That player is already apart of a gang.");
+		}
+		if(PI[targetid][pLevel] < 2)
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "That player is a level 1 player. cant invite him");
 		}
 		if(PI[targetid][pFaction] >= 0 && FactionInfo[PI[targetid][pFaction]][fType] != FACTION_HITMAN)
 		{
