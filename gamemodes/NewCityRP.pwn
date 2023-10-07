@@ -20222,9 +20222,8 @@ public FCNPC_OnReachDestination(npcid)
 		}
 	}
 }
-FUNCTION:TeleportTurfKnockPlayer(playerid, const text[])
+FUNCTION:TeleportTurfKnockPlayer(playerid)
 {
-	SM(playerid, COLOR_AQUA, "[WAR]: You are teleported to mall(%s)",text);
 	SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
 	SetFreezePos(playerid, 343.0, -1801.4, 4.7);
 	PI[playerid][pInjured] = 0;
@@ -20280,42 +20279,41 @@ public OnPlayerSpawn(playerid)
 	{
 	    SetPlayerInPaintball(playerid, PI[playerid][pPaintball]);
 	}
+	else if(TurfStarted == 1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
+		if(PI[playerid][pGang]== WarTeam1 && PI[playerid][pInjured])
+		{
+			TeleportTurfKnockPlayer(playerid);
+		}
+		if(PI[playerid][pGang]== WarTeam2 && PI[playerid][pInjured])
+		{
+			TeleportTurfKnockPlayer(playerid);
+		}
+	}
 	else
 	{
 	    PI[playerid][pJoinedEvent] = 0;
 
 	    if(PI[playerid][pInjured])
 	    {
-			if(TurfStarted == 1){
-				if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
-				{
-					TeleportTurfKnockPlayer(playerid, "spawn");
-				}
-				if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
-				{
-					TeleportTurfKnockPlayer(playerid, "spawn");
-				}
-			}else{
-				if(IsPlayerInAnyVehicle(playerid))
-				{
-					ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
-				}
-				SetScriptHealth(playerid, 100.0);
-				SetScriptArmour(playerid, 0.0);
-				ApplyAnimation(playerid, "WUZI",  "CS_Dead_Guy", 4.1, 1, 0, 0, 1, 0, 1);
-
-				ShowDeathTD(playerid, true);
-				SCM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You are badly injured. You can wait for an ambulance or /helpsasi or enter \"/accept death\".");
-				SM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You were hurt %i times, use /dmg %i for more details.", pTemp[playerid][pDamagesCount], playerid);
-				//SCM(playerid, COLOR_DOCTOR, "If you wish to accept your death and go to hospital use /accept death.");
-				TogglePlayerControllable(playerid, 0);
-				SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
-
-				Maskara[playerid] = 0;
-				
-				PI[playerid][pDeathCooldown] = 10;
-				PI[playerid][pDeathCool] = 30;
+			if(IsPlayerInAnyVehicle(playerid))
+			{
+				ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
 			}
+			SetScriptHealth(playerid, 100.0);
+			SetScriptArmour(playerid, 0.0);
+			ApplyAnimation(playerid, "WUZI",  "CS_Dead_Guy", 4.1, 1, 0, 0, 1, 0, 1);
+
+			ShowDeathTD(playerid, true);
+			SCM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You are badly injured. You can wait for an ambulance or /helpsasi or enter \"/accept death\".");
+			SM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You were hurt %i times, use /dmg %i for more details.", pTemp[playerid][pDamagesCount], playerid);
+			//SCM(playerid, COLOR_DOCTOR, "If you wish to accept your death and go to hospital use /accept death.");
+			TogglePlayerControllable(playerid, 0);
+			SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
+
+			Maskara[playerid] = 0;
+				
+			PI[playerid][pDeathCooldown] = 10;
+			PI[playerid][pDeathCool] = 30;
 	    }
 	    else if(PI[playerid][pHospital])
 	    {
@@ -20382,19 +20380,17 @@ public OnPlayerDeath(playerid, killerid, reason)
 				}
 			}
 		}
-		else if(TurfStarted == 1)
+		else if(TurfStarted == 1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
 		{
+			ResetPlayer(playerid);
+			ShowDeathTD(playerid, true);
 			if(killerid == INVALID_PLAYER_ID){
-				if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])) {
-					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
-				}
+				SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
 			}else{
 				if(IsPlayerInDynamicArea(killerid, TurfInfo[WarTurf][tArea])) {
 					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.", GetRPName(playerid), GetRPName(killerid));
 				}else{
-					if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
-						SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.(Out of zone)", GetRPName(playerid), GetRPName(killerid));
-					}
+					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.(Out of zone)", GetRPName(playerid), GetRPName(killerid));
 				}
 			}
 		}
