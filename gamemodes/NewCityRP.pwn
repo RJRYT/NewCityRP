@@ -12081,33 +12081,7 @@ FUNCTION:RemoveBlood(playerid)
     pBlood[playerid] = false;
     return 1;
 }
-FUNCTION:CreateNPC()
-{ 
-	new name[20];
- 	format(name, sizeof(name), "[NCRP]Vale_Service");
-  	new npc1 = FCNPC_Create(name);
-  	gNpc[npc1][E_MoveStage] = 0;
-   	gNpc[npc1][E_Valid] = true;
-   	Vale_Id = npc1;
-   	FCNPC_Spawn(npc1, 189, 154.893173, -169.326202, 1.578125);
-	SetPlayerColor(npc1,COLOR_GREEN);
-   	FCNPC_SetInvulnerable(npc1,  true);
 
-	format(name, sizeof(name), "[NCRP]Dr_Sasi");
-  	new npc2 = FCNPC_Create(name);
-	gNpc[npc2][E_MoveStage] = 0;
-   	gNpc[npc2][E_Valid] = true;
-	Doc_Id = npc2;
-	FCNPC_Spawn(npc2, 70, 1173.54, -1313.26, 13.98);
-	FCNPC_GiveAngle(npc2, 275.01);
-	SetPlayerColor(npc2,COLOR_PINK);
-   	FCNPC_SetInvulnerable(npc2,  true);
-
-	Doc_Veh = CreateVehicle(416, 1177.97, -1309.77, 13.97, 277.22, 1, 126, -1);
-
-	FCNPC_UseMoveMode(1, true);
-    FCNPC_UseMovePathfinding(1, true);
-}
 FUNCTION:ShowMainMenuCamera(playerid)
 {
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM bans WHERE username = '%s' OR ip = '%s' OR ip LIKE '%s'", GetPlayerNameEx(playerid), GetPlayerIP(playerid), GetPlayerIPRange(playerid));
@@ -19348,13 +19322,37 @@ stock isDeveloper(playerid)
 	}
 	return 0;
 }
+public FCNPC_OnInit()
+{
+	new name[20];
+ 	format(name, sizeof(name), "[NCRP]Vale_Service");
+  	Vale_Id = FCNPC_Create(name);
+  	gNpc[Vale_Id][E_MoveStage] = 0;
+   	gNpc[Vale_Id][E_Valid] = true;
+   	FCNPC_Spawn(Vale_Id, 189, 154.893173, -169.326202, 1.578125);
+	SetPlayerColor(Vale_Id,COLOR_GREEN);
+   	FCNPC_SetInvulnerable(Vale_Id,  true);
+
+	format(name, sizeof(name), "[NCRP]Dr_Sasi");
+  	Doc_Id = FCNPC_Create(name);
+	gNpc[Doc_Id][E_MoveStage] = 0;
+   	gNpc[Doc_Id][E_Valid] = true;
+	FCNPC_Spawn(Doc_Id, 70, 1173.54, -1313.26, 13.98);
+	FCNPC_GiveAngle(Doc_Id, 275.01);
+	SetPlayerColor(Doc_Id,COLOR_PINK);
+   	FCNPC_SetInvulnerable(Doc_Id,  true);
+
+	Doc_Veh = CreateVehicle(416, 1177.97, -1309.77, 13.97, 277.22, 1, 126, -1);
+
+	FCNPC_UseMoveMode(1, true);
+    FCNPC_UseMovePathfinding(1, true);
+}
 public OnGameModeInit()
 {
 	AntiDeAMX();
 	new string[128];
 	if(!CA_Init()) printf("[CAB] : No data loaded.");
 	else printf("[CAB] : ColAndreas Map loaded.");
-	CreateNPC();
 	SetTimer("AutoMessage",60*550*AUTO_MESSAGE_TIME,1);
 	connectionID = mysql_connect(MYSQL_HOSTNAME, MYSQL_USERNAME, MYSQL_DATABASE, MYSQL_PASSWORD);
 	if(mysql_errno())
