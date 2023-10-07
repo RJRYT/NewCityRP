@@ -19953,6 +19953,7 @@ public OnGameModeInit()
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
+	#include "module/Map/tvagh.inc"
 
     NCRPSHOP = CreateActor(150, 81.9193, 2504.4148, 2001.0847, 180.0000);// MinerActor
 	ApplyActorAnimation(NCRPSHOP, "PED", "IDLE_CHAT", 4.1, 1, 1, 1, 1, 1);
@@ -90534,7 +90535,13 @@ RemoveBuildings(playerid)
 	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1317.739, 12.296, 0.250);
     RemoveBuildingForPlayer(playerid, 620, 1222.660, -1335.050, 12.296, 0.250);
 
-//tg gh mapping
+	//TVA gh//////////////////////////////////////////////////////////////////
+	RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
+	RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
+	RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
+	RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
+
+	//tg gh mapping
     RemoveBuildingForPlayer(playerid, 3873, -2081.908, -859.945, 48.522, 0.250);
     RemoveBuildingForPlayer(playerid, 3874, -2081.908, -859.945, 48.522, 0.250);
     RemoveBuildingForPlayer(playerid, 3873, -2081.908, -911.179, 48.522, 0.250);
