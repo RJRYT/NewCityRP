@@ -312,6 +312,7 @@ new enabledGSafeZone = 0;
 new allowOneWeapon = -1;
 new enabledOOC;
 new enabledNewbie = 1;
+new enabledWarChat = 1;
 new enabledVip = 1;
 new enabledGlobal = 1;
 new enabledInsta = 1;

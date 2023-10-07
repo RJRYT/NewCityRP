@@ -20231,6 +20231,19 @@ public FCNPC_OnReachDestination(npcid)
 		}
 	}
 }
+FUNCTION:TeleportTurfKnockPlayer(playerid)
+{
+	SM(playerid, COLOR_AQUA, "[WAR]: You are teleported to mall");
+	SetFreezePos(playerid, 343.0, -1801.4, 4.7);
+	PI[playerid][pInjured] =0;
+	TogglePlayerControllable(playerid, 1);
+	SetScriptHealth(playerid, 50.0);
+	ClearAnimations(playerid, 1);
+	ShowDeathTD(playerid, false);
+	ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
+	TogglePlayerControllable(playerid, 0);
+	SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
+}
 
 public OnPlayerSpawn(playerid)
 {
@@ -20281,23 +20294,11 @@ public OnPlayerSpawn(playerid)
 	{
 	    if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
 		{
-		    SetFreezePos(playerid, 343.0, -1801.4, 4.7);
-		    PI[playerid][pInjured] =0;
-		    TogglePlayerControllable(playerid, 1);
-			SetScriptHealth(playerid, 50.0);
-			ClearAnimations(playerid, 1);
-			ShowDeathTD(playerid, false);
-			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
+		    TeleportTurfKnockPlayer(playerid);
 		}
 	    if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])&&PI[playerid][pInjured])
 		{
-		    SetFreezePos(playerid, 343.0, -1801.4, 4.7);
-		    PI[playerid][pInjured] =0;
-		    TogglePlayerControllable(playerid, 1);
-			SetScriptHealth(playerid, 50.0);
-			ClearAnimations(playerid, 1);
-			ShowDeathTD(playerid, false);
-			ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
+		    TeleportTurfKnockPlayer(playerid);
 		}
 	}
 	else
@@ -53400,7 +53401,25 @@ CMD:toginsta(playerid, params[])
 	}
 	return 1;
 }
+CMD:togwarchat(playerid, params[])
+{
+    if(PI[playerid][pAdmin] < 3)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
 
+	if(!enabledWarChat)
+	{
+	    enabledWarChat = 1;
+	    SMA(SERVER_COLOR, "(( Administrator %s enabled the War Chat channel. ))", GetRPName(playerid));
+	}
+	else
+	{
+	    enabledWarChat = 0;
+	    SMA(SERVER_COLOR, "(( Administrator %s disabled the War Chat channel. ))", GetRPName(playerid));
+	}
+	return 1;
+}
 CMD:togglobal(playerid, params[])
 {
     if(PI[playerid][pAdmin] < 3)
@@ -75510,7 +75529,56 @@ CMD:lands(playerid, params[])
 
 	return 1;
 }
-
+CMD:war(playerid, params[])
+{
+    if(isnull(params))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Usage: /war [chat]");
+    }
+	if(!enabledWarChat && PI[playerid][pAdmin] < 2) return SCM(playerid, COLOR_SYNTAX, "War chat is disabled by admin.");
+    if(PI[playerid][pGang] == -1 && !IsLawEnforcement(playerid))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "You are not apart of any gang or Law Enforcement at the moment.");
+    }
+    if(PI[playerid][pInjured])
+    {
+        return SCM(playerid, COLOR_SYNTAX, "You cannot use this command while dead.");
+    }
+    if(PI[playerid][pCuffed])
+    {
+        return SCM(playerid, COLOR_SYNTAX, "You cannot use this command while cuffed");
+    }
+    if(PI[playerid][pTied])
+    {
+        return SCM(playerid, COLOR_SYNTAX, "You cannot use this command while tied.");
+    }
+    
+    foreach(new i : Player)
+    {
+        if(strlen(params) > MAX_SPLIT_LENGTH)
+        {
+			if(!IsLawEnforcement(playerid))
+			{
+				SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid), MAX_SPLIT_LENGTH, params);
+            	SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid), params[MAX_SPLIT_LENGTH]);
+			}else{
+				SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", FactionInfo[PI[playerid][pFaction]][fColor] >>> 8, FactionInfo[PI[playerid][pFaction]][fShortName], GetRPName(playerid), MAX_SPLIT_LENGTH, params);
+            	SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", FactionInfo[PI[playerid][pFaction]][fColor] >>> 8, FactionInfo[PI[playerid][pFaction]][fShortName], GetRPName(playerid), params[MAX_SPLIT_LENGTH]);
+			}
+        }
+        else
+        {
+			if(!IsLawEnforcement(playerid))
+			{
+				SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid), params);
+			}else{
+				SM(i, COLOR_YELLOW, "WAR: {%06x}[%s] "YELLOW"%s > %s", FactionInfo[PI[playerid][pFaction]][fColor] >>> 8, FactionInfo[PI[playerid][pFaction]][fShortName], GetRPName(playerid), params);
+			}
+            
+        }
+    }
+    return 1;
+}
 CMD:f(playerid, params[])
 {
     if(isnull(params))

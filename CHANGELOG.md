@@ -91,3 +91,4 @@
 - craftgun materials requirement increased
 - weapons removed from inv(changed to normal)
 - weapon anticheat updated
+- warchat added
