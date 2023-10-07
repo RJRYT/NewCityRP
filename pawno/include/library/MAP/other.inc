@@ -1,12 +1,3 @@
-	CreateDynamicObject(1340, 2244.239990, 571.760010, 7.850000, 0.000000, 0.000000, -47.000000, -1, -1);
-	CreateDynamicObject(1684, 159.710007, -1805.300049, 4.200000, 360.000000, 360.000000, 269.619995, -1, -1);
-	
-	CreateDynamicObject(689, -1449.872437, -937.572449, 192.727066, 0.000000, 0.000000, 159.239990, -1, -1);
-	CreateDynamicObject(687, -1453.601318, -953.482544, 195.379959, 0.000000, 0.000000, 236.399963, -1, -1);
-	CreateDynamicObject(683, -1429.586304, -938.385193, 196.785568, 0.000000, 0.000000, 246.419998, -1, -1);
-	CreateDynamicObject(683, -1449.379272, -962.647766, 196.785568, 0.000000, 0.000000, 369.240051, -1, -1);
-	CreateDynamicObject(3276, -1431.173950, -943.478882, 200.782181, 0.000000, 0.000000, 178.499985, -1, -1);
-	SetDynamicObjectMaterial(tmpobjid, 0, 3077, "blkbrdx", "tatty_wood_1", 0);
 	CreateDynamicObject(689, -1412.350708, -930.986206, 191.827942, 0.000000, 0.000000, 246.419983, -1, -1);
 	tmpobjid = CreateDynamicObject(3276, -1419.805054, -943.754578, 200.782181, 0.000000, 0.000000, 178.499985, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 3077, "blkbrdx", "tatty_wood_1", 0);
@@ -80,7 +71,7 @@
 	tmpobjid = CreateDynamicObject(16304, -1390.492188, -959.860474, 196.373566, 10.680000, -10.500000, 0.839999, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18081, "cj_barb", "whiteceil_int", 0);
 	CreateDynamicObject(1223, -1385.748779, -964.093323, 196.427231, 0.000000, 0.000000, 270.000000, -1, -1);
-	//церковь
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	tmpobjid = CreateDynamicObject(19376, 2346.202148, -1963.627075, 1600.000000, 0.000000, 90.000000, 0.000000, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14709, "lamidint2", "mp_apt1_floor", 0xFFFFFFFF);
 	tmpobjid = CreateDynamicObject(19376, 2346.202148, -1953.994873, 1600.000000, 0.000000, 90.000000, 0.000000, -1, -1);
@@ -554,7 +545,7 @@
 	SetDynamicObjectMaterial(tmpobjid, 0, 12862, "sw_block03", "sw_woodwall1", 0xFFFFFFFF);
 	tmpobjid = CreateDynamicObject(19446, 2368.988281, -1968.220093, 1600.495239, 180.000000, 89.999977, 179.999863, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14709, "lamidint2", "mp_apt1_floor", 0xFFFFFFFF);
-	//собиратели
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(18880, -2243.952148, 160.141235, 34.020313, 0.000000, 0.000000, 178.948349, 1, -1);
 	tmpobjid = CreateDynamicObject(2754, -2241.620117, 83.379997, 35.259998, 0.000000, 0.000000, 360.000000, 1, -1);
 	CreateDynamicObject(1346, -2258.879883, 135.449997, 35.619999, 360.000000, 360.000000, 360.000000, 1, -1);
@@ -579,7 +570,7 @@
 	CreateDynamicObject(1294, 1768.244507, -1727.910156, 16.961960, 0.000000, 0.000000, 90.000000, -1, -1);
 	CreateDynamicObject(1294, 1778.034546, -1727.910156, 16.961960, 0.000000, 0.000000, 90.000000, -1, -1);
 	CreateDynamicObject(1294, 1798.893799, -1727.910156, 16.961960, 0.000000, 0.000000, 90.000000, -1, -1);
-	//паркинги
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	new podzempark;
 	podzempark = CreateDynamicObject(7244, 2449.995117, 2359.783691, 1500.000000, 0.000000, 0.000000, 0.000000, -1, -1);
 	SetDynamicObjectMaterial(podzempark, 3, 16093, "a51_ext", "alleydoor2", 0);
@@ -633,7 +624,7 @@
 	CreateDynamicObject(3519, 2425.543213, 2366.766113, 1496.436035, 0.000000, -0.000007, 179.999954, -1, -1);
 	podzempark = CreateDynamicObject(19479, 2399.254883, 2354.364990, 1493.994507, 0.000000, 0.000000, 0.000000, -1, -1);
 	SetDynamicObjectMaterial(podzempark, 0, 6282, "beafron2_law2", "LoadingDoorClean", 0);
-	//Ворота паркинга
+	//пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(19861, 1613.585938, 1725.111450, 12.289900, 360.000000, 360.000000, 360.000000, -1, -1);//Р‘РѕР»СЊРЅРёС†Р° Р›Р’
 	CreateDynamicObject(19861, -1997.691040, -1032.650879, 33.632301, 360.000000, 360.000000, 270.818909, -1, -1);//РђРІС‚РѕР‘Р°Р·Р°СЂ
 	CreateDynamicObject(19861, -2102.702881, -52.518501, 36.798599, 360.000000, 360.000000, 270.000000, -1, -1);//РђРІС‚РѕРЁРєРѕР»Р°
@@ -663,7 +654,7 @@
 	CreateDynamicObject(19861, 1810.426636, -1877.037598, 15.058200, 360.000000, 360.000000, 270.000000, -1, -1);//Р–Р” Р›РЎ - Р‘РµР»С‹Рµ
 	CreateDynamicObject(19861, 1801.584473, -1442.281860, 14.863700, 360.000000, 360.000000, 89.044899, -1, -1);//РџРѕР¶Р°СЂРєР° Р›РЎ
 
-	//инта подземного дома у ркпд
+	//пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
 	tmpobjid = CreateDynamicObject(16302, 566.022766, -590.797852, 17.317150, -0.059999, -0.540000, -32.880001, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "stones256128", 0);
 	tmpobjid = CreateDynamicObject(16302, 564.162720, -596.508301, 18.871811, -0.059999, -0.540000, -32.880001, -1, -1);
@@ -710,7 +701,7 @@
 	SetDynamicObjectMaterial(tmpobjid, 0, 701, "badlands", "newtreeleaves128", 0);
 	tmpobjid = CreateDynamicObject(16302, 516.379517, -583.308777, 22.353140, -0.059999, -0.540000, -32.880001, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "stones256128", 0);
-	//инта подземного дома у ркпд
+	//пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
 	tmpobjid = CreateDynamicObject(16302, 566.022766, -590.797852, 17.317150, -0.059999, -0.540000, -32.880001, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "stones256128", 0);
 	tmpobjid = CreateDynamicObject(16302, 564.162720, -596.508301, 18.871811, -0.059999, -0.540000, -32.880001, -1, -1);
@@ -757,7 +748,7 @@
 	SetDynamicObjectMaterial(tmpobjid, 0, 701, "badlands", "newtreeleaves128", 0);
 	tmpobjid = CreateDynamicObject(16302, 516.379517, -583.308777, 22.353140, -0.059999, -0.540000, -32.880001, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "stones256128", 0);
-	//закусочная
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	tmpobjid = CreateDynamicObject(19377, 1075.199951, 936.412720, 1603.780396, 0.000000, 90.000000, 0.000000, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10399, "countryclbgnd_sfs", "ws_tantiles1btm", 0);
 	tmpobjid = CreateDynamicObject(19071, 1078.622070, 1005.824219, 1598.998901, 180.000000, 0.000000, 0.000000, -1, -1);
@@ -1429,7 +1420,7 @@
 	SetDynamicObjectMaterial(tmpobjid, 0, 6404, "beafron1_law2", "shutter02LA", 0xFFFFFFFF);
 	tmpobjid = CreateDynamicObject(19377, 1079.349243, 933.738525, 1606.938110, 0.000000, 90.000000, 0.000000, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 5397, "barrio1_lae", "snpdwargrn1", 0);
-	//порт
+	//пїЅпїЅпїЅпїЅ
 	CreateDynamicObject(19538, 2930.097656, -1966.448608, 0.886799, 0.000019, 0.000000, 89.999931, -1, -1);
 	tmpobjid = CreateDynamicObject(19538, 2925.717285, -1903.953979, -59.903210, -0.000019, 90.000000, -89.999931, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13659, "8bars", "bridgeconc", 0);
@@ -1592,7 +1583,7 @@
 	CreateDynamicObject(3577, 2947.316895, -2021.135132, 3.249288, 0.000000, 0.000000, 270.000000, -1, -1);
 	CreateDynamicObject(19869, 2946.165527, -2028.200806, 2.540090, 0.000009, -0.000029, 179.999695, -1, -1);
 	CreateDynamicObject(19869, 2951.435303, -2028.200806, 2.540090, 0.000009, -0.000029, 179.999695, -1, -1);
-	//военный поселок
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(13011, -156.621994, 2544.655029, 24.156000, 0.000000, 0.000000, 96.900002, -1, -1);
 	CreateDynamicObject(12985, -161.990005, 2548.672119, 31.157000, 0.000000, 0.000000, -172.199997, -1, -1);
 	CreateDynamicObject(905, -194.050003, 2543.079102, 34.303001, 0.000000, 0.000000, 0.000000, -1, -1);
@@ -1800,7 +1791,7 @@
 	tmpobjid = CreateDynamicObject(18664, -268.705811, 2605.421875, 66.836716, 11.100011, 0.000016, -90.000015, -1, -1);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "РІ", 100, "Webdings", 180, 0, 0xFFFFFFFF, 0, 1);
 	tmpobjid = CreateDynamicObject(18664, -268.144897, 2605.421875, 67.549255, -11.299988, 0.000016, -90.000023, -1, -1);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "Р¤Р ", 100, "Impact", 199, 0, 0xFFFFFFFF, 0, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "Р¤пїЅ ", 100, "Impact", 199, 0, 0xFFFFFFFF, 0, 1);
 	CreateDynamicObject(1463, -300.626709, 2566.856201, 38.368950, 0.000000, 0.000000, 41.879990, -1, -1);
 	CreateDynamicObject(1463, -301.857758, 2568.405273, 38.368950, 0.000000, 0.000000, 24.839979, -1, -1);
 	tmpobjid = CreateDynamicObject(3169, -304.626068, 2550.967529, 37.943619, 0.000000, 0.000000, 403.259949, -1, -1);
@@ -1934,7 +1925,7 @@
 	CreateDynamicObject(761, -184.343979, 2529.587646, 34.037170, 0.000000, 0.000000, -78.180000, -1, -1);
 	CreateDynamicObject(761, -174.848755, 2516.390381, 23.809620, 0.000000, 0.000000, 49.079990, -1, -1);
 	CreateDynamicObject(649, -171.692703, 2506.219238, 21.910320, 0.000000, 0.000000, 14.340008, -1, -1);
-	//шахта
+	//пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(348, 746.343262, 919.960999, -6.865749, 96.000000, 110.000000, 29.606674, -1, -1);
 	tmpobjid = CreateDynamicObject(18245, 682.511230, 892.728699, -31.023533, 0.000000, 0.000000, 153.699936, -1, -1);
 	SetDynamicObjectMaterial(tmpobjid, 14, 16076, "des_quarrybits", "redvertical_64HV", 0);
@@ -2202,7 +2193,7 @@
 	SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "a51_vent1", 0);
 	CreateDynamicObject(866, 522.557617, 858.704224, -43.050133, 0.000000, 0.000000, 0.000000, -1, -1);
 	CreateDynamicObject(865, 518.872192, 850.013123, -43.989178, 0.000000, 0.000000, 0.000000, -1, -1);
-	//ферма
+	//пїЅпїЅпїЅпїЅпїЅ
     CreateDynamicObject(3276, -324.248871, -1338.489868, 9.282586, 0.000000, -0.300000, 270.000000, -1, -1, -1, STREAMER_OBJECT_SD, 600.0); // 0
     CreateDynamicObject(3276, -326.009003, -1366.793091, 10.448864, 0.000000, -2.400001, 270.000000, -1, -1, -1, STREAMER_OBJECT_SD, 600.0); // 0
     CreateDynamicObject(669, -317.035706, -1356.585571, 8.132521, 0.000000, 0.000000, 0.000000, -1, -1, -1, STREAMER_OBJECT_SD, 600.0); // 0
@@ -2302,7 +2293,7 @@
     CreateDynamicObject(1259, -144.085922, -1425.350220, 6.729643, -0.000034, -0.000024, -72.900055, -1, -1, -1, STREAMER_OBJECT_SD, 250.0); // 0
     tmpobjid = CreateDynamicObject(16305, -226.324707, -1539.836548, 7.010488, 4.139998, -0.059999, 0.000000, -1, -1, -1, STREAMER_OBJECT_SD, 600.0); // 1
     SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "stones256128", 0);  
-	//жк аксиома
+	//пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	tmpobjid = CreateObject(19376, 2787.521240, 739.426392, 1499.032715, 0.000000, 90.000000, 0.000000, 300.0); // 1
 	SetObjectMaterial(tmpobjid, 0, 14534, "ab_wooziea", "ab_tileDiamond", 0);
 	tmpobjid = CreateDynamicObject(19427, 2782.331543, 744.980835, 1499.920898, 0.000000, 0.000000, 0.000000, -1, 23, -1, STREAMER_OBJECT_SD, 100.0); // 1
@@ -4361,7 +4352,6 @@
 	CreateDynamicObject(700, 1304.57861, -1816.96704, 13.03910,   360.00000, 360.00000, 360.00000);
 	///end
 	CreateDynamicObject(18850, -1903.88306, 437.79666, 22.05451,   360.00000, 360.00000, 360.00000);//sf news СЃС‚РѕСЏРЅРєР° РІРµСЂС‚РѕР»РµС‚Р°
-	CreateDynamicObject(1340, 2405.02, -1933.97, 13.65,   0.00, 0.00, 46.00);// getto РїСЂРѕРґР°РІРµС† С…РѕС‚РґРѕРі
 	//ls news zabori
 	CreateDynamicObject(970, 1652.44, -1686.48, 20.85,   360.00, 360.00, 0.00);
 	CreateDynamicObject(970, 1646.35, -1686.48, 20.85,   360.00, 360.00, 0.00);
@@ -4404,145 +4394,145 @@
 	//table text
     /*new train_tabl;
 	train_tabl = CreateDynamicObjectEx(19327,2871.426,1289.610,12.420,0.000,0.000,270.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0, "Платформа 1", 130, "Ariel", 38, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1", 130, "Ariel", 38, 1, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19327,2871.417,1289.607,12.120,0.000,0.000,270.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0,"Отправление раз\nв 3 минуты", 130, "Ariel", 39, 0, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0,"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ\nпїЅ 3 пїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 39, 0, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19327,1777.496,-1938.403,14.397,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0, "Платформа 1", 130, "Ariel", 38, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1", 130, "Ariel", 38, 1, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19327,1777.497,-1938.413,14.036,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0, "Отправление раз\nв 3 минуты", 130, "Ariel", 39, 0, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ\nпїЅ 3 пїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 39, 0, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19327,-1962.170,132.526,27.681,0.000,0.000,270.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0, "Отправление раз\nв 3 минуты", 130, "Ariel", 39, 0, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ\nпїЅ 3 пїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 39, 0, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19327,-1962.180,132.510,28.014,0.000,0.000,270.000,300.000,300.000);
-	SetDynamicObjectMaterialText(train_tabl, 0, "Платформа 1", 130, "Ariel", 38, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(train_tabl, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1", 130, "Ariel", 38, 1, -1, 0, 1);
 	train_tabl = CreateDynamicObjectEx(19980,1777.509,-1938.445,11.542,0.000,0.000,180.000,300.000,300.000);
 	train_tabl = CreateDynamicObjectEx(19980,2871.455,1289.602,9.601,0.000,0.000,-90.000,300.000,300.000);
 	train_tabl = CreateDynamicObjectEx(19980,-1962.141,132.510,25.180,0.000,0.000,-90.000,300.000,300.000);*/
-	/*new table_text;//Купира
+	/*new table_text;//пїЅпїЅпїЅпїЅпїЅпїЅ
 	table_text = CreateDynamicObjectEx(19980,1490.014,-1287.662,12.677,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1490.015,-1287.711,15.301,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Мэрия\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1285.757,-1275.335,11.761,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1285.755,-1275.372,14.384,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Центр\nЗанятости", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1185.694,-1332.423,12.077,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1185.746,-1332.420,14.698,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Больница\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1812.153,-1897.191,12.238,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1812.196,-1897.184,14.848,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "ЖД Вокзал\nLos Santos", 130, "Ariel", 46, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 46, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19327,376.708,-1809.201,8.456,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Пирс\nSanta Maria", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅ\nSanta Maria", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,376.702,-1809.255,5.844,0.000,0.000,180.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19980,1630.162,-1149.145,22.524,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1630.146,-1149.185,25.134,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Штраф\nСтоянка", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1536.172,-1072.834,23.242,0.000,0.000,180.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1536.168,-1072.776,25.857,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Налоговая\nСлужба", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 52, 1, -1, 0, 1);
 	//table_text = CreateDynamicObjectEx(19980,790.068,-1072.362,22.676,0.000,0.000,94.440,300.000,300.000);
 	//SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	//table_text = CreateDynamicObjectEx(19327,790.114,-1072.366,25.280,0.000,0.000,94.379,300.000,300.000);
-	//SetDynamicObjectMaterialText(table_text, 0, "Избирательный\nЦентр", 130, "Ariel", 40, 1, -1, 0, 1);
+	//SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 40, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,632.241,-578.871,14.628,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,632.302,-578.881,17.229,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Окружная\nПолиция", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,334.481,-64.662,-0.097,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,334.473,-64.695,2.510,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Военкомат\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1635.037,-1722.364,11.655,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1635.017,-1722.422,14.276,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Радиостанция\nLos Santos", 130, "Ariel", 45, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 45, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1725.723,-1584.403,11.809,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1725.714,-1584.458,14.419,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Ювелирный\nМагазин", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,191.385,-246.989,0.055,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,191.360,-246.987,2.661,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Автомастерская\nLos Santos", 130, "Ariel", 42, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 42, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-1549.130,506.295,5.111,0.000,0.000,-100.320,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-1549.156,506.304,7.719,0.000,0.000,-100.319,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Армия\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-1998.732,124.921,25.862,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-1998.763,124.922,28.450,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "ЖД Вокзал\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-2057.757,-84.379,33.104,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-2057.730,-84.397,35.708,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Автошкола\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-1964.407,570.730,33.626,0.000,0.000,180.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-1964.406,570.786,36.223,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Радиостанция\nSan Fierro", 130, "Ariel", 40, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 40, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-2674.078,579.528,12.856,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-2674.081,579.501,15.462,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Больница\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-1567.252,651.425,5.402,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-1567.228,651.417,8.003,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Полиция\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nSan Fierro", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,-24.393,2058.082,16.153,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,-24.421,2058.081,18.775,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Армия\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1155.117,1367.874,9.132,0.000,0.000,180.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1155.112,1367.915,11.755,0.000,0.000,180.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Военкомат\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,1576.249,1840.864,9.059,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,1576.225,1840.865,11.671,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Больница\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2105.106,2483.931,9.092,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2105.105,2483.901,11.722,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Спортзал\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2305.616,2422.832,9.173,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2305.608,2422.750,11.793,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Полиция\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2296.194,2346.020,8.918,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2296.152,2346.040,11.533,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Банк\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2137.806,960.773,8.880,0.000,0.000,90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2137.872,960.773,11.482,0.000,0.000,90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Автомастерская\nLas Venturas", 130, "Ariel", 40, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 40, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2797.141,1305.410,9.071,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2797.111,1305.426,11.687,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "ЖД Вокзал\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2616.632,1180.919,8.939,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2616.570,1180.933,11.541,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Радиостанция\nLas Venturas", 130, "Ariel", 42, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 42, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2477.278,2505.324,8.938,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2477.252,2505.331,11.548,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Штрафстоянка\nLas Venturas", 130, "Ariel", 42, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLas Venturas", 130, "Ariel", 42, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2693.807,-2412.851,11.850,0.000,0.000,-90.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2693.746,-2412.854,14.475,0.000,0.000,-90.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Армия\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 52, 1, -1, 0, 1);
 	table_text = CreateDynamicObjectEx(19980,2231.868,-1723.041,11.422,0.000,0.000,0.000,300.000,300.000);
 	SetDynamicObjectMaterial(table_text, 2, 2823, "gb_kitchtake", "deep_red64", 0);
 	table_text = CreateDynamicObjectEx(19327,2231.848,-1723.073,14.039,0.000,0.000,0.000,300.000,300.000);
-	SetDynamicObjectMaterialText(table_text, 0, "Спортзал\nLos Santos", 130, "Ariel", 46, 1, -1, 0, 1);*/
+	SetDynamicObjectMaterialText(table_text, 0, "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ\nLos Santos", 130, "Ariel", 46, 1, -1, 0, 1);*/
 	//end text table
 	//garage zaborki remont
 	new offgarage_map;
@@ -4603,9 +4593,9 @@
 	//end
 	CreateDynamicObject(1569, 1147.12097, -1342.32532, 12.59660,   360.00000, 360.00000, 360.00000); // zad ls bolka
 	//avtomasterkaya
-	new ashot2 = CreateDynamicObject(7905, 195.99, -272.95, 21.36,    360.00, 0.00, 66.20);///Кардинаты на обьект можете поставить свои!!
-	SetDynamicObjectMaterialText(ashot2,1,"Автомастерская",OBJECT_MATERIAL_SIZE_256x128,"Arial",24,0, 0xFFFFFFFF,0xFF000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetDynamicObjectMaterialText(ashot2,0,"Автомастерская",OBJECT_MATERIAL_SIZE_256x128,"Arial",24,0, 0xFFFFFFFF,0xFF000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	new ashot2 = CreateDynamicObject(7905, 195.99, -272.95, 21.36,    360.00, 0.00, 66.20);///пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ!!
+	SetDynamicObjectMaterialText(ashot2,1,"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ",OBJECT_MATERIAL_SIZE_256x128,"Arial",24,0, 0xFFFFFFFF,0xFF000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(ashot2,0,"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ",OBJECT_MATERIAL_SIZE_256x128,"Arial",24,0, 0xFFFFFFFF,0xFF000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	//
     CreateDynamicObject(19378, 448.23, 511.75, 1003.85,   360.00, 270.00, 3.00);//fix
 	///zapravki
@@ -4646,7 +4636,6 @@
 	CreateDynamicObject(8615, 615.60, -559.16, 24.14,   0.00, 0.00, -180.12);
 	////farm
 	CreateDynamicObject(1359,-90.089,96.309,2.779,-1.000,0.000,340.000);
-	CreateDynamicObject(1340,-88.370,101.050,3.230,-1.000,0.000,340.000);
 	CreateDynamicObject(1342,-89.470,98.050,3.230,-1.000,0.000,340.000);
 	CreateDynamicObject(17000,-107.370,87.330,1.799,0.000,0.000,340.000);
 	CreateDynamicObject(12918,-87.410,144.369,2.119,0.000,0.000,251.490);
@@ -4666,14 +4655,7 @@
 	CreateDynamicObject(3403,-101.589,102.019,4.969,360.000,360.000,69.000);
 	CreateDynamicObject(3403,-97.069,113.629,4.969,360.000,360.000,69.000);
 	//end farm
-	///ларьки
-	CreateDynamicObject(1340, 1104.78, 1380.93, 10.93,   360.00, 360.00, -83.00);
-	CreateDynamicObject(1340, 1575.50, 1844.07, 10.93,   360.00, 360.00, 164.00);
-	CreateDynamicObject(1340, 2351.41, 2405.59, 10.94,   360.00, 360.00, -273.00);
-	CreateDynamicObject(1340, 2599.42, 1060.38, 11.06,   360.00, 360.00, 0.24);
-	CreateDynamicObject(1340, 2029.71, 986.64, 10.94,   360.00, 360.00, 62.00);
-	CreateDynamicObject(1340, -63.12, 1208.90, 19.80,   360.00, 360.00, 269.53);
-	CreateDynamicObject(1340, 158.63, -1812.59, 3.87,   360.00, 360.00, 180.00);
+
 	//////////rus mafia
 	CreateDynamicObject(645, 993.66, 1672.66, 7.09,   360.00, 0.00, -2.00);
 	CreateDynamicObject(644, 992.45, 1767.65, 6.74,   360.00, 0.00, -2.00);
@@ -4699,7 +4681,7 @@
 	CreateDynamicObject(970, 651.70, -452.55, 15.83,   360.00, 0.00, 270.38);
 	CreateDynamicObject(970, 651.72, -456.73, 15.83,   360.00, 0.00, 270.38);
 	CreateDynamicObject(970, 651.76, -464.97, 15.83,   360.00, 0.00, 269.97);
-    ////возле завода
+    ////пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(18850, -8.54, -369.03, -7.74,   360.00, 360.00, 359.86);
 	CreateDynamicObject(3626, -23.42, -361.45, 5.73,   360.00, 360.00, 90.56);
 	CreateDynamicObject(3622, -33.21, -374.06, 7.59,   360.00, 360.00, 360.00);
@@ -4707,7 +4689,7 @@
 	CreateDynamicObject(3573, -34.06, -361.45, 7.09,   360.00, 360.00, 180.51);
 	CreateDynamicObject(970, -75.79, -358.40, 0.88,   360.00, 360.00, 89.69);
 	CreateDynamicObject(970, -75.65, -346.73, 0.88,   360.00, 360.00, 89.69);
-	///////авиашкола drom
+	///////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ drom
     CreateDynamicObject(4100, 371.60, 2476.06, 17.15,   360.00, 360.00, 320.00);
 	CreateDynamicObject(4100, 357.88, 2476.07, 17.15,   360.00, 360.00, 320.00);
 	CreateDynamicObject(4100, 344.10, 2476.11, 17.15,   360.00, 360.00, 320.00);
@@ -4749,7 +4731,7 @@
 	//////lvpd
 	CreateDynamicObject(1498, 2287.24, 2457.69, 37.56,   360.00, 360.00, 360.00);
 	CreateDynamicObject(18850, 2342.17, 2471.87, 25.67,   360.00, 360.00, 180.21);
-	/////////свалка лв
+	/////////пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ
 	CreateDynamicObject(1412, 114.64, 1115.35, 13.88,   0.00, 0.00, 4.25);
 	CreateDynamicObject(1413, 119.82, 1115.76, 13.90,   0.00, 0.00, 5.00);
 	CreateDynamicObject(1413, 125.08, 1116.11, 13.90,   0.00, 0.00, 5.00);
@@ -4806,7 +4788,7 @@
 	CreateDynamicObject(1358, 113.26, 1091.46, 13.81,   0.00, 0.00, 12.00);
 	CreateDynamicObject(3594, 133.08, 1092.08, 13.24,   356.00, 0.00, 100.00);
 	CreateDynamicObject(3593, 133.72, 1091.61, 14.30,   355.50, 0.00, 108.00);
-	/////////военкомат лв
+	/////////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ
 	//CreateDynamicObject(966, 1152.94, 1362.98, 9.76,   360.00, 0.00, 358.00);
 	CreateDynamicObject(970, 1143.89, 1363.22, 10.06,   360.00, 0.00, 359.92);
 	CreateDynamicObject(970, 1139.70, 1363.23, 10.06,   360.00, 0.00, 359.92);
@@ -4854,12 +4836,11 @@
 	CreateDynamicObject(1327, 1157.22, 1356.89, 10.34,   360.00, 25.00, 35.00);
 	CreateDynamicObject(1328, 1155.03, 1361.65, 10.33,   358.00, 360.00, 37.00);
 	CreateDynamicObject(1305, 1156.64, 1361.05, 10.33,   358.00, 360.00, 37.00);
-	///////штрафстоянка лв
+	///////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ
 	CreateDynamicObject(970, 2521.54, 2424.08, 10.34,   360.00, 0.00, 180.02);
 	CreateDynamicObject(970, 2517.36, 2424.07, 10.34,   360.00, 0.00, 180.02);
 	CreateDynamicObject(970, 2533.13, 2424.10, 10.34,   360.00, 0.00, 180.02);
-	///////парковка банк
-	CreateDynamicObject(1340, 1381.10, -1805.03, 13.66,   360.00, 360.00, 1.43);
+	///////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1346, 1380.88, -1803.08, 13.83,   360.00, 360.00, 1.43);
 	CreateDynamicObject(1347, 1380.01, -1799.54, 13.09,   360.00, 360.00, 1.43);
 	CreateDynamicObject(1366, 1381.31, -1816.89, 13.06,   360.00, 360.00, 1.43);
@@ -4927,7 +4908,7 @@
     lspdpobjid = CreateDynamicObjectEx(737,1554.350,-1619.915,12.794,0.000,0.000,0.000,600.000,600.000);
     ///
 	CreateDynamicObject(1258, 2247.91, -1133.17, 25.82,   357.00, 360.00, 74.16);
-	CreateDynamicObject(1340, 2220.29, -1150.74, 25.87,   360.00, 360.00, 42.63);
+	
 	//getto map
 	new getto_mapping_spawn;
 	getto_mapping_spawn = CreateDynamicObjectEx(3698,2490.695,-1428.132,30.574,0.000,0.000,0.000,300.000,300.000);
@@ -5111,7 +5092,7 @@
 	CreateDynamicObject(367,-1284.814,2383.407,874.236,0.000,0.000,-190.439);
 	CreateDynamicObject(2202,-1283.148,2379.916,873.686,0.000,0.000,-90.000);
 	CreateDynamicObject(2202,-1289.165,2387.812,864.346,0.000,0.000,-90.000);
-	//стена под бота в отеле
+	//пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
     CreateDynamicObject(19378, 2213.15, -1141.16, 1024.99,   360.00, 270.00, 360.00);
     CreateDynamicObject(1806, 2217.14, -1144.30, 1025.02,   360.00, 360.00, 193.00);
 	//----------------------------- Russian Mafia ------------------------------
@@ -5200,15 +5181,6 @@
 	CreateDynamicObject(727,367.010,-48.700,0.360,360.000,0.000,2.000);
 	CreateDynamicObject(725,375.559,-31.700,-0.579,360.000,0.000,2.000);
 	CreateDynamicObject(725,382.429,-83.099,-2.079,360.000,0.000,2.000);
-
-
-	//////====== хот доги
-	CreateDynamicObject(1340, -1983.44, 127.66, 27.68,   0.00, 0.00, 180.00);
-	CreateDynamicObject(1340, -2020.19, -91.12, 35.33,   0.00, 0.00, 181.58);
-	CreateDynamicObject(1340, -104.79, -309.98, 1.43,   0.00, 0.00, 0.00);
-	CreateDynamicObject(1340, 1183.17, -1315.10, 13.59,   0.00, 0.00, 0.00);
-	CreateDynamicObject(1340, 1433.7545, -1739.7864, 13.6800,   0.0000, 0.0000, 90.0000);
-	CreateDynamicObject(1340, 1502.14, -1278.58, 14.58,   0.00, 0.00, -90.00);
 
 	CreateDynamicObject(970, 658.00, -540.17, 15.80,   360.00, 0.00, 0.17);
 	CreateDynamicObject(970, 653.82, -540.18, 15.80,   360.00, 0.00, 0.17);
@@ -5419,8 +5391,8 @@
 	htbobj = CreateDynamicObjectEx(2524,661.190,-1695.640,-26.709,0.000,0.000,180.000,300.000,30.000);
 	htbobj = CreateDynamicObjectEx(2822,665.244,-1686.956,-25.992,0.000,0.000,42.100,300.000,30.000);
 	///
-	////////////============интерьер байкерам
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19453,1575.4580078,-1527.4659424,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF); //стены в основе - начало
+	////////////============пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19453,1575.4580078,-1527.4659424,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19453,1585.7810059,-1508.2130127,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19453,1580.3750000,-1532.1884766,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19453,1575.4609375,-1508.2226562,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
@@ -5442,22 +5414,22 @@
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19390,1575.4570312,-1517.8459473,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19390,1590.4990234,-1513.1140137,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19390,1595.3959961,-1514.8039551,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19390,1590.5000000,-1516.4959717,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF); //стены в основе - конец
-	SetDynamicObjectMaterial(CreateDynamicObject(19378,1580.6219482,-1517.8470459,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF); //пол в основе - начало
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19390,1590.5000000,-1516.4959717,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 17566, "contachou1_lae2", "mp_apt1_woodpanel", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObject(19378,1580.6219482,-1517.8470459,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF); //пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObject(19378,1580.6219482,-1508.2209473,1102.8000488,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObject(19378,1580.6219482,-1527.4399414,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObject(19378,1591.1020508,-1527.4399414,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObject(19378,1591.0959473,-1517.8470459,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF); //пол в основе - конец
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1580.6210938,-1508.2207031,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF); //потолок в основе - начало
+	SetDynamicObjectMaterial(CreateDynamicObject(19378,1591.0959473,-1517.8470459,1102.2950439,0.0000000,90.0000000,0.0000000), 0, 13007, "sw_bankint", "woodfloor1", 0xFFFFFFFF); //пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1580.6210938,-1508.2207031,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1580.6210938,-1517.8466797,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1580.6210938,-1527.4394531,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1591.1015625,-1527.4394531,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1591.0957031,-1517.8466797,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF); //потолок в оснвое - конец
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19425,1583.3649902,-1512.9079590,1104.1020508,0.0000000,180.0000000,0.0000000), 0, 13003, "ce_racestart", "sa_wood07_128", 0xFFFFFFFF); //перила - начало
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19377,1591.0957031,-1517.8466797,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 5474, "idlewood46_lae", "dock1", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19425,1583.3649902,-1512.9079590,1104.1020508,0.0000000,180.0000000,0.0000000), 0, 13003, "ce_racestart", "sa_wood07_128", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19425,1580.0949707,-1512.9079590,1104.1020508,0.0000000,179.9945068,0.0000000), 0, 13003, "ce_racestart", "sa_wood07_128", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19425,1584.2619629,-1512.9079590,1104.1018066,0.0000000,179.9945068,0.0000000), 0, 13003, "ce_racestart", "sa_wood07_128", 0xFFFFFFFF); //перила - конец
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(1498,1589.7600098,-1516.5219727,1102.3809814,0.0000000,0.0000000,0.0000000), 0, 1491, "int_doors", "CJ_WOODDOOR5", 0xFFFFFFFF); //закрытая дверь
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1593.7440186,-1512.9499512,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF); //стены в туалете - начало
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19425,1584.2619629,-1512.9079590,1104.1018066,0.0000000,179.9945068,0.0000000), 0, 13003, "ce_racestart", "sa_wood07_128", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(1498,1589.7600098,-1516.5219727,1102.3809814,0.0000000,0.0000000,0.0000000), 0, 1491, "int_doors", "CJ_WOODDOOR5", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1593.7440186,-1512.9499512,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1587.3370361,-1512.9499512,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1595.4370117,-1511.2609863,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1590.6379395,-1507.8790283,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
@@ -5468,9 +5440,9 @@
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1590.5429688,-1509.5760498,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1595.4360352,-1507.8769531,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19368,1585.9726562,-1507.8798828,1104.1309814,0.0000000,0.0000000,0.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19460,1590.7049561,-1506.2320557,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF); //стены в туалете - конец
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19376,1591.0957031,-1508.2480469,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 6102, "gazlaw1", "law_gazwhitefloor", 0xFFFFFFFF); //потолок в туалете
-	SetDynamicObjectMaterial(CreateDynamicObject(19379,1591.0959473,-1508.2480469,1102.2939453,0.0000000,90.0000000,0.0000000), 0, 12911, "sw_farm1", "sw_walltile", 0xFFFFFFFF); //пол в туалете
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19460,1590.7049561,-1506.2320557,1104.1309814,0.0000000,0.0000000,270.0000000), 0, 12964, "sw_block09", "sjmbwall1", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19376,1591.0957031,-1508.2480469,1105.9699707,0.0000000,90.0000000,0.0000000), 0, 6102, "gazlaw1", "law_gazwhitefloor", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObject(19379,1591.0959473,-1508.2480469,1102.2939453,0.0000000,90.0000000,0.0000000), 0, 12911, "sw_farm1", "sw_walltile", 0xFFFFFFFF); //пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(1491,1586.8790283,-1509.5369873,1102.3800049,0.0000000,0.0000000,0.0000000), 0, 1675, "wshxrefhse", "decodoor5256", 0xFFFFFFFF); //object(gen_doorint01) (1)
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(1491,1594.4859619,-1509.5369873,1102.3800049,0.0000000,0.0000000,180.0000000), 0, 1675, "wshxrefhse", "decodoor5256", 0xFFFFFFFF); //object(gen_doorint01) (2)
 
@@ -5631,7 +5603,7 @@
 	CreateDynamicObject(997, 1500.73, -1740.00, 12.52,   0.00, 0.00, 0.00);
 	CreateDynamicObject(997, 1506.18, -1739.94, 12.52,   0.00, 0.00, 0.00);
 	CreateDynamicObject(997, 1510.89, -1743.90, 12.52,   0.00, 0.00, 90.00);
-	///////////////////раздевалка
+	///////////////////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObject(19376, 441.61499023438, -799.69201660156, 1494.7239990234, 0, 90, 0), 0, 8463, "vgseland", "ab_tileDiamond", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456, 436.60000610352, -799.71197509766, 1496.5600585938, 0, 0, 0,50.00), 0, 16136, "des_telescopestuff", "ws_palebrickwall1", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456, 446.79699707031, -799.71197509766, 1496.5600585938, 0, 0, 0,50.00), 0, 16136, "des_telescopestuff", "ws_palebrickwall1", 0xFFFFFFFF);
@@ -5660,7 +5632,7 @@
 	CreateDynamicObject(4585, 441.61401367188, -799.69097900391, 1598.1529541016, 0, 180, 0);
 	CreateDynamicObject(18075, 443.94000244141, -799.69500732422, 1498.2979736328, 0, 0, 90);
 
-	///////////===========грузчики
+	///////////===========пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(922, 2015.85, -1957.54, 14.15,   0.00, 0.00, 2.00);
 	CreateDynamicObject(5169, 2025.51, -1968.91, 15.37,   0.00, 0.00, 0.00);
 	CreateDynamicObject(5131, 2043.98, -1989.66, 17.38,   0.00, 0.00, 90.00);
@@ -5759,10 +5731,9 @@
 	CreateDynamicObject(759, 1606.44, 1859.96, 10.03,   356.86, 0.00, -1.52);
 	CreateDynamicObject(759, 1605.93, 1857.06, 10.03,   356.86, 0.00, -1.52);
 	CreateDynamicObject(760, 1608.68, 1855.74, 10.03,   356.86, 0.00, -1.52);
-	///////========================= юнити спавн
+	///////========================= пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(17070, 1792.41, -1943.04, 12.41,   0.00, 0.00, 182.50);
 	CreateDynamicObject(17070, 1790.81, -1943.04, 12.42,   0.00, 0.00, 182.50);
-	CreateDynamicObject(1340, 1771.74, -1903.27, 13.61,   0.00, 0.00, 130.00);
 	CreateDynamicObject(19373, 1767.83, -1905.96, 12.51,   0.00, -89.94, 269.64);
 	CreateDynamicObject(19373, 1764.64, -1905.94, 12.51,   0.00, -89.94, 269.64);
 	CreateDynamicObject(19373, 1761.45, -1905.93, 12.51,   0.00, -89.94, 269.64);
@@ -5853,7 +5824,7 @@
 	CreateDynamicObject(1567, 2847.21, -2519.90, 10.86,   360.00, 0.00, 359.94);
 	CreateDynamicObject(1567, 2841.60, -2523.53, 16.76,   360.00, 0.00, 359.94);
 	CreateDynamicObject(673, 1716.02, -1824.91, 11.45,   360.00, 0.00, 3.00);
-	////=====СПАВН 3 ЛВЛ
+	////=====пїЅпїЅпїЅпїЅпїЅ 3 пїЅпїЅпїЅ
 	CreateDynamicObject(737, 141.22, -89.21, 0.66,   360.00, 0.00, 359.10);
 	CreateDynamicObject(737, 141.20, -103.49, 0.66,   360.00, 0.00, 359.10);
 	CreateDynamicObject(737, 141.19, -122.32, 0.66,   360.00, 0.00, 359.10);
@@ -5912,7 +5883,7 @@
 	CreateDynamicObject(970, 1069.65, -1836.14, 13.01,   360.00, 0.00, 293.32);
 	CreateDynamicObject(970, 1067.99, -1832.28, 13.01,   360.00, 0.00, 293.32);
 	CreateDynamicObject(970, 1066.31, -1828.43, 13.01,   360.00, 0.00, 293.32);
-	////прост озеленение
+	////пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(615, 1306.20, -1550.35, 12.34,   3.14, 0.00, 317.87);
 	CreateDynamicObject(615, 1314.73, -1522.52, 12.34,   3.14, 0.00, 10.90);
 	CreateDynamicObject(615, 1327.46, -1502.42, 12.34,   3.14, 0.00, 50.16);
@@ -5920,7 +5891,7 @@
 	CreateDynamicObject(615, 1345.25, -1460.74, 12.34,   3.14, 0.00, 359.00);
 	CreateDynamicObject(615, 1348.08, -1442.18, 12.34,   3.14, 0.00, 324.07);
 	CreateDynamicObject(615, 1349.81, -1421.34, 12.34,   3.14, 0.00, 27.32);
-	//забор в самп рп спавна
+	//пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(982, 1152.15002, -1722.22998, 13.64000,   0.00000, 0.00000, 90.00000);
 	CreateDynamicObject(984, 1133.01001, -1722.22998, 13.35000,   358.50000, 0.00000, 90.00000);
 	CreateDynamicObject(982, 1113.81006, -1722.22998, 13.23000,   0.00000, 0.00000, 90.00000);
@@ -5938,11 +5909,11 @@
 
 
 	CreateDynamicObject(1346, 1145.40, -1765.39, 13.97,   0.00, 0.00, 183.00);
-	////=============дырка в амуниции
+	////=============пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(19377, 282.44, -29.74, 998.21,   0.00, 0.00, 89.76);
 	CreateDynamicObject(1532, 285.37, -29.66, 1000.55,   0.00, 0.00, 0.00);
 	CreateDynamicObject(1532, 285.37, -29.86, 1000.55,   0.00, 0.00, 0.00);
-	//////====================Штраф площадка
+	//////====================пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
  	CreateDynamicObject(8674,1681.5660400,-1119.9050293,24.5370007,0.0000000,0.0000000,90.0000000); //object(csrsfence02_lvs) (1)
 	CreateDynamicObject(8674,1676.3509521,-1146.2740479,24.5429993,0.0000000,0.0000000,0.0000000); //object(csrsfence02_lvs) (3)
 	CreateDynamicObject(8674,1666.0660400,-1146.2729492,24.5429993,0.0000000,0.0000000,0.0000000); //object(csrsfence02_lvs) (4)
@@ -6035,11 +6006,10 @@
 	CreateDynamicObject(1269,1519.3193359,-1032.1064453,23.6100006,0.0000000,0.0000000,0.0000000); //object(parkingmeter) (2)
 	CreateDynamicObject(1269,1522.7109375,-1033.6630859,23.6110001,0.0000000,0.0000000,0.0000000); //object(parkingmeter) (3)
 	CreateDynamicObject(1346,1526.1269531,-1024.9599609,24.2810001,0.0000000,0.0000000,336.0000000); //object(cj_phone_kiosk2) (1)
-	CreateDynamicObject(1340,1521.9909668,-1025.0710449,23.9839993,0.0000000,0.0000000,297.7500000); //object(chillidogcart) (1)
-	////=============русская мафия=========================================
+	////=============пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ=========================================
 	CreateDynamicObject(2118, 960.87, -45.65, 1000.10,   360.00, 0.00, 3.00);
 	CreateDynamicObject(2024, 960.25, -58.06, 1000.12,   360.00, 0.00, 3.00);
-  	///=====где Маршрутки стоят
+  	///=====пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
   	CreateDynamicObject(2200, 2569.33, -1280.00, 1043.18,   3.14, 0.00, 359.71);
 	CreateDynamicObject(2200, 2567.09, -1279.98, 1043.18,   3.14, 0.00, 359.71);
 	CreateDynamicObject(2200, 2564.86, -1279.96, 1043.18,   3.14, 0.00, 359.71);
@@ -6066,7 +6036,7 @@
 	CreateDynamicObject(970, 1195.01, -1826.72, 13.01,   360.00, 0.00, 89.69);
 	CreateDynamicObject(970, 1195.05, -1822.45, 13.01,   360.00, 0.00, 89.69);
 
-	/////загородки
+	/////пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(716, 1368.63, -965.86, 32.79,   0.00, 0.00, 0.00);
 	CreateDynamicObject(716, 1362.97, -993.63, 27.96,   0.00, 0.00, 0.00);
 	CreateDynamicObject(716, 1360.50, -1013.35, 26.27,   0.00, 0.00, 0.00);
@@ -6100,14 +6070,14 @@
 	CreateDynamicObject(737, 1271.81, -1350.38, 12.81,   360.00, 0.00, 89.76);
 	CreateDynamicObject(737, 1271.96, -1384.33, 12.60,   360.00, 0.00, 89.76);
 	CreateDynamicObject(737, 1271.85, -1368.92, 12.60,   360.00, 0.00, 89.76);
-	//заборчики
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(983, 1811.59, -1897.79, 13.25,   0.00, 0.00, 0.00);
 	CreateDynamicObject(983, 1810.37, -1881.31, 13.27,   0.00, 0.00, 0.00);
 	CreateDynamicObject(4639, 1808.84, -1883.52, 14.28,   0.00, 0.00, 0.00);
 	CreateDynamicObject(1775, 1765.83, -1884.28, 13.65,   0.00, 0.00, 0.00);
 	CreateDynamicObject(1776, 1764.53, -1884.18, 13.65,   0.00, 0.00, 0.00);
 
-	///////////// парковка мэрия лс
+	///////////// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ
 	CreateDynamicObject(4640, 1524.56, -1281.02, 15.16,   0.00, 0.00, 270.00);
 	CreateDynamicObject(966, 1521.98, -1282.21, 13.45,   0.00, 0.00, 0.00);
 	CreateDynamicObject(970, 1517.09, -1245.49, 14.00,   0.00, 0.00, 0.00);
@@ -6117,7 +6087,7 @@
 	CreateDynamicObject(970, 1525.45, -1277.20, 14.00,   0.00, 0.00, 90.00);
 	CreateDynamicObject(970, 1510.25, -1277.74, 14.00,   0.00, 0.00, 90.00);
 	CreateDynamicObject(970, 1511.92, -1281.00, 14.00,   0.00, 0.00, 144.42);
-	///===авторынок
+	///===пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(982, 37.96, -232.53, 1.24,   180.00, -2.00, 180.26);
 	CreateDynamicObject(982, 38.05, -250.13, 1.23,   180.00, -2.00, 180.26);
 	CreateDynamicObject(1231, 38.23, -267.76, 3.59,   358.00, 0.00, 267.95);
@@ -6135,11 +6105,10 @@
 	CreateDynamicObject(8674, 72.91, -221.22, 1.94,   360.00, 0.00, 177.33);
 	CreateDynamicObject(8674, 83.24, -221.69, 1.94,   360.00, 0.00, 177.33);
 	CreateDynamicObject(8674, 93.58, -222.17, 1.94,   360.00, 0.00, 177.33);
-	CreateDynamicObject(1684, 96.78, -226.76, 2.09,   0.00, 0.00, 90.00);
 	CreateDynamicObject(1294, 106.36, -239.63, 5.03,   356.86, 0.00, 359.06);
 	CreateDynamicObject(1567, 1582.58, -1637.98, 12.36,   1.00, 0.00, 359.00);
 	CreateDynamicObject(1567, 1582.58, -1637.98, 14.75,   3.14, 0.00, 359.45);
-	/////////===забор
+	/////////===пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(14524, 2192.13, -1187.34, 1029.30,   360.00, 0.00, 359.87);
 	CreateDynamicObject(14517, 2221.88, -1148.09, 1026.15,   360.00, 0.00, 0.72);
 	CreateDynamicObject(14513, 2217.20, -1168.17, 1029.62,   360.00, 0.00, 0.00);
@@ -6154,10 +6123,10 @@
 	///////////////
 	CreateDynamicObject(14512, 2216.85, -1167.56, 1030.55,   360.00, 0.00, 0.01);
 	CreateDynamicObject(11504, 1630.17, -1543.92, 12.52,   0.00, 0.00, 90.00);
-	// продажа лодок
+	// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(17068, 649.24, -1917.51, 0.77,   0.00, 0.00, 0.00);
 	CreateDynamicObject(17068, 649.24, -1932.16, 0.75,   0.00, 0.00, 0.00);
-	//инт мажоров
+	//пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(19378, 1346.52, 400.14, -23.52,   1.00, 89.00, 2.00);
 	CreateDynamicObject(19455, 1342.37, 399.85, -21.85,   1.00, 0.00, 2.00);
 	CreateDynamicObject(19455, 1347.07, 399.96, -21.85,   1.00, 0.00, 2.00);
@@ -6172,7 +6141,7 @@
 	CreateDynamicObject(2239, 1346.58, 399.84, -23.44,   1.00, 0.00, 181.00);
 	CreateDynamicObject(19378, 1346.52, 400.14, -20.45,   1.00, 89.00, 2.00);
 	CreateDynamicObject(19166, 1342.47, 400.03, -21.94,   -91.00, 0.00, 272.11);
-	///////////////====парковка для банка
+	///////////////====пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(967, 1399.83, -1777.23, 12.60,   0.00, 0.00, -180.00);
 	CreateDynamicObject(983, 1399.07, -1773.14, 13.24,   0.00, 0.00, -180.00);
 	CreateDynamicObject(983, 1402.27, -1769.94, 13.24,   0.00, 0.00, 90.00);
@@ -6205,7 +6174,7 @@
 	CreateDynamicObject(1567, 1407.82, -1806.07, 12.60,   0.00, 90.00, 0.00);
 	CreateDynamicObject(1567, 1405.34, -1806.07, 12.60,   0.00, 90.00, 0.00);
 	CreateDynamicObject(1567, 1410.17, -1806.07, 12.60,   0.00, 90.00, 0.00);
-	//=======Столовая для армии
+	//=======пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(18056, 77.62000, 57.32000, 1003.00000,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(2416, 82.20000, 63.90000, 1001.20001,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(2335, 76.20000, 63.80000, 1001.20001,   0.00000, 0.00000, 0.00000);
@@ -6249,7 +6218,7 @@
 	CreateDynamicObject(19379, 78.91000, 49.15000, 1004.81000,   0.00000, 90.00000, 269.22000);
 	CreateDynamicObject(19379, 88.50000, 48.97000, 1004.81000,   0.00000, 90.00000, 269.22000);
 	CreateDynamicObject(19379, 88.63000, 59.46000, 1004.81000,   0.00000, 90.00000, 269.22000);
-	//////////================ Причал для лодок
+	//////////================ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(17068, 211.83, -1896.04, 0.20,   0.00, 0.00, 180.00);
 	CreateDynamicObject(17068, 213.56, -1888.64, 0.20,   0.00, 0.00, 0.00);
 	CreateDynamicObject(17068, 218.13, -1900.52, 0.24,   0.00, 0.00, 90.00);
@@ -6292,7 +6261,7 @@
 	CreateDynamicObject(17068, 156.05, -2009.78, 0.20,   0.00, 0.00, 90.00);
 	CreateDynamicObject(17068, 175.17, -2023.30, 0.18,   0.00, 0.00, 0.00);
 	CreateDynamicObject(17068, 173.46, -1997.89, 0.18,   0.00, 0.00, 0.00);
-	//»нтерьеры домов
+	//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1498, 299.50, 312.13, 998.15,   360.00, 0.00, 0.00);
 	CreateDynamicObject(1769, 305.61, 306.31, 1002.30,   356.86, 0.00, 354.12);
 	CreateDynamicObject(2011, 299.69, 304.29, 1003.40,   3.14, 0.00, 1.57);
@@ -6316,9 +6285,9 @@
 	CreateDynamicObject(2957,2270,1627.0999755859,1084.9000244141,0,0,0);
 	CreateDynamicObject(2957,2269.8000488281,1668.1999511719,1084.9000244141,0,0,0);
 	//--------------------------------------------------------------------------
-    CreateDynamicObject(3465,1000.5,-937.29998779297,42.599998474121,0,0,278);//«аправка
-	CreateDynamicObject(3465,1007.5,-936.40002441406,42.59999847412,0,0,277.998046875);//«аправка
-	CreateDynamicObject(3465,-2026.6999511719,156.89999389648,29.39999961853,0,0,0);//«аправка
+    CreateDynamicObject(3465,1000.5,-937.29998779297,42.599998474121,0,0,278);//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+	CreateDynamicObject(3465,1007.5,-936.40002441406,42.59999847412,0,0,277.998046875);//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+	CreateDynamicObject(3465,-2026.6999511719,156.89999389648,29.39999961853,0,0,0);//пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	////====KPZ
 	CreateDynamicObject(19303, 266.35, 82.97, 1001.30,   0.00, 0.00, 270.07);
 	CreateDynamicObject(19303, 266.35, 87.47, 1001.30,   0.00, 0.00, 270.07);
@@ -6356,7 +6325,7 @@
 	CreateDynamicObject(1498, 323.45, 95.03, 1000.17,   360.00, 360.00, 270.00);
 	CreateDynamicObject(19371, 323.37, 93.77, 1001.08,   360.00, 360.00, 359.00);
 
-	///кабинки
+	///пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObjectEx(1346, 1540.81, -1720.28, 13.79,   360.00, 360.00, 1.23,100);
 	CreateDynamicObjectEx(1346, 1163.00, -1704.39, 14.27,   360.00, 360.00, 270.00,100);
 	CreateDynamicObjectEx(1346, 1212.94, -1307.07, 13.78,   360.00, 360.00, 0.00,100);
@@ -6491,9 +6460,9 @@
 	CreateDynamicObjectEx(4199, 1602.06, -1618.41, 14.38,   0.00, 0.00, 180.00,100);
     CreateDynamicObjectEx(11327, 1534.74, -1451.52, 14.86,   360.00, 0.00, 91.00,100);
 	CreateDynamicObjectEx(11327, 1534.74, -1451.52, 19.00,   360.00, 0.00, 91.00,100);
-	//===металовозы
+	//===пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(3627, 2464.32, -2576.25, 16.05,   360.00, 0.00, 0.05);
-	// Интерьер Сват
+	// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1492,233.0996094,119.3398438,1002.2199707,0.0000000,0.0000000,0.0000000); //convertffs(0)
 	CreateDynamicObject(1566,213.5996094,117.7998047,1003.6900024,358.9947510,0.0000000,269.9890137); //convertffs(1)
 	CreateDynamicObject(1492,236.7998047,119.3095703,1002.2199707,0.0000000,0.0000000,0.0000000); //convertffs(2)
@@ -6527,26 +6496,26 @@
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19364,242.3849945,119.5400009,1006.0000000,90.0000000,180.0000000,89.9999695), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //object(wall012) (1)
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19364,246.4100037,119.5400009,1006.0000000,90.0000000,180.0054932,89.9835205), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //object(wall012) (2)
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19364,250.6089935,119.5400009,1006.0000000,90.0000000,180.0054932,89.9835205), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //object(wall012) (3)
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,227.6992188,127.5332031,1004.5000000,0.0000000,0.0000000,0.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,257.0239868,114.1750031,1002.0000000,0.0000000,90.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,255.2920074,123.2730026,1003.6859741,0.0000000,90.0000000,180.2500000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,260.4462891,114.2978516,1002.0000000,0.0000000,90.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,275.8320007,121.8789978,1002.0000000,0.0000000,90.0000000,270.2499695), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
- 	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,265.7851562,112.6689453,1002.0000000,0.0000000,90.0000000,180.2471924), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,227.6992188,127.5332031,1004.5000000,0.0000000,0.0000000,0.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,257.0239868,114.1750031,1002.0000000,0.0000000,90.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,255.2920074,123.2730026,1003.6859741,0.0000000,90.0000000,180.2500000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,260.4462891,114.2978516,1002.0000000,0.0000000,90.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,275.8320007,121.8789978,1002.0000000,0.0000000,90.0000000,270.2499695), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+ 	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,265.7851562,112.6689453,1002.0000000,0.0000000,90.0000000,180.2471924), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
  	CreateDynamicObject(1536,222.1759949,119.5270004,1009.2189941,0.0000000,0.0000000,0.0000000); //object(gen_doorext15) (1)
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,273.8229980,117.8160019,1010.3649902,0.0000000,0.0000000,0.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,261.3603516,123.3027344,1010.3720093,0.0000000,0.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стена
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,273.8229980,117.8160019,1010.3649902,0.0000000,0.0000000,0.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,261.3603516,123.3027344,1010.3720093,0.0000000,0.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(14782,267.0000000,120.4580002,1004.6329956,0.0000000,0.0000000,0.0000000); //object(int3int_boxing30) (1)
 	CreateDynamicObject(2708,269.5079956,116.2170029,1003.6170044,0.0000000,0.0000000,180.0000000); //object(zip_shelf1) (1)
 	CreateDynamicObject(2323,265.1929932,116.4899979,1003.6170044,0.0000000,0.0000000,90.0000000); //object(cj_bedroom1) (1)
 	CreateDynamicObject(1744,268.2799988,118.6269989,1003.6170044,0.0000000,0.0000000,0.0000000); //object(med_shelf) (1)
 	CreateDynamicObject(1744,269.2369995,118.4100037,1003.6170044,0.0000000,0.0000000,180.0000000); //object(med_shelf) (2)
 	CreateDynamicObject(1744,263.5780029,118.6790009,1003.6170044,0.0000000,0.0000000,89.9945068); //object(med_shelf) (3)
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,275.8169861,117.3539963,1002.0000000,0.0000000,90.0000000,270.2471924), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //стены
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456,232.9069977,126.6559982,1011.9699707,0.0000000,0.0000000,0.0000000), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //стекла
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456,220.8070068,112.9059982,1013.5000000,0.0000000,0.0000000,270.0000000), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //стекла
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(8674,275.8169861,117.3539963,1002.0000000,0.0000000,90.0000000,270.2471924), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456,232.9069977,126.6559982,1011.9699707,0.0000000,0.0000000,0.0000000), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅ
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19456,220.8070068,112.9059982,1013.5000000,0.0000000,0.0000000,270.0000000), 0, 3902, "libertyhi3", "glass2_64", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1492,225.0639954,115.9290009,1002.2189941,0.0000000,0.0000000,0.0000000); //convertffs(0)
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,214.5079956,123.7529984,1003.7000000,0.0000000,0.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //cстены
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19464,214.5079956,123.7529984,1003.7000000,0.0000000,0.0000000,270.0000000), 0, 5422, "idlewood6_lae", "newall7", 0xFFFFFFFF); //cпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1537,216.3130035,123.6050034,1002.2189941,0.0000000,0.0000000,0.0000000); //object(gen_doorext16) (1)
 	CreateDynamicObject(1722,213.8119965,119.6460037,1002.2189941,0.0000000,0.0000000,269.9945068); //object(off_chairnu) (5)
 	CreateDynamicObject(1722,213.8159943,120.3300018,1002.2189941,0.0000000,0.0000000,269.9890137); //object(off_chairnu) (6)
@@ -6562,13 +6531,13 @@
 	CreateDynamicObject(1714,251.3979950,121.0449982,1002.2189941,0.0000000,0.0000000,339.9993896); //object(kb_swivelchair1) (3)
 
     ///////=================PD
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19394,252.5030060,85.7610016,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF); //стены около кпз - начало
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19394,252.5030060,85.7610016,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅпїЅ
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19411,256.5459900,85.7549973,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,259.0429993,84.2929993,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,254.1376953,85.7578125,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,258.3290100,85.0070038,1003.1959839,0.0000000,0.0000000,180.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,254.6510010,85.0070038,1003.1959839,0.0000000,0.0000000,179.9945068), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF);
-	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,258.8974609,85.7626953,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF); //стены около кпз - конец
+	SetDynamicObjectMaterial(CreateDynamicObjectEx(19438,258.8974609,85.7626953,1003.1959839,0.0000000,0.0000000,270.0000000), 0, 4032, "lanpolicecp", "poundwall1_sfe", 0xFFFFFFFF); //пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ
  	CreateDynamicObject(19439,256.4880066,85.0110016,1002.5499878,0.0000000,90.0000000,0.0000000);
 	CreateDynamicObject(1714,219.3229980,66.7559967,1004.0469971,0.0000000,0.0000000,168.5000000); //object(kb_swivelchair1) (1)
 	CreateDynamicObject(2206,218.4833984,67.6757812,1003.9000244,0.0000000,0.0000000,0.0000000); //object(med_office8_desk_02) (1)
@@ -6673,12 +6642,12 @@
 	CreateDynamicObject(1549,242.8229980,62.5299988,1002.6409912,0.0000000,0.0000000,280.0000000); //object(cj_ashtray_b) (1)
 	CreateDynamicObject(1808,217.0917969,71.2822266,1004.0390015,0.0000000,0.0000000,90.0000000); //object(cj_watercooler2) (2)
 	CreateDynamicObject(2256,242.4060059,69.9940033,1004.7390137,0.0000000,0.0000000,90.0000000); //object(frame_clip_3) (1)
-	///===для лс пд
+	///===пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅ
 	CreateDynamicObject(1498, 245.62, 72.57, 1002.50,   360.00, 0.00, 359.60);
 	CreateDynamicObject(19461, 246.41, 72.64, 1003.63,   360.00, 0.00, 269.75);
 	CreateDynamicObject(1498, 245.62, 72.69, 1002.50,   360.00, 0.00, 359.60);
 	CreateDynamicObject(949, 257.51, 67.12, 1003.23,   360.00, 0.00, 360.00);
-		/////в лс
+		/////пїЅ пїЅпїЅ
 	CreateDynamicObject(12853, 309.31, -176.83, 2.51,   360.00, 0.00, 359.00);
 	CreateDynamicObject(12854, 309.23, -182.82, 2.51,   360.00, 0.00, 359.00);
 	CreateDynamicObject(1686, 298.28, -172.37, 0.57,   360.00, 0.00, -1.00);
@@ -7178,7 +7147,7 @@
 	CreateDynamicObject(1432,1797.211,-1975.873,12.564,0.000,0.000,42.360);
 	CreateDynamicObject(647,1788.760,-2015.914,11.896,0.000,0.000,394.679);
 	//end farm
-	//--------------------------- автомастерская -------------------------------
+	//--------------------------- пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ -------------------------------
 	new mehobjj = CreateDynamicObject(13295, 2113.4418945313, 917.66900634766, 16.229999542236, 0, 0, 270);
 	SetDynamicObjectMaterial(mehobjj, 1, 9515, "bigboxtemp1", "tarmacplain_bank", 0);
     SetDynamicObjectMaterial(mehobjj, 2, 3603, "bevmans01_la", "cemebuild03_law", 0);
@@ -7245,8 +7214,6 @@
 	CreateDynamicObject(1281, 2100.92, 911.12, 10.67,   0.00, 0.00, -0.24);
 	CreateDynamicObject(1281, 2103.30, 907.93, 10.67,   0.00, 0.00, 323.93);
 	CreateDynamicObject(2812, 2106.54, 910.87, 10.72,   0.00, 0.00, 0.00);
-	CreateDynamicObject(1340, 2115.75, 912.81, 10.88,   0.00, 0.00, 270.00);
-	CreateDynamicObject(1340, 2118.24, 912.81, 10.88,   0.00, 0.00, 270.00);
 	CreateDynamicObject(3594, 2104.95, 938.01, 10.45,   0.00, 0.00, 90.00);
 	CreateDynamicObject(3594, 2135.66, 928.70, 10.45,   0.00, 0.00, 180.00);
 	CreateDynamicObject(3594, 2112.61, 961.63, 10.45,   0.00, 0.00, 90.00);
@@ -7492,7 +7459,7 @@
 	CreateDynamicObject(19378, 2231.05, -1148.18, 1028.34,   360.00, -90.00, 359.90);
 	CreateDynamicObject(19378, 2213.75, -1151.14, 1028.85,   360.00, -90.00, 359.90);
 	CreateDynamicObject(19378, 2213.77, -1141.50, 1028.85,   360.00, -90.00, 359.90);
-	///соса
+	///пїЅпїЅпїЅпїЅ
 
 	CreateDynamicObjectEx(1408,188.289,-81.900,1.139,0.000,0.000,-180.000,300.000,150.000);
 	CreateDynamicObjectEx(1408,193.740,-81.900,1.139,0.000,0.000,-180.000,300.000,150.000);
@@ -7664,15 +7631,7 @@
 	CreateDynamicObjectEx(800,155.589,-85.349,-0.920,0.000,0.000,33.000,300.000,150.000);
 	CreateDynamicObjectEx(800,148.039,-94.250,-0.920,0.000,0.000,33.000,300.000,150.000);
 	CreateDynamicObjectEx(800,211.070,-88.660,-1.730,0.000,0.000,73.629,300.000,150.000);
-	CreateDynamicObjectEx(1340,196.119,-116.760,1.659,0.000,0.000,125.919,300.000,150.000);
-
-	CreateDynamicObject(1340, -2022.61, 459.31, 35.27,   360.00, 360.00, 90.00);
-	CreateDynamicObject(1340, -1548.81, 673.91, 7.29,   360.00, 360.00, 180.00);
-	CreateDynamicObject(1340, -2681.61, 583.93, 14.59,   360.00, 360.00, 69.98);
-	CreateDynamicObject(1340, -2400.04, 337.43, 35.31,   360.00, 360.00, 331.00);
-	CreateDynamicObject(1340, -1826.43, -566.68, 16.61,   360.00, 360.00, 314.98);
-
-	///====остановки
+	///====пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     SetDynamicObjectMaterial(CreateDynamicObjectEx(1257, -2023.55, -76.96, 35.51,   360.00, 360.00, 270.00,150), 0, 14787, "ab_sfgymbits02", "sign_cobra1", 0);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(1257, -2034.43, -63.51, 35.55,   360.00, 360.00, 90.00,150), 0, 14787, "ab_sfgymbits02", "sign_cobra1", 0);
 	SetDynamicObjectMaterial(CreateDynamicObjectEx(1257, -2013.39, 487.46, 35.37,   360.00, 359.00, 180.00,150), 0, 14787, "ab_sfgymbits02", "sign_cobra1", 0);
@@ -7801,7 +7760,6 @@
 	CreateDynamicObjectEx(1327,200.210,-236.380,1.230,360.000,10.000,49.000,100.00,100.00);
 	CreateDynamicObjectEx(1327,198.479,-237.259,0.469,360.000,90.000,60.000,100.00,100.00);
 	CreateDynamicObjectEx(1363,216.190,-247.229,1.740,360.000,360.000,314.000,100.00,100.00);
-	CreateDynamicObjectEx(1684,199.380,-268.910,2.089,360.000,360.000,180.289,100.00,100.00);
 	CreateDynamicObjectEx(1687,202.300,-268.109,4.260,360.000,360.000,180.289,100.00,100.00);
 	CreateDynamicObjectEx(1776,214.490,-246.339,2.000,360.000,360.000,358.480,100.00,100.00);
 	CreateDynamicObjectEx(1436,194.250,-225.949,2.170,360.000,0.000,84.089,100.00,100.00);
@@ -7827,8 +7785,8 @@
 	CreateDynamicObject(19378, 966.40, -55.46, 999.98,   360.00, 0.00, 180.16);
 	CreateDynamicObject(1498, 966.37, -53.89, 999.98,   360.00, 0.00, 90.46);
 
-	CreateDynamicObject(974,297.00000000,-29.79999924,1003.29998779,0.00000000,0.00000000,180.00000000); //ќкно в амунации
-	CreateDynamicObject(974,290.29998779,-29.79999924,1003.29998779,0.00000000,0.00000000,0.00000000); //ќкно в амунации
+	CreateDynamicObject(974,297.00000000,-29.79999924,1003.29998779,0.00000000,0.00000000,180.00000000); //пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+	CreateDynamicObject(974,290.29998779,-29.79999924,1003.29998779,0.00000000,0.00000000,0.00000000); //пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 	CreateDynamicObject(1566,2401.69995117,-1714.40002441,14.30000019,0.00000000,0.00000000,0.00000000); //object(cj_ws_door) (1)
 
 	CreateDynamicObject(18850, 293.54, -1609.67, 101.42,   0.00, 0.00, 349.82);

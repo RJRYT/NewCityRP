@@ -1,34 +1,35 @@
 #include <streamer>
 
 public OnFilterScriptInit()
-{ 
+{  
 	new currenttime = GetTickCount();
-	#include library\MAP\cityhall
-	#include library\MAP\vip_house1
-	#include library\MAP\vip_isle
-	#include library\MAP\armyls
-	#include library\MAP\armysf
+	//#include library\MAP\cityhall
+	//#include library\MAP\vip_house1
+	//#include library\MAP\vip_isle
+	//#include library\MAP\armyls
+	//#include library\MAP\armysf
 	#include library\MAP\bank
 	#include library\MAP\bankparking
-	#include library\MAP\Mafia
+	//#include library\MAP\Mafia
 	#include library\MAP\news
 	#include library\MAP\other
-	#include library\MAP\famhouseint
+	//#include library\MAP\famhouseint
 	#include library\MAP\centralrinok
 	#include library\MAP\simple_house
 	#include library\MAP\employment
-	#include library\MAP\sfhouse
-	#include library\MAP\avtobazar
-	#include library\MAP\gang_house1
-	#include library\MAP\ballas
-	#include library\MAP\groove
-	#include library\MAP\gang_house2
+	//#include library\MAP\sfhouse
+	//#include library\MAP\avtobazar
+	//#include library\MAP\gang_house1
+	//#include library\MAP\ballas
+	//#include library\MAP\groove
+	//#include library\MAP\gang_house2
 	#include library\MAP\hospital
-	#include library\MAP\greentown
+	//#include library\MAP\greentown
 	#include library\MAP\Police
 	#include library\MAP\hospital2
-	#include library\MAP\ls_beach_house
+	//#include library\MAP\ls_beach_house
 	//#include library\MAP\main
+	
 	new bogdan;
 	bogdan = CreateDynamicObject(19477, 107.416549, -1624.018676, 15.384243, 0.000000, 0.000000, -1.399999, -1, -1, -1, 300.00, 300.00); 
 	SetDynamicObjectMaterialText(bogdan, 0, "NCRP VIP", 60, "Calibri", 30, 1, 0xFFF0FFFF, 0x00000000, 0);
