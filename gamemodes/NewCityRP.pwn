@@ -12369,6 +12369,7 @@ FUNCTION:NonPlayerSecondTimer()
 		    WarTimeStart = 0;
 		    TurfInfo[WarTurf][tWarTime][0] = 0;
 		    TurfInfo[WarTurf][tWarTime][1] = 0;
+			GangZoneStopFlashForAll(TurfInfo[WarTurf][tGangZone]);
 			WarTurf = 0;
          }
     }
@@ -75268,6 +75269,7 @@ CMD:startTurf(playerid, params[])
      {
         ShowAnnouncement(i, "TURF WAR HAS STARTED");
 	 }
+	 GangZoneFlashForAll(TurfInfo[WarTurf][tGangZone], COLOR_RED);
 	 TurfStarted = 1;
      return 1;
 }
@@ -75392,6 +75394,7 @@ CMD:endturfwar(playerid, params[])
     WarTimeStart = 0;
     TurfInfo[WarTurf][tWarTime][0] = 0;
     TurfInfo[WarTurf][tWarTime][1] = 0;
+	GangZoneStopFlashForAll(TurfInfo[WarTurf][tGangZone]);
 	WarTurf = 0;
     return 1;
 }
