@@ -20222,17 +20222,17 @@ public FCNPC_OnReachDestination(npcid)
 		}
 	}
 }
-FUNCTION:TeleportTurfKnockPlayer(playerid)
+FUNCTION:TeleportTurfKnockPlayer(playerid, const text[])
 {
-	SM(playerid, COLOR_AQUA, "[WAR]: You are teleported to mall");
+	SM(playerid, COLOR_AQUA, "[WAR]: You are teleported to mall(%s)",text);
+	SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
 	SetFreezePos(playerid, 343.0, -1801.4, 4.7);
-	SavePlayerVariables(playerid);
-	PI[playerid][pInjured] =0;
+	PI[playerid][pInjured] = 0;
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
 	ShowDeathTD(playerid, false);
 	ApplyAnimationEx(playerid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
-	return 1;
+	SavePlayerVariables(playerid);
 }
 
 public OnPlayerSpawn(playerid)
@@ -20289,32 +20289,33 @@ public OnPlayerSpawn(playerid)
 			if(TurfStarted == 1){
 				if(PI[playerid][pGang]== WarTeam1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
 				{
-					return TeleportTurfKnockPlayer(playerid);
+					TeleportTurfKnockPlayer(playerid, "spawn");
 				}
 				if(PI[playerid][pGang]== WarTeam2 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
 				{
-					return TeleportTurfKnockPlayer(playerid);
+					TeleportTurfKnockPlayer(playerid, "spawn");
 				}
-			}
-			if(IsPlayerInAnyVehicle(playerid))
-			{
-				ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
-			}
-	        SetScriptHealth(playerid, 100.0);
-	        SetScriptArmour(playerid, 0.0);
-	        ApplyAnimation(playerid, "WUZI",  "CS_Dead_Guy", 4.1, 1, 0, 0, 1, 0, 1);
+			}else{
+				if(IsPlayerInAnyVehicle(playerid))
+				{
+					ApplyAnimation(playerid, "PED", "CAR_DEAD_LHS", 4.0, 1, 0, 0, 0, 0, 1);
+				}
+				SetScriptHealth(playerid, 100.0);
+				SetScriptArmour(playerid, 0.0);
+				ApplyAnimation(playerid, "WUZI",  "CS_Dead_Guy", 4.1, 1, 0, 0, 1, 0, 1);
 
-            ShowDeathTD(playerid, true);
-            SCM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You are badly injured. You can wait for an ambulance or /helpsasi or enter \"/accept death\".");
-	        SM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You were hurt %i times, use /dmg %i for more details.", pTemp[playerid][pDamagesCount], playerid);
-	        //SCM(playerid, COLOR_DOCTOR, "If you wish to accept your death and go to hospital use /accept death.");
-			TogglePlayerControllable(playerid, 0);
-			SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
+				ShowDeathTD(playerid, true);
+				SCM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You are badly injured. You can wait for an ambulance or /helpsasi or enter \"/accept death\".");
+				SM(playerid, COLOR_LIGHTRED,"[ ! ] >> {FFFFFF}You were hurt %i times, use /dmg %i for more details.", pTemp[playerid][pDamagesCount], playerid);
+				//SCM(playerid, COLOR_DOCTOR, "If you wish to accept your death and go to hospital use /accept death.");
+				TogglePlayerControllable(playerid, 0);
+				SetTimerEx("UnfreezePlayerEx", 5000, false, "i", playerid);
 
-            Maskara[playerid] = 0;
-            
-	        PI[playerid][pDeathCooldown] = 10;
-	        PI[playerid][pDeathCool] = 30;
+				Maskara[playerid] = 0;
+				
+				PI[playerid][pDeathCooldown] = 10;
+				PI[playerid][pDeathCool] = 30;
+			}
 	    }
 	    else if(PI[playerid][pHospital])
 	    {
@@ -20386,16 +20387,13 @@ public OnPlayerDeath(playerid, killerid, reason)
 			if(killerid == INVALID_PLAYER_ID){
 				if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])) {
 					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s died.", GetRPName(playerid));
-					TeleportTurfKnockPlayer(playerid);
 				}
 			}else{
 				if(IsPlayerInDynamicArea(killerid, TurfInfo[WarTurf][tArea])) {
 					SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.", GetRPName(playerid), GetRPName(killerid));
-					TeleportTurfKnockPlayer(playerid);
 				}else{
 					if(IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
 						SAM(COLOR_LIGHTORANGE, "[TurfWar] %s was killed by %s.(Out of zone)", GetRPName(playerid), GetRPName(killerid));
-						TeleportTurfKnockPlayer(playerid);
 					}
 				}
 			}
