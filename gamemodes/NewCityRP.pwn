@@ -22950,7 +22950,7 @@ stock ShowDeathTD(playerid, bool:show)
 	}
 }
 
-public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
+public OnPlayerEnterDynamicArea(playerid, areaid)
 {
 	printf("OnPlayerEnterDynamicArea(playerid: %d, areaid: %d)", playerid, areaid);
     if(TurfStarted ==1)
