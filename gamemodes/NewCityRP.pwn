@@ -46376,6 +46376,7 @@ CMD:hood(playerid, params[])
 CMD:trunk(playerid, params[])
 {
     new id = GetNearbyVehicle(playerid);
+	if(!IsValidVehicle(id)) return NotifyPlayer(playerid, 5, "~r~You are not in range of any vehicle.");
 	if(VehicleInfo[id][vLocked])
 	    return NotifyPlayer(playerid, 5, "~w~The car is ~r~locked");
     if(adminVehicle{id})
