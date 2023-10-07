@@ -92,3 +92,5 @@
 - weapons removed from inv(changed to normal)
 - weapon anticheat updated
 - warchat added
+- turfwar updated(bugs fixed)
+- map integrated to main pwn
