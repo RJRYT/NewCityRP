@@ -188,9 +188,9 @@
 //==============>[ SERVER CONFIG ]<==============//
 
 #define MODE_CITY               1       // 1 == Main  |  0 == Test             This is used to change script mode (Test/Main)
-#define USE_DC_CONNECTOR        1       //Comment this line to stop loading discord connector
-#define NO_INTRO                0       // 1 == Intro will not show | 0 == Intro will show
-#define DIRECT_LOGIN            0       // 1 == Login textdraw will not show | 0 == Login textdraw will show
+//#define USE_DC_CONNECTOR        1       //Comment this line to stop loading discord connector
+#define NO_INTRO                1       // 1 == Intro will not show | 0 == Intro will show
+#define DIRECT_LOGIN            1       // 1 == Login textdraw will not show | 0 == Login textdraw will show
 
 #if NO_INTRO == 1
 // No error here

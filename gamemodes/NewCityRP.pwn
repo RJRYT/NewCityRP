@@ -24097,7 +24097,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 	}
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	if(GetPlayerAnimationIndex(playerid) == 1186 && (newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
 	    OpenInventory(playerid);
 	}
@@ -46885,7 +46885,6 @@ CMD:vehiclehelp(playerid, params[])
 
 CMD:bankhelp(playerid)
 {
-	SCM(playerid, COLOR_WHITE, "Bank: /robbank, /invite, /bankrobhelp");
 	SCM(playerid, COLOR_WHITE, "Bank: /bank to access bank website.");
 	return 1;
 }
@@ -46893,6 +46892,34 @@ CMD:robbiz(playerid)
 {
 	SCM(playerid, COLOR_WHITE, "robbiz: /robhbiz - you can rob with hostage (you can do any shop)");
 	SCM(playerid, COLOR_WHITE, "robbiz:/robobiz - you can rob without hostage (only open interior)");
+	return 1;
+}
+// /robbank1, /searchid, /insertid , /placec4, /insertpendrive, /uselap, /takemoney
+// CMD:bankrobhelp(playerid)
+// {
+// 	SCM(playerid, COLOR_WHITE, "Main Bank rob: /robbank, /invite, /bankrobhelp");
+// 	SCM(playerid, COLOR_WHITE, "/robbank1, /searchid, /insertid , /placec4, /insertpendrive, /uselap, /takemoney");
+// 	return 1;
+// }
+CMD:bankrobhelp(playerid, params[])
+{
+	new hstr[1024];
+	format(hstr, sizeof(hstr), "{007BD0}Bank robbery help:{B4B5B7}\n", hstr);
+	format(hstr, sizeof(hstr), "%s{007BD0}1.{B4B5B7} First you need a "RED" laptop{B4B5B7},"RED" pendrive{B4B5B7},"RED"  c4bomb{B4B5B7}.you can buy these from Yootools", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}2.{B4B5B7} Goto bank second floor and type "GREEN"/robbank1", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}3.{B4B5B7} Invite your team using "GREEN"/invite{B4B5B7}.Need 5 members", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}4.{B4B5B7} Goto another floor and type "GREEN"/Searchid{B4B5B7} on that dusks", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}5.{B4B5B7} goto glass door and type "GREEN"/insertid{B4B5B7}.", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}6.{B4B5B7} goto next floor by ventilator.", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/placec4{B4B5B7} on that shutter and move from ther if not you will get injured", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/insertpendrive{B4B5B7} on the computer", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/uselap{B4B5B7} and wait", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use if your password is whong need to retype that 4 digit number shown from console{B4B5B7} , hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} if your password id correct the vault will open", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Goto inside of vauld and type "GREEN"/takemoney", hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} You will get 60 seconds time to loot.If you are looted without check time limit you will die inside", hstr);
+
+	ShowPlayerDialog(playerid, DIALOG_HELP, DIALOG_STYLE_MSGBOX, "Bank robbery", hstr, "Ok", "Back");
 	return 1;
 }
 
@@ -91198,7 +91225,7 @@ CMD:robbank1(playerid, params[])
 		}
 	}
 
-	if(count < 4)
+	if(count < 2)
 	{
 	    return SCM(playerid, COLOR_GREY2, "There needs to be at least 4+ LEO on-duty in order to rob the bank.");
 	}
@@ -91219,6 +91246,7 @@ CMD:robbank1(playerid, params[])
 	SCM(playerid, COLOR_AQUA, "You can find Staff Id in Tables By typing /searchid ");
 	return 1;
 }
+
 CMD:searchid(playerid, params[])
 {
     if(RobberyInfo[rBstaffidcard] == 1)
@@ -91246,7 +91274,7 @@ CMD:searchid(playerid, params[])
         SM(playerid, COLOR_WHITE, "You Got id card");
     }
 	return 1;
-}
+} 
 CMD:insertid(playerid, params[])
 {
 	if(IsPlayerInRangeOfPoint(playerid, 2, 1452.091,1425.69,10.96))
@@ -91295,7 +91323,7 @@ CMD:placec4(playerid, params[])
        SetTimerEx("C4blast", 12000, false, "i", playerid);
     }
     return 1;
-}
+} 
 FUNCTION:C4blast(playerid)
 {
     //MoveDynamicObject(shutterHole,1905.979248, -2445.916259, 12.364744, 20, 68.100112, -90.000106, -38.999965);
@@ -91303,7 +91331,7 @@ FUNCTION:C4blast(playerid)
 	DestroyDynamicObject(shutterHole);
 	CreateExplosion(1905.824829, -2442.956542, 14.276118, 0, 6.0);
 	DestroyDynamicObject(c4bomb);
-}
+}   
 CMD:insertpendrive(playerid, params[])
 {
     if(PI[playerid][pPendrive] <= 0)
@@ -91329,7 +91357,7 @@ CMD:insertpendrive(playerid, params[])
         SCM(playerid, COLOR_GREEN, "Pendrive inserted successfully:Use /uselap to Use your hackerlaptop");
     }
     return 1;
-}
+} 
 CMD:uselap(playerid, params[])
 {
     if(PI[playerid][pLaptop] <= 0)
@@ -91351,7 +91379,7 @@ CMD:uselap(playerid, params[])
         RobberyInfo[rStarted] = 1;
      }
 	return 1;
-}
+} 
 
 CMD:takemoney(playerid, params[])
 {
