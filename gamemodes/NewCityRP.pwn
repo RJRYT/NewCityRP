@@ -7739,10 +7739,14 @@ ReloadVehicle(vehicleid)
 	    SetVehicleNumberPlate(vehicleid, "UNREG");
 	    ResyncVehicle(vehicleid);
 	} else {
-	    new plate[32];
-	    format(plate, sizeof(plate), "V%d", VehicleInfo[vehicleid][vID]);
-	    strcpy(VehicleInfo[vehicleid][vPlate], plate);
-	    SetVehicleNumberPlate(vehicleid, plate);
+		if(strcmp(VehicleInfo[vehicleid][vPlate], "None") != 0){
+			SetVehicleNumberPlate(vehicleid, VehicleInfo[vehicleid][vPlate]);
+		}else{
+			new plate[32];
+			format(plate, sizeof(plate), "V%d", VehicleInfo[vehicleid][vID]);
+			strcpy(VehicleInfo[vehicleid][vPlate], plate);
+			SetVehicleNumberPlate(vehicleid, plate);
+		}
 	    ResyncVehicle(vehicleid);
 	}
     LinkVehicleToInterior(vehicleid, VehicleInfo[vehicleid][vInterior]);
