@@ -1789,7 +1789,9 @@ enum vEnum
 	vMethvehicle,
 	vFuelstock,
 	vFuelFilled,
-	vEngineStatus
+	vEngineStatus,
+	vCustomObject,
+	vModObjects[MAX_VEH_OBJ]
 };
 enum carStorage {
 	cItemID,

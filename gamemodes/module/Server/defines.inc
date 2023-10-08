@@ -149,6 +149,7 @@
 
 #define MAX_DAMAGES             (100)
 #define MAX_DIALOG_LIST        20
+#define MAX_VEH_OBJ        50
 
 // Tune System
 #define COLOR_LIGHTBLUE 0x91C8FF//Server text messages

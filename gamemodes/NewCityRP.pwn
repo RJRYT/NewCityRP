@@ -6053,6 +6053,9 @@ ResetVehicleObjects(vehicleid)
 	{
 	    DestroyDynamicObject(methsmoke[vehicleid]);
 	}
+	for(new i=0;i<MAX_VEH_OBJ;i++){
+        if(IsValidDynamicObject(VehicleInfo[vehicleid][vModObjects][i])) DestroyDynamicObject(VehicleInfo[vehicleid][vModObjects][i]);
+    }
 
  	adminVehicle{vehicleid} = false;
 }
@@ -7736,8 +7739,8 @@ ReloadVehicle(vehicleid)
 	    SetVehicleNumberPlate(vehicleid, "UNREG");
 	    ResyncVehicle(vehicleid);
 	} else {
-	    new plate[15];
-	    format(plate, sizeof(plate), "NCRP%d", VehicleInfo[vehicleid][vID]);
+	    new plate[32];
+	    format(plate, sizeof(plate), "V%d", VehicleInfo[vehicleid][vID]);
 	    strcpy(VehicleInfo[vehicleid][vPlate], plate);
 	    SetVehicleNumberPlate(vehicleid, plate);
 	    ResyncVehicle(vehicleid);
@@ -7747,6 +7750,13 @@ ReloadVehicle(vehicleid)
     SetVehicleHealth(vehicleid, VehicleInfo[vehicleid][vHealth]);
     SetVehicleParams(vehicleid, VEHICLE_DOORS, VehicleInfo[vehicleid][vLocked]);
 	SetVehicleParams(vehicleid, VEHICLE_ENGINE, false);
+	if(VehicleInfo[vehicleid][vCustomObject]){
+		switch(VehicleInfo[vehicleid][vCustomObject]){
+			case 1:{
+				ReloadCruzVehObjects(vehicleid);
+			}
+		}
+	}
 }
 
 DespawnVehicle(vehicleid, bool:save = true)
@@ -7821,6 +7831,7 @@ ResetVehicle(vehicleid)
 	VehicleInfo[vehicleid][vDLock] = 0;
 	VehicleInfo[vehicleid][vDLocked] = 0;
 	VehicleInfo[vehicleid][vMethvehicle] = 0;
+	VehicleInfo[vehicleid][vCustomObject] = 0;
 
 	for(new i = 0; i < 14; i ++)
 	{
@@ -15069,6 +15080,7 @@ FUNCTION:OnPlayerSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vUpgradeBrake2] = cache_get_field_content_int(0, "brake2");
 	        VehicleInfo[vehicleid][vUpgradeBrake3] = cache_get_field_content_int(0, "brake3");
 	        VehicleInfo[vehicleid][vMethvehicle] = cache_get_field_content_int(0, "methveh");
+	        VehicleInfo[vehicleid][vCustomObject] = cache_get_field_content_int(0, "customobj");
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
@@ -15170,6 +15182,7 @@ FUNCTION:OnPlayerSpawnImpoundVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vUpgradeBrake2] = cache_get_field_content_int(0, "brake2");
 	        VehicleInfo[vehicleid][vUpgradeBrake3] = cache_get_field_content_int(0, "brake3");
 	        VehicleInfo[vehicleid][vMethvehicle] = cache_get_field_content_int(0, "methveh");
+			VehicleInfo[vehicleid][vCustomObject] = cache_get_field_content_int(0, "customobj");
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
@@ -15285,6 +15298,7 @@ FUNCTION:OnPlayerPgSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vMods][12] = cache_get_field_content_int(0, "mod_13");
 	        VehicleInfo[vehicleid][vMods][13] = cache_get_field_content_int(0, "mod_14");
 	        VehicleInfo[vehicleid][vMethvehicle] = cache_get_field_content_int(0, "methveh");
+			VehicleInfo[vehicleid][vCustomObject] = cache_get_field_content_int(0, "customobj");
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
@@ -15388,6 +15402,7 @@ FUNCTION:OnPlayerGangSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vMods][12] = cache_get_field_content_int(0, "mod_13");
 	        VehicleInfo[vehicleid][vMods][13] = cache_get_field_content_int(0, "mod_14");
 	        VehicleInfo[vehicleid][vGang] = cache_get_field_content_int(0, "gangid");
+			VehicleInfo[vehicleid][vCustomObject] = 0;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
 	        VehicleInfo[vehicleid][vRespawnDelay] = -1;
@@ -15486,6 +15501,7 @@ FUNCTION:OnPlayerFactionSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vMods][11] = cache_get_field_content_int(0, "mod_12");
 	        VehicleInfo[vehicleid][vMods][12] = cache_get_field_content_int(0, "mod_13");
 	        VehicleInfo[vehicleid][vMods][13] = cache_get_field_content_int(0, "mod_14");
+			VehicleInfo[vehicleid][vCustomObject] = 0;
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = cache_get_field_content_int(0, "factiontype");
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
@@ -15587,6 +15603,7 @@ FUNCTION:OnPlayerJobSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vMods][11] = cache_get_field_content_int(0, "mod_12");
 	        VehicleInfo[vehicleid][vMods][12] = cache_get_field_content_int(0, "mod_13");
 	        VehicleInfo[vehicleid][vMods][13] = cache_get_field_content_int(0, "mod_14");
+			VehicleInfo[vehicleid][vCustomObject] = 0;
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = cache_get_field_content_int(0, "job");
@@ -15720,6 +15737,7 @@ FUNCTION:OnPlayerSSpawnVehicle(playerid, parked)
 	        VehicleInfo[vehicleid][vMods][12] = cache_get_field_content_int(0, "mod_13");
 	        VehicleInfo[vehicleid][vMods][13] = cache_get_field_content_int(0, "mod_14");
 	        VehicleInfo[vehicleid][vMethvehicle] = cache_get_field_content_int(0, "methveh");
+			VehicleInfo[vehicleid][vCustomObject] = cache_get_field_content_int(0, "customobj");
 	        VehicleInfo[vehicleid][vGang] = -1;
 	        VehicleInfo[vehicleid][vFactionType] = FACTION_NONE;
 	        VehicleInfo[vehicleid][vJob] = JOB_NONE;
@@ -19120,6 +19138,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 					VehicleInfo[vehicleid][vObjects][0] = INVALID_OBJECT_ID;
 					VehicleInfo[vehicleid][vObjects][1] = INVALID_OBJECT_ID;
 					VehicleInfo[vehicleid][vTimer] = -1;
+					VehicleInfo[vehicleid][vCustomObject] = 0;
 					
 					vehicleFuel[vehicleid] = 100;
 
@@ -19314,6 +19333,9 @@ stock isDeveloper(playerid)
 	}
 	return 0;
 }
+
+#include "module/Vehicle/cruz.inc"
+
 public FCNPC_OnInit()
 {
 	new name[20];
@@ -58740,7 +58762,7 @@ CMD:devhelp(playerid, params[])
 	{
 	    return -1;
 	}
-	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /deleteaccount, /wep, /sk, /setstaff, /flip, /god");
+	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /deleteaccount, /wep, /sk, /setstaff, /flip, /god, /cveh");
 	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /godmode");
 	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle, /setgodmode");
 	return 1;
@@ -58789,7 +58811,36 @@ CMD:sk(playerid, params[])
 	SM(playerid, COLOR_AQUA, "Toy you got: %s(%s) ID: %d Type: %d.", clothingArray[obj][clothingName], clothingArray[obj][clothingType], clothingArray[obj][clothingModel], type);
 	return 1;
 }
-
+CMD:cveh(playerid, params[])
+{
+	if(!isDeveloper(playerid)) return -1;
+	new vehicleid = GetPlayerVehicleID(playerid);
+	if(!IsValidVehicle(vehicleid)) return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
+	if(VehicleInfo[vehicleid][vID] < 1) return SCM(playerid, COLOR_SYNTAX, "Not a owned vehicle");
+	if(!IsVehicleOwner(playerid, vehicleid)) return SCM(playerid, COLOR_SYNTAX, "You are not owner of this vehicle");
+	if(VehicleInfo[vehicleid][vCustomObject]){
+		VehicleInfo[vehicleid][vCustomObject] = 0;
+		for(new i=0;i<MAX_VEH_OBJ;i++){
+        	if(IsValidDynamicObject(VehicleInfo[vehicleid][vModObjects][i])) DestroyDynamicObject(VehicleInfo[vehicleid][vModObjects][i]);
+    	}
+		ReloadVehicle(vehicleid);
+		SCM(playerid, COLOR_CYAN, "Vehicle mod removed");
+	}else{
+		switch(GetVehicleModel(vehicleid)){
+			case 560:{
+				VehicleInfo[vehicleid][vCustomObject] = 1;
+				SCM(playerid, COLOR_CYAN, "sulthan mod added");
+				ReloadVehicle(vehicleid);
+			}
+			default:{
+				SCM(playerid, COLOR_SYNTAX, "This vehicle have no mod");
+			}
+		}
+	}
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET customobj = %i WHERE id = %i", VehicleInfo[vehicleid][vCustomObject], VehicleInfo[vehicleid][vID]);
+	mysql_tquery(connectionID, queryBuffer);
+	return 1;
+}
 CMD:rjr(playerid, params[])
 {
 	new targetid, level;
@@ -78834,6 +78885,8 @@ CMD:registercar(playerid, params[])
 	GivePlayerCash(playerid,-50000);
 	ReloadVehicle(vehicleid);
 	SetVehiclePos(vehicleid, vpos[0], vpos[1], vpos[2] + 1);
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET registered = %i WHERE id = %i", VehicleInfo[vehicleid][vRegistered], VehicleInfo[vehicleid][vID]);
+	mysql_tquery(connectionID, queryBuffer);
 	return 1;
 }
 
