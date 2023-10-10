@@ -28057,7 +28057,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(listitem == 0) //M416
 			{
-			  if(Inventory_Count(playerid, "Black Money") <600000)
+			  if(Inventory_Count(playerid, "Black Money") <300000)
 			   {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			   }
@@ -28065,7 +28065,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			  GiveWeaponToPlayer(playerid, 31, 300);
 			  //PI[playerid][pDirtyCash] -=600000;
 			  GivePlayerDirtyCash(playerid, -600000);
-			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -600000$");
+			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -300000$");
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
 			}
 			if(listitem == 1) // Community
@@ -28096,13 +28096,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			if(listitem == 3) //mp5
 			{
-			  if(Inventory_Count(playerid, "Black Money") <50000)
+			  if(Inventory_Count(playerid, "Black Money") <500000)
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
 			  if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 			  GiveWeaponToPlayer(playerid, 29, 300);
-			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -50000");
+			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -500000");
               GivePlayerDirtyCash(playerid, -50000);
 			  //PI[playerid][pDirtyCash] -=50000;
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
@@ -33718,7 +33718,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				else
                 {
-				ShowPlayerDialog(playerid, DIALOG_BLACKMENU, DIALOG_STYLE_LIST, "BLACK MARKET", "M4\t300000\nAKM\t500000\nSHOTGUN\t 230000\nMP5\t500000", "BUY", "CANCEL");
+				ShowPlayerDialog(playerid, DIALOG_BLACKMENU, DIALOG_STYLE_LIST, "BLACK MARKET", "M4\t300000\nAKM\t500000\nSHOTGUN\t 50000\nMP5\t500000", "BUY", "CANCEL");
 				}
 	        }
 		}
