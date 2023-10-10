@@ -46894,13 +46894,7 @@ CMD:robbiz(playerid)
 	SCM(playerid, COLOR_WHITE, "robbiz:/robobiz - you can rob without hostage (only open interior)");
 	return 1;
 }
-// /robbank1, /searchid, /insertid , /placec4, /insertpendrive, /uselap, /takemoney
-// CMD:bankrobhelp(playerid)
-// {
-// 	SCM(playerid, COLOR_WHITE, "Main Bank rob: /robbank, /invite, /bankrobhelp");
-// 	SCM(playerid, COLOR_WHITE, "/robbank1, /searchid, /insertid , /placec4, /insertpendrive, /uselap, /takemoney");
-// 	return 1;
-// }
+
 CMD:bankrobhelp(playerid, params[])
 {
 	new hstr[1024];
@@ -46914,7 +46908,7 @@ CMD:bankrobhelp(playerid, params[])
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/placec4{B4B5B7} on that shutter and move from ther if not you will get injured", hstr);
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/insertpendrive{B4B5B7} on the computer", hstr);
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use "GREEN"/uselap{B4B5B7} and wait", hstr);
-	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use if your password is whong need to retype that 4 digit number shown from console{B4B5B7} , hstr);
+	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Use if your password is whong need to retype that 4 digit number shown from console{B4B5B7}", hstr);
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} if your password id correct the vault will open", hstr);
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} Goto inside of vauld and type "GREEN"/takemoney", hstr);
 	format(hstr, sizeof(hstr), "%s\n{007BD0}7.{B4B5B7} You will get 60 seconds time to loot.If you are looted without check time limit you will die inside", hstr);
@@ -69395,6 +69389,61 @@ CMD:setfaction(playerid, params[])
 
 	return 1;
 }
+CMD:anc(playerid, params[])
+{
+	new string[200];
+
+	if(isnull(params))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /anc [Anonymous chat]");
+	}
+	if(!enabledGlobal && PI[playerid][pAdmin] < 2)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "This channel is disabled at the moment.");
+	}
+			
+	if(PI[playerid][pGlobalMuted])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are muted from speaking in this channel.");
+	}
+    if(PI[playerid][pToggleGlobal])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't speak in the chat as you have it toggled.");
+	}
+	if(gettime() - PI[playerid][pLastGlobal] < 120)
+	{
+	    return SM(playerid, COLOR_SYNTAX, "You can only speak in this channel every 120 seconds. Please wait %i more seconds.", 120 - (gettime() - PI[playerid][pLastGlobal]));
+	}
+	
+
+    new msg[128];
+	format(msg, sizeof(msg), "```FROM Anonymous CHAT : (( %s: %s ))```", GetRPName(playerid), params);
+    SendMessageToDiscord(Dcc_GChat, msg);
+   
+	foreach(new i : Player)
+	{
+		if(!PI[i][pToggleGlobal])
+		{
+		    if(strlen(params) > MAX_SPLIT_LENGTH)
+		    {
+		        SM(i, COLOR_SAMP, "{F9B64A}[Anonymous]:"WHITE"...%s", string, MAX_SPLIT_LENGTH, params);
+		        SM(i, COLOR_SAMP, "{F9B64A}[Anonymous]:"WHITE"...%s", string, params[MAX_SPLIT_LENGTH]);
+			}
+			else
+			{
+			    SM(i, COLOR_SAMP, "{F9B64A}[Anonymous]: "WHITE"%s",   params);
+			}
+		}
+	}
+
+	if(PI[playerid][pAdmin] < 2 && !PI[playerid][pFormerAdmin])
+	{
+		PI[playerid][pLastGlobal] = gettime();
+	}
+
+	return 1;
+}
+
 
 CMD:factions(playerid, params[])
 {
