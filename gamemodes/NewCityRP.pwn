@@ -47625,6 +47625,65 @@ CMD:givebackpack(playerid, params[])
 	return 1;
 }
 
+CMD:give(playerid, params[])
+{
+	new targetid, option[14], param[32];
+	if(sscanf(params, "us[14]S()[32]", targetid, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /give [playerid] [option]");
+        SCM(playerid, COLOR_WHITE, "Available options: Weapon");
+		return 1;
+	}
+	if(!IsPlayerConnected(targetid) || !IsPlayerInRangeOfPlayer(playerid, targetid, 5.0))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected or out of range.");
+	}
+	if(PI[targetid][pLevel] < 3)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't give weapons to newbies");
+	}
+	if(PI[playerid][pTazedTime] > 0 || PI[playerid][pPaintball] > 0 || PI[playerid][pInjured] > 0 || PI[playerid][pHospital] > 0 || PI[playerid][pTied] > 0 || PI[playerid][pTied] > 0 ||  PI[playerid][pCuffed] > 0 || PI[playerid][pJailTime] > 0 || PI[playerid][pJoinedEvent] > 0)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command at the moment.");
+	}
+	if(targetid == playerid)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command on yourself.");
+	}
+	if(!strcmp(option, "weapon", true))
+	{
+	    new weaponid = GetScriptWeapon(playerid), ammo = GetPlayerAmmo(playerid);
+
+	    if(!weaponid)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "You must be holding the weapon you're willing to give away.");
+	    }
+	
+	    if(PlayerHasWeapon(targetid, weaponid))
+	    {
+	        return SCM(playerid, COLOR_RED, "That player already has a weapon in that slot.");
+	    }
+	    if(PI[targetid][pWeaponRestricted] > 0)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "That player is either weapon restricted or played less than two playing hours.");
+	    }
+	    if(PI[playerid][pFaction] >= 0 && PI[targetid][pFaction] != PI[playerid][pFaction])
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "You can only give away weapons to your own faction members.");
+	    }
+
+	    GiveWeaponToPlayer(targetid, weaponid, ammo);
+	    RemovePlayerWeapon(playerid, weaponid);
+
+	    SM(targetid, COLOR_WHITE, "%s has given you their %s.", GetRPName(playerid), GetWeaponNameEx(weaponid));
+	    SM(playerid, COLOR_WHITE, "You have given %s your %s.", GetRPName(targetid), GetWeaponNameEx(weaponid));
+
+	    SendProximityMessage(playerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s passes over their %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
+	    Log_Write("log_give", "%s (uid: %i) gives their %s to %s (uid: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetWeaponNameEx(weaponid), GetPlayerNameEx(targetid), PI[targetid][pID]);
+	}
+	return 1;
+}
+
 CMD:sell(playerid, params[])
 {
 	new targetid, option[14], param[32], amount, price;
@@ -62670,10 +62729,10 @@ CMD:buy(playerid, params[])
 		}
 		case BUSINESS_GUNSHOP:
 		{
-			if(PI[playerid][pWeaponLicense] == 0)
-			{
-				return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License, therefore you cannot buy a gun.");
-			}
+			if(PI[playerid][pLevel] < 3)
+	        {
+	           return SCM(playerid, COLOR_SYNTAX, "You must be at least level 3+ to buy weapons");
+	        }
 			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%s\nBASEBALL BAT\t%s",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
