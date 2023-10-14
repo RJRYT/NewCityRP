@@ -62729,6 +62729,10 @@ CMD:buy(playerid, params[])
 		}
 		case BUSINESS_GUNSHOP:
 		{
+			if(PI[playerid][pWeaponLicense] == 0)
+	        {
+		       return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
+	        }
 			if(PI[playerid][pLevel] < 3)
 	        {
 	           return SCM(playerid, COLOR_SYNTAX, "You must be at least level 3+ to buy weapons");
