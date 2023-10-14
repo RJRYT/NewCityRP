@@ -47627,8 +47627,8 @@ CMD:givebackpack(playerid, params[])
 
 CMD:give(playerid, params[])
 {
-	new targetid, option[14], param[32];
-	if(sscanf(params, "us[14]S()[32]", targetid, option, param))
+	new targetid, option[1], param[32];
+	if(sscanf(params, "us[1]S()[32]", targetid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /give [playerid] [option]");
         SCM(playerid, COLOR_WHITE, "Available options: Weapon");
@@ -47679,7 +47679,7 @@ CMD:give(playerid, params[])
 	    SM(playerid, COLOR_WHITE, "You have given %s your %s.", GetRPName(targetid), GetWeaponNameEx(weaponid));
 
 	    SendProximityMessage(playerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s passes over their %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
-	    Log_Write("log_give", "%s (uid: %i) gives their %s to %s (uid: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetWeaponNameEx(weaponid), GetPlayerNameEx(targetid), PI[targetid][pID]);
+	   
 	}
 	return 1;
 }
