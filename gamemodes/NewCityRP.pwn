@@ -47569,6 +47569,10 @@ CMD:giveweaponlic(playerid, params[])
 	    SCM(playerid, COLOR_GREY2, "Usage: /giveweaponlic [playerid] [days]");
 	    return 1;
 	}
+	if(PI[targetid][pLevel] < 3)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "The player must be at least level 3+");
+	}
 	if(!IsPlayerConnected(targetid))
 	{
 	    return SCM(playerid, COLOR_GREY2, "The player specified is disconnected.");

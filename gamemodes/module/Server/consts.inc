@@ -1,4 +1,10 @@
-
+/*-------- [ Command access list of administrators ] --------*/
+new const CommandAccessList[][] =
+{
+	{"Simon_Josh"},
+	{"Cruz_Annan"},
+	{"Dark_Devil"}
+};
 
 new const AutoMessages[][] =
 {
@@ -1303,14 +1309,7 @@ new const g_aInventoryItems[][e_InventoryItems] = {
 	{"Portable Radio", 18868}
 };
 
-/*-------- [ Command access list of administrators ] --------*/
-new const CommandAccessList[][] =
-{
-	{"Simon_Josh"},
-	{"Cruz_Annan"},
-	{"Dark_Devil"},
-    {"Mr_Dinkan"}
-};
+
 new const NCRPV6PhoneAppList[][appDetails] = 
 {
     {1, "G Pay", 0, 52}, {2, "GPS", 0, 36}, {3, "Valet", 0, 12}, {4, "Theme", 0, 32}, {5, "Instagram", 0, 43}, {6, "Olx", 0, 23},

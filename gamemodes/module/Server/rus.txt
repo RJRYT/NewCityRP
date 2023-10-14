@@ -1,10 +1,33 @@
-g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\defines.inc(127) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "SSCANF_Join"
-g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\defines.inc(127) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
-g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\defines.inc(128) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "SSCANF_Leave"
-g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\defines.inc(128) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
-G:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\pawno\include\discord-cmd.inc(153) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "CallLocalFunction"
-G:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\pawno\include\discord-cmd.inc(156) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "CallLocalFunction"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(15) : îøèáêà 001: îæèäàëñÿ òîêåí ";", íî íàéäåí "-identifier-"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(18) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(22) : îøèáêà 001: îæèäàëñÿ òîêåí ";", íî íàéäåí "-identifier-"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(25) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(29) : îøèáêà 001: îæèäàëñÿ òîêåí ";", íî íàéäåí "-identifier-"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(33) : îøèáêà 010: íåâåðíàÿ ôóíêöèÿ èëè îáúÿâëåíèå
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(44) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "AC_MAX_CODES"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(101) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "AC_MAX_CODES"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(158) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "AC_MAX_TRIGGER_TYPES"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(231) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "houseInt"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(256) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "garageInt"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(263) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "bizInt"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(294) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "furnitureEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1036) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "jobEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1055) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "fireEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1264) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "e_UnRemovableItems"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1274) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "e_InventoryItems"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1313) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "appDetails"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1319) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "ThemeEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1328) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "allApps"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1354) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "RadioEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1377) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "RechargeEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1696) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "clothingEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1878) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "carEnum"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(1980) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "bizInts"
+g:\WorkSpace\Dveloparea\NCRPV6\NewCityRP\NewCityRP\gamemodes\module\Server\consts.inc(2025) : îøèáêà 017: íåîáúÿâëåííûé ñèìâîë "intEnum"
+
+Êîìïèëÿöèÿ îñòàíîâëåíà.
+
 Pawn compiler 3.2.3664	 	 	Copyright (c) 1997-2016, ITB CompuPhase
 
 
-Îøèáîê:6.
+Îøèáîê:26.
