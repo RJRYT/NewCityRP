@@ -47627,8 +47627,8 @@ CMD:givebackpack(playerid, params[])
 
 CMD:give(playerid, params[])
 {
-	new targetid, option[1], param[32];
-	if(sscanf(params, "us[1]S()[32]", targetid, option, param))
+	new targetid, option[14], param[32];
+	if(sscanf(params, "us[14]S()[32]", targetid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /give [playerid] [option]");
         SCM(playerid, COLOR_WHITE, "Available options: Weapon");
