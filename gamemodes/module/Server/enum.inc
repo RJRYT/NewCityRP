@@ -1496,7 +1496,8 @@ enum pEnum
 	pNavName[32],
 	Float:pNavX,
 	Float:pNavY,
-	Float:pNavZ
+	Float:pNavZ,
+	pPbpoint
 };
 
 enum rEnum

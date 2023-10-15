@@ -4852,7 +4852,7 @@ FUNCTION:SavePlayerVariables(playerid)
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET thiefcooldown = %i WHERE uid = %i", PI[playerid][pThiefCooldown], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET fishweight = %i WHERE uid = %i", PI[playerid][pFishWeight], PI[playerid][pID]);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET fishweight = %i , pbpoint = %i WHERE uid = %i", PI[playerid][pFishWeight],PI[playerid][pPbpoint], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
 
 		//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gold = %i WHERE uid = %i", PI[playerid][pGold], PI[playerid][pID]);
@@ -17489,6 +17489,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				PI[extraid][pDrugOpium] = cache_get_field_content_int(0, "drugopium");
 				PI[extraid][pDrugAmphetamine] = cache_get_field_content_int(0, "drugamphetamine");
 				PI[extraid][pDrugBenzodioxol] = cache_get_field_content_int(0, "drugbenzodioxol");
+				PI[extraid][pPbpoint] = cache_get_field_content_int(0, "pbpoint");
 
                 for (new i = 0; i < 13; i ++) {
 			        format(queryBuffer, sizeof(queryBuffer), "Gun%d", i + 1);
@@ -20412,10 +20413,12 @@ public OnPlayerDeath(playerid, killerid, reason)
 			{
 			    if(PI[playerid][pPaintball] == PI[i][pPaintball])
 			    {
-			        if(killerid == INVALID_PLAYER_ID)
+			        if(killerid == INVALID_PLAYER_ID){
 			            SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s died. ))", GetRPName(playerid));
-			        else
+			        } else {
+					    PI[killerid][pPbpoint]++;
 						SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s was killed by %s. ))", GetRPName(playerid), GetRPName(killerid));
+					}
 				}
 			}
 		}
@@ -65062,16 +65065,19 @@ stock ShowStatsDialog(playerid, targetid)
 			 Cash: [%s] Bank: [%s] \n\
              Paycheck: [%s]\n\
              dirtyCash: [%s]\n\
+			 Pb point: [%i]\n\
 			 Second Job: [%s] \n\
              Phone Number: [%i] \n\
              Atm number: [%i]",
+
+			 
 			faction, facrank, division, GetJobName(PI[targetid][pJob]),
 			gang, gangrank,
 			Inventory_Count(targetid, "Pachila"), Inventory_Count(targetid, "Crack"), Inventory_Count(targetid, "meth"),
 			GetWeaponNameEx(PI[targetid][pGuns][5]), PI[targetid][pAmmo][5], GetWeaponNameEx(PI[targetid][pGuns][2]), PI[targetid][pAmmo][2],
 			number_format(PI[targetid][pLevel]), exp - PI[targetid][pEXP], drank,
 			GetPlayerHealth(targetid, health), number_format(PI[targetid][pHours]),
-			number_format(Inventory_Count(targetid, "white money")), number_format(PI[targetid][pBank]), number_format(PI[targetid][pPaycheck]), number_format(PI[targetid][pDirtyCash]),
+			number_format(Inventory_Count(targetid, "white money")), number_format(PI[targetid][pBank]), number_format(PI[targetid][pPaycheck]), number_format(PI[targetid][pDirtyCash]),PI[targetid][pPbpoint],
 			GetJobName(PI[targetid][pSecondJob]), PI[targetid][pPhone], PI[targetid][pAtm]);
 		ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, header, resultline, "Close", "");
 	}
