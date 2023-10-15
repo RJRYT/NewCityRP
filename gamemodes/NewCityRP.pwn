@@ -46170,7 +46170,6 @@ CMD:repairkit(playerid, params[])
 	else
 	{
 		PI[playerid][pLastRepair] = gettime();
-		Inventory_Remove(playerid, "Repair Kit");
 		ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 0, 0, 0, 0, 0, 1);
 		ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 0, 0, 0, 0, 0, 1);
 		ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 0, 0, 0, 0, 0, 1);
@@ -46186,6 +46185,7 @@ FUNCTION:repairtimer(playerid, vehicleid)
 {
 	GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
 	RepairVehicle(vehicleid);
+	Inventory_Remove(playerid, "Repair Kit");
 	SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
     TogglePlayerControllable(playerid, 1);
 	SetVehicleHealth(vehicleid, 1000.0);
