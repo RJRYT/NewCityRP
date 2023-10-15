@@ -67223,6 +67223,10 @@ CMD:tune(playerid, params[]) {
 	{
 		return SCM(playerid, COLOR_RED, "Sorry! You cant modify faction owned vehicles.");
 	}
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 477)
+	{
+        return SCM(playerid,COLOR_RED, "Sorry, this vehicle can't upgrade");
+	}
 	if(VehicleInfo[vehicleid][vJob] >= 0)
 	{
         return SCM(playerid, COLOR_RED, "Sorry! You cant modify job vehicles.");
@@ -67262,6 +67266,7 @@ CMD:upgradevehicle(playerid, params[])
 	}
 	if(VehicleInfo[vehicleid][vMethvehicle] == 1)
          return SCM(playerid,COLOR_RED, "Sorry, This vehicle is upgraded to meth vehicle.");
+    
     if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE)
 	{
 		return SCM(playerid, COLOR_RED, "Sorry! You cant modify faction owned vehicles.");
@@ -67323,6 +67328,10 @@ CMD:upgradevehicle(playerid, params[])
 	        SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [neon] [color] (costs $3000)");
 			SCM(playerid, COLOR_GREY2, "List of colors: Red, Blue, Green, Yellow, Pink, White");
 			return 1;
+	    }
+		if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 477)
+	    {
+            return SCM(playerid,COLOR_RED, "Sorry, this vehicle can't upgrade");
 	    }
 	    if(Inventory_Count(playerid, "white money") < 3000)
 	    {
@@ -67393,6 +67402,10 @@ CMD:upgradevehicle(playerid, params[])
 	    if(isnull(param))
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "Usage: /upgradevehicle [plate] [text] (costs $2000)");
+	    }
+		if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 477)
+	    {
+            return SCM(playerid,COLOR_RED, "Sorry, this vehicle can't upgrade");
 	    }
 	    if(!VehicleHasEngine(vehicleid))
 	    {
@@ -91946,6 +91959,10 @@ CMD:selftune(playerid, params[]) {
 	{
 		return SCM(playerid, COLOR_SYNTAX, "You are not inside of any vehicle.");
 	}
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 477)
+	{
+        return SCM(playerid,COLOR_RED, "Sorry, this vehicle can't upgrade");
+	}
 	if(VehicleInfo[vehicleid][vMethvehicle] == 1)
          return SCM(playerid,COLOR_RED, "Sorry, This vehicle is upgraded to meth vehicle.");
 	if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE)
@@ -92013,6 +92030,10 @@ CMD:selfupgradecar(playerid, params[])
     if(VehicleInfo[vehicleid][vFactionType] != FACTION_NONE)
 	{
 		return SCM(playerid, COLOR_RED, "Sorry! You cant modify faction owned vehicles.");
+	}
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 477)
+	{
+        return SCM(playerid,COLOR_RED, "Sorry, this vehicle can't upgrade");
 	}
 	if(VehicleInfo[vehicleid][vJob] >= 0)
 	{
