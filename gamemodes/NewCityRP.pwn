@@ -33158,45 +33158,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if (response)
 			{
-				if (listitem == 0)
+				switch(listitem)
 				{
-					if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+					case 0:
 					{
-						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
-						{
-
-							InsideTut[playerid] = 0;
-							PI[playerid][pTutorial] = 0;
-							PI[playerid][pSetup] = 0;
-
-							SetPlayerSkin(playerid, PI[playerid][pSkin]);
-							
-
-							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pID]);
-							mysql_tquery(connectionID, queryBuffer);
-							
-			                
-
-						    new rand = random(sizeof(airportspawns));
-							SetPlayerPos(playerid, airportspawns[rand][0], airportspawns[rand][1], airportspawns[rand][2]);
-							SetPlayerFacingAngle(playerid, airportspawns[rand][3]);
-							SetPlayerVirtualWorld(playerid, 0);
-							SetPlayerInterior(playerid, 0);
-
-
-							SetCameraBehindPlayer(playerid);
-							StopAudioStreamForPlayerEx(playerid);
-							TogglePlayerControllable(playerid, 1);
-
-							// Refund
-							SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our discord for news and updates.");
-							SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
-							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
-						}
-					}
-				}
-				else
-				{
 					if(PI[playerid][pLogged] && PI[playerid][pTutorial])
 					{
 						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
@@ -33234,6 +33199,84 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
 						}
 					}
+				}
+					case 1:
+					{
+					if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+					{
+						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+						{
+
+							InsideTut[playerid] = 0;
+							PI[playerid][pTutorial] = 0;
+							PI[playerid][pSetup] = 0;
+
+							SetPlayerSkin(playerid, PI[playerid][pSkin]);
+							
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pID]);
+							mysql_tquery(connectionID, queryBuffer);
+							
+			                
+
+						    new rand = random(sizeof(airportspawns));
+							SetPlayerPos(playerid, airportspawns[rand][0], airportspawns[rand][1], airportspawns[rand][2]);
+							SetPlayerFacingAngle(playerid, airportspawns[rand][3]);
+							SetPlayerVirtualWorld(playerid, 0);
+							SetPlayerInterior(playerid, 0);
+
+
+							SetCameraBehindPlayer(playerid);
+							StopAudioStreamForPlayerEx(playerid);
+							TogglePlayerControllable(playerid, 1);
+
+							// Refund
+							SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our discord for news and updates.");
+							SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
+							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
+						}
+					}
+				  }
+				  case 2:
+				  {
+					 if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+					{
+						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+						{
+							InsideTut[playerid] = 0;
+							PI[playerid][pTutorial] = 0;
+							PI[playerid][pSetup] = 0;
+
+							SetPlayerSkin(playerid, PI[playerid][pSkin]);
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							SetPlayerPos(playerid, -1966.751220, 138.916030, 27.687500);
+							SetPlayerFacingAngle(playerid,  261.88);
+							SetPlayerVirtualWorld(playerid, 0);
+							SetPlayerInterior(playerid, 0);
+
+							SetCameraBehindPlayer(playerid);
+							StopAudioStreamForPlayerEx(playerid);
+							TogglePlayerControllable(playerid, 1);
+							GivePlayerCash(playerid, 70000);
+							PI[playerid][pWeaponRestricted] = 1;
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
+                            mysql_tquery(connectionID, queryBuffer);
+
+                            new Float:x, Float:y, Float:z, Float:a;
+                            GetPlayerPos(playerid, x, y, z);
+			                GetPlayerFacingAngle(playerid, a);
+							
+							
+							// Refund
+							SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our website for news and updates.");
+							SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
+							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
+						}
+					}
+				  }
 				}
 			}
 		}
@@ -42986,7 +43029,7 @@ FUNCTION:LastAlertPayCheck(playerid)
 }
 FUNCTION:PlayerSpawn(playerid, username[])
 {
-	ShowPlayerDialog(playerid, DIALOG_SPAWN, DIALOG_STYLE_LIST, "Spawn to NCRP at", "LV Stadium\nLS Train", "Spawn", "Back");
+	ShowPlayerDialog(playerid, DIALOG_SPAWN, DIALOG_STYLE_LIST, "Spawn to NCRP at", "LS Train\nLV Stadium\nSF Stadium", "Spawn", "Back");
 }
 FUNCTION:DestroyCheck(playerid)
 {
