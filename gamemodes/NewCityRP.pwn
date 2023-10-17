@@ -4666,15 +4666,15 @@ ShowDialogToPlayer(playerid, dialogid)
 			ShowPlayerDialog(playerid, DIALOG_TOP, DIALOG_STYLE_TABLIST, SERVER_DIALOG, ""RED"Top 10 Criminal in the City.\n"GREEN"Top 10 Addict in the City.", "Select", "Close");
 		}
 		case DIALOG_TOP5: {
-			ShowPlayerDialog(playerid, DIALOG_TOP5, DIALOG_STYLE_TABLIST, SERVER_DIALOG, "TOP RICH!\nLEVEL\nADICTED\nCRIMINAL", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_TOP5, DIALOG_STYLE_TABLIST, SERVER_DIALOG, "TOP RICH!\nLEVEL\nADICTED\nCRIMINAL\nTOP PB PLAYER", "Select", "Close");
 		}
 		case DIALOG_PAINTBALL:
 		{
 		    string =  "Name\tType\tCurrent Players\n";
 		    format(string, sizeof(string), "%sDeathmatch Arena\tFFA\t%i\n", string, GetArenaPlayers(1));
 		    format(string, sizeof(string), "%sTeam Deathmatch Arena\tTDM\t%i\n", string, GetArenaPlayers(2));
-		    format(string, sizeof(string), "%sDeagle Arena\t1Shot\t%i\n", string, GetArenaPlayers(3));
-		    format(string, sizeof(string), "%sSniper Arena\t1Shot\t%i\n", string, GetArenaPlayers(4));
+		    // format(string, sizeof(string), "%sDeagle Arena\t1Shot\t%i\n", string, GetArenaPlayers(3));
+		    // format(string, sizeof(string), "%sSniper Arena\t1Shot\t%i\n", string, GetArenaPlayers(4));
 		    ShowPlayerDialog(playerid, DIALOG_PAINTBALL, DIALOG_STYLE_TABLIST_HEADERS, "Paintball", string, "Select", "Cancel");
 		}
 		case DIALOG_CREATEQUIZ:
@@ -20416,12 +20416,17 @@ public OnPlayerDeath(playerid, killerid, reason)
 			        if(killerid == INVALID_PLAYER_ID){
 			            SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s died. ))", GetRPName(playerid));
 			        } else {
-					    PI[killerid][pPbpoint]+=1;
 						SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s was killed by %s. ))", GetRPName(playerid), GetRPName(killerid));
 					}
 				}
 			}
+			if(killerid == INVALID_PLAYER_ID){
+				return 1;
+			} else {
+				PI[killerid][pPbpoint]++;
+			}
 		}
+		
 		else if(TurfStarted == 1 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea]))
 		{
 			ResetPlayer(playerid);
@@ -32036,9 +32041,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_INPUTWEPID, DIALOG_STYLE_INPUT, "Allow one weapon", "Enter a valid weapon id: ", "Change", "Disable");
 				}
+				case 10:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					AdminResetMenu(playerid);
+					
+				}
 			}
 		}
 	}
+
 	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
 		if (response)
 		{
@@ -32055,6 +32070,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}else{
 				allowOneWeapon = -1;
 				NotifyPlayer(playerid, 5, "~g~Allow one weapon feature disabled.");
+			}
+		}
+	}
+	if(dialogid == DIALOG_ADMINPANEL_RESET){
+		if (response)
+		{
+			// new string[528];
+			switch(listitem)
+			{
+				case 0:{
+					 if(cache_get_field_content_int(0, "pbpoint"))
+					 { 
+						 NotifyPlayer(playerid, 5, "~r~Pb points already reseted.");
+					 } else {
+						// PI[extraid][pPbpoint] = 0;
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET pbpoint = 0");
+				        mysql_tquery(connectionID, queryBuffer);
+						NotifyPlayer(playerid, 5, "~r~Pb points reseted successfully.");
+
+					 }
+				}
 			}
 		}
 	}
@@ -34246,6 +34282,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					cache_delete(Result);
 					ShowPlayerDialog(playerid, 0, DIALOG_STYLE_TABLIST, "10 Criminals in the City", cString, "Okay","");
+				}
+				if(listitem ==4)
+			    {
+					Result = mysql_query(connectionID, "SELECT pbpoint, username FROM users ORDER BY pbpoint DESC LIMIT 10");
+					if(cache_num_rows())
+					{
+						for(new i = 0; i < cache_num_rows(); ++ i)
+						{
+							cache_get_field_content(i, "username", Name);
+							Cash = cache_get_field_content_int(i, "pbpoint");
+							
+							format(fString, sizeof fString, "%s\t%i kills in pb\n", Name, Cash);
+							strcat(cString, fString);
+						}
+					}
+					cache_delete(Result);
+					ShowPlayerDialog(playerid, 0, DIALOG_STYLE_TABLIST, "NCRP City PB POINT", cString, "Okay","");
 				}
 			}
 		}
@@ -46976,6 +47029,8 @@ CMD:reset(playerid)
 	}
 	return 1;
 }
+
+
 CMD:instagramtd1(playerid, params[])
 {
  	new string[128];
@@ -47159,6 +47214,9 @@ CMD:fwsall(playerid, params[])
 	}
 	return 1;
 }
+
+
+
 
 CMD:fws(playerid, params[])
 {
@@ -51131,7 +51189,7 @@ CMD:apanel(playerid, params[])
 
 CMD:amenu(playerid, params[])
 {
-    if(PI[playerid][pAdmin] < 5)
+    if(PI[playerid][pAdmin] < 8)
 	{
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
@@ -51159,6 +51217,7 @@ CMD:amenu(playerid, params[])
 	return 1;
 }
 
+
 stock AdminStarterMenu(playerid)
 {
 	new string[1536] = "Admin Menu\tDiscription";
@@ -51171,8 +51230,15 @@ stock AdminStarterMenu(playerid)
 	strcat(string, "\nSQL ENTRY\t{F7A763}Enter an sql query{FFFFFF}");
 	strcat(string, "\nTOGGLE CLEAR CHAT\t{F7A763}Toggle auto cleat chat feature{FFFFFF}");
 	strcat(string, "\nGLOBAL SAFEZONE\t{F7A763}Toggle global safezone feature{FFFFFF}");
-	strcat(string, "\nALLOW SINGLE WEAPON\t{F7A763}Toggle single weapon feature{FFFFFF}");
+	strcat(string, "\nGLOBAL SAFEZONE\t{F7A763}Toggle global safezone feature{FFFFFF}");
+	strcat(string, "\nRESET\t{F7A763}Reset all thing{FFFFFF}");
 	ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_HOME, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
+}
+stock AdminResetMenu(playerid)
+{
+	new string[1536] = "Admin Menu\tDiscription";
+    strcat(string, "\nRESET PB\t{F7A763}Reset Pb Points{FFFFFF}");
+	ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_RESET, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
 }
 stock RconMenu(playerid)
 {
