@@ -50042,7 +50042,10 @@ CMD:pinfo(playerid, params[])
 	return 1;
 }
 
-
+CMD:pl(playerid)
+{
+	SM(playerid, COLOR_GREY1, "(Ping: %i) - (Packet Loss: %.1f%c)",GetPlayerPing(playerid), NetStats_PacketLossPercent(playerid), '%');
+}
 
 CMD:admins(playerid, params[])
 {
