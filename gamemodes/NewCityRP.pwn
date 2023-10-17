@@ -605,7 +605,7 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 			Nav_RefreshTimer(playerid);
 			KillTimer(PI[playerid][pNavTimer]);
 			PI[playerid][pNavTimer] = SetTimerEx("Nav_RefreshTimer", 100, true, "d", playerid);
-			PlayerTextDrawShow(playerid, PBottomBarPlayer[playerid][11]);
+			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][11]);
 			TextDrawShowForPlayer(playerid, PBottomBarGlobal[12]);
 			PlayerPlaySound(playerid,1139,0.0,0.0,0.0);
 			PI[playerid][pNavState] = 1;
@@ -1329,7 +1329,7 @@ FUNCTION:OnUndercover(playerid, tog, name[], level, Float:hp, Float:armor)
 
 stock ShowBank(playerid)
 {
-	for(new i = 0; i < 38; i++) PlayerTextDrawShow(playerid, BankTD[playerid][i]);
+	for(new i = 0; i < 38; i++) PlayerTextDrawShowEx(playerid, BankTD[playerid][i]);
     return 1;
 }
 
@@ -1340,7 +1340,7 @@ stock HideBank(playerid)
 }
 stock ShowReceipt(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawShow(playerid, BankReceiptTD[playerid][i]);
+    for(new i = 0; i < 8; i++) PlayerTextDrawShowEx(playerid, BankReceiptTD[playerid][i]);
     return 1;
 }
 
@@ -1351,7 +1351,7 @@ stock HideReceipt(playerid)
 }
 stock ShowBank1(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawShow(playerid, BankTD1[playerid][i]);
+    for(new i = 0; i < 8; i++) PlayerTextDrawShowEx(playerid, BankTD1[playerid][i]);
     return 1;
 }
 
@@ -8065,7 +8065,7 @@ stock SetPlayerHigh(playerid, toggle) // 0 = Not high, 1 = High
 // Jeck
 stock ShowGPSTextdraw(playerid) {
 	TextDrawShowForPlayer(playerid, PBottomBarGlobal[11]);
-	PlayerTextDrawShow(playerid, PBottomBarPlayer[playerid][10]);
+	PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][10]);
 }
 
 stock HideGPSTextdraw(playerid) {
@@ -8073,7 +8073,7 @@ stock HideGPSTextdraw(playerid) {
 	PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][10]);
 }
 stock ShowStonedTextdraw(playerid) {
-	PlayerTextDrawShow(playerid, DrugUseEffect[playerid]);
+	PlayerTextDrawShowEx(playerid, DrugUseEffect[playerid]);
 }
 
 stock HideStonedTextdraw(playerid) {
@@ -8361,7 +8361,7 @@ stock PlayerText:ShowPlayerBox(playerid, color)
 	PlayerTextDrawUseBox(playerid, textid, 1);
 	PlayerTextDrawBoxColor(playerid, textid, color);
 	PlayerTextDrawTextSize(playerid, textid, 640.000000, 30.000000);
-	PlayerTextDrawShow(playerid, textid);
+	PlayerTextDrawShowEx(playerid, textid);
 
 	return textid;
 }
@@ -11204,53 +11204,53 @@ stock ShowNotificationTD(playerid, type, bool:show)
 		{
             case 1://bank notification
 			{
-                PlayerTextDrawShow(playerid, Notification[playerid][0]);
-                PlayerTextDrawShow(playerid, Notification[playerid][1]);
-                PlayerTextDrawShow(playerid, Notification[playerid][2]);
-                PlayerTextDrawShow(playerid, Notification[playerid][3]);
-                PlayerTextDrawShow(playerid, Notification[playerid][4]);
-                PlayerTextDrawShow(playerid, Notification[playerid][5]);
-                PlayerTextDrawShow(playerid, Notification[playerid][6]);
-                PlayerTextDrawShow(playerid, Notification[playerid][7]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][0]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][1]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][2]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][3]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][4]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][5]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][6]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][7]);
 			}
 			case 2: //food notification
 			{
-                PlayerTextDrawShow(playerid, Notification[playerid][8]);
-                PlayerTextDrawShow(playerid, Notification[playerid][9]);
-                PlayerTextDrawShow(playerid, Notification[playerid][10]);
-                PlayerTextDrawShow(playerid, Notification[playerid][11]);
-                PlayerTextDrawShow(playerid, Notification[playerid][12]);
-                PlayerTextDrawShow(playerid, Notification[playerid][13]);
-                PlayerTextDrawShow(playerid, Notification[playerid][14]);
-                PlayerTextDrawShow(playerid, Notification[playerid][15]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][8]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][9]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][10]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][11]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][12]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][13]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][14]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][15]);
 			}
 			case 3: //other notification
 			{
-                PlayerTextDrawShow(playerid, Notification[playerid][16]);
-                PlayerTextDrawShow(playerid, Notification[playerid][17]);
-                PlayerTextDrawShow(playerid, Notification[playerid][18]);
-                PlayerTextDrawShow(playerid, Notification[playerid][19]);
-                PlayerTextDrawShow(playerid, Notification[playerid][20]);
-                PlayerTextDrawShow(playerid, Notification[playerid][21]);
-                PlayerTextDrawShow(playerid, Notification[playerid][22]);
-                PlayerTextDrawShow(playerid, Notification[playerid][23]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][16]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][17]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][18]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][19]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][20]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][21]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][22]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][23]);
 			}
 			case 4:
 			{
-                PlayerTextDrawShow(playerid, Notification[playerid][24]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][24]);
 			}
 			case 5:
 			{
-                PlayerTextDrawShow(playerid, Notification[playerid][25]);
-                PlayerTextDrawShow(playerid, Notification[playerid][26]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][25]);
+                PlayerTextDrawShowEx(playerid, Notification[playerid][26]);
 			}
 			case 6:
 			{
-			    PlayerTextDrawShow(playerid, Notification[playerid][27]);
+			    PlayerTextDrawShowEx(playerid, Notification[playerid][27]);
 			}
 			case 7:
 			{
-   				PlayerTextDrawShow(playerid, Notification[playerid][28]);
+   				PlayerTextDrawShowEx(playerid, Notification[playerid][28]);
 			}
 		}
 	}
@@ -12711,8 +12711,8 @@ FUNCTION:SecondTimer()
 					}
 					else
 					{
-					    PlayerTextDrawShow(i, PI[i][pText][3]);
-					    PlayerTextDrawShow(i, PI[i][pText][4]);
+					    PlayerTextDrawShowEx(i, PI[i][pText][3]);
+					    PlayerTextDrawShowEx(i, PI[i][pText][4]);
 					}
 				}
 			}
@@ -17518,8 +17518,8 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				{
 					if(!PI[extraid][pToggleHUD])
 					{
-					    PlayerTextDrawShow(extraid, PI[extraid][pText][3]);
-					    PlayerTextDrawShow(extraid, PI[extraid][pText][4]);
+					    PlayerTextDrawShowEx(extraid, PI[extraid][pText][3]);
+					    PlayerTextDrawShowEx(extraid, PI[extraid][pText][4]);
 					}
 					if(PI[extraid][pWatchOn])
 					{
@@ -20416,7 +20416,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 			        if(killerid == INVALID_PLAYER_ID){
 			            SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s died. ))", GetRPName(playerid));
 			        } else {
-					    PI[killerid][pPbpoint]++;
+					    PI[killerid][pPbpoint]+=1;
 						SendClientMessageEx(i, COLOR_LIGHTORANGE, "(( %s was killed by %s. ))", GetRPName(playerid), GetRPName(killerid));
 					}
 				}
@@ -21645,7 +21645,7 @@ ShowTakenDamgeFeed(playerid, Float:amount)
    format(string, sizeof(string),"-%.0f HP", floatadd(amount, gl_DmgTakenCount[playerid]));
    if(gl_DamageTaken[playerid]==false)
    {
-       PlayerTextDrawShow(playerid, DamageTD[playerid][1]);
+       PlayerTextDrawShowEx(playerid, DamageTD[playerid][1]);
        PlayerTextDrawSetString(playerid, DamageTD[playerid][1], string);
        gl_DamageTaken[playerid]=true;
        gl_DmgTakenCount[playerid] =floatadd(amount, gl_DmgTakenCount[playerid]);
@@ -21662,7 +21662,7 @@ ShowGivenDamgeFeed(playerid, Float:amount)
    format(string, sizeof(string),"+%.0f HP", floatadd(amount, gl_DmgGivenCount[playerid]));
    if(gl_DamageGiven[playerid]==false)
    {
-       PlayerTextDrawShow(playerid, DamageTD[playerid][0]);
+       PlayerTextDrawShowEx(playerid, DamageTD[playerid][0]);
        PlayerTextDrawSetString(playerid, DamageTD[playerid][0], string);
        gl_DamageGiven[playerid]=true;
        gl_DmgGivenCount[playerid] =floatadd(amount, gl_DmgGivenCount[playerid]);
@@ -21899,7 +21899,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET locked = %i WHERE id = %i", VehicleInfo[id][vLocked], VehicleInfo[id][vID]);
 				mysql_tquery(connectionID, queryBuffer);
-				PlayerTextDrawShow(playerid, CentelockTD[playerid][10]);
+				PlayerTextDrawShowEx(playerid, CentelockTD[playerid][10]);
 				SetTimerEx("HideKeyLight", 5000, false, "i", playerid);
 		    } else {
 				return GameTextForPlayer(playerid,"~w~Already Locked",3000, 3);
@@ -21922,7 +21922,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET locked = %i WHERE id = %i", VehicleInfo[id][vLocked], VehicleInfo[id][vID]);
 				mysql_tquery(connectionID, queryBuffer);
-				PlayerTextDrawShow(playerid, CentelockTD[playerid][10]);
+				PlayerTextDrawShowEx(playerid, CentelockTD[playerid][10]);
 				SetTimerEx("HideKeyLight", 5000, false, "i", playerid);
 		    }else{
 				return GameTextForPlayer(playerid,"~w~Already Unlocked",3000, 3);
@@ -21942,7 +21942,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET alarm = %i WHERE id = %i", VehicleInfo[id][vAlarm], VehicleInfo[id][vID]);
 				mysql_tquery(connectionID, queryBuffer);
 				//SetVehicleParams(id, VEHICLE_ALARM, false);
-				PlayerTextDrawShow(playerid, CentelockTD[playerid][10]);
+				PlayerTextDrawShowEx(playerid, CentelockTD[playerid][10]);
 				SetTimerEx("HideKeyLight", 5000, false, "i", playerid);
 			}else{
 				GameTextForPlayer(playerid,"~w~Already Activated",3000, 3);
@@ -21962,7 +21962,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET alarm = %i WHERE id = %i", VehicleInfo[id][vAlarm], VehicleInfo[id][vID]);
 				mysql_tquery(connectionID, queryBuffer);
 				//SetVehicleParams(id, VEHICLE_ALARM, false);
-				PlayerTextDrawShow(playerid, CentelockTD[playerid][10]);
+				PlayerTextDrawShowEx(playerid, CentelockTD[playerid][10]);
 				SetTimerEx("HideKeyLight", 5000, false, "i", playerid);
 			}else{
 				GameTextForPlayer(playerid,"~w~Already Deactivated",3000, 3);
@@ -22271,7 +22271,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new j = 0; j < 8; j++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion2[playerid][j]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion2[playerid][j]);
 				}
 				SetPVarInt(playerid,"Question2", 1);
 				DeletePVar(playerid,"takingtest");
@@ -22289,7 +22289,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion3[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion3[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question3", 1);
 				DeletePVar(playerid,"Question2");
@@ -22307,7 +22307,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion4[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion4[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question4", 1);
 				DeletePVar(playerid,"Question3");
@@ -22325,7 +22325,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion5[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion5[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question5", 1);
 				DeletePVar(playerid,"Question4");
@@ -22344,7 +22344,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion6[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion6[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question6", 1);
 				DeletePVar(playerid,"Question5");
@@ -22363,7 +22363,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion7[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion7[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question7", 1);
 				DeletePVar(playerid,"Question6");
@@ -22382,7 +22382,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion8[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion8[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question8", 1);
 				DeletePVar(playerid,"Question7");
@@ -22401,7 +22401,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion9[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion9[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question9", 1);
 				DeletePVar(playerid,"Question8");
@@ -22420,7 +22420,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 8; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingQuestion10[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingQuestion10[playerid][i]);
 				}
 				SetPVarInt(playerid,"Question10", 1);
 				DeletePVar(playerid,"Question9");
@@ -22439,7 +22439,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				}
 				for(new i = 0; i < 7; i++)
 				{
-					PlayerTextDrawShow(playerid, DrivingPassed[playerid][i]);
+					PlayerTextDrawShowEx(playerid, DrivingPassed[playerid][i]);
 				}
 				SetPVarInt(playerid,"QuestionFinish", 1);
 				DeletePVar(playerid,"Question10");
@@ -23230,7 +23230,7 @@ public OnPlayerUpdate(playerid)
 
 	if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && PI[playerid][pCurrentWeapon] > 0 && GetWeaponClipSize(PI[playerid][pCurrentWeapon]) > 0 && !PI[playerid][pToggleHUD] && !PI[playerid][pToggleTextdraws])
     {
-        PlayerTextDrawShow(playerid, PI[playerid][pText][5]);
+        PlayerTextDrawShowEx(playerid, PI[playerid][pText][5]);
     }
     else
     {
@@ -23313,7 +23313,7 @@ public OnPlayerUpdate(playerid)
 		{
 			format(string, sizeof(string), "%.0f", armour);
 			PlayerTextDrawSetString(playerid, PI[playerid][pText][3], string);
-			PlayerTextDrawShow(playerid, PI[playerid][pText][3]);
+			PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
 		}
 		else
 		{
@@ -23473,20 +23473,20 @@ public OnPlayerUpdate(playerid)
 			if(PI[playerid][pGang] == WarTeam1)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][4]);
 			}
 			else if(PI[playerid][pGang] == WarTeam2)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawShow(playerid, TurfInfluence[playerid][4]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][0]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][1]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][2]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][3]);
+				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][4]);
 			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
 			PI[playerid][pIsOnTurfWar] = 1;
 		}
@@ -35200,7 +35200,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 PlayerTextDrawSetString(id, WireTD[playerid][1], string);
 	            format(string, sizeof(string), "~g~$%d", amount);
                 PlayerTextDrawSetString(id, WireTD[playerid][2], string);
-				PlayerTextDrawShow(id, WireTD[playerid][i]);
+				PlayerTextDrawShowEx(id, WireTD[playerid][i]);
 				SetTimerEx("WireHide", 5000, false, "i", i);
 				SetTimerEx("WireHide", 5000, false, "d", playerid);
 	            SM(targetid, COLOR_AQUA, "%s has Wiretransferred $%i to your bank account.", GetRPName(playerid), amount);
@@ -43496,13 +43496,13 @@ CMD:slots(playerid, params[])
 	winPrize = CalculateCasinoWinning(amount, randsymbol[0], randsymbol[1], randsymbol[2]);
 	format(string, sizeof(string), "%d", randsymbol[0]);
 	PlayerTextDrawSetString(playerid, PullDraw[playerid][7], string);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][7]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][7]);
 	format(string, sizeof(string), "%d", randsymbol[1]);
 	PlayerTextDrawSetString(playerid, PullDraw[playerid][8], string);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][8]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][8]);
 	format(string, sizeof(string), "%d", randsymbol[2]);
 	PlayerTextDrawSetString(playerid, PullDraw[playerid][9], string);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][9]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][9]);
 	DisplayPullDraws(playerid);
 	SetTimerEx("RemovePullDraws", 5000, false, "i", playerid);
 	SetPVarInt(playerid, "UsedSlot", gettime() + 10);
@@ -43519,18 +43519,18 @@ CMD:slots(playerid, params[])
 }
 FUNCTION:DisplayPullDraws(playerid)
 {
-	PlayerTextDrawShow(playerid, PullDraw[playerid][0]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][1]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][2]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][3]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][4]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][5]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][6]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][7]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][8]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][9]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][10]);
-	PlayerTextDrawShow(playerid, PullDraw[playerid][11]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][0]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][1]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][2]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][3]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][4]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][5]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][6]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][7]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][8]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][9]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][10]);
+	PlayerTextDrawShowEx(playerid, PullDraw[playerid][11]);
 }
 FUNCTION:RemovePullDraws(playerid)
 {
@@ -47040,34 +47040,34 @@ CMD:instagramtd1(playerid, params[])
 	  		if(strlen(params) > MAX_SPLIT_LENGTH)
 	  		{
 	  		   
-	  		    PlayerTextDrawShow(i, InstaMessage[i][0]);
-	  		    PlayerTextDrawShow(i, InstaMessage[i][1]);
-	  		    PlayerTextDrawShow(i, InstaMessage[i][2]);
-	  		    PlayerTextDrawShow(i, InstaMessage[i][3]);
-	            PlayerTextDrawShow(i, InstaMessage[i][4]);
+	  		    PlayerTextDrawShowEx(i, InstaMessage[i][0]);
+	  		    PlayerTextDrawShowEx(i, InstaMessage[i][1]);
+	  		    PlayerTextDrawShowEx(i, InstaMessage[i][2]);
+	  		    PlayerTextDrawShowEx(i, InstaMessage[i][3]);
+	            PlayerTextDrawShowEx(i, InstaMessage[i][4]);
 	  			format(string, sizeof(string), "%s", GetRPName(playerid));
 				PlayerTextDrawSetString(i, InstaMessage[i][5], string);
-				PlayerTextDrawShow(i, InstaMessage[i][5]);
+				PlayerTextDrawShowEx(i, InstaMessage[i][5]);
 	  			format(stringg, sizeof(stringg), "%s", params);
 				PlayerTextDrawSetString(i, InstaMessage[i][6], stringg);
-				PlayerTextDrawShow(i, InstaMessage[i][6]);
+				PlayerTextDrawShowEx(i, InstaMessage[i][6]);
 			    InstaInfo[instamessage] = 1;
 				SetTimerEx("RemoveInsta", 8000, false, "i", i);
 	  		}
 	  	    else
 	   	    {
 	   		   
-	  			 PlayerTextDrawShow(i, InstaMessage[i][0]);
-	  			 PlayerTextDrawShow(i, InstaMessage[i][1]);
-	  			 PlayerTextDrawShow(i, InstaMessage[i][2]);
-	  			 PlayerTextDrawShow(i, InstaMessage[i][3]);
-	             PlayerTextDrawShow(i, InstaMessage[i][4]);
+	  			 PlayerTextDrawShowEx(i, InstaMessage[i][0]);
+	  			 PlayerTextDrawShowEx(i, InstaMessage[i][1]);
+	  			 PlayerTextDrawShowEx(i, InstaMessage[i][2]);
+	  			 PlayerTextDrawShowEx(i, InstaMessage[i][3]);
+	             PlayerTextDrawShowEx(i, InstaMessage[i][4]);
 	  			 format(string, sizeof(string), "%s", GetRPName(playerid));
 			     PlayerTextDrawSetString(i, InstaMessage[i][5], string);
-				 PlayerTextDrawShow(i, InstaMessage[i][5]);
+				 PlayerTextDrawShowEx(i, InstaMessage[i][5]);
 	  		     format(stringg, sizeof(stringg), "%s", params);
 				 PlayerTextDrawSetString(i, InstaMessage[i][6], stringg);
-				 PlayerTextDrawShow(i, InstaMessage[i][6]);
+				 PlayerTextDrawShowEx(i, InstaMessage[i][6]);
 				 InstaInfo[instamessage] = 1;
 				 SetTimerEx("RemoveInsta", 8000, false, "i", i);
 	   		}
@@ -47688,10 +47688,10 @@ CMD:give(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected or out of range.");
 	}
-	if(PI[targetid][pLevel] < 3)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You can't give weapons to newbies");
-	}
+	// if(PI[targetid][pLevel] < 3)
+	// {
+	//     return SCM(playerid, COLOR_SYNTAX, "You can't give weapons to newbies");
+	// }
 	if(PI[playerid][pTazedTime] > 0 || PI[playerid][pPaintball] > 0 || PI[playerid][pInjured] > 0 || PI[playerid][pHospital] > 0 || PI[playerid][pTied] > 0 || PI[playerid][pTied] > 0 ||  PI[playerid][pCuffed] > 0 || PI[playerid][pJailTime] > 0 || PI[playerid][pJoinedEvent] > 0)
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command at the moment.");
@@ -53048,13 +53048,13 @@ CMD:jail(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /prison [playerid] [minutes] [reason]");
 	}
-	if(PI[targetid][pGodMod] == 1)
-	{
-	     return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"That Player is in godmode.");
-	}
 	if(!IsPlayerConnected(targetid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
+	}
+	if(PI[targetid][pGodMod] == 1)
+	{
+	     return SCM(playerid, COLOR_SYNTAX, "You can't   "RED"That Player is in godmode.");
 	}
 	if(PI[targetid][pAdmin] > PI[playerid][pAdmin])
 	{
@@ -65223,7 +65223,7 @@ CMD:toggle(playerid, params[])
 	        if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER && VehicleHasEngine(GetPlayerVehicleID(playerid)))
 	        {
 				for(new i = 0; i < 10; i ++) {
-					PlayerTextDrawShow(playerid, SpeedDrivingQuestion1[playerid][i]);
+					PlayerTextDrawShowEx(playerid, SpeedDrivingQuestion1[playerid][i]);
 				}
 	        }
 	        if(PI[playerid][pGPSOn])
@@ -65236,8 +65236,8 @@ CMD:toggle(playerid, params[])
 	        }
 	        if(!PI[playerid][pToggleHUD])
 	        {
-	            PlayerTextDrawShow(playerid, PI[playerid][pText][3]);
-	            PlayerTextDrawShow(playerid, PI[playerid][pText][4]);
+	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
+	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
 	        }
 
 	        PI[playerid][pToggleTextdraws] = 0;
@@ -65508,8 +65508,8 @@ CMD:toggle(playerid, params[])
 	        PI[playerid][pToggleHUD] = 0;
 	        SCM(playerid, COLOR_AQUA, "HUD enabled. You will now see your health & armor indicators again.");
 
-	        PlayerTextDrawShow(playerid, PI[playerid][pText][3]);
-	        PlayerTextDrawShow(playerid, PI[playerid][pText][4]);
+	        PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
+	        PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
 	    }
 	}
 	else if(!strcmp(params, "turfs", true))
@@ -75023,7 +75023,7 @@ CMD:showid(playerid, params[])
         SetTimerEx("HIDEIDTEXTDRAW", 10000, false, "i", id2); // 10 seconds delay
         SM(id2, COLOR_GREY1, "Drivers License: %s", (Inventory_HasItem(playerid, "Driving License")) ? (""SVRCLR"Yes") : (""SVRCLR"No"));
         SM(id2, COLOR_GREY1, "Weapon License: %s", (PI[playerid][pWeaponLicense]) ? (""SVRCLR"Yes") : (""SVRCLR"No"));
-		for(new i, j = 15; i < j; i++) PlayerTextDrawShow(id2, IDTD[playerid][i]);
+		for(new i, j = 15; i < j; i++) PlayerTextDrawShowEx(id2, IDTD[playerid][i]);
         HidingOrNot[id2] = true;
     } else {
         for(new i, j = 15; i < j; i++) PlayerTextDrawHide(id2, IDTD[playerid][i]);
@@ -75545,7 +75545,7 @@ CMD:ainf(playerid, params[])
      {
 	     for(new i = 0; i< 5; i++)
 	     {
-	          PlayerTextDrawShow(playerid, TurfInfluence[playerid][i]);
+	          PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
 	     }
 	}
      return 1;
@@ -75565,14 +75565,14 @@ CMD:showinf(playerid, params[])
 	{
 	     for(new i = 0; i< 5; i++)
          {
-              PlayerTextDrawShow(playerid, TurfInfluence[playerid][i]);
+              PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
          }
     }
 	else if(PI[playerid][pGang]== WarTeam1)
     {
 	     for(new i = 0; i< 5; i++)
          {
-              PlayerTextDrawShow(playerid, TurfInfluence[playerid][i]);
+              PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
          }
     } 
     return 1;
@@ -76028,10 +76028,10 @@ CMD:gang(playerid, params[])
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "That player is already apart of a gang.");
 		}
-		if(PI[targetid][pLevel] < 2)
-		{
-		    return SCM(playerid, COLOR_SYNTAX, "That player is a level 1 player. cant invite him");
-		}
+		// if(PI[targetid][pLevel] < 2)
+		// {
+		//     return SCM(playerid, COLOR_SYNTAX, "That player is a level 1 player. cant invite him");
+		// }
 		if(PI[targetid][pFaction] >= 0 && FactionInfo[PI[targetid][pFaction]][fType] != FACTION_HITMAN)
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "That player is a part of a faction and therefore can't join your gang.");
@@ -80727,7 +80727,7 @@ DrivingTest(playerid)
 		for(new i = 0; i < 8; i++)
 		{
 			SelectTextDraw(playerid, 0x33AA33AA);
-			PlayerTextDrawShow(playerid, DrivingQuestion1[playerid][i]);
+			PlayerTextDrawShowEx(playerid, DrivingQuestion1[playerid][i]);
 		}
 		Bit_On(arrPlayerBits[playerid], taketest_bitState);
 		SetPVarInt(playerid, "takingtest", 1);
@@ -81273,7 +81273,7 @@ stock ShowLoginScreen(playerid, bool:show)
 
 		for( new i = 0; i < 18; i ++)
 		{
-			PlayerTextDrawShow(playerid, LoginScreen[playerid][i]);
+			PlayerTextDrawShowEx(playerid, LoginScreen[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 	}
@@ -81872,28 +81872,28 @@ FUNCTION:ShowNCRPV6PhoneLockScreenEx(playerid)
 {
 	for( new i = 0; i < 42; i ++)
 	{
-		PlayerTextDrawShow(playerid, NCRPV6PhoneLockScreenTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, NCRPV6PhoneLockScreenTD[playerid][i]);
 	}
 	SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
-	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneLockScreenTD[playerid][42]);
-	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneLockScreenTD[playerid][43]);
+	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneLockScreenTD[playerid][42]);
+	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneLockScreenTD[playerid][43]);
 }
 FUNCTION:ShowNCRPV6PhoneHomeScreenEx(playerid)
 {
-	for(new i = 0; i < 78; i ++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+	for(new i = 0; i < 78; i ++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 	SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
-	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][137]);
-	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][138]);
+	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][137]);
+	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][138]);
 }
 FUNCTION:ShowNCRPV6PhoneBaseEx(playerid)
 {
 	for( new i = 0; i < 32; i ++)
 	{
-		PlayerTextDrawShow(playerid, NCRPV6PhoneBaseTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, NCRPV6PhoneBaseTD[playerid][i]);
 	}
 	SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
-	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneBaseTD[playerid][32]);
-	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShow(playerid, NCRPV6PhoneBaseTD[playerid][33]);
+	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneBaseTD[playerid][32]);
+	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneBaseTD[playerid][33]);
 }
 stock ShowNCRPV6PhoneLockScreen(playerid, bool:show)
 {
@@ -82035,7 +82035,7 @@ stock ShowNCRPPhoneNotification(playerid, const msgs[])
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 0);
 
-			PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][136]);
+			PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][136]);
 			PhoneInfo[playerid][NotifyTimer] = SetTimerEx("HideNCRPV6PhoneNotification", PhoneInfo[playerid][NotificationTime]*1000, false, "d", playerid);
 			SetPVarInt(playerid, "NCRPV6PhoneNotification", 1);
 			PlayerPlaySound(playerid, 1083, 0.0, 0.0, 0.0);
@@ -82142,7 +82142,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
-			for(new i = 78; i < 83; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 78; i < 83; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_GPS:{
 			NCRPV6PhoneHomeScreenTD[playerid][83] = CreatePlayerTextDraw(playerid, 478.000000, 329.500000, "ld_beat:chit");
@@ -82214,7 +82214,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
-			for(new i = 83; i < 88; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 83; i < 88; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_VALET:{
 			NCRPV6PhoneHomeScreenTD[playerid][88] = CreatePlayerTextDraw(playerid, 478.000000, 284.500000, "ld_beat:chit");
@@ -82272,7 +82272,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
-			for(new i = 88; i < 92; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 88; i < 92; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_THEME:{
 			NCRPV6PhoneHomeScreenTD[playerid][92] = CreatePlayerTextDraw(playerid, 449.000000, 284.500000, "ld_beat:chit");
@@ -82414,7 +82414,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
-			for(new i = 92; i < 102; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 92; i < 102; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_INSTAGRAM:{
 			NCRPV6PhoneHomeScreenTD[playerid][102] = CreatePlayerTextDraw(playerid, 422.000000, 284.500000, "ld_beat:chit");
@@ -82486,7 +82486,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
-			for(new i = 102; i < 107; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 102; i < 107; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_OLX:{
 			NCRPV6PhoneHomeScreenTD[playerid][107] = CreatePlayerTextDraw(playerid, 393.000000, 284.500000, "ld_beat:chit");
@@ -82572,7 +82572,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
-			for(new i = 107; i < 113; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 107; i < 113; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_TRUECALLER:{
 			NCRPV6PhoneHomeScreenTD[playerid][113] = CreatePlayerTextDraw(playerid, 393.000000, 239.500000, "ld_beat:chit");
@@ -82672,7 +82672,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
-			for(new i = 113; i < 120; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 113; i < 120; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_DISCORD:{
 			NCRPV6PhoneHomeScreenTD[playerid][120] = CreatePlayerTextDraw(playerid, 422.000000, 239.500000, "ld_beat:chit");
@@ -82786,7 +82786,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
-			for(new i = 120; i < 128; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 120; i < 128; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_WHATSAPP:{
 			NCRPV6PhoneHomeScreenTD[playerid][128] = CreatePlayerTextDraw(playerid, 449.000000, 239.500000, "ld_beat:chit");
@@ -82900,7 +82900,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
-			for(new i = 128; i < 136; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 128; i < 136; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_RADIO:{
 			NCRPV6PhoneExtraAppTD[playerid][57] = CreatePlayerTextDraw(playerid, 393.000000, 322.500000, "ld_beat:chit");
@@ -83014,7 +83014,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
-			for(new i = 57; i < 65; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 57; i < 65; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_SPOTIFY:{
 			NCRPV6PhoneExtraAppTD[playerid][65] = CreatePlayerTextDraw(playerid, 421.000000, 322.500000, "ld_beat:chit");
@@ -83142,7 +83142,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
-			for(new i = 65; i < 74; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 65; i < 74; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_NOTES:{
 			NCRPV6PhoneExtraAppTD[playerid][74] = CreatePlayerTextDraw(playerid, 451.000000, 322.500000, "ld_beat:chit");
@@ -83256,7 +83256,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
-			for(new i = 74; i < 82; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 74; i < 82; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_MUSIC:{
 			NCRPV6PhoneExtraAppTD[playerid][82] = CreatePlayerTextDraw(playerid, 479.000000, 322.500000, "ld_beat:chit");
@@ -83356,7 +83356,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
-			for(new i = 82; i < 89; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 82; i < 89; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_CALCULATOR:{
 			NCRPV6PhoneExtraAppTD[playerid][89] = CreatePlayerTextDraw(playerid, 479.000000, 278.500000, "ld_beat:chit");
@@ -83428,7 +83428,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
-			for(new i = 89; i < 94; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 89; i < 94; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_WALLET:{
 			NCRPV6PhoneExtraAppTD[playerid][94] = CreatePlayerTextDraw(playerid, 448.000000, 278.500000, "ld_beat:chit");
@@ -83514,7 +83514,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
-			for(new i = 94; i < 100; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 94; i < 100; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_REMINDER:{
 			NCRPV6PhoneExtraAppTD[playerid][100] = CreatePlayerTextDraw(playerid, 419.000000, 278.500000, "ld_beat:chit");
@@ -83614,7 +83614,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
-			for(new i = 100; i < 107; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 100; i < 107; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 		case APP_SIMMANAGER:{
 			NCRPV6PhoneExtraAppTD[playerid][107] = CreatePlayerTextDraw(playerid, 391.000000, 285.000000, "ld_beat:chit");
@@ -83770,7 +83770,7 @@ stock AddApp(playerid, app)
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
-			for(new i = 107; i < 118; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 107; i < 118; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
 		}
 	}
 	return 1;
@@ -83847,8 +83847,8 @@ stock SwitchPhoneAppListPage(playerid, newpage, oldpage)
 {
 	if(!GetPVarInt(playerid, "NCRPV6PhoneHomeScreen")) return 0;
 	if(newpage == 0){
-		for(new i = 32; i < 39; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		for(new i = 63; i < 78; i++) PlayerTextDrawShow(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		for(new i = 32; i < 39; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		for(new i = 63; i < 78; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 	}
 	if(oldpage == 0){
 		for(new i = 32; i < 39; i++) PlayerTextDrawHide(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
@@ -83930,7 +83930,7 @@ stock CreateAppLoadingScreenEx(playerid, app)
 	PlayerTextDrawSetProportional(playerid, PhoneLoadingScreenBase[playerid][35], 1);
 	PlayerTextDrawSetSelectable(playerid, PhoneLoadingScreenBase[playerid][35], 0);
 
-	for(new i = 32; i < 36; i++) PlayerTextDrawShow(playerid, PhoneLoadingScreenBase[playerid][i]);
+	for(new i = 32; i < 36; i++) PlayerTextDrawShowEx(playerid, PhoneLoadingScreenBase[playerid][i]);
 }
 FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 {
@@ -84063,7 +84063,7 @@ FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 			PlayerTextDrawSetProportional(playerid, PhoneLoadingScreenSettings[playerid][40], 1);
 			PlayerTextDrawSetSelectable(playerid, PhoneLoadingScreenSettings[playerid][40], 0);
 
-			for(new i = 32;i < 41; i++) PlayerTextDrawShow(playerid, PhoneLoadingScreenSettings[playerid][i]);
+			for(new i = 32;i < 41; i++) PlayerTextDrawShowEx(playerid, PhoneLoadingScreenSettings[playerid][i]);
 		}
 		case APP_LOADING_SCREEN_STORE:{
 			PhoneLoadingScreenStore[playerid][32] = CreatePlayerTextDraw(playerid, 450.000000, 321.000000, "Store");
@@ -84178,7 +84178,7 @@ FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 			PlayerTextDrawSetProportional(playerid, PhoneLoadingScreenStore[playerid][39], 1);
 			PlayerTextDrawSetSelectable(playerid, PhoneLoadingScreenStore[playerid][39], 0);
 
-			for(new i = 32;i < 40; i++) PlayerTextDrawShow(playerid, PhoneLoadingScreenStore[playerid][i]);
+			for(new i = 32;i < 40; i++) PlayerTextDrawShowEx(playerid, PhoneLoadingScreenStore[playerid][i]);
 		}
 		case APP_LOADING_SCREEN_THEME:{
 			PhoneLoadingScreenTheme[playerid][32] = CreatePlayerTextDraw(playerid, 450.000000, 321.000000, "Theme");
@@ -84349,7 +84349,7 @@ FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 			PlayerTextDrawSetProportional(playerid, PhoneLoadingScreenTheme[playerid][43], 1);
 			PlayerTextDrawSetSelectable(playerid, PhoneLoadingScreenTheme[playerid][43], 0);
 
-			for(new i = 32;i < 44; i++) PlayerTextDrawShow(playerid, PhoneLoadingScreenTheme[playerid][i]);
+			for(new i = 32;i < 44; i++) PlayerTextDrawShowEx(playerid, PhoneLoadingScreenTheme[playerid][i]);
 		}
 		case APP_LOADING_SCREEN_CALL, APP_LOADING_SCREEN_CONTACT, APP_LOADING_SCREEN_MESSAGES, APP_LOADING_SCREEN_CAMERA, APP_LOADING_SCREEN_GPAY, APP_LOADING_SCREEN_GPS, APP_LOADING_SCREEN_VALET, APP_LOADING_SCREEN_INSTAGRAM, APP_LOADING_SCREEN_OLX, APP_LOADING_SCREEN_TRUECALLER, APP_LOADING_SCREEN_DISCORD, APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_MUSIC, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER:{
 			CreateAppLoadingScreenEx(playerid, app);
@@ -84555,7 +84555,7 @@ stock ShowStoreTD(playerid, bool:show)
 		SetPVarInt(playerid, "AppStoreActive", 1);
 		CreateStoreTD(playerid);
 		PhoneInfo[playerid][Store_CurrentPage] = 0;
-		for(new i = 32; i < 59; i++) PlayerTextDrawShow(playerid, PhoneStoreTD[playerid][i]);
+		for(new i = 32; i < 59; i++) PlayerTextDrawShowEx(playerid, PhoneStoreTD[playerid][i]);
 		LoadStoreApps(playerid, 0);
 	}
 	else if(show == false)
@@ -84643,7 +84643,7 @@ stock ShowAppInstallScreenTD(playerid, app, bool:show)
 		PhoneInfo[playerid][App_Installing] = app;
 		CreateAppInstallingTD(playerid);
 		SetPVarInt(playerid, "OnAppInstalling", 1);
-		for(new i=32;i<38;i++) PlayerTextDrawShow(playerid, AppInstallationScreenTD[playerid][i]);
+		for(new i=32;i<38;i++) PlayerTextDrawShowEx(playerid, AppInstallationScreenTD[playerid][i]);
 		format(Str, sizeof(Str), "App: %s", NCRPV6PhoneAppList[app][AppName]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][34], Str);
 		format(Str, sizeof(Str), "Size: 0 Mbps/%d Mbps", NCRPV6PhoneAppList[app][AppSize]);
@@ -84731,7 +84731,7 @@ stock ShowThemeTD(playerid, bool:show)
 		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
 		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
 
-		for(new i=32;i<52;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+		for(new i=32;i<52;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 	}
 	else if(show == false)
 	{
@@ -84747,7 +84747,7 @@ stock ShowThemeResetTD(playerid, bool:show)
 		PhoneInfo[playerid][Plan_Data]--;
 		SetPVarInt(playerid, "AppThemeActive", 2);
 		CreateThemeResetTD(playerid);
-		for(new i=32;i<45;i++) PlayerTextDrawShow(playerid, PhoneThemeResetTD[playerid][i]);
+		for(new i=32;i<45;i++) PlayerTextDrawShowEx(playerid, PhoneThemeResetTD[playerid][i]);
 	}
 	else if(show == false)
 	{
@@ -84776,7 +84776,7 @@ stock ShowSettingsTD(playerid, page, bool:show)
 		if(page == 1){
 			CreateSettingsTD1(playerid);
 			SetPVarInt(playerid, "AppSettingsActive", 1);
-			for(new i=32;i<64;i++) PlayerTextDrawShow(playerid, PhoneSettingsTDPage1[playerid][i]);
+			for(new i=32;i<64;i++) PlayerTextDrawShowEx(playerid, PhoneSettingsTDPage1[playerid][i]);
 			new str[10];
 			format(str, sizeof(str), "%d", PhoneInfo[playerid][NotificationTime]);
 			PlayerTextDrawSetString(playerid, PhoneSettingsTDPage1[playerid][53], str);
@@ -84786,7 +84786,7 @@ stock ShowSettingsTD(playerid, page, bool:show)
 		{
 			CreateSettingsTD2(playerid);
 			SetPVarInt(playerid, "AppSettingsActive", 2);
-			for(new i=32;i<52;i++) PlayerTextDrawShow(playerid, PhoneSettingsTDPage2[playerid][i]);
+			for(new i=32;i<52;i++) PlayerTextDrawShowEx(playerid, PhoneSettingsTDPage2[playerid][i]);
 			if(!PI[playerid][pTogglePhone]) PlayerTextDrawSetString(playerid, PhoneSettingsTDPage2[playerid][37], "Enable");
 			else PlayerTextDrawSetString(playerid, PhoneSettingsTDPage2[playerid][37], "Disable");
 			new str[50];
@@ -84801,7 +84801,7 @@ stock ShowSettingsTD(playerid, page, bool:show)
 		{
 			CreateSettingsTD3(playerid);
 			SetPVarInt(playerid, "AppSettingsActive", 3);
-			for(new i=32;i<58;i++) PlayerTextDrawShow(playerid, PhoneSettingsTDPage3[playerid][i]);
+			for(new i=32;i<58;i++) PlayerTextDrawShowEx(playerid, PhoneSettingsTDPage3[playerid][i]);
 			if(!PhoneInfo[playerid][PhNetwork]) PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][38], "On");
 			else PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][38], "Off");
 			if(!PhoneInfo[playerid][PhLocation]) PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][43], "On");
@@ -84848,12 +84848,12 @@ stock ShowCallScreenTD(playerid, page, bool:show)
 			PhoneInfo[playerid][Call_NumCount] = 0;
 			CreateCallKeyPadTD(playerid);
 			SetPVarInt(playerid, "AppCallActive", 1);
-			for(new i=32;i<63;i++) PlayerTextDrawShow(playerid, PhoneCallKeyPadScreenTD[playerid][i]);
+			for(new i=32;i<63;i++) PlayerTextDrawShowEx(playerid, PhoneCallKeyPadScreenTD[playerid][i]);
 		}
 		else if(page == 2){
 			CreateCallEmergencyTD(playerid);
 			SetPVarInt(playerid, "AppCallActive", 2);
-			for(new i=32;i<52;i++) PlayerTextDrawShow(playerid, PhoneCallEmergencyScreenTD[playerid][i]);
+			for(new i=32;i<52;i++) PlayerTextDrawShowEx(playerid, PhoneCallEmergencyScreenTD[playerid][i]);
 		}
 	}
 	else if(show == false)
@@ -84883,7 +84883,7 @@ stock CreatePhoneOutGoingScreenTD(playerid)
 FUNCTION:ShowPhoneOnCallScreenTDEx(playerid)
 {
 	CreatePhoneOnCallScreenTD(playerid);
-	for(new i=32; i<51; i++) PlayerTextDrawShow(playerid, PhoneOnCallScreenTD[playerid][i]);
+	for(new i=32; i<51; i++) PlayerTextDrawShowEx(playerid, PhoneOnCallScreenTD[playerid][i]);
 	new string[128];
 	format(string, sizeof(string), "Number: %d", PhoneInfo[playerid][PhCallNumber]);
 	PlayerTextDrawSetString(playerid, PhoneOnCallScreenTD[playerid][35], string);
@@ -84908,7 +84908,7 @@ stock ShowPhoneOnCallScreenTD(playerid, bool:show)
 FUNCTION:ShowPhoneInComingScreenTDEx(playerid)
 {
 	CreatePhoneInComingScreenTD(playerid);
-	for(new i=32; i<50; i++) PlayerTextDrawShow(playerid, PhoneInComingCallScreenTD[playerid][i]);
+	for(new i=32; i<50; i++) PlayerTextDrawShowEx(playerid, PhoneInComingCallScreenTD[playerid][i]);
 	new string[128];
 	format(string, sizeof(string), "Number: %d", PhoneInfo[playerid][PhCallNumber]);
 	PlayerTextDrawSetString(playerid, PhoneInComingCallScreenTD[playerid][35], string);
@@ -84933,7 +84933,7 @@ stock ShowPhoneInComingScreenTD(playerid, bool:show)
 FUNCTION:ShowPhoneOutGoingScreenTDEx(playerid)
 {
 	CreatePhoneOutGoingScreenTD(playerid);
-	for(new i=32; i<44; i++) PlayerTextDrawShow(playerid, PhoneOutGoingCallScreenTD[playerid][i]);
+	for(new i=32; i<44; i++) PlayerTextDrawShowEx(playerid, PhoneOutGoingCallScreenTD[playerid][i]);
 	new string[128];
 	format(string, sizeof(string), "Number: %d", PhoneInfo[playerid][PhCallNumber]);
 	PlayerTextDrawSetString(playerid, PhoneOutGoingCallScreenTD[playerid][35], string);
@@ -84966,15 +84966,15 @@ FUNCTION:OnPlayerCallNumber(playerid, number)
 		if(GetPVarInt(playerid, "PhoneInComingScreenActive") == 1){
 			PlayerTextDrawSetString(playerid, PhoneInComingCallScreenTD[playerid][34], name);
 			PlayerTextDrawSetPreviewModel(playerid, PhoneInComingCallScreenTD[playerid][32], PI[PI[playerid][pCallLine]][pSkin]);
-			PlayerTextDrawShow(playerid, PhoneInComingCallScreenTD[playerid][32]);
+			PlayerTextDrawShowEx(playerid, PhoneInComingCallScreenTD[playerid][32]);
 		}else if(GetPVarInt(playerid, "PhoneOutGoingScreenActive") == 1){
 			PlayerTextDrawSetString(playerid, PhoneOutGoingCallScreenTD[playerid][34], name);
 			PlayerTextDrawSetPreviewModel(playerid, PhoneOutGoingCallScreenTD[playerid][32], PI[PI[playerid][pCallLine]][pSkin]);
-			PlayerTextDrawShow(playerid, PhoneOutGoingCallScreenTD[playerid][32]);
+			PlayerTextDrawShowEx(playerid, PhoneOutGoingCallScreenTD[playerid][32]);
 		}else if(GetPVarInt(playerid, "PhoneOnCallScreenActive") == 1){
 			PlayerTextDrawSetString(playerid, PhoneOnCallScreenTD[playerid][34], name);
 			PlayerTextDrawSetPreviewModel(playerid, PhoneOnCallScreenTD[playerid][32], PI[PI[playerid][pCallLine]][pSkin]);
-			PlayerTextDrawShow(playerid, PhoneOnCallScreenTD[playerid][32]);
+			PlayerTextDrawShowEx(playerid, PhoneOnCallScreenTD[playerid][32]);
 		}
 	}
 	else
@@ -85027,15 +85027,15 @@ FUNCTION:OnPlayerCallNumber(playerid, number)
 			if(GetPVarInt(playerid, "PhoneInComingScreenActive") == 1){
 				PlayerTextDrawSetString(playerid, PhoneInComingCallScreenTD[playerid][34], "Unknown");
 				PlayerTextDrawSetPreviewModel(playerid, PhoneInComingCallScreenTD[playerid][32], 0);
-				PlayerTextDrawShow(playerid, PhoneInComingCallScreenTD[playerid][32]);
+				PlayerTextDrawShowEx(playerid, PhoneInComingCallScreenTD[playerid][32]);
 			}else if(GetPVarInt(playerid, "PhoneOutGoingScreenActive") == 1){
 				PlayerTextDrawSetString(playerid, PhoneOutGoingCallScreenTD[playerid][34], "Unknown");
 				PlayerTextDrawSetPreviewModel(playerid, PhoneOutGoingCallScreenTD[playerid][32], 0);
-				PlayerTextDrawShow(playerid, PhoneOutGoingCallScreenTD[playerid][32]);
+				PlayerTextDrawShowEx(playerid, PhoneOutGoingCallScreenTD[playerid][32]);
 			}else if(GetPVarInt(playerid, "PhoneOnCallScreenActive") == 1){
 				PlayerTextDrawSetString(playerid, PhoneOnCallScreenTD[playerid][34], "Unknown");
 				PlayerTextDrawSetPreviewModel(playerid, PhoneOnCallScreenTD[playerid][32], 0);
-				PlayerTextDrawShow(playerid, PhoneOnCallScreenTD[playerid][32]);
+				PlayerTextDrawShowEx(playerid, PhoneOnCallScreenTD[playerid][32]);
 			}
 		}
 	}
@@ -85061,14 +85061,14 @@ stock ShowPhoneContactTD(playerid, page, bool:show)
 		if(page == 1)
 		{
 			CreatePhoneContactScreenTD(playerid);
-			for(new i=32;i<61;i++) PlayerTextDrawShow(playerid, ContactScreenBaseTD[playerid][i]);
+			for(new i=32;i<61;i++) PlayerTextDrawShowEx(playerid, ContactScreenBaseTD[playerid][i]);
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM phone_contacts WHERE phone_number = %i", PI[playerid][pPhone]);
 			mysql_tquery(connectionID, queryBuffer, "OnPlayerListContacts", "i", playerid);
 		}
 		else if(page == 2)
 		{
 			CreatePhoneContactInfoTD(playerid);
-			for(new i=32;i<44;i++) PlayerTextDrawShow(playerid, ContactScreenInfoTD[playerid][i]);
+			for(new i=32;i<44;i++) PlayerTextDrawShowEx(playerid, ContactScreenInfoTD[playerid][i]);
 			new string[50], contact = PhoneInfo[playerid][Contact_Selected];
 			format(string, sizeof(string), "Name: %s", Contact_Names[playerid][contact]);
 			PlayerTextDrawSetString(playerid, ContactScreenInfoTD[playerid][36], string);
@@ -85078,7 +85078,7 @@ stock ShowPhoneContactTD(playerid, page, bool:show)
 		else if(page == 3)
 		{
 			CreatePhoneContactAddTD(playerid);
-			for(new i=32;i<44;i++) PlayerTextDrawShow(playerid, ContactScreenAddTD[playerid][i]);
+			for(new i=32;i<44;i++) PlayerTextDrawShowEx(playerid, ContactScreenAddTD[playerid][i]);
 			PlayerTextDrawSetString(playerid, ContactScreenAddTD[playerid][38], "Click Here");
 			PlayerTextDrawSetString(playerid, ContactScreenAddTD[playerid][41], "Click Here");
 		}
@@ -85202,7 +85202,7 @@ stock ShowMessageScreenTD(playerid, page, bool:show)
 		if(page == 1)
 		{
 			CreateMessageScreenTD(playerid);
-			for(new i = 32;i < 44;i++) PlayerTextDrawShow(playerid, PhoneMessageScreenTD[playerid][i]);
+			for(new i = 32;i < 44;i++) PlayerTextDrawShowEx(playerid, PhoneMessageScreenTD[playerid][i]);
 		}
 		else if(page == 2)
 		{
@@ -85230,14 +85230,14 @@ stock ShowMessageScreenTD(playerid, page, bool:show)
 			PlayerTextDrawSetString(playerid, PhoneMessagesListTD[playerid][57], "_");
 			PlayerTextDrawSetString(playerid, PhoneMessagesListTD[playerid][58], "_");
 			PlayerTextDrawSetString(playerid, PhoneMessagesListTD[playerid][59], "_");
-			for(new i = 32;i < 67;i++) PlayerTextDrawShow(playerid, PhoneMessagesListTD[playerid][i]);
+			for(new i = 32;i < 67;i++) PlayerTextDrawShowEx(playerid, PhoneMessagesListTD[playerid][i]);
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM messages WHERE user = %i LIMIT 50", PI[playerid][pID]);
 			mysql_tquery(connectionID, queryBuffer, "LoadPlayerMessages", "ii", playerid, 0);
 		}
 		else if(page == 3)
 		{
 			CreateMessageInfoTD(playerid);
-			for(new i = 32;i < 42;i++) PlayerTextDrawShow(playerid, PhoneMessagesInfoTD[playerid][i]);
+			for(new i = 32;i < 42;i++) PlayerTextDrawShowEx(playerid, PhoneMessagesInfoTD[playerid][i]);
 			new msgid = PhoneInfo[playerid][Msg_IDs][PhoneInfo[playerid][Msg_Selected]];
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM messages WHERE id = %i", msgid);
 			mysql_tquery(connectionID, queryBuffer, "LoadPlayerMessageInfo", "i", playerid);
@@ -85426,7 +85426,7 @@ stock ShowValletScreenTD(playerid, bool:show)
 		PlayerTextDrawSetString(playerid, PhoneValletScreenTD[playerid][58], "_");
 		PlayerTextDrawSetString(playerid, PhoneValletScreenTD[playerid][59], "_");
 		PlayerTextDrawSetPreviewModel(playerid, PhoneValletScreenTD[playerid][55], 19300);
-		for(new i = 32;i < 65;i++) PlayerTextDrawShow(playerid, PhoneValletScreenTD[playerid][i]);
+		for(new i = 32;i < 65;i++) PlayerTextDrawShowEx(playerid, PhoneValletScreenTD[playerid][i]);
 		if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 		if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 		PhoneInfo[playerid][Plan_Data]--;
@@ -85491,22 +85491,22 @@ FUNCTION:LoadPlayerVehiclesToVallet(playerid, page)
 					case 1:{
 						PlayerTextDrawSetPreviewModel(playerid, PhoneValletScreenTD[playerid][37], cache_get_field_content_int(i, "modelid"));
 						PlayerTextDrawSetPreviewVehCol(playerid, PhoneValletScreenTD[playerid][37], cache_get_field_content_int(i, "color1"), cache_get_field_content_int(i, "color2"));
-						PlayerTextDrawShow(playerid, PhoneValletScreenTD[playerid][37]);
+						PlayerTextDrawShowEx(playerid, PhoneValletScreenTD[playerid][37]);
 					}
 					case 2:{
 						PlayerTextDrawSetPreviewModel(playerid, PhoneValletScreenTD[playerid][43], cache_get_field_content_int(i, "modelid"));
 						PlayerTextDrawSetPreviewVehCol(playerid, PhoneValletScreenTD[playerid][43], cache_get_field_content_int(i, "color1"), cache_get_field_content_int(i, "color2"));
-						PlayerTextDrawShow(playerid, PhoneValletScreenTD[playerid][43]);
+						PlayerTextDrawShowEx(playerid, PhoneValletScreenTD[playerid][43]);
 					}
 					case 3:{
 						PlayerTextDrawSetPreviewModel(playerid, PhoneValletScreenTD[playerid][49], cache_get_field_content_int(i, "modelid"));
 						PlayerTextDrawSetPreviewVehCol(playerid, PhoneValletScreenTD[playerid][49], cache_get_field_content_int(i, "color1"), cache_get_field_content_int(i, "color2"));
-						PlayerTextDrawShow(playerid, PhoneValletScreenTD[playerid][49]);
+						PlayerTextDrawShowEx(playerid, PhoneValletScreenTD[playerid][49]);
 					}
 					case 4:{
 						PlayerTextDrawSetPreviewModel(playerid, PhoneValletScreenTD[playerid][55], cache_get_field_content_int(i, "modelid"));
 						PlayerTextDrawSetPreviewVehCol(playerid, PhoneValletScreenTD[playerid][55], cache_get_field_content_int(i, "color1"), cache_get_field_content_int(i, "color2"));
-						PlayerTextDrawShow(playerid, PhoneValletScreenTD[playerid][55]);
+						PlayerTextDrawShowEx(playerid, PhoneValletScreenTD[playerid][55]);
 					}
 				}
 				if((vehicleid = GetVehicleLinkedID(cache_get_field_content_int(i, "id"))) != INVALID_VEHICLE_ID)
@@ -85606,7 +85606,7 @@ stock ShowInstagramScreenTD(playerid, page, bool:show)
 			PlayerTextDrawSetString(playerid, PhoneInstagramPostListScreenTD[playerid][48], "_");
 			PlayerTextDrawSetString(playerid, PhoneInstagramPostListScreenTD[playerid][49], "_");
 			PlayerTextDrawSetString(playerid, PhoneInstagramPostListScreenTD[playerid][50], "_");
-			for(new i = 32;i < 58;i++) PlayerTextDrawShow(playerid, PhoneInstagramPostListScreenTD[playerid][i]);
+			for(new i = 32;i < 58;i++) PlayerTextDrawShowEx(playerid, PhoneInstagramPostListScreenTD[playerid][i]);
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			PhoneInfo[playerid][Plan_Data]--;
@@ -85617,13 +85617,13 @@ stock ShowInstagramScreenTD(playerid, page, bool:show)
 		{
 			CreateInstaNewPostScreenTD(playerid);
 			SetPVarInt(playerid, "AppInstagramActive", 2);
-			for(new i = 32;i < 40;i++) PlayerTextDrawShow(playerid, PhoneInstagramNewPostScreenTD[playerid][i]);
+			for(new i = 32;i < 40;i++) PlayerTextDrawShowEx(playerid, PhoneInstagramNewPostScreenTD[playerid][i]);
 		}
 		else if(page == 3)
 		{
 			CreateInstaPostInfoScreenTD(playerid);
 			SetPVarInt(playerid, "AppInstagramActive", 3);
-			for(new i = 32;i < 43;i++) PlayerTextDrawShow(playerid, PhoneInstagramPostInfoScreenTD[playerid][i]);
+			for(new i = 32;i < 43;i++) PlayerTextDrawShowEx(playerid, PhoneInstagramPostInfoScreenTD[playerid][i]);
 			new postid = PhoneInfo[playerid][Insta_PostIDs][PhoneInfo[playerid][Insta_Selected]];
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
@@ -85756,7 +85756,7 @@ stock ShowDiscordScreenTD(playerid, bool:show)
 		PhoneInfo[playerid][Plan_Data]--;
 		CreateDiscordScreenTD(playerid);
 		SetPVarInt(playerid, "AppDiscordActive", 1);
-		for(new i = 32; i < 43; i++) PlayerTextDrawShow(playerid, PhoneDiscordScreenMainTD[playerid][i]);
+		for(new i = 32; i < 43; i++) PlayerTextDrawShowEx(playerid, PhoneDiscordScreenMainTD[playerid][i]);
 	}
 	else if(show == false)
 	{
@@ -85786,7 +85786,7 @@ stock ShowOlxScreenTD(playerid, page, bool:show)
 		{
 			CreateOlxScreenListTD(playerid);
 			PhoneInfo[playerid][Olx_CurrentPage] = 0;
-			for(new i=32;i<83;i++) PlayerTextDrawShow(playerid, PhoneOlxScreenPostListTD[playerid][i]);
+			for(new i=32;i<83;i++) PlayerTextDrawShowEx(playerid, PhoneOlxScreenPostListTD[playerid][i]);
 			PlayerTextDrawSetString(playerid, PhoneOlxScreenPostListTD[playerid][37], "_");
 			PlayerTextDrawSetString(playerid, PhoneOlxScreenPostListTD[playerid][38], "_");
 			PlayerTextDrawSetString(playerid, PhoneOlxScreenPostListTD[playerid][39], "_");
@@ -85837,18 +85837,18 @@ stock ShowOlxScreenTD(playerid, page, bool:show)
 		else if(page == 2)
 		{
 			CreateOlxScreenNewPostTD(playerid);
-			for(new i=32;i<47;i++) PlayerTextDrawShow(playerid, PhoneOlxScreenNewPostTD[playerid][i]);
+			for(new i=32;i<47;i++) PlayerTextDrawShowEx(playerid, PhoneOlxScreenNewPostTD[playerid][i]);
 		}
 		else if(page == 3)
 		{
 			CreateOlxScreenPostInfo(playerid);
-			for(new i=32;i<41;i++) PlayerTextDrawShow(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
+			for(new i=32;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
 			new adid = PhoneInfo[playerid][Olx_AdIDs][PhoneInfo[playerid][Olx_Selected]];
 			new author = PhoneInfo[playerid][Olx_AdAuthors][PhoneInfo[playerid][Olx_Selected]];
 			if(PI[playerid][pID] == author){
-				for(new i=45;i<51;i++) PlayerTextDrawShow(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
+				for(new i=45;i<51;i++) PlayerTextDrawShowEx(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
 			}else{
-				for(new i=41;i<45;i++) PlayerTextDrawShow(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
+				for(new i=41;i<45;i++) PlayerTextDrawShowEx(playerid, PhoneOlxScreenPostInfoTD[playerid][i]);
 			}
 			PhoneInfo[playerid][Plan_Data]--;
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM olx_ad WHERE id = %i", adid);
@@ -86018,7 +86018,7 @@ stock ShowTrueCallerScreenTD(playerid, bool:show)
 		PlayerTextDrawSetString(playerid, PhoneTrueCallerScreenTD[playerid][42], "_");
 		PlayerTextDrawSetString(playerid, PhoneTrueCallerScreenTD[playerid][43], "_");
 		PlayerTextDrawSetString(playerid, PhoneTrueCallerScreenTD[playerid][44], "_");
-		for(new i = 32; i < 47; i++) PlayerTextDrawShow(playerid, PhoneTrueCallerScreenTD[playerid][i]);
+		for(new i = 32; i < 47; i++) PlayerTextDrawShowEx(playerid, PhoneTrueCallerScreenTD[playerid][i]);
 	}
 	else if(show == false)
 	{
@@ -86036,7 +86036,7 @@ stock ShowGPSScreenTD(playerid, bool:show)
 	{
 		CreateGPSScreenTD(playerid);
 		SetPVarInt(playerid, "AppGPSActive", 1);
-		for(new i = 32; i < 51; i++) PlayerTextDrawShow(playerid, PhoneGPSScreenTD[playerid][i]);
+		for(new i = 32; i < 51; i++) PlayerTextDrawShowEx(playerid, PhoneGPSScreenTD[playerid][i]);
 	}
 	else if(show == false)
 	{
@@ -86069,22 +86069,22 @@ stock ShowPhoneGPayScreen(playerid, page, bool:show)
 		if(page == 1){
 			new str[30];
 			CreateGPayMainScreen(playerid);
-			for(new i = 32; i < 47; i++) PlayerTextDrawShow(playerid, PhoneGPayMainTD[playerid][i]);
+			for(new i = 32; i < 47; i++) PlayerTextDrawShowEx(playerid, PhoneGPayMainTD[playerid][i]);
 			PlayerTextDrawSetString(playerid, PhoneGPayMainTD[playerid][35], GetRPName(playerid));
 			format(str, sizeof(str), "%d", PI[playerid][pAtm]);
 			PlayerTextDrawSetString(playerid, PhoneGPayMainTD[playerid][37], str);
 			PhoneInfo[playerid][Plan_Data]--;
 		}else if(page == 2){
 			CreateGPayRegisterScreen(playerid);
-			for(new i = 32; i < 48; i++) PlayerTextDrawShow(playerid, PhoneGPayRegisterTD[playerid][i]);
+			for(new i = 32; i < 48; i++) PlayerTextDrawShowEx(playerid, PhoneGPayRegisterTD[playerid][i]);
 			PhoneInfo[playerid][Plan_Data]--;
 		}else if(page == 3){
 			CreateGPayLoginScreen(playerid);
-			for(new i = 32; i < 40; i++) PlayerTextDrawShow(playerid, PhoneGPayLoginTD[playerid][i]);
+			for(new i = 32; i < 40; i++) PlayerTextDrawShowEx(playerid, PhoneGPayLoginTD[playerid][i]);
 			PhoneInfo[playerid][Plan_Data]--;
 		}else if(page == 4){
 			CreateGPayChangePinScreen(playerid);
-			for(new i = 32; i < 44; i++) PlayerTextDrawShow(playerid, PhoneGPayChangePinTD[playerid][i]);
+			for(new i = 32; i < 44; i++) PlayerTextDrawShowEx(playerid, PhoneGPayChangePinTD[playerid][i]);
 			PhoneInfo[playerid][Plan_Data]--;
 		}
 	}
@@ -86178,7 +86178,7 @@ stock ShowRadioScreenTD(playerid, bool:show)
 	{
 		CreateRadioScreenTD(playerid);
 		SetPVarInt(playerid, "AppRadioActive", 1);
-		for(new i=32; i<61; i++) PlayerTextDrawShow(playerid, PhoneRadioScreenTD[playerid][i]);
+		for(new i=32; i<61; i++) PlayerTextDrawShowEx(playerid, PhoneRadioScreenTD[playerid][i]);
 		PlayerTextDrawSetString(playerid, PhoneRadioScreenTD[playerid][48], "_");
 		PlayerTextDrawSetString(playerid, PhoneRadioScreenTD[playerid][50], "_");
 		PlayerTextDrawSetString(playerid, PhoneRadioScreenTD[playerid][52], "_");
@@ -86281,7 +86281,7 @@ stock ShowWalletScreenTD(playerid, page, bool:show)
 			CreateWalletMainTD(playerid);
 			PhoneInfo[playerid][Wallet_Page] = 1;
 			SetPVarInt(playerid, "AppWalletActive", 1);
-			for(new i=32; i<63; i++) PlayerTextDrawShow(playerid, PhoneWalletMainScreenTD[playerid][i]);
+			for(new i=32; i<63; i++) PlayerTextDrawShowEx(playerid, PhoneWalletMainScreenTD[playerid][i]);
 			if(!PhoneInfo[playerid][PhNetwork]){
 				PlayerTextDrawSetString(playerid, PhoneWalletMainScreenTD[playerid][35], "---");
 				PlayerTextDrawSetString(playerid, PhoneWalletMainScreenTD[playerid][39], "--,--");
@@ -86296,7 +86296,7 @@ stock ShowWalletScreenTD(playerid, page, bool:show)
 			CreateWalletRegisterTD(playerid);
 			PhoneInfo[playerid][Wallet_Page] = 2;
 			SetPVarInt(playerid, "AppWalletActive", 2);
-			for(new i=32; i<44; i++) PlayerTextDrawShow(playerid, PhoneWalletRegisterScreenTD[playerid][i]);
+			for(new i=32; i<44; i++) PlayerTextDrawShowEx(playerid, PhoneWalletRegisterScreenTD[playerid][i]);
 			new str[100];
 			format(str, sizeof(str), "Name: %s", GetRPName(playerid));
 			PlayerTextDrawSetString(playerid, PhoneWalletRegisterScreenTD[playerid][37], str);
@@ -86340,7 +86340,7 @@ stock ShowSimManagerScreenTD(playerid, bool:show)
 
 		CreateSimManagerScreenTD(playerid);
 		SetPVarInt(playerid, "AppSimManagerActive", 1);
-		for(new i=32; i<47; i++) PlayerTextDrawShow(playerid, PhoneSimManagerScreenTD[playerid][i]);
+		for(new i=32; i<47; i++) PlayerTextDrawShowEx(playerid, PhoneSimManagerScreenTD[playerid][i]);
 		format(str, sizeof(str), "Hey %s", GetRPName(playerid));
 		PlayerTextDrawSetString(playerid, PhoneSimManagerScreenTD[playerid][34], str);
 		format(str, sizeof(str), "Plan: $%d", PhoneInfo[playerid][Plan_Price]);
@@ -86435,7 +86435,7 @@ stock ShowAppCrashedScreenTD(playerid, app, bool:show)
 	{
 		AppCrashedScreenTD(playerid);
 		SetPVarInt(playerid, "AppCrashScreenTDActive", 1);
-		for(new i=32;i<39;i++) PlayerTextDrawShow(playerid, AppCrashedTD[playerid][i]);
+		for(new i=32;i<39;i++) PlayerTextDrawShowEx(playerid, AppCrashedTD[playerid][i]);
 		PlayerTextDrawSetString(playerid, AppCrashedTD[playerid][32], AllAppList[app][App_Name]);
 	}
 	else if(show == false)
@@ -87036,8 +87036,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 				case 2:{
 					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Notification Color:");
@@ -87055,8 +87055,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[NotifyBgTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[NotifyBgTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 				case 3:{
 					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
@@ -87074,8 +87074,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 				case 4:{
 					ShowThemeTD(playerid, false);
@@ -87104,8 +87104,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 				case 2:{
 					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Notification Color:");
@@ -87123,8 +87123,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[NotifyBgTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[NotifyBgTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 				case 3:{
 					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
@@ -87142,8 +87142,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
 					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
 
-					for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 				}
 			}
 		}
@@ -87411,8 +87411,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
 			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
 
-			for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-			for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+			for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+			for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 		}
 		if(playertextid == PhoneThemeResetTD[playerid][40]) //cancel (reset)
 		{
@@ -87434,8 +87434,8 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
 			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
 
-			for(new i=36;i<41;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
-			for(new i=43;i<48;i++) PlayerTextDrawShow(playerid, PhoneThemeTD[playerid][i]);
+			for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+			for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 		}
 		if(playertextid == PhoneThemeResetTD[playerid][39]) //confirm (reset)
 		{
@@ -87534,7 +87534,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 				PI[playerid][pTogglePhone] = 1;
 				ShowNCRPPhoneNotification(playerid, "Flight mode enabled");
 				PlayerTextDrawSetString(playerid, PhoneSettingsTDPage2[playerid][37], "Disable");
-				PlayerTextDrawShow(playerid, NCRPV6PhoneBaseTD[playerid][32]);
+				PlayerTextDrawShowEx(playerid, NCRPV6PhoneBaseTD[playerid][32]);
 			}
 			else{
 				PI[playerid][pTogglePhone] = 0;
@@ -87591,7 +87591,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 				PhoneInfo[playerid][PhProvider] = 1;
 				ShowNCRPPhoneNotification(playerid, "Service provider name shown");
 				PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][48], "Hide");
-				PlayerTextDrawShow(playerid, NCRPV6PhoneBaseTD[playerid][33]);
+				PlayerTextDrawShowEx(playerid, NCRPV6PhoneBaseTD[playerid][33]);
 			}else{
 				PhoneInfo[playerid][PhProvider] = 0;
 				ShowNCRPPhoneNotification(playerid, "Service provider name hiden");
@@ -88945,6 +88945,10 @@ FUNCTION:HideAndDestroyPlayerTextDraw(playerid, &PlayerText:playertextid)
 	PlayerTextDrawDestroy(playerid, playertextid);
 	playertextid = PlayerText:INVALID_TEXT_DRAW;
 }
+FUNCTION:PlayerTextDrawShowEx(playerid, PlayerText:playertextid)
+{
+	if(IsValidDynamicPlayerTextDraw(playerid, playertextid)) PlayerTextDrawShow(playerid, playertextid); 
+}
 
 FuelStationTD(playerid)
 {
@@ -88954,7 +88958,7 @@ FUNCTION:ShowFuelStationTDEx(playerid)
 {
 	for( new i = 0; i < 32; i ++)
 	{
-		PlayerTextDrawShow(playerid, FuelTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, FuelTD[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -88976,7 +88980,7 @@ stock ShowFuelStationTD(playerid, bool:show)
         PlayerTextDrawSetString(playerid, FuelTD[playerid][27], string);
 		for( new i = 0; i < 32; i ++)
 		{
-			PlayerTextDrawShow(playerid, FuelTD[playerid][i]);
+			PlayerTextDrawShowEx(playerid, FuelTD[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 	}
@@ -88998,7 +89002,7 @@ CenterLockTD(playerid){
 }
 FUNCTION:ShowCenterLockTDEx(playerid){
 	for(new i = 0; i < 23; i++) {
-		PlayerTextDrawShow(playerid, CentelockTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, CentelockTD[playerid][i]);
 	}
 	PlayerTextDrawHide(playerid, CentelockTD[playerid][10]);
 	SelectTextDraw(playerid, COLOR_LIGHTRED);
@@ -89010,7 +89014,7 @@ stock ShowCenterLockTD(playerid, bool:show){
         SetPVarInt(playerid, "CarLockTD", 1);
 
 		for(new i = 0; i < 23; i++) {
-			PlayerTextDrawShow(playerid, CentelockTD[playerid][i]);
+			PlayerTextDrawShowEx(playerid, CentelockTD[playerid][i]);
 		}
 		PlayerTextDrawHide(playerid, CentelockTD[playerid][10]);
 		SelectTextDraw(playerid, COLOR_LIGHTRED);
@@ -89033,7 +89037,7 @@ FUNCTION:SpeedometerTDEx(playerid)
 {
 	for( new i = 0; i < 8; i ++)
 	{
-		PlayerTextDrawShow(playerid, Speeddraw[playerid][i]);
+		PlayerTextDrawShowEx(playerid, Speeddraw[playerid][i]);
 	}
 	ShowPlayerProgressBar(playerid, fuel_bar[playerid]);
 	ShowPlayerProgressBar(playerid, dmg_bar[playerid]);
@@ -89048,7 +89052,7 @@ stock ShowSpeedoTD(playerid, bool:show)
         
 		for( new i = 0; i < 8; i ++)
 		{
-			PlayerTextDrawShow(playerid, Speeddraw[playerid][i]);
+			PlayerTextDrawShowEx(playerid, Speeddraw[playerid][i]);
 		}
 		ShowPlayerProgressBar(playerid, fuel_bar[playerid]);
 	    ShowPlayerProgressBar(playerid, dmg_bar[playerid]);
@@ -89077,7 +89081,7 @@ FUNCTION:ShowHackingScreenTDEx(playerid)
 {
 	for( new i = 0; i < 24; i ++)
 	{
-		PlayerTextDrawShow(playerid, HackingScreen[playerid][i]);
+		PlayerTextDrawShowEx(playerid, HackingScreen[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -89090,7 +89094,7 @@ stock ShowHackingScreenTD(playerid, bool:show)
 	    HackingScreenTD(playerid);
 		for( new i = 0; i < 24; i ++)
 		{
-			PlayerTextDrawShow(playerid, HackingScreen[playerid][i]);
+			PlayerTextDrawShowEx(playerid, HackingScreen[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 	}
@@ -89143,7 +89147,7 @@ FUNCTION:ShowWalkieTDEx(playerid)
 {
 	for( new i = 0; i < 2; i ++)
 	{
-		PlayerTextDrawShow(playerid, WalkieTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -89157,7 +89161,7 @@ stock ShowWalkieTD(playerid, bool:show)
         SetPVarInt(playerid, "walkietd", 1);
 		for( new i = 0; i < 2; i ++)
 		{
-			PlayerTextDrawShow(playerid, WalkieTD[playerid][i]);
+			PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 		
@@ -89194,7 +89198,7 @@ FUNCTION:ShowTimerTDEx(playerid)
 {
 	for( new i = 0; i < 1; i ++)
 	{
-		PlayerTextDrawShow(playerid, ServerTimer[playerid][i]);
+		PlayerTextDrawShowEx(playerid, ServerTimer[playerid][i]);
 	}
 	return 1;
 }
@@ -89206,7 +89210,7 @@ stock ShowTimerTD(playerid, bool:show)
         TimerTD(playerid);
 		for( new i = 0; i < 1; i ++)
 		{
-			PlayerTextDrawShow(playerid, ServerTimer[playerid][i]);
+			PlayerTextDrawShowEx(playerid, ServerTimer[playerid][i]);
 		}
 	}
 	else if(show == false)
@@ -89235,7 +89239,7 @@ stock InitBottomBar(playerid)
 		TextDrawShowForPlayer(playerid, PBottomBarGlobal[i]);
 	}
 	for(new i = 0; i < 10; i++){
-		PlayerTextDrawShow(playerid, PBottomBarPlayer[playerid][i]);
+		PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
 	}
 }
 stock RemovePlayerBottomBar(playerid)
@@ -90745,10 +90749,10 @@ FUNCTION:ShowChatBotTD(playerid, text[])
 {
 	if(CB_PChatBotActive[playerid] == 0){
 	    CreateChatBotTD(playerid);
-	    PlayerTextDrawShow(playerid, ChatBotTD[playerid][0]);
-		PlayerTextDrawShow(playerid, ChatBotTD[playerid][1]);
-		PlayerTextDrawShow(playerid, ChatBotTD[playerid][2]);
-		PlayerTextDrawShow(playerid, ChatBotTD[playerid][3]);
+	    PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][0]);
+		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][1]);
+		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][2]);
+		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][3]);
 		CB_PChatBotActive[playerid] = 1;
 	}
 	new str[500], str2[500];
@@ -91844,7 +91848,7 @@ FUNCTION:ShowATMMachineEx(playerid)
 {
 	for( new i = 0; i < 35; i ++)
 	{
-		PlayerTextDrawShow(playerid, ATMTextdraw[playerid][i]);
+		PlayerTextDrawShowEx(playerid, ATMTextdraw[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -91858,7 +91862,7 @@ stock ShowATMMachine(playerid, bool:show)
 		SetTimerEx("ShowATMMachineEx", 150, false, "d", playerid);
 		for( new i = 0; i < 35; i ++)
 		{
-			PlayerTextDrawShow(playerid, ATMTextdraw[playerid][i]);
+			PlayerTextDrawShowEx(playerid, ATMTextdraw[playerid][i]);
 		}
 
 	}
@@ -91888,7 +91892,7 @@ stock ATMClick(playerid, PlayerText:playertextid)
 		new string[128];
 		format(string, sizeof(string), "bal: %s", AddCommas(PI[playerid][pBank]), AddCommas(Inventory_Count(playerid, "white money")));
 		PlayerTextDrawSetString(playerid, ATMTextdraw[playerid][30], string);
-		PlayerTextDrawShow(playerid, ATMTextdraw[playerid][30]);
+		PlayerTextDrawShowEx(playerid, ATMTextdraw[playerid][30]);
 	}
 	if(playertextid == ATMTextdraw[playerid][32]) // Transfer
 	{

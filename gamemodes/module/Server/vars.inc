@@ -288,7 +288,7 @@ new connectionID;
 new queryBuffer[1024];
 
 ////////////VEHICLE PANEL/////////////////////////////////
-new PlayerText:CentelockTD[MAX_PLAYERS][23];
+new PlayerText:CentelockTD[MAX_PLAYERS][24];
 new PlayerText:FuelTD[MAX_PLAYERS][32];
 new PlayerText:WalkieTD[MAX_PLAYERS][2];
 
