@@ -6156,44 +6156,44 @@ SetPlayerInPaintball(playerid, type)
 		    pbNext = 0;
 		}
 	}
-	else if(type == 3)
-	{
-		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
-	    new rand = random(sizeof(paintballDSpawns));
-		SetPlayerPos(playerid, paintballDSpawns[rand][0], paintballDSpawns[rand][1], paintballDSpawns[rand][2]);
-		SetPlayerFacingAngle(playerid, paintballDSpawns[rand][3]);
-		SetPlayerInterior(playerid, 0);
-		SetPlayerVirtualWorld(playerid, 1000);
-		SetCameraBehindPlayer(playerid);
+	// else if(type == 3)
+	// {
+	// 	GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
+	//     new rand = random(sizeof(paintballDSpawns));
+	// 	SetPlayerPos(playerid, paintballDSpawns[rand][0], paintballDSpawns[rand][1], paintballDSpawns[rand][2]);
+	// 	SetPlayerFacingAngle(playerid, paintballDSpawns[rand][3]);
+	// 	SetPlayerInterior(playerid, 0);
+	// 	SetPlayerVirtualWorld(playerid, 1000);
+	// 	SetCameraBehindPlayer(playerid);
 
-		GangZoneShowForPlayer(playerid, zone_paintball[0], 0xFFFF0096);
+	// 	GangZoneShowForPlayer(playerid, zone_paintball[0], 0xFFFF0096);
 
-	    SetScriptHealth(playerid, 25.0);
-		SetScriptArmour(playerid, 0.0);
+	//     SetScriptHealth(playerid, 25.0);
+	// 	SetScriptArmour(playerid, 0.0);
 
-		GiveTempWeapon(playerid, 24, true);
+	// 	GiveTempWeapon(playerid, 24, true);
 
-		PI[playerid][pPaintball] = 3;
-	}
-	else if(type == 4)
-	{
-		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
-		new rand = random(sizeof(paintballSSpawns));
-		SetPlayerPos(playerid, paintballSSpawns[rand][0], paintballSSpawns[rand][1], paintballSSpawns[rand][2]);
-		SetPlayerFacingAngle(playerid, paintballSSpawns[rand][3]);
-		SetPlayerInterior(playerid, 0);
-		SetPlayerVirtualWorld(playerid, 1001);
-		SetCameraBehindPlayer(playerid);
+	// 	PI[playerid][pPaintball] = 3;
+	// }
+	// else if(type == 4)
+	// {
+	// 	GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
+	// 	new rand = random(sizeof(paintballSSpawns));
+	// 	SetPlayerPos(playerid, paintballSSpawns[rand][0], paintballSSpawns[rand][1], paintballSSpawns[rand][2]);
+	// 	SetPlayerFacingAngle(playerid, paintballSSpawns[rand][3]);
+	// 	SetPlayerInterior(playerid, 0);
+	// 	SetPlayerVirtualWorld(playerid, 1001);
+	// 	SetCameraBehindPlayer(playerid);
 
-		GangZoneShowForPlayer(playerid, zone_paintball[1], 0xFFFF0096);
+	// 	GangZoneShowForPlayer(playerid, zone_paintball[1], 0xFFFF0096);
 
-	    SetScriptHealth(playerid, 38.0);
-		SetScriptArmour(playerid, 0.0);
+	//     SetScriptHealth(playerid, 38.0);
+	// 	SetScriptArmour(playerid, 0.0);
 
-		GiveTempWeapon(playerid, 34, true);
+	// 	GiveTempWeapon(playerid, 34, true);
 
-		PI[playerid][pPaintball] = 4;
-	}
+	// 	PI[playerid][pPaintball] = 4;
+	// }
 }
 
 stock TrackPlayer(playerid, targetid)
@@ -32084,11 +32084,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					 { 
 						 NotifyPlayer(playerid, 5, "~r~Pb points already reseted.");
 					 } else {
-						// PI[extraid][pPbpoint] = 0;
-						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET pbpoint = 0");
-				        mysql_tquery(connectionID, queryBuffer);
+						for(new i = 0; i < cache_num_rows(); ++ i)
+						{
+						PI[i][pPbpoint] = 0;
+						
+						}
 						NotifyPlayer(playerid, 5, "~r~Pb points reseted successfully.");
-
 					 }
 				}
 			}
