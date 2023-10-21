@@ -950,6 +950,7 @@ enum pEnum
 	Float:pHealth,
 	Float:pArmor,
 	Float:pArmorPb,
+	Float:pHealthPb,
 	pWarnings,
 	pLastDoctor,
 	pComserv,

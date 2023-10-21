@@ -6109,6 +6109,7 @@ SetPlayerInPaintball(playerid, type)
 	if(type == 1)
 	{
 		GetPlayerArmour(playerid, PI[playerid][pArmorPb]);
+		GetPlayerHealth(playerid, PI[playerid][pHealthPb]);
 		new rand = random(sizeof(paintballFSpawns));
 		SetPlayerPos(playerid, paintballFSpawns[rand][0], paintballFSpawns[rand][1], paintballFSpawns[rand][2]);
 		SetPlayerFacingAngle(playerid, paintballFSpawns[rand][3]);
@@ -44375,6 +44376,7 @@ CMD:exit(playerid, params[])
 		GangZoneHideForPlayer(playerid, zone_paintball[1]);
 		SetPlayerToSpawn(playerid);
 		SetScriptArmour(playerid, PI[playerid][pArmorPb]);
+		SetScriptHealth(playerid, PI[playerid][pHealthPb]);
 		if(SavedPos[playerid][sPosX] == 0.0 && SavedPos[playerid][sPosY] == 0.0 && SavedPos[playerid][sPosZ] == 0.0) return 1;
 		SetPlayerPos(playerid, SavedPos[playerid][sPosX], SavedPos[playerid][sPosY], SavedPos[playerid][sPosZ]);
 	}
