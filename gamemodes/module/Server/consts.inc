@@ -1945,7 +1945,6 @@ new const vehicleArray[][carEnum] =
 	{"Cars",       		561, 1250000},/*Stratum*/
 	{"Cars",       		500, 1210000},/*Mesa*/
 	{"Cars",       		442, 310000},/*Romero*/
-	{"Cars",       		562, 4500000},/*Elegy*/
 	{"Cars",       		565, 1800000}, /*Flash*/
 	
 	{"Sports",    	    522,310000},//nrg
