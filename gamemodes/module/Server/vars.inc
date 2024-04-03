@@ -234,9 +234,7 @@ new PlayerText:ServerTimer[MAX_PLAYERS][1];
 new PlayerText:ATMTextdraw[MAX_PLAYERS][35];
 
 new bool:HidingOrNot[MAX_PLAYERS] = {false, ...};
-#if !DIRECT_LOGIN
 new PlayerText:LoginScreen[MAX_PLAYERS][18];
-#endif
 
 new Text:Textdraw3;
 // Driving Textdraw

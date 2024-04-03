@@ -4101,11 +4101,8 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOGIN:
 		{
-			#if DIRECT_LOGIN
-			format(string, sizeof(string), ""WHITE"Our system is detected that account is already "ORANGE"registred"WHITE", please login below.\n\nUsername: %s\nPassword:", GetPlayerNameEx(playerid));
-			ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, ""WHITE"",string,"Login", "");
-			#endif
-			//ShowLoginScreen(playerid, true);
+			format(string, sizeof(string), ""WHITE"Our system is detected that account is already "ORANGE"registred"WHITE", please login below.\n\nUsername: %s\nPassword:  \n\nDont share your account password with others. \n If you forgot password contact server management in discord.", GetPlayerNameEx(playerid));
+			ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, ""WHITE"",string,"Login", "Exit");
 		}
 		case DIALOG_GENDER:
 		{
@@ -11148,6 +11145,7 @@ GetNearbyBoombox(playerid)
 }
 
 stock NotifyPlayer(playerid, type, const str[], time = 7000) {
+	if(FCNPC_IsValid(playerid)) return 1;
 	if (PI[playerid][pNotification]) {
 	    ShowNotificationTD(playerid, type, false);
 	}
@@ -17077,11 +17075,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 	    {
 	        if(rows)
 	        {
-				#if !DIRECT_LOGIN
 				ShowLoginScreen(extraid, true);
-				#else
-				ShowDialogToPlayer(extraid, DIALOG_LOGIN);
-				#endif
 			}
 			else
 			{
@@ -17674,9 +17668,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 					    mysql_tquery(connectionID, queryBuffer);
 					}
 				}
-				#if !DIRECT_LOGIN
 				ShowLoginScreen(extraid, false);
-				#endif
 				if(PI[extraid][pVoiceChat] == 1)
 				{
 					SvMutePlayerEnable(extraid);
@@ -19385,11 +19377,6 @@ public OnGameModeInit()
 	print("|		NEW CITY ROLEPLAY      ");
 	print("|	"SERVER_NAME" Version - "VERSION"");
 	print("|	Last Update game version - "VERSION"");
-	#if !DIRECT_LOGIN
-	print("|	Direct Login - Disabled");
-	#else
-	print("|	Direct Login - Enabled");
-	#endif
 	#if !NO_INTRO
 	print("|	Intro Module - Enabled");
 	#else
@@ -21864,33 +21851,23 @@ public OnPlayerDamageDone(playerid, Float:amount, issuerid, weapon, bodypart)
 	}
 	return 1;
 }
-public OnPlayerClickTextDraw(playerid, Text:clickedid)
+public OnCancelDynamicTextDraw(playerid)
 {
-	if(!IsPlayerConnected(playerid)) return 1;
-	if(_:clickedid == INVALID_TEXT_DRAW)
-    {
-		if(GetPVarInt(playerid, "fueltd") == 1) ShowFuelStationTD(playerid, false);
-		if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
-		if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
-		if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
-        return 1;
-    }
+	if(GetPVarInt(playerid, "fueltd") == 1) ShowFuelStationTD(playerid, false);
+	if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
+	if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
+	if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
     return 0;
 }
-public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
+public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 {
-	#if !DIRECT_LOGIN
-    if(playertextid == LoginScreen[playerid][16]) // login system
+    if(textid == LoginScreen[playerid][16]) // login system
     {
-        new String[5028];
-        format(String, sizeof(String), ""WHITE"Our system is detected that account is already "ORANGE"registred"WHITE", please login below.\n\nUsername: %s\nPassword:  \n\nDont share your account password with others. \n If you forgot password contact server management in discord.", GetPlayerNameEx(playerid));
-		return ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, ""WHITE"",String,"Login", "");
+        ShowDialogToPlayer(playerid, DIALOG_LOGIN);
     }
-	#endif
-
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
-    if(playertextid == CentelockTD[playerid][11]) //lock
+    if(textid == CentelockTD[playerid][11]) //lock
 	{
     	new id;
 		if((id = GetNearbyVehicle(playerid)) != INVALID_VEHICLE_ID && (IsVehicleOwner(playerid, id) || PI[playerid][pVehicleKeys] == id || (VehicleInfo[id][vGang] >= 0 && VehicleInfo[id][vGang] == PI[playerid][pGang]) || VehicleInfo[id][vFactionType] >= 0 && VehicleInfo[id][vFactionType] == PI[playerid][pFaction]))
@@ -21914,7 +21891,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 			}
 		}
 	}
-	if(playertextid == CentelockTD[playerid][12]) //unlock
+	if(textid == CentelockTD[playerid][12]) //unlock
 	{
 		new id;
 		if((id = GetNearbyVehicle(playerid)) != INVALID_VEHICLE_ID && (IsVehicleOwner(playerid, id) || PI[playerid][pVehicleKeys] == id || (VehicleInfo[id][vGang] >= 0 && VehicleInfo[id][vGang] == PI[playerid][pGang]) || VehicleInfo[id][vFactionType] >= 0 && VehicleInfo[id][vFactionType] == PI[playerid][pFaction]))
@@ -21937,7 +21914,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 			}
 		}
 	}
-	if(playertextid == CentelockTD[playerid][14]) //alarm
+	if(textid == CentelockTD[playerid][14]) //alarm
 	{
 		new id;
 		if((id = GetNearbyVehicle(playerid)) != INVALID_VEHICLE_ID && (IsVehicleOwner(playerid, id) || PI[playerid][pVehicleKeys] == id || (VehicleInfo[id][vGang] >= 0 && VehicleInfo[id][vGang] == PI[playerid][pGang]) || VehicleInfo[id][vFactionType] >= 0 && VehicleInfo[id][vFactionType] == PI[playerid][pFaction]))
@@ -21957,7 +21934,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 			}
 		}	
 	}
-	if(playertextid == CentelockTD[playerid][17]) //silent
+	if(textid == CentelockTD[playerid][17]) //silent
 	{
 		new id;
 		if((id = GetNearbyVehicle(playerid)) != INVALID_VEHICLE_ID && (IsVehicleOwner(playerid, id) || PI[playerid][pVehicleKeys] == id || (VehicleInfo[id][vGang] >= 0 && VehicleInfo[id][vGang] == PI[playerid][pGang]) || VehicleInfo[id][vFactionType] >= 0 && VehicleInfo[id][vFactionType] == PI[playerid][pFaction]))
@@ -21977,7 +21954,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 			}
 		}
 	}
-    if(playertextid == CentelockTD[playerid][22]) // close
+    if(textid == CentelockTD[playerid][22]) // close
 	{
 	    new vehicleid = GetPlayerVehicleID(playerid);
         ShowCenterLockTD(playerid, false);
@@ -21990,15 +21967,15 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
     //------------------[FUELTD]---------------------
 	///////////////////////////////////////////////////////////////////////
 	//walkietd
-    if(playertextid == WalkieTD[playerid][1])
+    if(textid == WalkieTD[playerid][1])
 	{
 	       ShowDialogToPlayer(playerid, DIALOG_WALKIEID);
 	}
-    if(playertextid == FuelTD[playerid][29]) // refuel
+    if(textid == FuelTD[playerid][29]) // refuel
 	{
 	       callcmd::refueltd(playerid,"");
 	}
-	if(playertextid == FuelTD[playerid][31]) // addfuel
+	if(textid == FuelTD[playerid][31]) // addfuel
 	{
 	    new vehicleid = GetPlayerVehicleID(playerid);
 		new gsid = GetNearbyGSstation(playerid);
@@ -22037,7 +22014,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	    }
 		PI[playerid][pAddFTime] = VehicleInfo[vehicleid][vFuelstock];
 	}
-	if(playertextid == FuelTD[playerid][30]) // buyfuel
+	if(textid == FuelTD[playerid][30]) // buyfuel
 	{
 	      new gsid = GetNearbyGSstation(playerid);
 	      if(Inventory_Count(playerid, "white money") < GSInfo[gsid][gsPrice])
@@ -22060,20 +22037,20 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	      mysql_tquery(connectionID, queryBuffer);
 	}
 	
-	if(_:playertextid != INVALID_TEXT_DRAW )
+	if(_:textid != INVALID_TEXT_DRAW )
 	{
-		DriverTestPTD(playerid, PlayerText:playertextid);
-		ATMClick(playerid, PlayerText:playertextid);
-		OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid);
+		DriverTestPTD(playerid, PlayerText:textid);
+		ATMClick(playerid, PlayerText:textid);
+		OnPlayerClickPhoneTextDraw(playerid, PlayerText:textid);
 	}
 	//Bank
-    if(playertextid == BankTD1[playerid][2])
+    if(textid == BankTD1[playerid][2])
 	{
 		HideBank1(playerid);
 		ShowBank(playerid);
 		SM(playerid, COLOR_GREEN, "Your Fingerprints has succesfully confirm. You Have now Access To Your Bank Account");
 	}
-	if(playertextid == BankTD[playerid][9])
+	if(textid == BankTD[playerid][9])
 	{
 	    if(PI[playerid][pBank] < 10000)
 		{
@@ -22086,7 +22063,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
         mysql_tquery(connectionID, queryBuffer);
         SM(playerid, COLOR_AQUA, "You have withdrawn $10000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
     }
-    if(playertextid == BankTD[playerid][11])
+    if(textid == BankTD[playerid][11])
 	{
 	    if(PI[playerid][pBank] < 50000)
 		{
@@ -22099,7 +22076,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
         mysql_tquery(connectionID, queryBuffer);
         SM(playerid, COLOR_AQUA, "You have withdrawn $50000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
     }
-	if(playertextid == BankTD[playerid][13])
+	if(textid == BankTD[playerid][13])
 	{
 	    if(PI[playerid][pBank] < 100000)
 		{
@@ -22112,24 +22089,24 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
         mysql_tquery(connectionID, queryBuffer);
         SM(playerid, COLOR_AQUA, "You have withdrawn $100000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
     }
-	if(playertextid == BankTD[playerid][19])
+	if(textid == BankTD[playerid][19])
 	{
         ShowDialogToPlayer(playerid, DIALOG_ATMDEPOSIT);
     }
-	if(playertextid == BankTD[playerid][20])
+	if(textid == BankTD[playerid][20])
 	{
         ShowDialogToPlayer(playerid, DIALOG_ATM1);
     }
-	if(playertextid == BankTD[playerid][21])
+	if(textid == BankTD[playerid][21])
 	{
         ShowDialogToPlayer(playerid, DIALOG_ATM_TRANSFER);
     }
-    if(playertextid == BankTD[playerid][25])
+    if(textid == BankTD[playerid][25])
 	{
 		HideBank(playerid);
 		CancelSelectTextDraw(playerid);
 	}
-	if(playertextid == BankTD[playerid][37])
+	if(textid == BankTD[playerid][37])
 	{
         if(PI[playerid][pBank] < 5000)
         {
@@ -22143,7 +22120,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
         GameTextForPlayer(playerid, "~g~Applying ~w~for ~g~ATM Card", 5000, 1);
         SetTimerEx("AtmApply", 5000, false, "i", playerid);
     }
-	if(playertextid == HackingScreen[playerid][21])
+	if(textid == HackingScreen[playerid][21])
 	{
 	   if(PI[playerid][pPnconnect] == 1)
 	   {
@@ -22158,7 +22135,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	   PlayerTextDrawSetString(playerid, HackingScreen[playerid][18], string);
 	   SetTimerEx("Hackerlap3", 2000, false, "i", playerid);
     }
-    if(playertextid == HackingScreen[playerid][22])
+    if(textid == HackingScreen[playerid][22])
 	{
 	    if(PI[playerid][pSerconnect] ==1)
 		{
@@ -22178,7 +22155,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	    SetTimerEx("Hackerlap0", 2000, false, "i", playerid);
 	    
     }
-    if(playertextid == HackingScreen[playerid][23])
+    if(textid == HackingScreen[playerid][23])
 	{
 	   if(PI[playerid][pHackstrtd] ==1)
 	   {
@@ -22197,7 +22174,7 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:playertextid)
 	   PlayerTextDrawSetString(playerid, HackingScreen[playerid][18], string);
 	   SetTimerEx("Hackerlap4", 2000, false, "i", playerid);
     }
-    if(playertextid == HackingScreen[playerid][13])
+    if(textid == HackingScreen[playerid][13])
 	{
 	    if(PI[playerid][pHackstrtd] ==0)
 		{
@@ -81317,7 +81294,7 @@ stock GetVehicleCargoSize(modelid)
     }
     return 0;
 }
-#if !DIRECT_LOGIN
+
 stock ShowLoginScreen(playerid, bool:show)
 {
 	if(show == true)
@@ -81355,7 +81332,6 @@ stock ShowLoginScreen(playerid, bool:show)
 		}
 	}
 }
-#endif
 stock UploadAntiCheatSettings()
 {
 	printf("[Nex AC] : Loading data from database...");
@@ -89293,9 +89269,7 @@ stock ShowTimerTD(playerid, bool:show)
 
 stock CreatePlayerTextDraws(playerid)
 {
-	#if !DIRECT_LOGIN
     #include "module/TextDraw/login.inc"
-	#endif
     #include "module/TextDraw/bank.inc"
 	#include "module/TextDraw/influence.inc"
 	#include "module/TextDraw/bottombarplayer.inc"
@@ -90770,18 +90744,19 @@ CMD:claimbiz(playerid, params[])
 
 stock RemoveSpace(arg[])
 {
-    new pos;
-    if (strfind(arg, " ", true) != -1)
+    new pos, result[2024];
+	strcpy(result, arg);
+    if (strfind(result, " ", true) != -1)
     {
-        pos = strfind(arg, " ", true);
-        strdel(arg, pos, pos+1);
-        strins(arg, "+", pos, 240);
-        RemoveSpace(arg);
+        pos = strfind(result, " ", true);
+        strdel(result, pos, pos+1);
+        strins(result, "+", pos, 240);
+        RemoveSpace(result);
     }
     else{
-         return arg;
+        return result;
     }
-    return arg;
+    return result;
 }
 
 FUNCTION:ResetChatBotVar(playerid)

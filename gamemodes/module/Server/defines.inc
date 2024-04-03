@@ -190,7 +190,6 @@
 #define MODE_CITY               1       // 1 == Main  |  0 == Test             This is used to change script mode (Test/Main)
 #define USE_DC_CONNECTOR        1       //Comment this line to stop loading discord connector
 #define NO_INTRO                0       // 1 == Intro will not show | 0 == Intro will show
-#define DIRECT_LOGIN            0       // 1 == Login textdraw will not show | 0 == Login textdraw will show
 
 #if NO_INTRO == 1
 // No error here
@@ -198,14 +197,6 @@
 // No error here
 #else
     #error The Macro NO_INTRO is only allowed to be 1 or 0. (Go to defines.inc and update it)
-#endif
-
-#if DIRECT_LOGIN == 1
-// No error here
-#elseif DIRECT_LOGIN == 0
-// No error here
-#else
-    #error The Macro DIRECT_LOGIN is only allowed to be 1 or 0. (Go to defines.inc and update it)
 #endif
 
 #if defined USE_DC_CONNECTOR

@@ -94,3 +94,10 @@
 - warchat added
 - turfwar updated(bugs fixed)
 - map integrated to main pwn
+
+### Script Structure change(Wednesday, 3 April, 2024)
+
+- Pawn compailer updated to latest(v3.10.10)
+- FCNPC Updated to latest(v2.0.8)
+- textdraw-streamer updated to latest(v2.0.3)
+- Login Textraw compile time toggle removed due textdraw-streamer bug

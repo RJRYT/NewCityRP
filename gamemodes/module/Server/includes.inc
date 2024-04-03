@@ -25,4 +25,6 @@
 #include <FCNPC>
 #include <textdraw-streamer>
 #include <mxINI>
-#pragma disablerecursion
+
+#pragma warning disable 239
+#pragma warning disable 214
