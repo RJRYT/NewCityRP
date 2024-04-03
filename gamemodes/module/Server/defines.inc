@@ -188,23 +188,11 @@
 //==============>[ SERVER CONFIG ]<==============//
 
 #define MODE_CITY               1       // 1 == Main  |  0 == Test             This is used to change script mode (Test/Main)
-#define USE_DC_CONNECTOR        1       //Comment this line to stop loading discord connector
-#define NO_INTRO                0       // 1 == Intro will not show | 0 == Intro will show
 
-#if NO_INTRO == 1
-// No error here
-#elseif NO_INTRO == 0
-// No error here
-#else
-    #error The Macro NO_INTRO is only allowed to be 1 or 0. (Go to defines.inc and update it)
-#endif
+//Command Prefix
+#define DCMD_PREFIX '!'
+#include <discord-connector>
+#include <discord-cmd>
 
-#if defined USE_DC_CONNECTOR
-    //Command Prefix
-    #define DCMD_PREFIX '!'
-    #include <discord-connector>
-    #include <discord-cmd>
-
-    #define Dcc_RJRYT "770988400047947796"
-    #define Dcc_BOSS "610513919601279005"
-#endif
+#define Dcc_RJRYT "770988400047947796"
+#define Dcc_BOSS "610513919601279005"

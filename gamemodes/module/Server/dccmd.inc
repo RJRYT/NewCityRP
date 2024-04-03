@@ -5,7 +5,7 @@ DCMD:ahelp(author, channel, params[])
 	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
 		return 1;
 	}
-	new string[5000], title[50];
+	new string[1000], title[50];
     format(title, sizeof(title), "NCRP All Commands");
     format(string, sizeof(string), "```\nhelp, dcchaton, dcchatoff, wh, unwh, saveall, ban, unban, oban, kick,\
 	sendtomall, chat, tab, revive, setstatus, setupdc, link, info, pinfo,\
@@ -13,13 +13,13 @@ DCMD:ahelp(author, channel, params[])
 	findaccount, listvoucher, ahelp\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
-    DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 DCMD:help(author, channel, params[])
 {
-    new string[5000], title[50];
+    new string[2000], title[50];
     format(title, sizeof(title), "New City Roleplay Discord Commands");
     format(string, sizeof(string), "```\n\
 	1. !wh (to whitelist a player; Usage !wh [username])\n\n\
@@ -42,7 +42,7 @@ DCMD:help(author, channel, params[])
 	18. !link (to connect your account with discord; Usage !link [ig-name] [dc id])\n\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
-    DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
@@ -330,24 +330,20 @@ DCMD:tab(author, channel, params[])
 	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
 		return 1;
 	}
-	new string[MAX_PLAYER_NAME * 100], title[80], count = 0, name[MAX_PLAYER_NAME+1];
-    strcat(string, "|  ID\t  Name\t    Level\t    Ping");
+	new string[MAX_PLAYER_NAME * 80], title[80], count = 0, name[MAX_PLAYER_NAME+1];
+    strcat(string, "```\nID\t  Name\t    Level\t    Ping");
     foreach(Player, i)
     {
         if(IsPlayerConnected(i))
         {
             count++;
             GetPlayerName(i, name, sizeof(name));
-            format(string, sizeof(string), "%s\n |  %d\t    %s\t    %d\t    %d", string, i, name, GetPlayerScore(i), GetPlayerPing(i));
+            format(string, sizeof(string), "%s\n%d\t    %s\t    %d\t    %d", string, i, name, GetPlayerScore(i), GetPlayerPing(i));
         }
     }
-	new forvale[50];
-	format(forvale, sizeof(forvale), "\n |  %d\t    [NCRP]Vale_Service\t    0\t    75", Vale_Id);
-	strcat(string, forvale);
     format(title, sizeof(title), " New City Roleplay  |  Players Online: %d", count);
-    new Strings[5070];
-	format(Strings, sizeof(Strings), " ```\n %s\n-------------------------------------\n```", string);
-    new DCC_Embed:embed = DCC_CreateEmbed(title, Strings);
+	format(string, sizeof(string), "%s\n```", string);
+    new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, "NEW CITY ROLEPLAY "VERSION"");
     DCC_SendChannelEmbedMessage(channel, embed);
@@ -544,7 +540,7 @@ DCMD:info(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 
@@ -573,7 +569,7 @@ DCMD:pinfo(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 
@@ -616,7 +612,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 2: {
@@ -639,7 +635,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 3: {
@@ -663,7 +659,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 4: {
@@ -687,7 +683,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 5: {
@@ -711,7 +707,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 6: {
@@ -735,7 +731,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 7: {
@@ -758,7 +754,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    default: {
@@ -807,7 +803,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 2: {
@@ -831,7 +827,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 3: {
@@ -855,7 +851,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 4: {
@@ -879,7 +875,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 5: {
@@ -903,7 +899,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 6: {
@@ -927,7 +923,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 7: {
@@ -951,7 +947,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 8: {
@@ -975,7 +971,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 9: {
@@ -999,7 +995,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 10: {
@@ -1023,7 +1019,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 11: {
@@ -1047,7 +1043,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    default: {
@@ -1221,7 +1217,7 @@ DCMD:whinfo(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://media.discordapp.net/attachments/890504435829178378/946359994167730186/1645700192583.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 DCMD:createvoucher(author, channel, params[])

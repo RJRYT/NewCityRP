@@ -117,11 +117,11 @@ new SmokeTime[MAX_PLAYERS];
 
 // Tutorial
 new InsideTut[MAX_PLAYERS];
-#if !NO_INTRO
+
 // Login Textdraws by RJRYT
 new Text:IntroTD[22];
 new PlayerBar:IntroBar[MAX_PLAYERS][1];
-#endif
+
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
 new PlayerText:PBottomBarPlayer[MAX_PLAYERS][13];

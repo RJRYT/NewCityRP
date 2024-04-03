@@ -1420,25 +1420,22 @@ stock GetWeaponModel(weaponid)
 	}
 	return 0;
 }
-#if defined USE_DC_CONNECTOR
-	//new DCC_Channel:logs;
-	new DCC_Channel:mysqlerror;
-	//new DCC_Channel:gchatlog;
-	new DCC_Channel:DcAnn;
-	//new DCC_Channel:cmdlogs;
-	//new DCC_Channel:modlog;
-	new DCC_Channel:Whchannel;
-	//new DCC_Channel:killlogs;
-	//new DCC_Channel:gangchat;
-	//new DCC_Channel:faction_log;
-	//new DCC_Channel:adminlog;
-	//new DCC_Channel:cashlog;
-	new DCC_Channel:reportlog;
-	//new DCC_Channel:cheatlog;
-#endif
+//new DCC_Channel:logs;
+new DCC_Channel:mysqlerror;
+//new DCC_Channel:gchatlog;
+new DCC_Channel:DcAnn;
+//new DCC_Channel:cmdlogs;
+//new DCC_Channel:modlog;
+new DCC_Channel:Whchannel;
+//new DCC_Channel:killlogs;
+//new DCC_Channel:gangchat;
+//new DCC_Channel:faction_log;
+//new DCC_Channel:adminlog;
+//new DCC_Channel:cashlog;
+new DCC_Channel:reportlog;
+//new DCC_Channel:cheatlog;
 main()
 {
-#if defined USE_DC_CONNECTOR
     //logs = DCC_FindChannelById(Dcc_Logs);
     mysqlerror = DCC_FindChannelById(Dcc_SqlError);
     //gchatlog = DCC_FindChannelById(Dcc_GChat);
@@ -1453,7 +1450,6 @@ main()
     //cashlog = DCC_FindChannelById(Dcc_CashLog);
 	reportlog = DCC_FindChannelById(Dcc_Report);
 	//cheatlog = DCC_FindChannelById(Dcc_CheatLog);
-#endif
 }
 #include "module/Server/attach.inc"
 LocateMethod(playerid, params[])
@@ -12102,7 +12098,7 @@ FUNCTION:ShowMainMenuCamera(playerid)
 	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LOOKUP_BANS, playerid);
     InterpolateCameraPos(playerid, 281.193115, -874.239746, 468.853118, 1441.877929, -893.084533, 99.154869, 5000);
 	InterpolateCameraLookAt(playerid, 284.856597, -873.483947, 465.535339, 1439.958984, -888.602478, 98.046501, 5000);
-	#if !NO_INTRO
+
 	TextDrawHideForPlayer(playerid, IntroTD[0]);
 	TextDrawHideForPlayer(playerid, IntroTD[1]);
 	TextDrawHideForPlayer(playerid, IntroTD[2]);
@@ -12127,7 +12123,6 @@ FUNCTION:ShowMainMenuCamera(playerid)
 	TextDrawHideForPlayer(playerid, IntroTD[21]);
 	HidePlayerProgressBar(playerid, IntroBar[playerid][0]);
 	DestroyPlayerProgressBar(playerid, IntroBar[playerid][0]);
-	#endif
 }
 FUNCTION:UnfreezeNewbie(playerid)
 {
@@ -16589,11 +16584,9 @@ FUNCTION:OnAdminUnbanUser(playerid, username[])
 		mysql_tquery(connectionID, queryBuffer);
 
 		SendAdminMessage(COLOR_LIGHTRED, "AdmCmd: %s has unbanned %s.", GetRPName(playerid), username);
-		#if defined USE_DC_CONNECTOR
         new zString[128];
 	    format(zString, sizeof(zString), "```Discord: %s (uid: %i) has unbanned %s.```", GetPlayerNameEx(playerid), PI[playerid][pID], username);
 	    SendEmbedMsg(Whchannel, "New City Roleplay Moderation", zString);
-		#endif
 		
 	}
 	else
@@ -16605,9 +16598,7 @@ FUNCTION:OnAdminUnbanUser(playerid, username[])
 }
 FUNCTION:OnDCUnbanUser(username[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
-	#endif
 	if(cache_get_row_count(connectionID))
 	{
 	    if(cache_get_row_int(0, 1))
@@ -16619,12 +16610,9 @@ FUNCTION:OnDCUnbanUser(username[], channel[])
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM bans WHERE id = %i", cache_get_row_int(0, 0));
 		mysql_tquery(connectionID, queryBuffer);
 
-		#if defined USE_DC_CONNECTOR
         new zString[128];
 	    format(zString, sizeof(zString), "```Discord: %s was unbanned.```",  username);
 	    SendEmbedMsg(ch, "New City Roleplay Moderation", zString);
-		#endif
-		
 	}
 	else
 	{
@@ -16635,9 +16623,7 @@ FUNCTION:OnDCUnbanUser(username[], channel[])
 }
 FUNCTION:Setupdc(username[], dcid[], discord[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
-	#endif
 	if(!cache_get_row_count(connectionID))
 	{
 		SendMessageToDiscord(channel, "`The player specified doesn't exist.`");
@@ -16649,11 +16635,9 @@ FUNCTION:Setupdc(username[], dcid[], discord[], channel[])
 
 	     SAM(COLOR_LIGHTRED, "DISCORD: NCRP bot has set %s's discord account.  user id -> %s  discord name -> %s`", username, dcid, discord);
 
-		#if defined USE_DC_CONNECTOR
 	     new string[1208];
 	     format(string, sizeof(string), "`AdmCmd: NCRP BOT has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
-		 #endif
 	}
 }
 
@@ -16674,12 +16658,10 @@ FUNCTION:DCC_FindAccount(userid[], ch[])
 }
 FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
     new DCC_User:user = DCC_FindUserById(dcid);
     new DCC_Guild:guild = DCC_FindGuildById(Dcc_Guild);
     new DCC_Role:role = DCC_FindRoleById(Dcc_WhRole);
-	#endif
 	if(!cache_get_row_count(connectionID))
 	{
 		SendMessageToDiscord(channel, "`The player specified doesn't exist.`");
@@ -16689,14 +16671,12 @@ FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
 	     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 1, dcsetup = 1, discordname = '%s', discordid = '%s' WHERE username = '%e'", discord, dcid, username);
 	     mysql_tquery(connectionID, queryBuffer);
 
-		#if defined USE_DC_CONNECTOR
 	     new string[1208];
 	     format(string, sizeof(string), "`"SERVER_BOT" has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
 	     format(string, sizeof(string), "%s", username);
 	     DCC_AddGuildMemberRole(guild, user, role);
 	     DCC_SetGuildMemberNickname(guild, user, string);
-		 #endif
 	}
 }
 FUNCTION:OnAdminLockAccount(playerid, username[])
@@ -16710,21 +16690,18 @@ FUNCTION:OnAdminLockAccount(playerid, username[])
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 1 WHERE username = '%e'", username);
 	    mysql_tquery(connectionID, queryBuffer);
 
-		#if defined USE_DC_CONNECTOR
         new string0[128];
         format(string0, sizeof(string0), "```Discord: %s's account has been whitelisted.```", username);
         SendEmbedMsg(Whchannel, "NCRP whitelist System", string0);
         SendEmbedMsg(Whchannel, "NCRP Whitelist system", string0);
-		#endif
+
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has whitelist %s's account.", GetRPName(playerid), username);
 	    Log_Write("log_admin", "%s (uid: %i) whitelist %s's account.", GetPlayerNameEx(playerid), PI[playerid][pID], username);
 	}
 }
 FUNCTION:OnAdminDCLockAccount(playerid, username[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
 	new DCC_Channel:ch =DCC_FindChannelById(channel);
-	#endif
     if(!cache_get_row_count(connectionID))
 	{
 		new string011[128];
@@ -16736,11 +16713,10 @@ FUNCTION:OnAdminDCLockAccount(playerid, username[], channel[])
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 1 WHERE username = '%e'", username);
 	    mysql_tquery(connectionID, queryBuffer);
 
-		#if defined USE_DC_CONNECTOR
         new string0[128];
         format(string0, sizeof(string0), "```Discord: %s's account has been whitelisted.```", username);
         SendEmbedMsg(ch, "NCRP whitelist System", string0);
-		#endif
+
 		SAM(COLOR_LIGHTRED, "AdmCmd: Discord has whitelist %s's account.", username);
 	    Log_Write("log_admin", "%s (uid: %i) whitelist %s's account.", GetPlayerNameEx(playerid), PI[playerid][pID], username);
 	}
@@ -16762,9 +16738,7 @@ FUNCTION:OnAdminUnlockAccount(playerid, username[], channel[])
 }
 FUNCTION:OnAdminDCUnLockAccount(playerid, username[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
-	#endif
     if(!cache_get_row_count(connectionID))
 	{
 		new string011[128];
@@ -16776,11 +16750,10 @@ FUNCTION:OnAdminDCUnLockAccount(playerid, username[], channel[])
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET locked = 0 WHERE username = '%e'", username);
 	    mysql_tquery(connectionID, queryBuffer);
 
-		#if defined USE_DC_CONNECTOR
         new string0[128];
         format(string0, sizeof(string0), "```Discord: %s's account has been unwhitelisted.```", username);
         SendEmbedMsg(ch, "NCRP whitelist System", string0);
-		#endif
+
 		SAM(COLOR_LIGHTRED, "AdmCmd: Discord has unwhitelist %s's account.", username);
 	    Log_Write("log_admin", "%s's account has unwhitelisted from discord.", username);
 	}
@@ -16804,9 +16777,7 @@ FUNCTION:OnAdminChangeName(playerid, targetid, name[])
 }
 FUNCTION:OnDCOfflineBan(user[], username[], reason[], channel[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch =DCC_FindChannelById(channel);
-	#endif
     if(cache_get_row_count(connectionID))
 	{
 		new
@@ -16820,11 +16791,9 @@ FUNCTION:OnDCOfflineBan(user[], username[], reason[], channel[])
 		mysql_tquery(connectionID, queryBuffer);
 
         SAM(COLOR_LIGHTRED, "Discord: %s was offline banned by %s, reason: %s", username, user, reason);
-		#if defined USE_DC_CONNECTOR
         new string0[128];
         format(string0, sizeof(string0), "```\nDiscord: %s was offline banned by %s, reason: %s\n```", username, user, reason);
         SendEmbedMsg(ch, "NCRP offline ban", string0);
-		#endif
         Log_Write("log_punishments", "%s offline banned %s from discord, reason: %s", user, username, reason);
 	}
 	return 1;
@@ -16913,9 +16882,7 @@ public OnQueryError(errorid, error[], callback[], query[], connectionHandle)
 		fwrite(file, string);
 		fclose(file);
 		print(string);
-		#if defined USE_DC_CONNECTOR
 		SendEmbedMsg(mysqlerror, "NCRP MySQL Query Error", string);
-		#endif
 	}
 
 	SAM(COLOR_LIGHTRED, "AdmCmd: A MySQL error occurred (error %i). Details written to mysql_error.txt.", errorid);
@@ -16932,7 +16899,6 @@ FUNCTION:AtmApply(playerid)
     
     SM(playerid, COLOR_YELLOW, "[BANK] "CYAN"Your New ATM Card number is %i, "ORANGE"You can now acess Google pay.", PI[playerid][pAtm]);
 }
-#if !NO_INTRO
 FUNCTION:Showintro1(playerid)
 {
     TextDrawShowForPlayer(playerid, IntroTD[4]);
@@ -17031,7 +16997,6 @@ FUNCTION:Showintro15(playerid)
     SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 99.000000);
 	SetTimerEx("ShowMainMenuCamera", 300, false, "i", playerid);
 }
-#endif
 FUNCTION:OnQueryFinished(threadid, extraid)
 {
 	new rows = cache_get_row_count(connectionID);
@@ -19285,13 +19250,11 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		}
 	}
 }
-#if defined USE_DC_CONNECTOR
 FUNCTION:NCRP_BOT_UPDATE()
 {
 	DCC_SetBotActivity("as [NCRP]Vale_Service in "SERVER_NAME" "VERSION"");
 	SetTimer("NCRP_BOT_UPDATE", 60000, false);
 }
-#endif
 FUNCTION:ChangeServerName()
 {
 	if(g_AutoNameChange){
@@ -19377,16 +19340,6 @@ public OnGameModeInit()
 	print("|		NEW CITY ROLEPLAY      ");
 	print("|	"SERVER_NAME" Version - "VERSION"");
 	print("|	Last Update game version - "VERSION"");
-	#if !NO_INTRO
-	print("|	Intro Module - Enabled");
-	#else
-	print("|	Intro Module - Disabled");
-	#endif
-	#if defined USE_DC_CONNECTOR
-	print("|	Discord Connectior - Included");
-	#else
-	print("|	Discord Connector - Excluded");
-	#endif
 	#if MODE_CITY == 0
 	print("|	Server City Mode - Test");
 	#elseif MODE_CITY == 1
@@ -19824,9 +19777,7 @@ public OnGameModeInit()
 	//====================================================================================================================
 
     #include "module/TextDraw/blood.inc"
-	#if !NO_INTRO
 	#include "module/TextDraw/intro.inc"
-	#endif
 	#include "module/TextDraw/bottombarglobal.inc"
 	
 	for(new i = 0; i < sizeof(allsaintsPositions); i ++)
@@ -19999,9 +19950,7 @@ public OnGameModeInit()
 	}
 	printf("[MAP] : All Dynamic (%i) objects loaded.", count);
 	SetTimer("ChangeServerName", 120000, true); //Time Intervel = 2 mins 
-	#if defined USE_DC_CONNECTOR
 	SetTimer("NCRP_BOT_UPDATE", 6000, false);
-	#endif
 	return 1;
 }
 
@@ -20052,11 +20001,9 @@ public OnPlayerConnect(playerid)
 
 	gConnections++;
 	gOnline += 1;
-	#if defined USE_DC_CONNECTOR
 	new str[200];
 	format(str, sizeof(str), "%d Players in "SERVER_NAME" "VERSION"", gOnline);
 	DCC_SetBotActivity(str);
-	#endif
     SaveServerInfo();
 	return true;
 }
@@ -20138,7 +20085,6 @@ public OnPlayerRequestClass(playerid, classid)
 		TogglePlayerSpectating(playerid, 1);
 		SetPlayerColor(playerid, 0xFFFFFF00);
 
-		#if !NO_INTRO
 		PI[playerid][pOnLoginPage] = 0;
         IntroBar[playerid][0] = CreatePlayerProgressBar(playerid, 216.000000, 229.000000, 187.000000, 2.000000, 16777215, 100.000000, 0);
 	    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 6.000000);
@@ -20153,12 +20099,10 @@ public OnPlayerRequestClass(playerid, classid)
 		TextDrawSetString(IntroTD[21], "");
 		ShowPlayerProgressBar(playerid, IntroBar[playerid][0]);
 		SetTimerEx("Showintro1", 300, false, "i", playerid);
-		#else
 		//interpolate camera login
-        InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
-	    InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
-	    SetTimerEx("ShowMainMenuCamera", 100, false, "i", playerid);
-		#endif
+        // InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
+	    // InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
+
 	}
 	return 1;
 }
@@ -23598,7 +23542,7 @@ public OnVehicleSpawn(vehicleid)
 	}
 	return 1;
 }
-#if defined USE_DC_CONNECTOR
+
 public DCC_OnMessageCreate(DCC_Message:message)
 {
     new DCC_Channel:channel;
@@ -23631,7 +23575,6 @@ public DCC_OnMessageCreate(DCC_Message:message)
     }
     return 1;
 }
-#endif
 
 public OnPlayerText(playerid, text[])
 {
@@ -25482,7 +25425,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	{
 	    if(response)
 	    {
-			#if defined USE_DC_CONNECTOR
 	        new name[33];
 	        new DCC_User:user = DCC_FindUserById(PI[playerid][pDiscordId]);
     		DCC_GetUserName(user, name);
@@ -25491,8 +25433,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET discordname = '%s' WHERE uid = '%d'", name, PI[playerid][pID]);
 	     	mysql_tquery(connectionID, queryBuffer);
-			#endif
-	    
+
 	        new str[250];
 	    	format(str, sizeof(str), "Name: %s \nAge: %d \nId: %d\nLocation: %s \nDiscord Name: %s", PI[playerid][pUsername], PI[playerid][pAge], playerid, GetPlayerZoneName(playerid), PI[playerid][pDiscordName]);
 		    ShowPlayerDialog(playerid, DIALOG_SETTINGS_UPDATE, DIALOG_STYLE_MSGBOX, "Your Information", str, "Reload", "Exit");
@@ -90523,7 +90464,6 @@ FUNCTION:RedeemCoupon(playerid, type, code[])
 	}
 	return 0;
 }
-#if defined USE_DC_CONNECTOR
 FUNCTION:ListVouchers(ch[])
 {
 	new str[1000], codes[24], owner[5];
@@ -90554,7 +90494,6 @@ FUNCTION:ListVouchers(ch[])
 	}
 	return 1;
 }
-#endif
 CMD:checkpocket(playerid, params[])
 {
 	new str[1500];
@@ -92286,7 +92225,7 @@ CMD:selfupgradecar(playerid, params[])
 	}
 	return 1;
 }
-#if defined USE_DC_CONNECTOR
+
 stock SendEmbedMsg(DCC_Channel:channel, title[], msg[])
 {
 	new footer[500];
@@ -92336,24 +92275,14 @@ CMD:reportdc(playerid, params[])
 	SCM(playerid, COLOR_GREEN, "You have submitted the report to discord.");
 	return 1;
 }
-#else
-CMD:reportdc(playerid, params[])
-{
-	SCM(playerid, COLOR_GREEN, "Report to discord is currently disabled.");
-	return 1;
-}
-#endif
+
 stock SendMessageToDiscord(const id[], const msg[])
 {
-	#if defined USE_DC_CONNECTOR
     new DCC_Channel:ch;
    	ch = DCC_FindChannelById(id);
    	if(ch != DCC_INVALID_CHANNEL){
     	return DCC_SendChannelMessage(ch, msg);
 	}
-	#else
-		printf("[MSG TO DC] : [ID]: %s [MSG]: %s", id, msg);
-	#endif
 	return 1;
 }
 CMD:dc(playerid , params[])
@@ -92372,9 +92301,7 @@ CMD:dc(playerid , params[])
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //~~~~~~~~~~~~~~~~~~~~~~~~DISCORD COMMANDS ~~~~~~~~~~~~~~~~~~~~~~~~//
-#if defined USE_DC_CONNECTOR
-	#include "module/Server/dccmd.inc"
-#endif
+#include "module/Server/dccmd.inc"
 //~~~~~~~~~~~~~~~~~~END OF CODING~~~~~~~~~~~~~~~~~~~~~~~~~//
 
 
