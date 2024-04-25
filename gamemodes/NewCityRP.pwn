@@ -17187,15 +17187,15 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 
 		    } // put "!" for whitelist
-	        else if(!cache_get_field_content_int(0, "locked"))
-         	{
-				ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
-			    new msg[128];
-                format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
-                SendMessageToDiscord(Dcc_Whitelist, msg);
-            	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
-				KickPlayer(extraid);
-            }
+	        // else if(!cache_get_field_content_int(0, "locked"))
+         	// {
+			// 	ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
+			//     new msg[128];
+            //     format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
+            //     SendMessageToDiscord(Dcc_Whitelist, msg);
+            // 	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
+			// 	KickPlayer(extraid);
+            // }
 			else
    			{
 	            new date[64];
@@ -90683,19 +90683,16 @@ CMD:claimbiz(playerid, params[])
 
 stock RemoveSpace(arg[])
 {
-    new pos, result[2024];
-	strcpy(result, arg);
-    if (strfind(result, " ", true) != -1)
-    {
+	new pos, result[2024];
+    strcpy(result, arg); // Copy the input string to the result
+
+    while (strfind(result, " ", true) != -1) {
         pos = strfind(result, " ", true);
-        strdel(result, pos, pos+1);
-        strins(result, "+", pos, 240);
-        RemoveSpace(result);
+        strdel(result, pos, pos + 1); // Remove the space
+        strins(result, "+", pos, 240); // Insert a plus sign
     }
-    else{
-        return result;
-    }
-    return result;
+
+    return result; // Return the modified string
 }
 
 FUNCTION:ResetChatBotVar(playerid)
@@ -90749,13 +90746,13 @@ FUNCTION:PostBotMessage(playerid, msg[])
 {
     strcat(CB_PChatBotUserMsg[playerid], msg, 500);
 	new chatapi[500];
-	RemoveSpace(msg);
-	format(chatapi, sizeof(chatapi), "%s/get?bid=%d&key=%s&uid=%d&msg=%s",api, bid, Bkey, PI[playerid][pID], msg);
-	HTTP(playerid, HTTP_GET, chatapi, "", "ChatApiRespond");
-	return 1;
+	format(chatapi, sizeof(chatapi), "%s/get?bid=%d&key=%s&uid=%d&msg=%s",api, bid, Bkey, PI[playerid][pID], RemoveSpace(msg));
+	printf("[CHAT Req]: %s", chatapi);
+	//HTTP(playerid, HTTP_GET, chatapi, "", "ChatApiRespond");
 }
 FUNCTION:ChatApiRespond(index, response_code, data[])
 {
+	printf("[CHAT Res]: index:%d, code:%d\nData: %s", index, response_code, data);
     if( response_code == 200 )
     {
         new
@@ -90764,6 +90761,7 @@ FUNCTION:ChatApiRespond(index, response_code, data[])
             result[ 500 ];
 
         strmid( result, data,start_pos,end_pos );
+		printf("[CHAT Res Msg]: %s", result);
         ShowChatBotTD(index, result);
     }
     else
