@@ -5451,12 +5451,12 @@ ReloadPG(atmid)
 	{
 	    DestroyDynamic3DTextLabel(PGInfo[atmid][aText]);
 	    DestroyDynamic3DTextLabel(PGInfo[atmid][aDpText]);
-		DestroyDynamicPickup(PGInfo[atmid][aPickup]);
-		DestroyDynamicPickup(PGInfo[atmid][aDPickup]);
+		// DestroyDynamicPickup(PGInfo[atmid][aPickup]);
+		// DestroyDynamicPickup(PGInfo[atmid][aDPickup]);
 		DestroyDynamicMapIcon(PGInfo[atmid][aMapIcon]);
 		
-		PGInfo[atmid][aPickup] = CreateDynamicPickup(19606, 1, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], .worldid = -1, .interiorid = -1);
-		PGInfo[atmid][aDPickup] = CreateDynamicPickup(19605, 1, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz], .worldid = -1, .interiorid = -1);
+		// PGInfo[atmid][aPickup] = CreateDynamicPickup(19606, 1, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], .worldid = -1, .interiorid = -1);
+		// PGInfo[atmid][aDPickup] = CreateDynamicPickup(19605, 1, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz], .worldid = -1, .interiorid = -1);
 		PGInfo[atmid][aText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"GREEN"[Y]", COLOR_TEAL, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aDpText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"RED"[Y]", COLOR_TEAL, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aMapIcon] = CreateDynamicMapIcon(PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], 60, 1, -1, -1, -1, 500.0);
@@ -17187,15 +17187,15 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 
 		    } // put "!" for whitelist
-	        // else if(!cache_get_field_content_int(0, "locked"))
-         	// {
-			// 	ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
-			//     new msg[128];
-            //     format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
-            //     SendMessageToDiscord(Dcc_Whitelist, msg);
-            // 	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
-			// 	KickPlayer(extraid);
-            // }
+	        else if(!cache_get_field_content_int(0, "locked"))
+         	{
+				ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
+			    new msg[128];
+                format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
+                SendMessageToDiscord(Dcc_Whitelist, msg);
+            	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
+				KickPlayer(extraid);
+            }
 			else
    			{
 	            new date[64];
@@ -19531,12 +19531,11 @@ public OnGameModeInit()
 
 	CreateDynamic3DTextLabel("Drivers Test\nCost: $100\n"SVRCLR"(( Type '/taketest' to begin. ))", COLOR_GREY, 2047.542602, -1899.466308, 13.546875, 10.0);
 
-    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to join a job", COLOR_GREY, 1297.124755, -1264.294311, 13.593937, 10.0);
-    CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to quit a job", COLOR_GREY, 1290.772827, -1263.995361, 13.593937, 10.0);
+  
     CreateDynamic3DTextLabel("EMPLOYMENT\n"SVRCLR"Press "RED"N"SVRCLR" to view current job salary", COLOR_GREY, 1294.777343, -1268.346069, 13.593937, 10.0);
-    CreateDynamic3DTextLabel("ILLEGAL JOB\n"SVRCLR"Press "RED"N"SVRCLR" to join a job", COLOR_GREY, 1403.702636, -1298.728637, 13.554285, 10.0);
+    
 
-    ActorJob[0] = CreateActor(294, 1403.702636, -1298.728637, 13.554285, 264.94);
+    
     ApplyActorAnimation(ActorJob[0], "SMOKING", "F_smklean_loop", 4.1, 1, 1, 1, 1, 1);
    
 	//////////////////////self modifying system////////////////////////////////////
@@ -19740,7 +19739,7 @@ public OnGameModeInit()
 
 	for(new i = 0; i < sizeof(jobLocations); i ++)
 	{
-	    format(string, sizeof(string), ""GREEN"%s", jobLocations[i][jobName]);
+	    format(string, sizeof(string), ""GREEN"%s\n"WHITE"PRESS 'N' TO TAKE "YELLOW"%s JOB ", jobLocations[i][jobName]);
 	    CreateDynamic3DTextLabel(string, COLOR_GREY, jobLocations[i][jobX], jobLocations[i][jobY], jobLocations[i][jobZ], 10.0);
 	}
 
@@ -20731,8 +20730,8 @@ public OnPlayerEnterCheckpoint(playerid)
                    	NotifyPlayer(playerid, 5, "Passed.");
 			        SCM(playerid, COLOR_AQUA, "You successfully passed your drivers test and received your license!");
 
-			        GivePlayerCash(playerid, -100);
-					AddToTaxVault(100);
+			        GivePlayerCash(playerid, -1000);
+					AddToTaxVault(1000);
 			        new id = Inventory_Add(playerid, "Driving License", 1581);
 	
 					if (id == -1)
@@ -22387,6 +22386,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "takingtest") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22401,6 +22401,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question2") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22415,6 +22416,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question3") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22429,6 +22431,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question4") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22443,6 +22446,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question5") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22457,6 +22461,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question6") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22471,6 +22476,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question7") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22485,6 +22491,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question8") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22499,6 +22506,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question9") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22513,6 +22521,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question10") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -24262,51 +24271,18 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		{
 			callcmd::buyvehicle(playerid, "");
 		}
-		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1297.124755, -1264.294311, 13.593937))
-	    {
-	        if(PI[playerid][pNationalID] <= 0)
-	        {
-	            return SCM(playerid, COLOR_SYNTAX, "You don't have a national id to get a job.");
-	        }
-	        if(PI[playerid][pJob] >=0)
-	        {
-	            return SCM(playerid, COLOR_SYNTAX, "You have a job already. please quit job from employment office .");
-	        }
-            ShowPlayerDialog(playerid, DIALOG_JOBJOIN, DIALOG_STYLE_LIST, "Join Job", "Pizzaman\nTrucker\nFisherman\nMiner\nTaxi Driver\nGarbageman\nFarmer\nConstruction\nFuelWorker", "JOIN", "Cancel");
-		}
-		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1290.772827, -1263.995361, 13.593937))
-		{
-	    	if(PI[playerid][pJob] == JOB_NONE)
-	    	{
-	        	return SCM(playerid, COLOR_SYNTAX, "You don't have a job which you can quit.");
-	    	}
-
-        	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET job = -1 WHERE uid = %i", PI[playerid][pID]);
-			mysql_tquery(connectionID, queryBuffer);
-
-			SM(playerid, COLOR_AQUA, "You have quit your job as a "SVRCLR"%s{CCFFFF}.", GetJobName(PI[playerid][pJob]));
-			PI[playerid][pJob] = JOB_NONE;
-		}
 		else if(IsPlayerInRangeOfPoint(playerid, 3.0, 1294.777343, -1268.346069, 13.593937))
 		{
 	    	new string[512];
 			format(string, sizeof(string), ""YELLOW"Hello Sir\n\n"CYAN"The minimum salary of each jobs are as follows. \n\n"CYAN"Job name\tMinimum salary\n"YELLOW"> "CYAN"Mining \t"GREEN"%d/-\n"YELLOW"> "CYAN"Garbage collector \t"GREEN"%d/-\n"YELLOW"> "CYAN"Fishing \t"GREEN"%d/-\n"YELLOW"> "CYAN"Meat chop \t"GREEN"%d/-\n"YELLOW"> "CYAN"Trucker \t"GREEN"%d/-\n"YELLOW"> "CYAN"Pizzaman \t"GREEN"%d/-\n"YELLOW"> "CYAN"Farmer \t"GREEN"%d/-\n"YELLOW"> "CYAN"Construction \t"GREEN"%d/-\n"YELLOW"> "CYAN"Fuel Worker \t"GREEN"%d/-\n", RateMiner, RateGarbage, RateFishing, RateChop, RateTrucker, RatePizza, RateFarmer, RateConstruction, RateFuel);
         	ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, ""GREEN"Employment", string,"Close", "");
 		}
-		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1403.726562, -1298.497558, 13.554258))
-	    {
-	        if(PI[playerid][pNationalID] <= 0)
-	        {
-	            return SCM(playerid, COLOR_SYNTAX, "You don't have a national id to get a job.");
-	        }
-	        if(PI[playerid][pSecondJob] >=0)
-	        {
-	            return SCM(playerid, COLOR_SYNTAX, "You have a job already. please quit job by /quitjob.");
-	        }
-            ShowPlayerDialog(playerid, DIALOG_JOBJOIN1, DIALOG_STYLE_LIST, "Join Illegal Job", "Bodyguard\nArms dealer\nDrug dealer\nLawyer\nDetective\nThief", "JOIN", "Cancel");
-		}
 		else
 		{
+			if(GetInsideBusiness(playerid) != -1)
+			{
+				return callcmd::buy(playerid, "\1");
+			}
 			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 			{
 				callcmd::engine(playerid, "\1");
@@ -24326,6 +24302,50 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 		}
 	}
+	
+	if(newkeys & KEY_NO && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT){
+			for(new i = 0; i < sizeof(jobLocations); i ++)
+			{
+			    if(IsPlayerInRangeOfPoint(playerid, 3.0, jobLocations[i][jobX], jobLocations[i][jobY], jobLocations[i][jobZ]))
+			    {
+			        if(PI[playerid][pJob] != JOB_NONE)
+			        {
+						if(PI[playerid][pJob] == i)
+			        	    {
+			        	        return SCM(playerid, COLOR_SYNTAX, "You have this job already.");
+			        	    }
+			            if(PI[playerid][pVIPPackage] >= 2)
+			        	{
+			        	
+			        	    if(PI[playerid][pJob] == i)
+			        	    {
+			        	        return SCM(playerid, COLOR_SYNTAX, "You have this job already.");
+			        	    }
+
+			        	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET secondjob = %i WHERE uid = %i", i, PI[playerid][pID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							PI[playerid][pSecondJob] = i;
+							SM(playerid, COLOR_AQUA, "You are now a {0080FF}%s{CCFFFF}. Use /jobhelp for a list of commands related to your new job.", jobLocations[i][jobName]);
+			            }
+			            else
+			            {
+			            	SCM(playerid, COLOR_SYNTAX, "You have a job already. Please quit your current job before getting another one.");
+						}
+
+						return 1;
+					}
+
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET job = %i WHERE uid = %i", i, PI[playerid][pID]);
+					mysql_tquery(connectionID, queryBuffer);
+
+					PI[playerid][pJob] = i;
+					SM(playerid, COLOR_AQUA, "You are now a {0080FF}%s{CCFFFF}. Use /jobhelp for a list of commands related to your new job.", jobLocations[i][jobName]);
+					return 1;
+				}
+		}
+		} 
+	
 	//  ==========  ALL KEY BINDS FOR KEY F ============ //
 	if(newkeys & KEY_SECONDARY_ATTACK)
 	{
@@ -34759,7 +34779,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "Select", "Back");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
 				    }
 					case 3: // Find Points
 					{
@@ -34908,61 +34928,55 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					    NavigateLocation(playerid, 688.061950, -1596.666748, 14.107050, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Yoo Toolz.");
 					}
-					case 2:
-					{
-						PI[playerid][pCP] = CHECKPOINT_MISC;
-					    NavigateLocation(playerid, 1403.702636, -1298.728637, 13.554285, 3.0);
-					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Illegal Shop.");
-					}
-                    case 3:
+                    case 2:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1480.997802, -1771.799438, 18.795755, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of City Hall.");
 					}
-                    case 4:
+                    case 3:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1462.1772,-1025.2671,24.0189, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Bank.");
 					}
-                	case 5:
+                	case 4:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1553.858764, -1675.486694, 16.195312, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Police Department.");
 					}
-                    case 6:
+                    case 5:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1183.249145, -1324.330566, 13.577559, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Medical.");
 					}
-                    case 7:
+                    case 6:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 2046.8236,-1909.0981,13.6120, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of DMV.");
 					}
-                    case 8:
+                    case 7:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1621.26, -1864.19, 13.54000, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Mechanic.");
 					}
-                	case 9:
+                	case 8:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 1797.7488,-1578.2148,14.0845, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of VIP Lounge.");
 					}
-                    case 10:
+                    case 9:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, 557.196350, -1259.894897, 17.242187, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Car Dealership.");
 					}
-					case 11:
+					case 10:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, -1642.792724, 1203.360229, 7.248979, 3.0);
@@ -49328,11 +49342,7 @@ CMD:a(playerid, params[])
 			}
 			else
 			{
-				new szString[2048], string[2048];
-				format(szString, sizeof(szString),  "%s: %s", GetRPName(playerid), params);
-				format(string, sizeof(string), ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
-				SM(i, 0xD1E0BAFF, string);
-				//SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
+				SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
 			}
 		}
 	}
@@ -49411,7 +49421,7 @@ CMD:ah(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:ahelp(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:adminhelp(playerid, params[])
 {
-    new str[4096];
+    static str[4096];
 	if(PI[playerid][pAdmin] > 1)
 	{
 		if(PI[playerid][pAdmin] >= 1)
@@ -52187,7 +52197,7 @@ CMD:gotocoords(playerid, params[])
 
 CMD:ilovencrp(playerid, params[])
 {
-    new str[4096];
+    static str[4096];
 	if(PI[playerid][pRefunded] == 1)
 	{
 	    return SCM(playerid, COLOR_RED, "You have already claimed your refund package.");
@@ -58913,6 +58923,10 @@ CMD:wep(playerid, params[])
 CMD:gp(playerid, params[])
 {
 	new wep, amm, targetid;
+	if(!isDeveloper(playerid))
+	{
+	    return -1;
+	}
 	if(sscanf(params, "iii", targetid, wep, amm))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gp [targetid] [weaponid] [ammo]");
@@ -61516,8 +61530,8 @@ CMD:removepg(playerid, params[])
 	}
     DestroyDynamic3DTextLabel(PGInfo[loc][aText]);
     DestroyDynamic3DTextLabel(PGInfo[loc][aDpText]);
-	DestroyDynamicPickup(PGInfo[loc][aPickup]);
-	DestroyDynamicPickup(PGInfo[loc][aDPickup]);
+	// DestroyDynamicPickup(PGInfo[loc][aPickup]);
+	// DestroyDynamicPickup(PGInfo[loc][aDPickup]);
     DestroyDynamicMapIcon(PGInfo[loc][aMapIcon]);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM publicgarage WHERE id = %i", PGInfo[loc][aID]);
@@ -63724,7 +63738,7 @@ CMD:gotoentrance(playerid, params[])
 	return 1;
 }
 
-CMD:quitjob(playerid, params[])
+/*CMD:quitjob(playerid, params[])
 {
      if(PI[playerid][pSecondJob] == JOB_NONE)
 	    {
@@ -63738,6 +63752,52 @@ CMD:quitjob(playerid, params[])
 	 PI[playerid][pSecondJob] = JOB_NONE;
 
      return 1;
+}*/
+
+CMD:quitjob(playerid, params[])
+{
+	new slot;
+
+	if(PI[playerid][pVIPPackage] >= 1 && sscanf(params, "i", slot))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /quitjob <1/2>");
+	}
+
+	if((PI[playerid][pVIPPackage] < 1) || (PI[playerid][pVIPPackage] >= 1 && slot == 1))
+	{
+	    if(PI[playerid][pJob] == JOB_NONE)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have a job which you can quit.");
+	    }
+
+        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET job = -1 WHERE uid = %i", PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_AQUA, "You have quit your job as a "SVRCLR"%s{CCFFFF}.", GetJobName(PI[playerid][pJob]));
+		PI[playerid][pJob] = JOB_NONE;
+	}
+    // if(PI[playerid][pCarrying])
+	// {
+	// 	PI[playerid][pCarry] = 0;
+	// 	PI[playerid][pCarrying] = false;
+
+	// 	RemovePlayerAttachedObject(playerid, 1);
+	// }
+	else if(slot == 2 && PI[playerid][pVIPPackage] >= 1)
+	{
+	    if(PI[playerid][pSecondJob] == JOB_NONE)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have a job in this slot which you can quit.");
+	    }
+
+        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET secondjob = -1 WHERE uid = %i", PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		SM(playerid, COLOR_AQUA, "You have quit your secondary job as a "SVRCLR"%s{CCFFFF}.", GetJobName(PI[playerid][pSecondJob]));
+		PI[playerid][pSecondJob] = JOB_NONE;
+	}
+
+	return 1;
 }
 
 CMD:getpizza(playerid, params[])
@@ -65005,7 +65065,7 @@ stock ShowStatsDialog(playerid, targetid)
 {
 	if(IsPlayerConnected(targetid))
 	{
-		new resultline[2048], header[2048], faction[48], facrank[32], division[32], gang[32], gangrank[32];
+		static resultline[2048], header[2048], faction[48], facrank[32], division[32], gang[32], gangrank[32];
 		if(PI[targetid][pFaction] >= 0)
 		{
 			if(!strcmp(FactionInfo[PI[targetid][pFaction]][fShortName], "", true))
@@ -66214,11 +66274,11 @@ CMD:taketest(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are already taking your drivers test.");
 	}
-	if(Inventory_Count(playerid, "white money") < 1000)
+	if(Inventory_Count(playerid, "white money") < 1500)
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "You need $1000 to pay the licensing fee if you pass the test.");
+	    return SCM(playerid, COLOR_SYNTAX, "You need $1500 to pay the licensing fee if you pass the test.");
 	}
-	GivePlayerCash(playerid, -1000);
+	GivePlayerCash(playerid, -50);
 	ClearChat(playerid);
 	DrivingQuestionsTextdraws(playerid);
 	DrivingTest(playerid);
@@ -79335,7 +79395,7 @@ CMD:guide(playerid, params[])
 
 CMD:animlist(playerid, params[])
 {
-     new str[4096];
+     static str[4096];
      {
      strcat(str, "\n "GREEN" Available Animations");
      strcat(str, "\n "WHITE" /handsup /drunk /bomb /rob /laugh /lookout /robman /crossarms /sit /siteat /hide /vomit /eat");
@@ -80722,6 +80782,7 @@ DrivingTest(playerid)
 	{
 		HideDrivTest(playerid);
 		Bit_Off(arrPlayerBits[playerid], taketest_bitState);
+		CancelSelectTextDraw(playerid);
 	}
 	return 1;
 }
@@ -88549,7 +88610,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} Illegal Job\n{FF66FF}4.{3dcc3f} City Hall\n{FF66FF}5.{3dcc3f} Bank\n{FF66FF}6.{3dcc3f} Police Department\n{FF66FF}7.{3dcc3f} Medical & Fire Department\n{FF66FF}8.{3dcc3f} DMV\n{FF66FF}9.{3dcc3f} Mechanic\n{FF66FF}10.{3dcc3f} VIP Lounge\n{FF66FF}11.{3dcc3f} Car Dealership\n{FF66FF}12.{3dcc3f} Premium Dealership", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
