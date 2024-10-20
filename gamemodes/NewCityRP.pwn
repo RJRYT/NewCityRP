@@ -5451,12 +5451,12 @@ ReloadPG(atmid)
 	{
 	    DestroyDynamic3DTextLabel(PGInfo[atmid][aText]);
 	    DestroyDynamic3DTextLabel(PGInfo[atmid][aDpText]);
-		DestroyDynamicPickup(PGInfo[atmid][aPickup]);
-		DestroyDynamicPickup(PGInfo[atmid][aDPickup]);
+		// DestroyDynamicPickup(PGInfo[atmid][aPickup]);
+		// DestroyDynamicPickup(PGInfo[atmid][aDPickup]);
 		DestroyDynamicMapIcon(PGInfo[atmid][aMapIcon]);
 		
-		PGInfo[atmid][aPickup] = CreateDynamicPickup(19606, 1, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], .worldid = -1, .interiorid = -1);
-		PGInfo[atmid][aDPickup] = CreateDynamicPickup(19605, 1, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz], .worldid = -1, .interiorid = -1);
+		// PGInfo[atmid][aPickup] = CreateDynamicPickup(19606, 1, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], .worldid = -1, .interiorid = -1);
+		// PGInfo[atmid][aDPickup] = CreateDynamicPickup(19605, 1, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz], .worldid = -1, .interiorid = -1);
 		PGInfo[atmid][aText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"GREEN"[Y]", COLOR_TEAL, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aDpText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"RED"[Y]", COLOR_TEAL, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aMapIcon] = CreateDynamicMapIcon(PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], 60, 1, -1, -1, -1, 500.0);
@@ -17187,15 +17187,15 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 
 		    } // put "!" for whitelist
-	        // else if(!cache_get_field_content_int(0, "locked"))
-         	// {
-			// 	ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
-			//     new msg[128];
-            //     format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
-            //     SendMessageToDiscord(Dcc_Whitelist, msg);
-            // 	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
-			// 	KickPlayer(extraid);
-            // }
+	        else if(!cache_get_field_content_int(0, "locked"))
+         	{
+				ShowPlayerDialog(extraid, DIALOG_WHITELIST, DIALOG_STYLE_MSGBOX, ""WHITE"NEW CITY ROLEPLAY WHITELIST CHECKER", ""WHITE"Warning!\nYou are not whitelist in NCRP(NEW CITY RP).  You cannot connect game server.\n\nIf you want to access your account in NCRP \nJoin our discord Server and get Whitelisted\n\n\nWebsite link:  https://ncrpsamp.xyz", "Agree", "Close");
+			    new msg[128];
+                format(msg, sizeof(msg), "```\n%s has logined with out whitelist \n```", GetRPName(extraid));
+                SendMessageToDiscord(Dcc_Whitelist, msg);
+            	SAM(COLOR_YELLOW, "AdmWarning: %s tried to login with not whitelist.", GetRPName(extraid));
+				KickPlayer(extraid);
+            }
 			else
    			{
 	            new date[64];
@@ -20730,8 +20730,8 @@ public OnPlayerEnterCheckpoint(playerid)
                    	NotifyPlayer(playerid, 5, "Passed.");
 			        SCM(playerid, COLOR_AQUA, "You successfully passed your drivers test and received your license!");
 
-			        GivePlayerCash(playerid, -100);
-					AddToTaxVault(100);
+			        GivePlayerCash(playerid, -1000);
+					AddToTaxVault(1000);
 			        new id = Inventory_Add(playerid, "Driving License", 1581);
 	
 					if (id == -1)
@@ -22386,6 +22386,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "takingtest") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22400,6 +22401,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question2") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22414,6 +22416,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question3") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22428,6 +22431,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question4") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22442,6 +22446,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question5") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22456,6 +22461,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question6") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22470,6 +22476,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question7") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22484,6 +22491,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question8") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22498,6 +22506,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question9") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -22512,6 +22521,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 				{
 					if(GetPVarInt(playerid, "Question10") == 1)
 					{
+						DrivingTest(playerid);
 						return SCM(playerid, COLOR_RED, "Thats the wrong answer! Clear up your mind and answer it.");
 					}
 				}
@@ -24269,6 +24279,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 		else
 		{
+			if(GetInsideBusiness(playerid) != -1)
+			{
+				return callcmd::buy(playerid, "\1");
+			}
 			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 			{
 				callcmd::engine(playerid, "\1");
@@ -34765,7 +34779,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
 				    }
 					case 3: // Find Points
 					{
@@ -49328,11 +49342,7 @@ CMD:a(playerid, params[])
 			}
 			else
 			{
-				new szString[2048], string[2048];
-				format(szString, sizeof(szString),  "%s: %s", GetRPName(playerid), params);
-				format(string, sizeof(string), ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
-				SM(i, 0xD1E0BAFF, string);
-				//SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
+				SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
 			}
 		}
 	}
@@ -49411,7 +49421,7 @@ CMD:ah(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:ahelp(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:adminhelp(playerid, params[])
 {
-    new str[4096];
+    static str[4096];
 	if(PI[playerid][pAdmin] > 1)
 	{
 		if(PI[playerid][pAdmin] >= 1)
@@ -52187,7 +52197,7 @@ CMD:gotocoords(playerid, params[])
 
 CMD:ilovencrp(playerid, params[])
 {
-    new str[4096];
+    static str[4096];
 	if(PI[playerid][pRefunded] == 1)
 	{
 	    return SCM(playerid, COLOR_RED, "You have already claimed your refund package.");
@@ -58913,6 +58923,10 @@ CMD:wep(playerid, params[])
 CMD:gp(playerid, params[])
 {
 	new wep, amm, targetid;
+	if(!isDeveloper(playerid))
+	{
+	    return -1;
+	}
 	if(sscanf(params, "iii", targetid, wep, amm))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gp [targetid] [weaponid] [ammo]");
@@ -61516,8 +61530,8 @@ CMD:removepg(playerid, params[])
 	}
     DestroyDynamic3DTextLabel(PGInfo[loc][aText]);
     DestroyDynamic3DTextLabel(PGInfo[loc][aDpText]);
-	DestroyDynamicPickup(PGInfo[loc][aPickup]);
-	DestroyDynamicPickup(PGInfo[loc][aDPickup]);
+	// DestroyDynamicPickup(PGInfo[loc][aPickup]);
+	// DestroyDynamicPickup(PGInfo[loc][aDPickup]);
     DestroyDynamicMapIcon(PGInfo[loc][aMapIcon]);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM publicgarage WHERE id = %i", PGInfo[loc][aID]);
@@ -65051,7 +65065,7 @@ stock ShowStatsDialog(playerid, targetid)
 {
 	if(IsPlayerConnected(targetid))
 	{
-		new resultline[2048], header[2048], faction[48], facrank[32], division[32], gang[32], gangrank[32];
+		static resultline[2048], header[2048], faction[48], facrank[32], division[32], gang[32], gangrank[32];
 		if(PI[targetid][pFaction] >= 0)
 		{
 			if(!strcmp(FactionInfo[PI[targetid][pFaction]][fShortName], "", true))
@@ -66260,11 +66274,11 @@ CMD:taketest(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are already taking your drivers test.");
 	}
-	if(Inventory_Count(playerid, "white money") < 1000)
+	if(Inventory_Count(playerid, "white money") < 1500)
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "You need $1000 to pay the licensing fee if you pass the test.");
+	    return SCM(playerid, COLOR_SYNTAX, "You need $1500 to pay the licensing fee if you pass the test.");
 	}
-	GivePlayerCash(playerid, -1000);
+	GivePlayerCash(playerid, -50);
 	ClearChat(playerid);
 	DrivingQuestionsTextdraws(playerid);
 	DrivingTest(playerid);
@@ -79381,7 +79395,7 @@ CMD:guide(playerid, params[])
 
 CMD:animlist(playerid, params[])
 {
-     new str[4096];
+     static str[4096];
      {
      strcat(str, "\n "GREEN" Available Animations");
      strcat(str, "\n "WHITE" /handsup /drunk /bomb /rob /laugh /lookout /robman /crossarms /sit /siteat /hide /vomit /eat");
@@ -80768,6 +80782,7 @@ DrivingTest(playerid)
 	{
 		HideDrivTest(playerid);
 		Bit_Off(arrPlayerBits[playerid], taketest_bitState);
+		CancelSelectTextDraw(playerid);
 	}
 	return 1;
 }
@@ -88595,7 +88610,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
