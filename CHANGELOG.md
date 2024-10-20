@@ -101,3 +101,15 @@
 - FCNPC Updated to latest(v2.0.8)
 - textdraw-streamer updated to latest(v2.0.3)
 - Login Textraw compile time toggle removed due textdraw-streamer bug
+
+### ---------------------V6.04.6--------------------------
+
+- Employment system removed
+- Public garage pickup-icon removed
+- restart driving test on wrong answer
+- keybind (N) added for /buy
+- custom player-tag, gang-tag(bantana), faction-tag removed
+- tvagh mapping removed
+- new anticheat added 
+- cuff updated
+- removed broken leg

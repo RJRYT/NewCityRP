@@ -381,7 +381,6 @@ DCMD:revive(author, channel, params[])
 	PI[targetid][pHungerTimer] = 0;
     PI[targetid][pThirst] = 100;
 	PI[targetid][pThirstTimer] = 0;
-	PI[targetid][pBrokenLeg] = 0;
     TogglePlayerControllable(targetid, 1);
 	SetPlayerHealth(targetid, 100.0);
 	ClearAnimations(targetid, 1);
