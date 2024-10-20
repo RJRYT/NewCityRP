@@ -1422,7 +1422,6 @@ enum pEnum
 	pVials,
 	pGift,
 	pOnwood,
-	pBrokenLeg,
 	pCallSign[64],
 	pDeathActor,
 	Text3D:pDeathInfo,

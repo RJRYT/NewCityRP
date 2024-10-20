@@ -12131,7 +12131,6 @@ FUNCTION:UnfreezeNewbie(playerid)
 FUNCTION:Firstaid(playerid)
 {
     TogglePlayerControllable(playerid, 1);
-    PI[playerid][pBrokenLeg] = 0;
     SetScriptHealth(playerid, 100.0);
 }
 FUNCTION:VehicleUnfreeze(playerid, vehicleid, Float:x, Float:y, Float:z, interior, world)
@@ -12629,12 +12628,10 @@ FUNCTION:SecondTimer()
 				{
 				    SetScriptHealth(i, 100.0);
 				    PI[i][pBandage] = 0;
-				    PI[i][pBrokenLeg] = 0;
 				}
 				else
 				{
 				    SetScriptHealth(i, health + 1.0);
-				    PI[i][pBrokenLeg] = 0;
 				}
 			}
 
@@ -13091,7 +13088,6 @@ FUNCTION:SecondTimer()
 					PI[i][pThirst] = 100; // Thirst
 					PI[i][pThirstTimer] = 0;
 					PI[i][pDirtyCash] = 0;
-					PI[i][pBrokenLeg] = 0;
                     PI[i][pBandage] = 0;
 					PI[i][pHospital] = 0;
 		            PI[i][pHospitalTime] = 0;
@@ -21711,25 +21707,6 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 		{
 			switch(bodypart)
 			{
-				case BODY_PART_LEFT_LEG:
-				{
-					if(PI[playerid][pBrokenLeg] == 0)
-					{
-						ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
-						SM(playerid, COLOR_AQUA, "You have been shot in the leg by %s", GetRPName(issuerid));
-						ShowActionBubble(playerid, " %s has been shot in the leg by %s and is now wounded.", GetRPName(playerid), GetRPName(issuerid));
-						PI[playerid][pBrokenLeg] = 1;
-					}
-				}
-				case BODY_PART_RIGHT_LEG:
-				{
-					if(PI[playerid][pBrokenLeg] == 0)
-					{
-						ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
-						SM(playerid, COLOR_AQUA, "You have been shot in the leg by %s", GetRPName(issuerid));
-						PI[playerid][pBrokenLeg] = 1;
-					}
-				}
 				case BODY_PART_HEAD:
 				{
 					if((weapon == 34)) // Sniper
@@ -23024,6 +23001,12 @@ public OnPlayerUpdate(playerid)
 	{
 		SetPlayerArmedWeapon(playerid, 0);
 	}
+	if(PI[playerid][pCuffed])
+	{
+		SetPlayerArmedWeapon(playerid, 0);
+		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CUFFED);
+		TogglePlayerControllable(playerid, 0);
+	}
     if(!GetPlayerInterior(playerid))
 	{
      	SetPlayerTime(playerid, gWorldTime, 0);
@@ -23901,7 +23884,6 @@ FUNCTION:Checkin(playerid)
 	//SetPlayerVirtualWorld(playerid, PI[playerid][pHospitalType]);
 	SetCameraBehindPlayer(playerid);
 	SetScriptHealth(playerid, 100);
-	PI[playerid][pBrokenLeg] = 0;
 	return 1;
 }
 FUNCTION:SpeedTimer()
@@ -23954,7 +23936,6 @@ FUNCTION:Checkin2(playerid)
 	//SetPlayerVirtualWorld(playerid, PI[playerid][pHospitalType]);
 	SetCameraBehindPlayer(playerid);
 	SetScriptHealth(playerid, 100);
-	PI[playerid][pBrokenLeg] = 0;
 	return 1;
 }
 FUNCTION:DEATHACTOR(playerid)
@@ -24011,20 +23992,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake1] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 20);
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake2] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 40);
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake3] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 80);
-	if(newkeys & KEY_JUMP)
-	{
-		if(PI[playerid][pBrokenLeg] == 1)
-		{
-			ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
-		}
-	}
-	if(oldkeys & KEY_JUMP)
-	{
-		if(PI[playerid][pBrokenLeg] == 1)
-		{
-			ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
-		}
-	}
+
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
 	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
@@ -24469,17 +24437,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 		    ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
 		    TextDrawHideForPlayer(playerid, AnimationTD);
-		}
-		if(PI[playerid][pBrokenLeg] == 1)
-		{
-			ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
-		}
-	}
-	if(oldkeys & KEY_SPRINT)
-	{
-		if(PI[playerid][pBrokenLeg] == 1)
-		{
-			ApplyAnimation(playerid, "PED", "fall_collapse", 4.1, 0, 1, 1, 0, 0, 1);
 		}
 	}
 	if(newkeys & KEY_YES && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
@@ -50962,7 +50919,6 @@ CMD:god(playerid, params[])
 	    PI[playerid][pHungerTimer] = 0;
         PI[playerid][pThirst] = 100;
 	    PI[playerid][pThirstTimer] = 0;
-	    PI[playerid][pBrokenLeg] = 0;
 	    SCM(playerid, COLOR_AQUA, "GOOD LUCK......");
     }
 	return 1;
@@ -50980,7 +50936,6 @@ CMD:godmode(playerid, params[])
 	    PI[playerid][pHungerTimer] = 0;
         PI[playerid][pThirst] = 100;
         PI[playerid][pThirstTimer] = 0;
-	    PI[playerid][pBrokenLeg] = 0;
 	    PI[playerid][pGodMod] = 1;
 
 		GameTextForPlayer(playerid, "Godmode is now ~w~ON", 5000, 3);
@@ -51017,7 +50972,6 @@ CMD:setgodmode(playerid, params[])
 	    PI[targetid][pHungerTimer] = 0;
         PI[targetid][pThirst] = 100;
         PI[targetid][pThirstTimer] = 0;
-	    PI[targetid][pBrokenLeg] = 0;
 	
 	    PI[targetid][pGodMod] = 1;
 		GameTextForPlayer(targetid, "Godmode is now ~w~ON", 5000, 3);
@@ -51554,7 +51508,6 @@ FUNCTION:revivetime(targetid, playerid, step)
     PI[targetid][pHungerTimer] = 0;
     PI[targetid][pThirst] = 100;
     PI[targetid][pThirstTimer] = 0;
-    PI[targetid][pBrokenLeg] = 0;
 	PI[targetid][pPoisonTime] = 0;
     ShowDeathTD(targetid, false);
        
@@ -70876,6 +70829,7 @@ CMD:cuff(playerid, params[])
 
 	PI[targetid][pCuffed] = 1;
 	ApplyAnimation(targetid,"SWORD","sword_block",50.0,0,1,1,1,1);
+	SetPlayerSpecialAction(targetid, SPECIAL_ACTION_CUFFED);
 	TogglePlayerControllable(targetid, 0);
 
 	ShowActionBubble(playerid, " %s tightens a pair of handcuffs around %s's wrists.", GetRPName(playerid), GetRPName(targetid));
@@ -70918,6 +70872,7 @@ CMD:uncuff(playerid, params[])
  	PI[targetid][pDraggedBy] = INVALID_PLAYER_ID;
 
 	ClearAnimations(targetid);
+	SetPlayerSpecialAction(targetid, SPECIAL_ACTION_NONE);
 	TogglePlayerControllable(targetid, 1);
 
 	ShowActionBubble(playerid, " %s loosens the pair of handcuffs from around %s's wrists.", GetRPName(playerid), GetRPName(targetid));
@@ -71939,7 +71894,6 @@ FUNCTION:autorevive(playerid)
 	PI[playerid][pHungerTimer] = 0;
     PI[playerid][pThirst] = 30;
 	PI[playerid][pThirstTimer] = 0;
-	PI[playerid][pBrokenLeg] = 0;
     TogglePlayerControllable(playerid, 1);
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
@@ -71977,7 +71931,6 @@ FUNCTION:botrevive(playerid)
 	PI[playerid][pHungerTimer] = 0;
     PI[playerid][pThirst] = 30;
 	PI[playerid][pThirstTimer] = 0;
-	PI[playerid][pBrokenLeg] = 0;
     TogglePlayerControllable(playerid, 1);
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
@@ -72023,30 +71976,6 @@ FUNCTION:UseMedkit(playerid)
 	return 1;
 }
 
-CMD:cureleg(playerid, params[])
-{
-	new targetid;
-	if(PI[playerid][pAdmin] < 3)
-	{
-	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
-	}
-	if(sscanf(params, "u", targetid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /brokenleg [playerid]");
-	}
-	if(PI[targetid][pBrokenLeg] == 0)
-	{
-		SCM(playerid, COLOR_WHITE, "The legs of that player is not wounded");
-	}
-	else
-	{
-		SCM(targetid, COLOR_WHITE, "Your wounded legs has been healed by an Administrator");
-		SM(playerid, COLOR_WHITE, "You have healed the wounded leg of %s", GetRPName(targetid));
-		PI[targetid][pBrokenLeg] = 0;
-	}
-	return 1;
-
-}
 CMD:z(playerid, params[])
 {
 	new targetid;
@@ -72077,7 +72006,6 @@ CMD:z(playerid, params[])
 	PI[targetid][pHungerTimer] = 0;
     PI[targetid][pThirst] = 100;
 	PI[targetid][pThirstTimer] = 0;
-	PI[targetid][pBrokenLeg] = 0;
 
     TogglePlayerControllable(targetid, 1);
 	SetScriptHealth(targetid, 100.0);
@@ -74810,7 +74738,6 @@ CMD:usedrug(playerid, params[])
 		GivePlayerPainkiller(playerid, -1);
 		PI[playerid][pDrugsUsed] += 2;
 		PI[playerid][pLastDrug] = gettime();
-		PI[playerid][pBrokenLeg] = 0;
 		KillTimer(PI[playerid][pBleedTimer]);
 		PI[playerid][pBleedTimer] = -1;
 		PI[playerid][pBleed] = 0;
@@ -74848,7 +74775,6 @@ CMD:usedrug(playerid, params[])
 		GivePlayerHealth(playerid, 10.0);
 
 		GivePlayerOpium(playerid, -1);
-		PI[playerid][pBrokenLeg] = 0;
 		GivePlayerHealth(playerid, 25.0);
 		PI[playerid][pShitDrugUsed]+= 4;
 		PI[playerid][pLastDrug] = gettime();
