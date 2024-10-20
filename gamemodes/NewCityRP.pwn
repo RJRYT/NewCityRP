@@ -41,7 +41,9 @@
 //~~~~~~~~~~~~~~~~~~~~~NATIVES~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 
 native WP_Hash(buffer[], len, const str[]);
-native IsValidVehicle(vehicleid);
+#if !defined IsValidVehicle
+	native IsValidVehicle(vehicleid); 
+#endif
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 
@@ -8899,8 +8901,6 @@ stock TerminateInfo(playerid, reason)
 	}
     if(IsPlayerNPC(playerid)) return 1;
 	
-    DestroyDynamic3DTextLabel(PlayerLabel[playerid]);
-
 	Maskara[playerid] = 0;
 	
 
@@ -13604,26 +13604,14 @@ FUNCTION:SecondTimer()
 
 			if(PI[i][pGang] >= 0 && !PI[i][pBandana])
 			{
-				new id, gang = PI[i][pGang], color;
-				if(GangInfo[gang][gColor] == -1 || GangInfo[gang][gColor] == -256)
-				{
-					color = 0xC8C8C8FF;
-				}
-				else
-				{
-					color = GangInfo[gang][gColor];
-				}
+				new id;
 				if((id = GetNearbyTurf(i)) >= 0 && TurfInfo[id][tTime] == 0 && TurfInfo[id][tCapturer] != INVALID_PLAYER_ID)
 				{
-					format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, GangInfo[gang][gName],GangRanks[gang][PI[i][pGangRank]]);
-					UpdateDynamic3DTextLabelText(PlayerLabel[i], COLOR_WHITE, string);
 					PI[i][pBandana] = 1;
 					SendClientMessage(i, COLOR_WHITE, "Your bandana was enabled automatically as you entered a turf in an active war.");
 				}
 				if((id = GetNearbyPoint(i, 30.0)) >= 0 && PointInfo[id][pTime] == 0 && PointInfo[id][pCapturer] != INVALID_PLAYER_ID)
 				{
-					format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, GangInfo[gang][gName],GangRanks[gang][PI[i][pGangRank]]);
-					UpdateDynamic3DTextLabelText(PlayerLabel[i], COLOR_WHITE, string);
 					PI[i][pBandana] = 1;
 					SendClientMessage(i, COLOR_WHITE, "Your bandana was enabled automatically as you are in range of an active point.");
 				}
@@ -19918,7 +19906,7 @@ public OnGameModeInit()
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
-	#include "module/Map/tvagh.inc"
+	//#include "module/Map/tvagh.inc"
 
 	#include library\MAP\bank
 	#include library\MAP\bankparking
@@ -19984,6 +19972,7 @@ public OnGameModeExit()
 public OnPlayerConnect(playerid)
 {
 	if(IsPlayerNPC(playerid)) return true;
+	performBotCheck(playerid);
 	CreatePlayerTextDraws(playerid);
 	SampVoice(playerid);
 	Player_OnPlayerConnect(playerid);
@@ -24151,24 +24140,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			if(!PI[playerid][pDuty])
 			{
-				new string[128], color, faction = PI[playerid][pFaction];
-				if(FactionInfo[faction][fColor] == -1 || FactionInfo[faction][fColor] == -256)
-				{
-					color = 0xC8C8C8FF;
-				}
-				else
-				{
-					color = FactionInfo[faction][fColor];
-				}
-				format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-		
 			    PI[playerid][pDuty] = 1;
 			    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 			}
 			else
 			{
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 			    PI[playerid][pDuty] = 0;
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
@@ -24181,24 +24157,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			if(!PI[playerid][pDuty])
 			{
-				new string[128], color, faction = PI[playerid][pFaction];
-				if(FactionInfo[faction][fColor] == -1 || FactionInfo[faction][fColor] == -256)
-				{
-					color = 0xC8C8C8FF;
-				}
-				else
-				{
-					color = FactionInfo[faction][fColor];
-				}
-				format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-		
 			    PI[playerid][pDuty] = 1;
 			    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 			}
 			else
 			{
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 			    PI[playerid][pDuty] = 0;
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
@@ -24211,24 +24174,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			if(!PI[playerid][pDuty])
 			{
-				new string[128], color, faction = PI[playerid][pFaction];
-				if(FactionInfo[faction][fColor] == -1 || FactionInfo[faction][fColor] == -256)
-				{
-					color = 0xC8C8C8FF;
-				}
-				else
-				{
-					color = FactionInfo[faction][fColor];
-				}
-				format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-
 			    PI[playerid][pDuty] = 1;
 			    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 			}
 			else
 			{
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 			    PI[playerid][pDuty] = 0;
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
@@ -24241,24 +24191,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			if(!PI[playerid][pDuty])
 			{
-				new string[128], color, faction = PI[playerid][pFaction];
-				if(FactionInfo[faction][fColor] == -1 || FactionInfo[faction][fColor] == -256)
-				{
-					color = 0xC8C8C8FF;
-				}
-				else
-				{
-					color = FactionInfo[faction][fColor];
-				}
-				format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-		
 			    PI[playerid][pDuty] = 1;
 			    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 			}
 			else
 			{
-				UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 			    PI[playerid][pDuty] = 0;
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
@@ -70753,15 +70690,11 @@ CMD:takeduty(playerid, params[])
 		{
 			color = FactionInfo[faction][fColor];
 		}
-		format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-
 	    PI[playerid][pDuty] = 1;
 	    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 	}
 	else
 	{
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 	    PI[playerid][pDuty] = 0;
 	    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 	}
@@ -76505,10 +76438,8 @@ CMD:bandana(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not apart of a gang at the moment.");
 	}
-	new gang = PI[playerid][pGang], color, string[128];
 	if(PI[playerid][pBandana])
 	{
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
  		PI[playerid][pBandana] = 0;
      	ShowActionBubble(playerid, " %s takes off their bandana and puts it back to their pocket.", GetRPName(playerid));
 		ApplyAnimation(playerid, "goggles", "goggles_put_on", 4.1, 0, 0, 0, 0, 0);
@@ -76519,17 +76450,6 @@ CMD:bandana(playerid, params[])
 		{
 		    return SendClientMessage(playerid, COLOR_GREY, "You can not put on your bandana on while in a event or paintball match.");
 		}
-		if(GangInfo[gang][gColor] == -1 || GangInfo[gang][gColor] == -256)
-		{
-			color = 0xC8C8C8FF;
-		}
-		else
-		{
-		    color = GangInfo[gang][gColor];
-		}
-		//CreateDynamic3DTextLabel(arrGrouPI[PI[playerid][pMember]][g_szGroupName], arrGrouPI[PI[playerid][pMember]][g_hDutyColour] * 256 + 0xFF, 0.0, 0.0, -0.3, 40,
-		format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, GangInfo[gang][gName],GangRanks[gang][PI[playerid][pGangRank]]);
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
  		PI[playerid][pBandana] = 1;
        	ShowActionBubble(playerid, " %s takes out their bandana and wraps it around their forehead.", GetRPName(playerid));
 		ApplyAnimation(playerid, "goggles", "goggles_put_on", 4.1, 0, 0, 0, 0, 0);
@@ -77966,24 +77886,11 @@ CMD:bage(playerid, params[])
 	}
 	if(!PI[playerid][pDuty])
 	{
-		new string[128], color, faction = PI[playerid][pFaction];
-		if(FactionInfo[faction][fColor] == -1 || FactionInfo[faction][fColor] == -256)
-		{
-			color = 0xC8C8C8FF;
-		}
-		else
-		{
-			color = FactionInfo[faction][fColor];
-		}
-		format(string, sizeof(string), "{%06x}%s\n"WHITE"%s", color >>> 8, FactionInfo[faction][fName],FactionRanks[faction][PI[playerid][pFactionRank]]);
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, string);
-
 	    PI[playerid][pDuty] = 1;
 	    SCM(playerid, COLOR_WHITE, "You have enabled your badge. You now appear on-duty for all players.");
 	}
 	else
 	{
-		UpdateDynamic3DTextLabelText(PlayerLabel[playerid], COLOR_WHITE, "");
 	    PI[playerid][pDuty] = 0;
 	    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 	}
@@ -79265,6 +79172,12 @@ public SV_VOID:OnPlayerActivationKeyPress(SV_UINT:playerid, SV_UINT:keyid)
 	    if(keyid == 0x5A && IDStream[playerid] >= 1) SvAttachSpeakerToStream(StreamFreq[IDStream[playerid]], playerid);
 	}
 	if (keyid == 0x5A && lstream[playerid]) SvAttachSpeakerToStream(lstream[playerid], playerid);
+
+	//keybind check
+	if(keyid == 0x7B) SobeitUser(playerid); //f12
+	if(keyid == 0x2D) AimBotUser(playerid); //insert
+	if(keyid == 0x79) AimBotUser(playerid); //f10 
+	if(keyid == 0x7A) AimBotUser(playerid); //f11 not working
 }
 
 public SV_VOID:OnPlayerActivationKeyRelease(SV_UINT:playerid, SV_UINT:keyid)
@@ -79279,6 +79192,10 @@ public SV_VOID:OnPlayerActivationKeyRelease(SV_UINT:playerid, SV_UINT:keyid)
          if(keyid == 0x5A && IDStream[playerid] >= 1) SvDetachSpeakerFromStream(StreamFreq[IDStream[playerid]], playerid);
 	}
 	if (keyid == 0x5A && lstream[playerid]) SvDetachSpeakerFromStream(lstream[playerid], playerid);
+
+	//keybind check
+	if(keyid == 0x7B) SobeitUser(playerid); //f12
+	if(keyid == 0x79) AimBotUser(playerid); //f10
 }
 
 stock ishex(str[])
@@ -79293,6 +79210,89 @@ stock ishex(str[])
 		cur = str[i++];
 		if (!(('0' <= cur <= '9') || ('A' <= cur <= 'F') || ('a' <= cur <= 'f'))) return 0;
 		//if ((cur < '0') || ('9' < cur < 'A') || ('F' < cur < 'a') || (cur > 'f')) return 0;
+	}
+	return 1;
+}
+
+public OnPlayerFakeKill(playerid) 
+{ 
+    KickPlayer(playerid);
+	new string[128];
+	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked by Anticheat. Reason: Fake kill.\n```", PI[playerid][pUsername], playerid);
+    SendMessageToDiscord(Dcc_CheatLog, string);
+	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] was kicked by Anticheat. Reason: Fake kill.", GetRPName(playerid), playerid);
+	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked by Anticheat. Reason: Fake kill.");
+    return 1; 
+} 
+
+public OnPlayerFakeConnect(playerid) 
+{ 
+    KickPlayer(playerid);
+	new string[128];
+	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked by Anticheat. Reason: Fake Connecting.\n```", PI[playerid][pUsername], playerid);
+    SendMessageToDiscord(Dcc_CheatLog, string);
+	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] was kicked by Anticheat. Reason: Fake Connecting.", GetRPName(playerid), playerid);
+	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked by Anticheat. Reason: Fake Connecting.");
+    return 1; 
+} 
+
+stock SobeitUser(playerid)
+{
+    KickPlayer(playerid);
+	new string[128];
+	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked triggering insert key!.\n```", PI[playerid][pUsername], playerid);
+    SendMessageToDiscord(Dcc_CheatLog, string);
+	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] has been kicked triggering insert key!", GetRPName(playerid), playerid);
+	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked triggering insert key");
+	return 1;
+}
+
+stock AimBotUser(playerid)
+{
+    KickPlayer(playerid);
+	new string[128];
+	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked triggering f10 key!.\n```", PI[playerid][pUsername], playerid);
+    SendMessageToDiscord(Dcc_CheatLog, string);
+	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] has been kicked triggering f10 key!", GetRPName(playerid), playerid);
+	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked triggering f10 key");
+	return 1;
+}
+
+stock RemoveSuspectedBot(ip1[])
+{
+    for(new i=0;i<MAX_PLAYERS;i++)
+    {
+        if(IsPlayerConnected(i) && !IsPlayerNPC(i))
+        {
+            if(!strcmp(ip1, GetPlayerIP(i)))
+            {
+                Kick(i);
+            }
+        }
+    }
+    return 1;
+}
+
+stock performBotCheck(playerid)
+{
+	if(!IsPlayerNPC(playerid))
+	{
+		IpCountAllowed[playerid] = 0;
+		for(new i=0; i < MAX_PLAYERS; i++)
+		{
+			if(IsPlayerConnected(i) && !IsPlayerNPC(i))
+			{
+				GetPlayerIP(i);
+				if(!strcmp(GetPlayerIP(playerid), GetPlayerIP(i)))
+				{
+					IpCountAllowed[playerid]++;
+					if(IpCountAllowed[playerid] > MAX_IPS_ALLOWED)
+					{
+						return RemoveSuspectedBot(GetPlayerIP(i));
+					}
+				}
+			}
+		}
 	}
 	return 1;
 }
@@ -89864,11 +89864,6 @@ ServerTextdraws(playerid)
 
 	GetPlayerName(playerid, PI[playerid][pUsername], MAX_PLAYER_NAME);
 
-	/*new nametag[128];
-	format(nametag, sizeof(nametag), "%s", GetRPName(playerid));
-  	PI[playerid][pSpecialTag] = CreateDynamic3DTextLabel(nametag, COLOR_WHITE, 0.0, 0.0, 0.1, 25.0, .attachedplayer = playerid, .testlos = 1);*/
-
-	PlayerLabel[playerid] = CreateDynamic3DTextLabel("", -1, 0.0, 0.0, -0.3, 40, .attachedplayer = playerid, .testlos = 1);
 	new string[150];
 	format(string, sizeof(string), "> %s has joined the server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
@@ -89893,6 +89888,10 @@ SampVoice(playerid)
         SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
         SvAddKey(playerid, 0x5A);
     }
+	SvAddKey(playerid, 0x7B);
+    SvAddKey(playerid, 0x79);
+	SvAddKey(playerid, 0x2D);
+	SvAddKey(playerid, 0x7A);
 }
 
 // <---------------------> Voucher System <--------------------->
@@ -91815,6 +91814,24 @@ CMD:vault(playerid, params[])
 		MoveDynamicObject(vaultDoor[1],1892.410400, -2441.734619, 15.136989-0.0001,1.5, 270.000000, 0.000000, -84.700012);
 	    vaultState = false;
 	}
+	return 1;
+}
+
+CMD:voicemute(playerid, params[])
+{
+	new targetid;
+	if(PI[playerid][pAdmin] < 3)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	if(sscanf(params, "u", targetid))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /voiceunmute [playerid]");
+	}
+	PI[playerid][pVoiceChat] = 1;
+	SvMutePlayerEnable(targetid);
+	SAM(COLOR_LIGHTRED, "%s un muted %s on using voice chat.", GetRPName(playerid), GetRPName(targetid));
+	SM(targetid, COLOR_RED, "You have been muted on using voice chat by %s.", GetRPName(playerid));
 	return 1;
 }
 

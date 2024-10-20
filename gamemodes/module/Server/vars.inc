@@ -137,9 +137,6 @@ new PlayerText:DrugUseEffect[MAX_PLAYERS];
 // Callsigns
 new Text3D:vehicleCallsign[MAX_VEHICLES] = {Text3D:INVALID_3DTEXT_ID, ...};
 
-// Label
-new Text3D:PlayerLabel[MAX_PLAYERS];
-
 // VIP Callsigns
 new Text3D:DonatorCallSign[MAX_VEHICLES] = {Text3D:INVALID_3DTEXT_ID, ...};
 
@@ -318,6 +315,7 @@ new enabledAdmin = 1;
 new enabledReports = 1;
 new Harvesting[MAX_PLAYERS];
 new HarvestValue[MAX_PLAYERS];
+new IpCountAllowed[MAX_PLAYERS];
 new zone_paintball[2], area_paintball[2];
 new pbNext;
 new testVehicles[10];

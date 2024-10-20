@@ -66,6 +66,8 @@
 #define AC_DIALOG_NEXT_PAGE_TEXT ">>> Next page" // Text of the button that will display the next page of the list
 #define AC_DIALOG_PREVIOUS_PAGE_TEXT "<<< Previous page" // Text of the button that will display the previous page of the list
 
+#define MAX_IPS_ALLOWED 4
+
 // ---------------------------------------
 #define MAX_LISTED_OBJECTS          100
 #define MAX_LISTED_STATIONS         50

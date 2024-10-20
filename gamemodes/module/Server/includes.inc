@@ -25,6 +25,8 @@
 #include <FCNPC>
 #include <textdraw-streamer>
 #include <mxINI>
+#include <crashdetecter>
+#include <OnPlayerFakeKill>
 
 #pragma warning disable 239
 #pragma warning disable 214
