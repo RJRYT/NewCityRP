@@ -25372,7 +25372,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    {
 			        SendClientMessage(playerid, -1, "You are already connected to Voice");
 			    }
-			    else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, SV_NULL, "L")))
+			    else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, 0xFFFF00FF, "L")))
 			    {
         			SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
 			        SvAddKey(playerid, 0x5A);
@@ -64777,6 +64777,7 @@ CMD:call(playerid, params[])
 
 		ShowActionBubble(playerid, "* %s dials a number on their keypad and begins a call.", GetRPName(playerid));
 		SCM(playerid, COLOR_DISPATCH, "911, what is your emergency? Enter 'police' or 'medic'.");
+		HidePhoneScreenOnCall(playerid);
 		ShowPhoneOnCallScreenTD(playerid, true);
 		return 1;
 	}
@@ -64791,6 +64792,7 @@ CMD:call(playerid, params[])
 
 		ShowActionBubble(playerid, "* %s dials a number on their keypad and begins a call.", GetRPName(playerid));
 		SCM(playerid, COLOR_DISPATCH, "This is SANews here. Leave a message and we'll get back to you! *BEEP*");
+		HidePhoneScreenOnCall(playerid);
 		ShowPhoneOnCallScreenTD(playerid, true);
 		return 1;
 	}
@@ -64805,6 +64807,7 @@ CMD:call(playerid, params[])
 
 		ShowActionBubble(playerid, "* %s dials a number on their keypad and begins a call.", GetRPName(playerid));
 		SCM(playerid, COLOR_DISPATCH, "This is the mechanic hotline. Please explain your situation to us.");
+		HidePhoneScreenOnCall(playerid);
 		ShowPhoneOnCallScreenTD(playerid, true);
 		return 1;
 	}
@@ -64819,6 +64822,7 @@ CMD:call(playerid, params[])
 
 		ShowActionBubble(playerid, "* %s dials a number on their keypad and begins a call.", GetRPName(playerid));
 		SCM(playerid, COLOR_DISPATCH, "This is the cab company. Please state your location and destination.");
+		HidePhoneScreenOnCall(playerid);
 		ShowPhoneOnCallScreenTD(playerid, true);
 		return 1;
 	}
@@ -64862,18 +64866,8 @@ CMD:call(playerid, params[])
 	        SM(playerid, COLOR_YELLOW, "You've placed a call to number: %i. Please wait for your call to be answered.", number);
 	        SM(i, COLOR_YELLOW, "Incoming call from #%i. Use /pickup to take this call.", PI[playerid][pPhone]);
 	        ShowActionBubble(i, "* %s's phone is ringing.", GetRPName(i));
-			if(GetPVarInt(i, "NCRPV6PhoneLockScreen") == 1)
-			{
-				ShowNCRPV6PhoneLockScreen(i, false);
-			}
-			if(GetPVarInt(i, "NCRPV6PhoneHomeScreen") == 1)
-			{
-				ShowNCRPV6PhoneHomeScreen(i, false);
-			}
-			if(GetPVarInt(i, "NCRPV6PhoneBaseScreen") == 1)
-			{
-				ShowNCRPV6PhoneBase(i, false);
-			}
+			HidePhoneScreenOnCall(i);
+			HidePhoneScreenOnCall(playerid);
 	        ShowPhoneInComingScreenTD(i,true);
 			ShowPhoneOutGoingScreenTD(playerid, true);
 	        return 1;
@@ -64913,16 +64907,18 @@ CMD:pickup(playerid, params[])
 	SCM(playerid, COLOR_WHITE, "You have answered the call..");
 	SCM(PI[playerid][pCallLine], COLOR_WHITE, "They answered the call. .");
 
-	callstream[playerid] = SvCreateGStream(SV_NULL, "Call");
-	callstream[PI[playerid][pCallLine]] = SvCreateGStream(SV_NULL, "Call");
+	callstream[playerid] = SvCreateGStream(0x00AA00FF, "Call");
+	callstream[PI[playerid][pCallLine]] = SvCreateGStream(0x00AA00FF, "Call");
 	SvAttachListenerToStream(callstream[PI[playerid][pCallLine]], playerid);
 	SvAttachListenerToStream(callstream[playerid], PI[playerid][pCallLine]);
 
 	ShowPhoneInComingScreenTD(playerid,false);
-	ShowPhoneInComingScreenTD(PI[playerid][pCallLine],false);
+	ShowPhoneOutGoingScreenTD(PI[playerid][pCallLine],false);
 	ShowPhoneOnCallScreenTD(playerid,true);
 	ShowPhoneOnCallScreenTD(PI[playerid][pCallLine],true);
 	StopAudioStreamForPlayerEx(playerid);
+
+	DeletePVar(PI[playerid][pCallLine], "Calling");
 	return 1;
 }
 
@@ -81772,6 +81768,28 @@ stock UpdatePhoneCallTime(playerid)
 		}
 	}
 }
+stock HidePhoneScreenOnCall(playerid)
+{
+	if(GetPVarInt(playerid, "NCRPV6PhoneLockScreen") == 1)
+	{
+		ShowNCRPV6PhoneLockScreen(playerid, false);
+	}
+	if(GetPVarInt(playerid, "NCRPV6PhoneHomeScreen") == 1)
+	{
+		ShowNCRPV6PhoneHomeScreen(playerid, false);
+	}
+	if(GetPVarInt(playerid, "NCRPV6PhoneBaseScreen") == 1)
+	{
+		ShowNCRPV6PhoneBase(playerid, false);
+		HideActiveAppScreenTD(playerid);
+	}
+	if(PhoneInfo[playerid][AppLoadingTimer])
+	{
+		KillTimer(PhoneInfo[playerid][AppLoadingTimer]);
+		PhoneInfo[playerid][AppLoadingTimer] = -1;
+		HideAppLoadingScreen(playerid, PhoneInfo[playerid][OnLoading]);
+	}
+}
 stock UpdatePhoneTime(playerid)
 {
 	new string[180], string2[180];
@@ -83839,7 +83857,7 @@ stock ShowAppLoadingScreen(playerid, app)
 		ShowNCRPV6PhoneHomeScreen(playerid, false);
 		ShowNCRPV6PhoneBase(playerid, true);
 		SetTimerEx("ShowAppLoadingScreenEx", 500, false, "dd", playerid, app);
-		SetTimerEx("OpenAppMainScreen", Random(1500, 5500), false, "dd", playerid, app);
+		PhoneInfo[playerid][AppLoadingTimer] = SetTimerEx("OpenAppMainScreen", Random(1500, 5500), false, "dd", playerid, app);
 	}
 	return 1;
 }
@@ -84327,9 +84345,34 @@ FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 		}
 	}
 }
+FUNCTION:HideAppLoadingScreen(playerid, app)
+{
+	PhoneInfo[playerid][OnLoading] = -1;
+	switch(app)
+	{
+		case APP_LOADING_SCREEN_SETTINGS:{
+			for(new i = 32;i < 41; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenSettings[playerid][i]);
+		}
+		case APP_LOADING_SCREEN_STORE:{
+			for(new i = 32;i < 40; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenStore[playerid][i]);
+		}
+		case APP_LOADING_SCREEN_THEME:{
+			for(new i = 32;i < 44; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenTheme[playerid][i]);
+		}
+		case APP_LOADING_SCREEN_CALL, APP_LOADING_SCREEN_CONTACT, APP_LOADING_SCREEN_MESSAGES, APP_LOADING_SCREEN_CAMERA, APP_LOADING_SCREEN_GPAY, APP_LOADING_SCREEN_GPS, APP_LOADING_SCREEN_VALET, APP_LOADING_SCREEN_INSTAGRAM, APP_LOADING_SCREEN_OLX, APP_LOADING_SCREEN_TRUECALLER, APP_LOADING_SCREEN_DISCORD:{
+			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
+		}
+		case APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_MUSIC, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER:{
+			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
+		}
+	}
+	return 1;
+}
 FUNCTION:OpenAppMainScreen(playerid, app)
 {
 	if(!GetPVarInt(playerid, "NCRPV6PhoneBaseScreen")) return 0;
+	if(!GetPVarInt(playerid, "Calling")) return 0;
+	if(PI[playerid][pOnCall]) return 0;
 	PhoneInfo[playerid][OnLoading] = -1;
 	PhoneInfo[playerid][ActiveApp] = app;
 	switch(app)
@@ -86360,6 +86403,7 @@ stock ResetNCRPV6PhoneVars(playerid)
 	PhoneInfo[playerid][PhoneAppPage] = 0;
 	PhoneInfo[playerid][HomeButtonPressed] = 0;
 	PhoneInfo[playerid][OnLoading] = -1;
+	PhoneInfo[playerid][AppLoadingTimer] = -1;
 	PhoneInfo[playerid][ActiveApp] = -1;
 	PhoneInfo[playerid][Store_TotalPages] = 0;
 	PhoneInfo[playerid][Store_CurrentPage] = 0;
@@ -89809,7 +89853,7 @@ SampVoice(playerid)
     {
         SendClientMessage(playerid, -1, "The microphone could not be found.");
     }
-   	else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, SV_NULL, "L")))
+   	else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, 0xFFFF00FF, "L")))
     {
         SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
         SvAddKey(playerid, 0x5A);

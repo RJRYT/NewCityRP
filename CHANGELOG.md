@@ -113,3 +113,4 @@
 - new anticheat added 
 - cuff updated
 - removed broken leg
+- phone Call time bug fixed

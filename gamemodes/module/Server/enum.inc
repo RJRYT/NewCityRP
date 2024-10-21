@@ -751,6 +751,7 @@ enum phoneEnum
 	PhoneAppPage,
 	InstalledApps[50],
 	OnLoading,
+	AppLoadingTimer,
 	ActiveApp,
 	Store_CurrentPage,
 	Store_TotalPages,
