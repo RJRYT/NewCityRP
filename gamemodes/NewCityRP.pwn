@@ -7754,7 +7754,14 @@ ReloadVehicle(vehicleid)
 		switch(VehicleInfo[vehicleid][vCustomObject]){
 			case 1:{
 				ReloadCruzVehObjects(vehicleid);
+			} 
+			case 2:{
+				ReloadRajuVehObjects(vehicleid);
+			} 
+			case 3:{
+				ReloadRjrVehObjects(vehicleid);
 			}
+			
 		}
 	}
 }
@@ -19280,6 +19287,8 @@ stock isDeveloper(playerid)
 }
 
 #include "module/Vehicle/cruz.inc"
+#include "module/Vehicle/raju.inc"
+#include "module/Vehicle/rjr.inc"
 
 public FCNPC_OnInit()
 {
@@ -21609,6 +21618,15 @@ public HideGivenDamageFeed(playerid)
     PlayerTextDrawHide(playerid, DamageTD[playerid][0]);
     gl_DamageGiven[playerid]=false;
     gl_DmgGivenCount[playerid] =0;
+}
+
+forward BreakLgtOff(vehicleid, option);
+public BreakLgtOff(vehicleid, option)
+{
+	if(VehicleInfo[vehicleid][vCustomObject] == 1)
+	{
+		SetDynamicObjectMaterialText(VehicleInfo[vehicleid][vModObjects][1], 0, "!BO$$ | FOUNDER", 120, "Ariel", 20, 1, -15597569 , 0, 1);
+	}
 }
 
 public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &bodypart)
@@ -23992,7 +24010,16 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake1] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 20);
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake2] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 40);
 	if(PRESSED(KEY_JUMP) && IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && GetPlayerVehicleSpeed(playerid) >= 50 && VehicleInfo[GetPlayerVehicleID(playerid)][vUpgradeBrake3] ==1) SetVehicleSpeed(GetPlayerVehicleID(playerid),GetPlayerVehicleSpeedZ(playerid) - 80);
-
+    if(PRESSED(KEY_JUMP) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+    {
+    new vehicleid = GetPlayerVehicleID(playerid);
+    if(VehicleInfo[vehicleid][vCustomObject] == 1 )
+       {
+         
+         SetDynamicObjectMaterialText(VehicleInfo[vehicleid][vModObjects][1], 0, "!BO$$ | FOUNDER", 120, "Ariel", 20, 1, 0xFFFC0000 , 0, 1);
+         SetTimerEx("BreakLgtOff", 5000, true, "ii", vehicleid);
+       }    
+    }
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
 	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
@@ -24022,7 +24049,8 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	//  ==========  ALL KEY BINDS FOR KEY H ============ //
     if(newkeys & KEY_CTRL_BACK && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) 
     {
-        //nothing here
+		callcmd::emote(playerid, "");
+      
     }
 	//  ==========  ALL KEY BINDS FOR KEY N ============ //
 	if(newkeys & KEY_NO && IsPlayerSpawned(playerid))
@@ -31888,6 +31916,57 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 		}
 	}
+
+	if(dialogid == DIALOG_EMOTES)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //sit
+		            {
+		                if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+		            }
+					case 1: // Crossarms
+					{
+                        if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 0, 1, 1, 1, -1, 1);
+				        return 1;
+					}
+					case 2: // Salute
+					{
+                        if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "ON_LOOKERS", "Pointup_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //Handsup
+					{
+                        if(!IsAblePedAnimation(playerid)) return 1;
+		                ApplyAnimation(playerid, "PED", "handsup", 4.1, 0, 1, 1, 1, 1, 1);
+				        return 1;
+					}
+					case 4: // cry
+					{
+                        if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "GRAVEYARD", "mrnF_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 5: // Smoking
+					{
+                        if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smk_drag", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 6: //stopanim
+					{
+						return callcmd::stopanim(playerid, "");
+					}
+				}
+			}
+		}
+
 
 	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
 		if (response)
@@ -58864,6 +58943,16 @@ CMD:cveh(playerid, params[])
 				SCM(playerid, COLOR_CYAN, "sulthan mod added");
 				ReloadVehicle(vehicleid);
 			}
+			case 589:{
+				VehicleInfo[vehicleid][vCustomObject] = 2;
+				SCM(playerid, COLOR_CYAN, "club mod added");
+				ReloadVehicle(vehicleid);
+			}
+			case 535:{
+				VehicleInfo[vehicleid][vCustomObject] = 3;
+				SCM(playerid, COLOR_CYAN, "Rjr mod added");
+				ReloadVehicle(vehicleid);
+			}
 			default:{
 				SCM(playerid, COLOR_SYNTAX, "This vehicle have no mod");
 			}
@@ -58873,6 +58962,7 @@ CMD:cveh(playerid, params[])
 	mysql_tquery(connectionID, queryBuffer);
 	return 1;
 }
+
 CMD:rjr(playerid, params[])
 {
 	new targetid, level;
@@ -77497,6 +77587,20 @@ CMD:editturf(playerid, params[])
 	}
 
 	return 1;
+}
+
+CMD:emote(playerid, params[])
+{
+    new string[1536] = "Emotes";
+
+	strcat(string, "\nSit");
+    strcat(string, "\nCrossarms");
+    strcat(string, "\nSalute");
+	strcat(string, "\nHandsup");
+	strcat(string, "\nCry");
+	strcat(string, "\nSmoke");
+	strcat(string, "\nStop animation");
+	ShowPlayerDialog(playerid, DIALOG_EMOTES, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");
 }
 
 CMD:carhelp(playerid, params[])

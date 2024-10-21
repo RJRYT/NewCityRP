@@ -33,6 +33,7 @@ stock ReloadCruzVehObjects(vehicleid)
             VehicleInfo[vehicleid][vModObjects][5] = CreateDynamicObject(1128,0.0,0.0,-1000.0,0.0,0.0,0.0,-1,-1,-1,300.0,300.0);
             AttachDynamicObjectToVehicle(VehicleInfo[vehicleid][vModObjects][5], vehicleid, 0.000, 0.000, 0.209, 0.000, 0.000, 0.000);
         }
+        
     }
     return 1;
 }
