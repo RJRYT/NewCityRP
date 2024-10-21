@@ -4116,7 +4116,22 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_EMSMENU:
 		{
-			ShowPlayerDialog(playerid, DIALOG_EMSMENU, DIALOG_STYLE_INPUT, ""SVRCLR"EMS MENU", "ENTER PLAYER ID:", "ENTER", "CANCEL");
+			new name[MAX_PLAYER_NAME+1], count = 0;
+			strcat(string, "Nearest injuried players");
+			GetPlayerName(playerid, name, sizeof(name));
+			foreach(Player, i)
+			{
+				if(IsPlayerConnected(i) && IsPlayerNearPlayer(playerid, i, 10.0) && PI[i][pInjured] && i != playerid)
+				{
+					count ++;
+					GetPlayerName(i, name, sizeof(name));
+					format(string, sizeof(string), "%s\n%d\t%s", string, i, name);
+				}
+			}
+			if(!count) {
+				format(string, sizeof(string), "No injuried players nearby");
+			}
+			ShowPlayerDialog(playerid, DIALOG_EMSMENU, DIALOG_STYLE_INPUT, ""SVRCLR"EMS MENU", string,"ENTER","CANCEL");
 		}
 		case DIALOG_EMSHEAL:
 		{
@@ -27995,26 +28010,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	}
 	//emenu
 	if(dialogid == DIALOG_EMSSMENU)
-		{
+	{
 		if(response)
 		{
-			
-				if(listitem == 0)
-				{
-					ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
-				}
-				if(listitem == 1) 
-				{
-					ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
-				}
-				if(listitem == 2) 
-				{
-					ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
-				}
-			
-
+			if(listitem == 0)
+			{
+				ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+			}
+			if(listitem == 1) 
+			{
+				ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
+			}
+			if(listitem == 2) 
+			{
+				ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
+			}
 		}
-		}
+	}
 	//_____________________[PMENU]____________________
     if(dialogid == DIALOG_PMENU) // POLICE
 	{
@@ -33304,137 +33316,139 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        }
 		}
         //_______________[EMENU]_________________
-	 case DIALOG_EMSMENU:
-	{
-		if(response)
+		case DIALOG_EMSMENU:
 		{
-			new targetid;
-			if(sscanf(inputtext, "i", targetid))
+			if(response)
 			{
-				return ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+				new targetid;
+				if(sscanf(inputtext, "i", targetid))
+				{
+					return ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+				}
+				if(!IsPlayerConnected(targetid) || !IsPlayerInRangeOfPlayer(playerid, targetid, 5.0))
+				{
+					SendClientMessage(playerid, COLOR_GREY, "That player is not connected, or out of range");
+					ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+					return 1;
+				}
+				if(!PI[targetid][pLogged])
+				{
+					SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
+					ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+					return 1;
+				}
+				if(targetid == playerid)
+				{
+					SCM(playerid, COLOR_SYNTAX, "You can't heal yourself.");
+					ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
+					return 1;
+				}
+				if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+				{
+					if(!IsPlayerConnected(targetid))
+					{
+						return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
+					}
+					if(!PI[targetid][pInjured])
+					{
+						return SCM(playerid, COLOR_SYNTAX, "The player specified is not injured.");
+					} 
+					GivePlayerCash(playerid, 2500);
+					GivePlayerCash(targetid, -2500);
+					ApplyAnimationEx(playerid, "MEDIC", "CPR", 4.1, 0, 0, 0, 0, 0);
+					SetTimerEx("revivetime", 6500, false, "iii", targetid, playerid, 2);
+					SCM(playerid, COLOR_YELLOW, "You Saved a valuable life , You rewarded 2500 Rs ");
+					GameTextForPlayer(targetid, "Healing...", 4000, 3);
+					SAM(COLOR_TEAL, "AdmCmd: %s has revived %s.", GetRPName(playerid), GetRPName(targetid));
+				}
+				else
+				{
+					SCM(playerid, COLOR_SYNTAX, "you can't revive on vehicle");
+				}
 			}
-			if(!IsPlayerConnected(targetid) || !IsPlayerInRangeOfPlayer(playerid, targetid, 5.0))
-			{
-				SendClientMessage(playerid, COLOR_GREY, "That player is not connected, or out of range");
-				ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
-				return 1;
-			}
-			if(!PI[targetid][pLogged])
-			{
-				SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
-				ShowDialogToPlayer(playerid, DIALOG_EMSMENU);
-				return 1;
-			}
-			if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-			{
-			if(!IsPlayerConnected(targetid))
-			{
-				return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
-			}
-			if(!PI[targetid][pInjured])
-			{
-				return SCM(playerid, COLOR_SYNTAX, "The player specified is not injured.");
-			} 
-			GivePlayerCash(playerid, 2500);
-            GivePlayerCash(targetid, -2500);
-			ApplyAnimationEx(playerid, "MEDIC", "CPR", 4.1, 0, 0, 0, 0, 0);
-			SetTimerEx("revivetime", 6500, false, "iii", targetid, playerid, 2);
-			SCM(playerid, COLOR_YELLOW, "You Saved a valuable life , You rewarded 2500 Rs ");
-			GameTextForPlayer(targetid, "Healing...", 4000, 3);
-			SAM(COLOR_TEAL, "AdmCmd: %s has revived %s.", GetRPName(playerid), GetRPName(targetid));
-			}
-			else
-			{
-				SCM(playerid, COLOR_SYNTAX, "you can't revive on vehicle");
-			}
-		}
-    } 
-	case DIALOG_EMSHEAL:
-	{
-		if(response)
+		} 
+		case DIALOG_EMSHEAL:
 		{
-			new targetid;
-	        if(sscanf(inputtext, "i", targetid))
-	        {
-				return ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
-	        }
-			if(!IsPlayerConnected(targetid) || !IsPlayerInRangeOfPlayer(playerid, targetid, 5.0))
-	        {
-	            SendClientMessage(playerid, COLOR_GREY, "That player is not connected, or out of range");
-	            ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
-	            return 1;
-	        }
-			if(!PI[targetid][pLogged])
+			if(response)
 			{
-	            SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
-	            ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
-	            return 1;
-			}
-			if(PI[targetid][pInjured])
-	        {
-	            return SCM(playerid, COLOR_SYNTAX, "The player specified is  injured.");
-	        }
-			if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-		    { 
-			PI[targetid][pReceivingAid] = 1;
-	        ShowActionBubble(playerid, "* %s administers first aid to %s.", GetRPName(playerid), GetRPName(targetid));
+				new targetid;
+				if(sscanf(inputtext, "i", targetid))
+				{
+					return ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
+				}
+				if(!IsPlayerConnected(targetid) || !IsPlayerInRangeOfPlayer(playerid, targetid, 5.0))
+				{
+					SendClientMessage(playerid, COLOR_GREY, "That player is not connected, or out of range");
+					ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
+					return 1;
+				}
+				if(!PI[targetid][pLogged])
+				{
+					SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
+					ShowDialogToPlayer(playerid, DIALOG_EMSHEAL);
+					return 1;
+				}
+				if(PI[targetid][pInjured])
+				{
+					return SCM(playerid, COLOR_SYNTAX, "The player specified is  injured.");
+				}
+				if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+				{ 
+				PI[targetid][pReceivingAid] = 1;
+				ShowActionBubble(playerid, "* %s administers first aid to %s.", GetRPName(playerid), GetRPName(targetid));
 
-	        SM(targetid, COLOR_AQUA, "You have received first aid from %s. Your health will now regenerate until full.", GetRPName(playerid));
-	        SM(playerid, COLOR_AQUA, "You have administered first aid to %s.", GetRPName(targetid));
-	        return 1;
+				SM(targetid, COLOR_AQUA, "You have received first aid from %s. Your health will now regenerate until full.", GetRPName(playerid));
+				SM(playerid, COLOR_AQUA, "You have administered first aid to %s.", GetRPName(targetid));
+				return 1;
+				}
 			}
 		}
-	}
-	case DIALOG_EMSGPT:
-	{
-		if(response)
+		case DIALOG_EMSGPT:
 		{
-			new targetid;
-	        if(sscanf(inputtext, "i", targetid))
-	        {
-			   return ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
-	        }
-		    if(!PI[targetid][pLogged])
+			if(response)
 			{
-	            SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
-	            ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
-	            return 1;
+				new targetid;
+				if(sscanf(inputtext, "i", targetid))
+				{
+				return ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
+				}
+				if(!PI[targetid][pLogged])
+				{
+					SendClientMessage(playerid, COLOR_WHITE, "(( That player has not logged in yet ))");
+					ShowDialogToPlayer(playerid, DIALOG_EMSGPT);
+					return 1;
+				}
+				if(IsPlayerConnected(targetid))
+				{
+				if(targetid == playerid)
+				{
+				SCM(playerid, COLOR_AQUA, "You can't accept your own Emergency Dispatch call!");
+				return 1;
+				}
+				if(!PI[targetid][pInjured])
+				{
+				SCM(playerid, COLOR_SYNTAX, "That person is not injured!");
+				return 1;
+				}
+				if(!IsPlayerConnected(PI[targetid][pAcceptedEMS]))
+				{
+				if(PI[targetid][pJailTime] > 0) return SCM(playerid, COLOR_SYNTAX, "You can't use this command on jailed players.");
+				SendFactionMessage(PI[playerid][pFaction], COLOR_DOCTOR, "EMS Driver %s has accepted the Emergency Dispatch call for %s.", GetRPName(playerid), GetRPName(targetid));
+				SM(playerid, COLOR_AQUA, "* You have accepted EMS Call from %s, you will see the marker until you have reached it.", GetRPName(targetid));
+				SM(targetid, COLOR_AQUA, "* EMS Driver %s has accepted your EMS Call; please be patient as they are on the way!", GetPlayerNameEx(playerid));
+				PI[targetid][pAcceptedEMS] = playerid;
+				GameTextForPlayer(playerid, "~w~EMS Caller~n~~r~Go to the red marker.", 5000, 1);
+				PI[playerid][pCP] = CHECKPOINT_MISC;
+				SavePlayerVariables(targetid);
+				SetPlayerCheckpoint(playerid, PI[targetid][pPosX], PI[targetid][pPosY], PI[targetid][pPosZ], 3.0);
+				}
+				else
+				{
+					SCM(playerid, COLOR_WHITE, "Someone has already accepted that call!");
+				}
+				}
 			}
-		    if(IsPlayerConnected(targetid))
-		    {
-		    if(targetid == playerid)
-		    {
-		       SCM(playerid, COLOR_AQUA, "You can't accept your own Emergency Dispatch call!");
-			   return 1;
-		    }
-		    if(!PI[targetid][pInjured])
-		    {
-		    SCM(playerid, COLOR_SYNTAX, "That person is not injured!");
-		    return 1;
-		    }
-		    if(!IsPlayerConnected(PI[targetid][pAcceptedEMS]))
-		    {
-		    if(PI[targetid][pJailTime] > 0) return SCM(playerid, COLOR_SYNTAX, "You can't use this command on jailed players.");
-			SendFactionMessage(PI[playerid][pFaction], COLOR_DOCTOR, "EMS Driver %s has accepted the Emergency Dispatch call for %s.", GetRPName(playerid), GetRPName(targetid));
-			SM(playerid, COLOR_AQUA, "* You have accepted EMS Call from %s, you will see the marker until you have reached it.", GetRPName(targetid));
-			SM(targetid, COLOR_AQUA, "* EMS Driver %s has accepted your EMS Call; please be patient as they are on the way!", GetPlayerNameEx(playerid));
-			PI[targetid][pAcceptedEMS] = playerid;
-			GameTextForPlayer(playerid, "~w~EMS Caller~n~~r~Go to the red marker.", 5000, 1);
-            PI[playerid][pCP] = CHECKPOINT_MISC;
-            SavePlayerVariables(targetid);
-	        SetPlayerCheckpoint(playerid, PI[targetid][pPosX], PI[targetid][pPosY], PI[targetid][pPosZ], 3.0);
-			}
-			else
-			{
-				SCM(playerid, COLOR_WHITE, "Someone has already accepted that call!");
-			}
-		    }
 		}
-	}
-		
-		
-		
- 		
 		//_______________[PMENU]_________________
         case DIALOG_COMMUNITYMENU:
 	    {
@@ -65791,27 +65805,18 @@ CMD:pmenu(playerid, params[])
 	ShowPoliceDialog(playerid);
 	return 1;
 }
-ShowEmsDialog(playerid)
-{
-	ShowPlayerDialog(playerid, DIALOG_EMSSMENU, DIALOG_STYLE_LIST, "NCRP EMS MENU", "Surgery\nHeal\nBody not found", "Select", "Cancel");
-	return 1;
-}
 CMD:emenu(playerid, params[])
 {
-	
-
     if(GetFactionType(playerid) != FACTION_MEDIC)
     {
         return SCM(playerid, COLOR_SYNTAX, "You can't use this command as you aren't a medic.");
 	}
-	
+
 	if(PI[playerid][pDuty] == 0)
 	{
 		return SCM(playerid, COLOR_GREY2, "You can't use this command while off-duty.");
-		
 	}
-	ShowEmsDialog(playerid);
-   
+	ShowPlayerDialog(playerid, DIALOG_EMSSMENU, DIALOG_STYLE_LIST, "NCRP EMS MENU", "Surgery\nHeal\nBody not found", "Select", "Cancel");
 	return 1;
 }
 
