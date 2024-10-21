@@ -64672,6 +64672,14 @@ CMD:sms(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use your mobile phone right now as you have it toggled.");
 	}
+	if(!PhoneInfo[playerid][PhSim]) 
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You don't have Sim to send sms. Buy a sim from 24/7");
+	}
+	if(!PhoneInfo[playerid][Plan_Sms])
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You don't have balance to send sms. recharge addon pack(sms) from app wallet or 24/7");
+	}
 	if(number == 0 || number == PI[playerid][pPhone])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "Invalid number.");
@@ -64751,7 +64759,14 @@ CMD:call(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have a cellphone and therefore can't use this command.");
 	}
-	if(!PhoneInfo[playerid][PhSim]) return SCM(playerid, COLOR_SYNTAX, "You don't have Sim to make phone call. Buy a sim from 24/7");
+	if(!PhoneInfo[playerid][PhSim]) 
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You don't have Sim to make phone call. Buy a sim from 24/7");
+	}
+	if(!PhoneInfo[playerid][Plan_Voice])
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You don't have balance to make calls. recharge addon pack(voice) from app wallet or 24/7");
+	}
 	if(PI[playerid][pCallLine] != INVALID_PLAYER_ID)
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You have a call in session. /(h)angup to end that call.");
@@ -81967,6 +81982,12 @@ NCRPV6Phone(playerid)
 			ShowNCRPV6PhoneBase(playerid, false);
 			HideActiveAppScreenTD(playerid);
 		}
+		if(PhoneInfo[playerid][AppLoadingTimer])
+		{
+			KillTimer(PhoneInfo[playerid][AppLoadingTimer]);
+			PhoneInfo[playerid][AppLoadingTimer] = -1;
+			HideAppLoadingScreen(playerid, PhoneInfo[playerid][OnLoading]);
+		}
 		return 1;
 	}
 	if(!Bit_State(arrPlayerBits[playerid], phone_bitState))
@@ -81991,6 +82012,12 @@ NCRPV6Phone(playerid)
 		{
 			ShowNCRPV6PhoneBase(playerid, false);
 			HideActiveAppScreenTD(playerid);
+		}
+		if(PhoneInfo[playerid][AppLoadingTimer])
+		{
+			KillTimer(PhoneInfo[playerid][AppLoadingTimer]);
+			PhoneInfo[playerid][AppLoadingTimer] = -1;
+			HideAppLoadingScreen(playerid, PhoneInfo[playerid][OnLoading]);
 		}
 	}
 	return 1;
@@ -84371,7 +84398,7 @@ FUNCTION:HideAppLoadingScreen(playerid, app)
 FUNCTION:OpenAppMainScreen(playerid, app)
 {
 	if(!GetPVarInt(playerid, "NCRPV6PhoneBaseScreen")) return 0;
-	if(!GetPVarInt(playerid, "Calling")) return 0;
+	if(GetPVarInt(playerid, "Calling")) return 0;
 	if(PI[playerid][pOnCall]) return 0;
 	PhoneInfo[playerid][OnLoading] = -1;
 	PhoneInfo[playerid][ActiveApp] = app;
@@ -85245,7 +85272,7 @@ stock ShowMessageScreenTD(playerid, page, bool:show)
 			PlayerTextDrawSetString(playerid, PhoneMessagesListTD[playerid][58], "_");
 			PlayerTextDrawSetString(playerid, PhoneMessagesListTD[playerid][59], "_");
 			for(new i = 32;i < 67;i++) PlayerTextDrawShowEx(playerid, PhoneMessagesListTD[playerid][i]);
-			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM messages WHERE user = %i LIMIT 50", PI[playerid][pID]);
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM messages WHERE user = %i ORDER BY id DESC LIMIT 50", PI[playerid][pID]);
 			mysql_tquery(connectionID, queryBuffer, "LoadPlayerMessages", "ii", playerid, 0);
 		}
 		else if(page == 3)
@@ -88956,9 +88983,11 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 }
 FUNCTION:HideAndDestroyPlayerTextDraw(playerid, &PlayerText:playertextid)
 {
-	PlayerTextDrawHide(playerid, playertextid);
-	PlayerTextDrawDestroy(playerid, playertextid);
-	playertextid = PlayerText:INVALID_TEXT_DRAW;
+	if(IsValidDynamicPlayerTextDraw(playerid, playertextid)){
+		PlayerTextDrawHide(playerid, playertextid);
+		PlayerTextDrawDestroy(playerid, playertextid);
+		playertextid = PlayerText:INVALID_TEXT_DRAW;
+	}
 }
 FUNCTION:PlayerTextDrawShowEx(playerid, PlayerText:playertextid)
 {
