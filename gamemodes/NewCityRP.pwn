@@ -91109,10 +91109,10 @@ FUNCTION:ShowChatBotTD(playerid, text[])
 FUNCTION:PostBotMessage(playerid, msg[])
 {
     strcat(CB_PChatBotUserMsg[playerid], msg, 500);
-	new chatapi[500];
+	static chatapi[500];
 	format(chatapi, sizeof(chatapi), "%s/get?bid=%d&key=%s&uid=%d&msg=%s",api, bid, Bkey, PI[playerid][pID], RemoveSpace(msg));
 	printf("[CHAT Req]: %s", chatapi);
-	//HTTP(playerid, HTTP_GET, chatapi, "", "ChatApiRespond");
+	HTTP(playerid, HTTP_GET, chatapi, "", "ChatApiRespond");
 }
 FUNCTION:ChatApiRespond(index, response_code, data[])
 {
