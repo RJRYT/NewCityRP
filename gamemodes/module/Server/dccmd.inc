@@ -10,7 +10,7 @@ DCMD:ahelp(author, channel, params[])
     format(string, sizeof(string), "```\nhelp, dcchaton, dcchatoff, wh, unwh, saveall, ban, unban, oban, kick,\
 	sendtomall, chat, tab, revive, setstatus, setupdc, link, info, pinfo,\
 	setupverify, setuplogger, rjryt, whinfo, createvoucher, createcoupon,\
-	findaccount, listvoucher, ahelp\n```");
+	findaccbydc, findaccbyig, listvoucher, ahelp\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
@@ -1266,7 +1266,7 @@ DCMD:createvoucher(author, channel, params[])
 	    		case VOUCHER_VIP_PLATINUM..VOUCHER_RARE_VEHICLE: {
 	        		code = Random(11111, 99999);
 	        		type = choice;
-					if(!count) return DCC_SendChannelMessage(channel, "`Please enter player uid, Usage: !createvoucher [type] [choice] [player uid]\nTip: Uid can take by using the command __!findaccount__.`");
+					if(!count) return DCC_SendChannelMessage(channel, "`Please enter player uid, Usage: !createvoucher [type] [choice] [player uid]\nTip: Uid can take by using the command __!findacc__.`");
 
 	        		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `vouchers` (`code`, `type`, `count`, `owner`) VALUES('%i', '%i', '0', '%i')", code, type, count);
         			mysql_tquery(connectionID, queryBuffer);
@@ -1321,7 +1321,7 @@ DCMD:createcoupon(author, channel, params[])
 	}
 	return 1;
 }
-DCMD:findaccount(author, channel, params[])
+DCMD:findaccbydc(author, channel, params[])
 {
 	new user[MAX_PLAYER_NAME];
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
@@ -1331,7 +1331,7 @@ DCMD:findaccount(author, channel, params[])
 	}
 	if(sscanf(params, "s[24]", user))
 	{
-         DCC_SendChannelMessage(channel, "> Usage: !findaccount [mention]");
+         DCC_SendChannelMessage(channel, "> Usage: !findaccbydc [mention]");
          return 1;
 	}
 	strdel(user, 0, 2);
@@ -1341,7 +1341,7 @@ DCMD:findaccount(author, channel, params[])
 	new ch[DCC_ID_SIZE];
 	DCC_GetChannelId(channel, ch, sizeof(ch));
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT `uid`, `username` FROM `users` WHERE `discordid` = '%s'", user);
-	mysql_tquery(connectionID, queryBuffer, "`Please enter a valid option.`", "ss", user, ch);
+	mysql_tquery(connectionID, queryBuffer, "DCC_FindAccount", "ss", user, ch);
 	return 1;
 }
 DCMD:listvoucher(author, channel, params[])
