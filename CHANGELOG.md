@@ -95,14 +95,14 @@
 - turfwar updated(bugs fixed)
 - map integrated to main pwn
 
-### Script Structure change(Wednesday, 3 April, 2024)
+### Script Structure change(Wednesday, 3 April, 2024) - V6.05.1
 
 - Pawn compailer updated to latest(v3.10.10)
 - FCNPC Updated to latest(v2.0.8)
 - textdraw-streamer updated to latest(v2.0.3)
 - Login Textraw compile time toggle removed due textdraw-streamer bug
 
-### ---------------------V6.04.6--------------------------
+### ---------------------V6.05.2--------------------------
 
 - Employment system removed
 - Public garage pickup-icon removed
@@ -114,3 +114,7 @@
 - cuff updated
 - removed broken leg
 - phone Call time bug fixed
+- Emotes dialog added(/emote or Press H)
+- New mapping added (muthuk & mech)
+- Mech loaction changed to new mapping and removed old
+- added muthuk to /locate & /goto

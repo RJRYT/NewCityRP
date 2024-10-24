@@ -2,10 +2,10 @@ DCMD:ahelp(author, channel, params[])
 {
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
-	new string[1000], title[50];
+	static string[1000], title[50];
     format(title, sizeof(title), "NCRP All Commands");
     format(string, sizeof(string), "```\nhelp, dcchaton, dcchatoff, wh, unwh, saveall, ban, unban, oban, kick,\
 	sendtomall, chat, tab, revive, setstatus, setupdc, link, info, pinfo,\
@@ -13,13 +13,13 @@ DCMD:ahelp(author, channel, params[])
 	findaccount, listvoucher, ahelp\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
-    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 DCMD:help(author, channel, params[])
 {
-    new string[2000], title[50];
+    static string[2000], title[50];
     format(title, sizeof(title), "New City Roleplay Discord Commands");
     format(string, sizeof(string), "```\n\
 	1. !wh (to whitelist a player; Usage !wh [username])\n\n\
@@ -42,7 +42,7 @@ DCMD:help(author, channel, params[])
 	18. !link (to connect your account with discord; Usage !link [ig-name] [dc id])\n\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
-    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     DCC_SetEmbedFooter(embed, "Developed by RJRYT & BO$$");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
@@ -53,7 +53,7 @@ DCMD:dcchaton(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	foreach(new i : Player)
@@ -61,7 +61,7 @@ DCMD:dcchaton(author, channel, params[])
 	    PI[i][dcchating] = 1;
 	}
     SAM(COLOR_PURPLE, "[DISCORD]"GREEN"%s: "YELLOW"Discord chat is now enabled.", user_name);
-    DCC_SendChannelMessage(channel, "```/dcchat Command is now enabled.```");
+    DCC_SendChannelMessage(channel, "> /dcchat Command is now enabled.");
 	return 1;
 }
 
@@ -71,7 +71,7 @@ DCMD:dcchatoff(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	foreach(new i : Player)
@@ -79,7 +79,7 @@ DCMD:dcchatoff(author, channel, params[])
 	    PI[i][dcchating] = 0;
 	}
 	SAM(COLOR_PURPLE, "[DISCORD]"GREEN"%s: "YELLOW"Discord chat is disabled", user_name);
-    DCC_SendChannelMessage(channel, "```/dcchat Command is now disabled.```");
+    DCC_SendChannelMessage(channel, "> /dcchat Command is now disabled.");
 	return 1;
 }
 
@@ -88,13 +88,13 @@ DCMD:wh(author, channel, params[])
 	new username[MAX_PLAYER_NAME], playerid;
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]", username))
 	{
 	     new string[128];
-         format(string, sizeof(string), "`Usage: !wh [username]`");
+         format(string, sizeof(string), "> Usage: !wh [username]");
          DCC_SendChannelMessage(channel, string);
          return 1;
 	}
@@ -109,13 +109,13 @@ DCMD:unwh(author, channel, params[])
 	new username[MAX_PLAYER_NAME], playerid;
 	if(channel != DCC_FindChannelById(Dcc_Whitelist) && channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]", username))
 	{
 	     new string[128];
-         format(string, sizeof(string), "`Usage: !unwh [username]`");
+         format(string, sizeof(string), "> Usage: !unwh [username]");
          DCC_SendChannelMessage(channel, string);
          return 1;
 	}
@@ -131,7 +131,7 @@ DCMD:saveall(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog) && channel != DCC_FindChannelById(Dcc_Whitelist))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	foreach(new i : Player)
@@ -141,7 +141,7 @@ DCMD:saveall(author, channel, params[])
 	}
 	SaveServerInfo();
 	new string[128];
-    format(string, sizeof(string), "```Discord: %s has saved all player accounts.```", user_name);
+    format(string, sizeof(string), "> Discord: %s has saved all player accounts.", user_name);
     SendEmbedMsg(channel, "New City Roleplay", string);
 	return 1;
 }
@@ -152,21 +152,21 @@ DCMD:ban(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "is[128]", targetid, reason))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !ban [targetid] [reason]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !ban [targetid] [reason]");
 	    return 1;
 	}
 	if(!IsPlayerSpawned(targetid))
     {
-	    DCC_SendChannelMessage(channel, "`The player specified is either not spawned, or spectating.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is either not spawned, or spectating.");
 	    return 1;
     }
 	new szString[128];
-	format(szString, sizeof(szString), "```Discord: %s banned %s (uid: %i), reason: %s```", user_name, GetPlayerNameEx(targetid), PI[targetid][pID], reason);
+	format(szString, sizeof(szString), "> Discord: %s banned %s (uid: %i), reason: %s", user_name, GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	SendEmbedMsg(channel, "New City RP Moderation", szString);
 	SMA(COLOR_PURPLE, "[Discord]: "YELLOW"%s was banned by %s, reason: %s", GetRPName(targetid), user_name, reason);
 	BanPlayer(targetid, user_name, reason);
@@ -179,12 +179,12 @@ DCMD:unban(author, channel, params[])
     DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]", username))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !unban [username]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !unban [username]");
 	    return 1;
 	}
     new ch[DCC_ID_SIZE];
@@ -201,12 +201,12 @@ DCMD:oban(author, channel, params[])
     DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]s[128]", username, reason))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !oban [username] [reason]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !oban [username] [reason]");
 	    return 1;
 	}
     new ch[DCC_ID_SIZE];
@@ -223,21 +223,21 @@ DCMD:kick(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "is[128]", targetid, reason))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !kick [targetid] [reason]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !kick [targetid] [reason]");
 	    return 1;
 	}
 	if(!IsPlayerSpawned(targetid))
     {
-	    DCC_SendChannelMessage(channel, "`The player specified is either not spawned, or spectating.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is either not spawned, or spectating.");
 	    return 1;
     }
 	new szString[128];
-	format(szString, sizeof(szString), "```Discord: %s is kicked %s (uid: %i), reason: %s```", user_name, GetPlayerNameEx(targetid), PI[targetid][pID], reason);
+	format(szString, sizeof(szString), "> Discord: %s is kicked %s (uid: %i), reason: %s", user_name, GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	DCC_SendChannelMessage(channel, szString);
 	SMA(COLOR_PURPLE, "[Discord]: "YELLOW"%s was kicked by %s, reason: %s", GetRPName(targetid), user_name, reason);
 	KickPlayer(targetid);
@@ -250,27 +250,27 @@ DCMD:sendtomall(author, channel, params[])
     DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "i", targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !sendtomall [targetid]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !sendtomall [targetid]");
 	    return 1;
 	}
 	if(!IsPlayerSpawned(targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`The player specified is either not spawned, or spectating.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is either not spawned, or spectating.");
 	    return 1;
 	}
 	if(PI[targetid][pJailType])
 	{
-	    DCC_SendChannelMessage(channel, "`This player is in jail so you can't teleport them.`");
+	    DCC_SendChannelMessage(channel, "> This player is in jail so you can't teleport them.");
 	    return 1;
 	}
 	if(PI[targetid][pPaintball] > 0 && PI[playerid][pPaintball] == 0)
 	{
-	    DCC_SendChannelMessage(channel, "`That player is currently in the paintball arena.`");
+	    DCC_SendChannelMessage(channel, "> That player is currently in the paintball arena.");
 	    return 1;
 	}
 
@@ -278,7 +278,7 @@ DCMD:sendtomall(author, channel, params[])
 
     SM(targetid, COLOR_GREY2, "[Discord] : "YELLOW"%s has sent you to "GREEN"Mall.", user_name);
     new szString[128];
-	format(szString, sizeof(szString), "```Discord: %s was teleported to mall by %s.```", GetRPName(targetid), user_name);
+	format(szString, sizeof(szString), "> Discord: %s was teleported to mall by %s.", GetRPName(targetid), user_name);
 	DCC_SendChannelMessage(channel, szString);
 	return 1;
 }
@@ -289,22 +289,22 @@ DCMD:chat(author, channel, params[])
     DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "us[128]", targetid, msg))
 	{
-		DCC_SendChannelMessage(channel, "`Usage: !chat [targetid] [message]`");
+		DCC_SendChannelMessage(channel, "> Usage: !chat [targetid] [message]");
 		return 1;
 	}
 	if(!IsPlayerSpawned(targetid))
     {
-	    DCC_SendChannelMessage(channel, "`The player specified is either not spawned, or spectating.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is either not spawned, or spectating.");
 	    return 1;
     }
 	if(PI[targetid][dcchating] == 0)
 	{
-	    DCC_SendChannelMessage(channel, "`Dcchatting is disabled for that player.`");
+	    DCC_SendChannelMessage(channel, "> Dcchatting is disabled for that player.");
 	    return 1;
 	}
 	if(GetPVarInt(targetid, "AppDiscordActive") == 1)
@@ -318,7 +318,7 @@ DCMD:chat(author, channel, params[])
     	SM(targetid, COLOR_PINK, "[Discord]: "YELLOW"you can reply to discord with"GREEN" /dcchat.");
 	}
     new szString[128];
-	format(szString, sizeof(szString), "```Discord: %s was send messages to %s.```", user_name, GetRPName(targetid));
+	format(szString, sizeof(szString), "> Discord: %s was send messages to %s.", user_name, GetRPName(targetid));
 	DCC_SendChannelMessage(channel, szString);
 	return 1;
 }
@@ -327,7 +327,7 @@ DCMD:tab(author, channel, params[])
 {
     if(channel != DCC_FindChannelById(Dcc_TabChannel) && channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	new string[MAX_PLAYER_NAME * 80], title[80], count = 0, name[MAX_PLAYER_NAME+1];
@@ -357,22 +357,22 @@ DCMD:revive(author, channel, params[])
 	DCC_GetUserName(author, user_name);
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "i", targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !revive [playerid]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !revive [playerid]");
 	    return 1;
 	}
 	if(!IsPlayerConnected(targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`The player specified is disconnected.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is disconnected.");
 	    return 1;
 	}
 	if(!PI[targetid][pInjured])
 	{
-	    DCC_SendChannelMessage(channel, "`The player specified is not injured.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is not injured.");
 	    return 1;
 	}
 
@@ -396,7 +396,7 @@ DCMD:revive(author, channel, params[])
 	SCM(targetid, COLOR_YELLOW, "You have been revived by an "GREEN"discord bot!");
 	SAM(COLOR_PURPLE, "[DISCORD]"YELLOW"AdmCmd: "TEAL"%s has revived %s.", user_name, GetRPName(targetid));
     new Strings[170];
-	format(Strings, sizeof(Strings), "```AdmCmd: %s has revived %s.```", user_name, GetRPName(targetid));
+	format(Strings, sizeof(Strings), "> AdmCmd: %s has revived %s.", user_name, GetRPName(targetid));
     DCC_SendChannelMessage(channel, Strings);
 	return 1;
 }
@@ -406,15 +406,15 @@ DCMD:setstatus(author, channel, params[])
     new msg[500];
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[124]", msg))
 	{
-		DCC_SendChannelMessage(channel, "Usage: !setstatus [status]");
+		DCC_SendChannelMessage(channel, "> Usage: !setstatus [status]");
 		return 1;
 	}
-	DCC_SendChannelMessage(channel, "success");
+	DCC_SendChannelMessage(channel, "> success");
 	DCC_SetBotActivity(msg);
 	return 1;
 }
@@ -424,12 +424,12 @@ DCMD:setupdc(author, channel, params[])
 	new username[MAX_PLAYER_NAME], discord[32 + 1],dcid[36];
 	if(channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]s[36]", username,dcid))
 	{
-		DCC_SendChannelMessage(channel, "Usage: !setupdc [username] [user discord id]");
+		DCC_SendChannelMessage(channel, "> Usage: !setupdc [username] [user discord id]");
 		return 1;
 	}
     new ch[DCC_ID_SIZE];
@@ -450,12 +450,12 @@ DCMD:verify(author, channel, params[])
 	
 	if(channel != DCC_FindChannelById(Dcc_Whitelist) && channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "s[24]", username))
 	{
-		DCC_SendChannelMessage(channel, "`Usage: !verify [in-game name]`");
+		DCC_SendChannelMessage(channel, "> Usage: !verify [in-game name]");
 		return 1;
 	}
     DCC_GetUserName(author, discord);
@@ -463,12 +463,12 @@ DCMD:verify(author, channel, params[])
     DCC_HasGuildMemberRole(guild, author, role, hasRole);
 	if(hasRole)
     {
-        DCC_SendChannelMessage(channel, "`Your account is already conneceted to another account.`");
+        DCC_SendChannelMessage(channel, "> Your account is already conneceted to another account.");
         return 1;
     }
     new ch[DCC_ID_SIZE];
 	DCC_GetChannelId(channel, ch, sizeof(ch));
-	//if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "`Please give me a valid discord user id`");
+	//if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "> Please give me a valid discord user id");
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username, locked FROM users WHERE username = '%e'", username);
 	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "ssss", username,dcid,discord,ch);
 	return 1;
@@ -481,24 +481,24 @@ DCMD:link(author, channel, params[])
     new DCC_Role:role = DCC_FindRoleById(Dcc_WhRole);
     new DCC_Role:StaffRole = DCC_FindRoleById(Dcc_StaffRole);
 	new bool:hasRole, bool:hasStaffRole;
-	if(guild == DCC_INVALID_GUILD) return DCC_SendChannelMessage(channel, "`Guild id for whitelist is not setuped correctly. use !setupverify`");
-    if(role == DCC_INVALID_ROLE) return DCC_SendChannelMessage(channel, "`whitelist role id for whitelist is not setuped correctly. use !setupverify`");
-    if(StaffRole == DCC_INVALID_ROLE) return DCC_SendChannelMessage(channel, "`staff role id for whitelist is not setuped correctly. use !setupverify`");
+	if(guild == DCC_INVALID_GUILD) return DCC_SendChannelMessage(channel, "> Guild id for whitelist is not setuped correctly. use !setupverify");
+    if(role == DCC_INVALID_ROLE) return DCC_SendChannelMessage(channel, "> whitelist role id for whitelist is not setuped correctly. use !setupverify");
+    if(StaffRole == DCC_INVALID_ROLE) return DCC_SendChannelMessage(channel, "> staff role id for whitelist is not setuped correctly. use !setupverify");
 
 	DCC_HasGuildMemberRole(guild, author, StaffRole, hasStaffRole);
 	if(channel != DCC_FindChannelById(Dcc_Whitelist) && channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && !hasStaffRole)
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to ncrp discord staff`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to ncrp discord staff");
 		return 1;
 	}
 	if(sscanf(params, "s[24]s[36]", username,dcid))
 	{
-		DCC_SendChannelMessage(channel, "`Usage: !link [in-game name] [discord user id]`");
+		DCC_SendChannelMessage(channel, "> Usage: !link [in-game name] [discord user id]");
 		return 1;
 	}
 	new DCC_User:user = DCC_FindUserById(dcid);
@@ -506,12 +506,12 @@ DCMD:link(author, channel, params[])
     DCC_HasGuildMemberRole(guild, user, role, hasRole);
 	if(hasRole)
     {
-        DCC_SendChannelMessage(channel, "`This discord account is already whitelisted.`");
+        DCC_SendChannelMessage(channel, "> This discord account is already whitelisted.");
         return 1;
     }
     new ch[DCC_ID_SIZE];
 	DCC_GetChannelId(channel, ch, sizeof(ch));
-	if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "`Please give me a valid discord user id`");
+	if(user == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "> Please give me a valid discord user id");
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT username, locked FROM users WHERE username = '%e'", username);
 	mysql_tquery(connectionID, queryBuffer, "LinkDiscord", "ssss", username,dcid,discord,ch);
 	return 1;
@@ -523,7 +523,7 @@ DCMD:info(author, channel, params[])
     DCC_GetUserName(author, username);
     if(channel != DCC_FindChannelById(Dcc_ModLog) && channel != DCC_FindChannelById(Dcc_Whitelist) && channel != DCC_FindChannelById(Dcc_TabChannel))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	foreach(Player, i)
@@ -539,7 +539,7 @@ DCMD:info(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 
@@ -549,17 +549,17 @@ DCMD:pinfo(author, channel, params[])
     DCC_GetUserName(author, username);
     if(channel != DCC_FindChannelById(Dcc_TabChannel) && channel != DCC_FindChannelById(Dcc_ModLog))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only work in specific channel`");
+	    DCC_SendChannelMessage(channel, "> This command only work in specific channel");
 		return 1;
 	}
 	if(sscanf(params, "i", targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !pinfo [playerid]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !pinfo [playerid]");
 	    return 1;
 	}
 	if(!IsPlayerConnected(targetid))
 	{
-	    DCC_SendChannelMessage(channel, "`The player specified is disconnected.`");
+	    DCC_SendChannelMessage(channel, "> The player specified is disconnected.");
 	    return 1;
 	}
 	format(footer, sizeof(footer), "New City Roleplay | Checked by %s | %s", username, GetDate());
@@ -568,7 +568,7 @@ DCMD:pinfo(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 
@@ -580,13 +580,13 @@ DCMD:setupverify(author, channel, params[])
     DCC_GetUserName(author, username);
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
     if(sscanf(params, "is[36]", choice, channelid))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !setupverify [choice] [Id]`");
-	    DCC_SendChannelMessage(channel, "`Avilable Choice: \n1. Guild Id\n2. Whitelist Role\n3. WhiteList Channel\n4. Command channel\n5. Tab channel\n6. Announcement channel\n7. Staff role`");
+	    DCC_SendChannelMessage(channel, "> Usage: !setupverify [choice] [Id]");
+	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. Guild Id\n2. Whitelist Role\n3. WhiteList Channel\n4. Command channel\n5. Tab channel\n6. Announcement channel\n7. Staff role");
 	    return 1;
 	}
 	switch(choice)
@@ -595,7 +595,7 @@ DCMD:setupverify(author, channel, params[])
 	        new DCC_Guild:gld;
 	    	gld = DCC_FindGuildById(channelid);
 	    	if(gld == DCC_INVALID_GUILD) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid guild id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid guild id");
 	    		return 1;
 	    	}
 	    	DCC_GetGuildName(gld, name);
@@ -611,14 +611,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 2: {
             new DCC_Role:role;
 	    	role = DCC_FindRoleById(channelid);
 	    	if(role == DCC_INVALID_ROLE) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid role id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid role id");
 	    		return 1;
 	    	}
 	    	DCC_GetRoleName(role, name);
@@ -634,14 +634,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 3: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -658,14 +658,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 4: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -682,14 +682,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 5: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -706,14 +706,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 6: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -730,14 +730,14 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 7: {
             new DCC_Role:role;
 	    	role = DCC_FindRoleById(channelid);
 	    	if(role == DCC_INVALID_ROLE) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid role id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid role id");
 	    		return 1;
 	    	}
 	    	DCC_GetRoleName(role, name);
@@ -753,7 +753,7 @@ DCMD:setupverify(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    default: {
@@ -770,13 +770,13 @@ DCMD:setuplogger(author, channel, params[])
     DCC_GetUserName(author, username);
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
     if(sscanf(params, "is[36]", choice, channelid))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !setuplogger [choice] [Id]`");
-	    DCC_SendChannelMessage(channel, "`Avilable Choice: \n1. cheats logging\n2. Discord report logging\n3. cash transfer logging\n4. admin logging\n5. faction logging\n6. gang logging\n7. command logger\n8. global chat logger\n9. db error logger\n10. Other logger\n11. kill logger`");
+	    DCC_SendChannelMessage(channel, "> Usage: !setuplogger [choice] [Id]");
+	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. cheats logging\n2. Discord report logging\n3. cash transfer logging\n4. admin logging\n5. faction logging\n6. gang logging\n7. command logger\n8. global chat logger\n9. db error logger\n10. Other logger\n11. kill logger");
 	    return 1;
 	}
 	switch(choice)
@@ -785,7 +785,7 @@ DCMD:setuplogger(author, channel, params[])
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -802,14 +802,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 2: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -826,14 +826,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 3: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -850,14 +850,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 4: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -874,14 +874,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 5: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -898,14 +898,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 6: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -922,14 +922,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 7: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -946,14 +946,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 8: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -970,14 +970,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 9: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -994,14 +994,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 10: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -1018,14 +1018,14 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    case 11: {
 	        new DCC_Channel:ch;
 	    	ch = DCC_FindChannelById(channelid);
 	    	if(ch == DCC_INVALID_CHANNEL) {
-	    		DCC_SendChannelMessage(channel, "`Please provide a valid channel id`");
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
 	    		return 1;
 	    	}
 	    	DCC_GetChannelName(ch, name);
@@ -1042,7 +1042,7 @@ DCMD:setuplogger(author, channel, params[])
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
-    		DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
 	    default: {
@@ -1061,7 +1061,7 @@ DCMD:whinfo(author, channel, params[])
     new DCC_Channel:ch, DCC_Guild:guild, DCC_Role:role;
     if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
 	strcat(str, "**__NCRP Whitelist Information__\n");
@@ -1216,7 +1216,7 @@ DCMD:whinfo(author, channel, params[])
 	new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedFooter(embed, footer);
-    DCC_SetEmbedImage(embed, "https://rjryt.me/images/ncrpbanner.gif");
+    DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     return DCC_SendChannelEmbedMessage(channel, embed);
 }
 DCMD:createvoucher(author, channel, params[])
@@ -1224,12 +1224,12 @@ DCMD:createvoucher(author, channel, params[])
 	new choice, count = 0, code, type, str[300], item;
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
     if(sscanf(params, "iii", item, choice, count))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !createvoucher [type] [choice] [value]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !createvoucher [type] [choice] [value]");
 	    DCC_SendChannelMessage(channel, "```\n\
 		Avilable Type: \n1. Public\n2. Private\n\n\
 		Avilable Choice: \n1. 1 month platinum vip\n2. 1 month gold vip\n3. 1 month silver vip\n4. 1 month bronze vip\n5. gold voucher\n6. Diamond voucher\n7. WhiteMoney Voucher\n8. BlackMoney Voucher\n9. House Voucher\n10. Business voucher\n11. normal car voucher\n12. normal bike voucher\n13. Sport vehicle voucher\n14. Rare vehicle voucher\n\n\
@@ -1255,7 +1255,7 @@ DCMD:createvoucher(author, channel, params[])
 	        		return 1;
 	    		}
 	    		default: {
-	    		    return DCC_SendChannelMessage(channel, "`Please enter a valid option.`");
+	    		    return DCC_SendChannelMessage(channel, "> Please enter a valid option.");
 	    		}
 			}
 		}
@@ -1276,12 +1276,12 @@ DCMD:createvoucher(author, channel, params[])
 	        		return 1;
 	    		}
 	    		default: {
-	    		    return DCC_SendChannelMessage(channel, "`Please enter a valid option.`");
+	    		    return DCC_SendChannelMessage(channel, "> Please enter a valid option.");
 	    		}
 			}
 		}
 		default: {
-		    return DCC_SendChannelMessage(channel, "`Please enter a valid type.`");
+		    return DCC_SendChannelMessage(channel, "> Please enter a valid type.");
 		}
 	}
 	return 1;
@@ -1291,12 +1291,12 @@ DCMD:createcoupon(author, channel, params[])
 	new choice, count, str[100], itemname[24];
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
     if(sscanf(params, "iis[24]", choice, count, itemname))
 	{
-	    DCC_SendChannelMessage(channel, "`Usage: !createcoupon [choice] [max claim count] [Coupon name]`");
+	    DCC_SendChannelMessage(channel, "> Usage: !createcoupon [choice] [max claim count] [Coupon name]");
 	    DCC_SendChannelMessage(channel, "```\n\
 		Avilable Choice: \n1. 1 month platinum vip\n2. 1 month gold vip\n3. 1 month silver vip\n4. 1 month bronze vip\n5. gold voucher\n6. Diamond voucher\n7. WhiteMoney Voucher\n8. BlackMoney Voucher\n9. House Voucher\n10. Business voucher\n11. normal car voucher\n12. normal bike voucher\n13. Sport vehicle voucher\n14. Rare vehicle voucher\n\n\
 		The maximum Claim Count must be between 5 to 30\n\nThe coupon name need atleat 5 characters.\
@@ -1316,7 +1316,7 @@ DCMD:createcoupon(author, channel, params[])
 			return 1;
 		}
 		default: {
- 			return DCC_SendChannelMessage(channel, "`Please enter a valid choice.`");
+ 			return DCC_SendChannelMessage(channel, "> Please enter a valid choice.");
 		}
 	}
 	return 1;
@@ -1326,29 +1326,29 @@ DCMD:findaccount(author, channel, params[])
 	new user[MAX_PLAYER_NAME];
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
 	if(sscanf(params, "s[24]", user))
 	{
-         DCC_SendChannelMessage(channel, "`Usage: !findaccount [mention]`");
+         DCC_SendChannelMessage(channel, "> Usage: !findaccount [mention]");
          return 1;
 	}
 	strdel(user, 0, 2);
 	strdel(user, 18, 19);
 	new DCC_User:User = DCC_FindUserById(user);
-	if(User == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "`Please mention a valid discord user`");
+	if(User == DCC_INVALID_USER) return DCC_SendChannelMessage(channel, "> Please mention a valid discord user");
 	new ch[DCC_ID_SIZE];
 	DCC_GetChannelId(channel, ch, sizeof(ch));
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT `uid`, `username` FROM `users` WHERE `discordid` = '%s'", user);
-	mysql_tquery(connectionID, queryBuffer, "DCC_FindAccount", "ss", user, ch);
+	mysql_tquery(connectionID, queryBuffer, "`Please enter a valid option.`", "ss", user, ch);
 	return 1;
 }
 DCMD:listvoucher(author, channel, params[])
 {
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
 	{
-	    DCC_SendChannelMessage(channel, "`This command only permitted to developers`");
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
 	}
 	new ch[DCC_ID_SIZE];

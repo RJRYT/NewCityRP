@@ -1883,6 +1883,18 @@ IsPlayerInAllsaintsArea(playerid)
 
 	return 0;
 }
+IsPlayerInUpgradeArea(playerid)
+{
+    for(new i = 0; i < sizeof(upvehiclePositions); i ++)
+	{
+	    if(IsPlayerInRangeOfPoint(playerid, 4.0, upvehiclePositions[i][0], upvehiclePositions[i][1], upvehiclePositions[i][2]))
+	    {
+	    	return 1;
+	    }
+	}
+
+	return 0;
+}
 public OnRconLoginAttempt(ip[], password[], success)
 {
 	if(!success)
@@ -16621,7 +16633,7 @@ FUNCTION:OnDCUnbanUser(username[], channel[])
 	{
 	    if(cache_get_row_int(0, 1))
 	    {
-	        return SendMessageToDiscord(channel, "This player is permanently banned. Permabans may only be lifted by Executive Admin.");
+	        return SendMessageToDiscord(channel, "> This player is permanently banned. Permabans may only be lifted by Executive Admin.");
 		}
 		SendAdminMessage(COLOR_LIGHTRED, "AdmCmd: NCRP BOT has unbanned %s.", username);
 
@@ -16629,12 +16641,12 @@ FUNCTION:OnDCUnbanUser(username[], channel[])
 		mysql_tquery(connectionID, queryBuffer);
 
         new zString[128];
-	    format(zString, sizeof(zString), "```Discord: %s was unbanned.```",  username);
+	    format(zString, sizeof(zString), "> Discord: %s was unbanned.",  username);
 	    SendEmbedMsg(ch, "New City Roleplay Moderation", zString);
 	}
 	else
 	{
-        SendMessageToDiscord(channel, "```Warning: There is no banned player known by that name.```");
+        SendMessageToDiscord(channel, "> Warning: There is no banned player known by that name.");
 	}
 
 	return 1;
@@ -16644,7 +16656,7 @@ FUNCTION:Setupdc(username[], dcid[], discord[], channel[])
     new DCC_Channel:ch =DCC_FindChannelById(channel);
 	if(!cache_get_row_count(connectionID))
 	{
-		SendMessageToDiscord(channel, "`The player specified doesn't exist.`");
+		SendMessageToDiscord(channel, "> The player specified doesn't exist.");
 	}
 	else
     {
@@ -16654,7 +16666,7 @@ FUNCTION:Setupdc(username[], dcid[], discord[], channel[])
 	     SAM(COLOR_LIGHTRED, "DISCORD: NCRP bot has set %s's discord account.  user id -> %s  discord name -> %s`", username, dcid, discord);
 
 	     new string[1208];
-	     format(string, sizeof(string), "`AdmCmd: NCRP BOT has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
+	     format(string, sizeof(string), "> AdmCmd: NCRP BOT has set %s's discord account.\nuser id = %s\ndiscord name = %s", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
 	}
 }
@@ -16664,7 +16676,7 @@ FUNCTION:DCC_FindAccount(userid[], ch[])
     new name[MAX_PLAYER_NAME], id, str[200];
     if(!cache_get_row_count(connectionID))
 	{
-		return SendMessageToDiscord(ch, "`The mentioned account is not connected to any IG Account.`");
+		return SendMessageToDiscord(ch, "> The mentioned account is not connected to any IG Account.");
 	}
 	else
     {
@@ -16682,7 +16694,7 @@ FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
     new DCC_Role:role = DCC_FindRoleById(Dcc_WhRole);
 	if(!cache_get_row_count(connectionID))
 	{
-		SendMessageToDiscord(channel, "`The player specified doesn't exist.`");
+		SendMessageToDiscord(channel, "> The player specified doesn't exist.");
 	}
 	else
     {
@@ -16690,7 +16702,7 @@ FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
 	     mysql_tquery(connectionID, queryBuffer);
 
 	     new string[1208];
-	     format(string, sizeof(string), "`"SERVER_BOT" has set %s's discord account.\nuser id = %s\ndiscord name = %s`", username, dcid, discord);
+	     format(string, sizeof(string), "> "SERVER_BOT" has set %s's discord account.\nuser id = %s\ndiscord name = %s", username, dcid, discord);
 	     SendEmbedMsg(ch, "New City Roleplay discord verify", string);
 	     format(string, sizeof(string), "%s", username);
 	     DCC_AddGuildMemberRole(guild, user, role);
@@ -16723,7 +16735,7 @@ FUNCTION:OnAdminDCLockAccount(playerid, username[], channel[])
     if(!cache_get_row_count(connectionID))
 	{
 		new string011[128];
-        format(string011, sizeof(string011), "```The player specified doesn't exist```");
+        format(string011, sizeof(string011), "> The player specified doesn't exist");
         SendMessageToDiscord(channel, string011);
 	}
 	else
@@ -16732,7 +16744,7 @@ FUNCTION:OnAdminDCLockAccount(playerid, username[], channel[])
 	    mysql_tquery(connectionID, queryBuffer);
 
         new string0[128];
-        format(string0, sizeof(string0), "```Discord: %s's account has been whitelisted.```", username);
+        format(string0, sizeof(string0), "> Discord: %s's account has been whitelisted.", username);
         SendEmbedMsg(ch, "NCRP whitelist System", string0);
 
 		SAM(COLOR_LIGHTRED, "AdmCmd: Discord has whitelist %s's account.", username);
@@ -16760,7 +16772,7 @@ FUNCTION:OnAdminDCUnLockAccount(playerid, username[], channel[])
     if(!cache_get_row_count(connectionID))
 	{
 		new string011[128];
-        format(string011, sizeof(string011), "```The player specified doesn't exist```");
+        format(string011, sizeof(string011), "> The player specified doesn't exist");
         SendMessageToDiscord(channel, string011);
 	}
 	else
@@ -16769,7 +16781,7 @@ FUNCTION:OnAdminDCUnLockAccount(playerid, username[], channel[])
 	    mysql_tquery(connectionID, queryBuffer);
 
         new string0[128];
-        format(string0, sizeof(string0), "```Discord: %s's account has been unwhitelisted.```", username);
+        format(string0, sizeof(string0), "> Discord: %s's account has been unwhitelisted.", username);
         SendEmbedMsg(ch, "NCRP whitelist System", string0);
 
 		SAM(COLOR_LIGHTRED, "AdmCmd: Discord has unwhitelist %s's account.", username);
@@ -16810,7 +16822,7 @@ FUNCTION:OnDCOfflineBan(user[], username[], reason[], channel[])
 
         SAM(COLOR_LIGHTRED, "Discord: %s was offline banned by %s, reason: %s", username, user, reason);
         new string0[128];
-        format(string0, sizeof(string0), "```\nDiscord: %s was offline banned by %s, reason: %s\n```", username, user, reason);
+        format(string0, sizeof(string0), "> Discord: %s was offline banned by %s, reason: %s", username, user, reason);
         SendEmbedMsg(ch, "NCRP offline ban", string0);
         Log_Write("log_punishments", "%s offline banned %s from discord, reason: %s", user, username, reason);
 	}
@@ -19508,8 +19520,8 @@ public OnGameModeInit()
 
 	//-------------impound---------------//
 	CreateDynamic3DTextLabel("LSPD VEHICLE MANAGEMENT\n{FFFFFF}To release your vehicle press Y", COLOR_YELLOW,1591.15, -1608.98, 12.95, 10.0);
-    CreateDynamic3DTextLabel("Mechanic\n{FFFFFF}press Y to buy repairkit", COLOR_YELLOW,1632.48, -1847.57, 13.53, 10.0);
-    CreateDynamicPickup(1239, 1, 1632.48, -1847.57, 13.53);
+    CreateDynamic3DTextLabel("Mechanic\n{FFFFFF}press Y to buy repairkit", COLOR_YELLOW,1323.521118, -898.203186, 39.649326, 10.0);
+    CreateDynamicPickup(1239, 1, 1323.521118, -898.203186, 39.649326);
 
 	// Point bounds
 	pointboundaries[0] = GangZoneCreate(2545.8984375 ,-2153.3203125, 2707.03125, -2062.5); // FFC
@@ -19621,6 +19633,9 @@ public OnGameModeInit()
 
 	// newbie welcome
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
+	
+	// publicLocker 
+	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 252, -1363, 0, 10.0, 0, 0);
 
  	// developer
     Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1017.836791, -917.820556, 42.179687, 10.0, 0, 0);
@@ -19630,7 +19645,7 @@ public OnGameModeInit()
     Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1640.396118, 1292.645385, 10.367129, 10.0, 0, 0);
     Create3DTextLabel("NCRP POLICE\n"GREEN"Press N to onduty", COLOR_WHITE,2354.396728, 81.470878, 1501.990234, 5.0, 5000, 0);
     Create3DTextLabel("NCRP NEWS\n"GREEN"Press N to onduty", COLOR_WHITE, 1645.735107, -1789.861083, 13.783982, 5.0, 5000, 0);
-    Create3DTextLabel("NCRP MECH\n"GREEN"Press N to onduty", COLOR_WHITE, 1645.735107, -1789.861083, 13.783982, 5.0,0, 0);
+    Create3DTextLabel("NCRP MECH\n"GREEN"Press N to onduty", COLOR_WHITE, 1317.581787, -893.332946, 48.153053, 5.0,0, 0);
     Create3DTextLabel("NCRP EMS\n"GREEN"Press N to onduty", COLOR_WHITE, 1176.236938, -1365.549072, 14.302937, 5.0,0, 0);
     ActorJob[0] = CreateActor(294, -2787.712646, 373.233673, 3004.604980, 337.80);
     SetActorVirtualWorld(ActorJob[0], 5000);
@@ -19804,12 +19819,12 @@ public OnGameModeInit()
 	    CreateDynamicPickup(1240, 1, allsaintsPositions[i][0], allsaintsPositions[i][1], allsaintsPositions[i][2]);
 	    CreateDynamic3DTextLabel("Type "SVRCLR"'/deliverpt'"WHITE" to deliver your patient.", COLOR_WHITE, allsaintsPositions[i][0], allsaintsPositions[i][1], allsaintsPositions[i][2], 10.0);
 	}
-    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, 1654.890380, -1837.990478, 13.725000,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
-    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, 1654.490234, -1828.360351, 13.725000,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
-    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, 1654.086425, -1820.359863, 13.725000,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
-    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, 1609.281616, -1815.920043, 13.473249,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
-    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, 1609.580322, -1826.470703, 13.488772,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
-
+	for(new i = 0; i < sizeof(upvehiclePositions); i ++)
+	{
+	    CreateDynamic3DTextLabel("NCRP Mechanic\n"SVRCLR"(( Type '/tune' for tune vehicle. \nType '/upgradevehicle to upgrade vehicle.))",COLOR_GREY, upvehiclePositions[i][0], upvehiclePositions[i][1], upvehiclePositions[i][2], 115, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 10.0);
+	}
+	
+    
 	CreateDynamic3DTextLabel(""WHITE"'/viplocker'\n"GREEN"(( To open the donator's locked. ))",COLOR_GREY,  934.36, 8.29, 1000.98,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
 
 	CreateDynamic3DTextLabel("'PRESS ([N])'\n"SVRCLR"(( To see the car dealership menu. ))",COLOR_GREY,  539.610778, -1293.428710, 17.242187,15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, -1, -1, -1, 30.0);
@@ -19926,9 +19941,14 @@ public OnGameModeInit()
     #include "module/Map/meatchop.inc"
     #include "module/Map/others.inc"
     #include "module/Map/prison.inc"
+    //added map
+    #include "module/Map/muthuk.inc"
+    #include "module/Map/mechanicbank.inc"
+    
+    
 
 	#include "module/Map/blackmarket.inc"
-	#include "module/Map/mechanic.inc"
+	//#include "module/Map/mechanic.inc"
 	#include "module/Map/whitehouse.inc"
 	#include "module/Map/yootoolz.inc" 
 	#include "module/Map/openhp.inc"
@@ -24155,6 +24175,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			    PI[playerid][pContainer] =1;
 		    }
 		}
+		//publiclocker
+		if(IsPlayerInRangeOfPoint(playerid, 4.0, 252.135986, -1363.344482, 53.109375))
+	    {
+			ShowPlayerDialog(playerid, DIALOG_PUBLIC_LOCKER, DIALOG_STYLE_LIST, "PUBLIC LOCKER", "Open own locker\nOpen other's locker\nPassword Reset", "Select", "Cancel");
+	    }
 	    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 2354.396728, 81.470878, 1501.990234))
 	    {
 		    if(!IsLawEnforcement(playerid))
@@ -24206,7 +24231,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
 	    }
-	    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 1645.735107, -1789.861083, 13.783982))
+	    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 1317.581787, -893.332946, 48.153053))
 	    {
 		    if(GetFactionType(playerid) != FACTION_MECHANIC)
 		    {
@@ -24364,7 +24389,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		{	
 			callcmd::meatchop(playerid, "");
 		}
-		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1632.48, -1847.57, 13.53))
+		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1323.521118, -898.203186, 39.649326))
 		{
 		    if(Inventory_Count(playerid, "Repair Kit") + 1 > 10)
       		{
@@ -34935,7 +34960,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership \n{FF66FF}11.{3dcc3f} Muthuk Garage", "Select", "Close");
 				    }
 					case 3: // Find Points
 					{
@@ -35117,7 +35142,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     case 7:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-					    NavigateLocation(playerid, 1621.26, -1864.19, 13.54000, 3.0);
+					    NavigateLocation(playerid, 1315.85, -910.64, 38.12, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Mechanic.");
 					}
                 	case 8:
@@ -35137,6 +35162,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						PI[playerid][pCP] = CHECKPOINT_MISC;
 					    NavigateLocation(playerid, -1642.792724, 1203.360229, 7.248979, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Premium Dealership.");
+					}
+					case 11:
+					{
+						PI[playerid][pCP] = CHECKPOINT_MISC;
+					    NavigateLocation(playerid, 349.960968, -1777.760864, 5.332116, 3.0);
+					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Muthuk Garage.");
 					}
 				}
 			}else{
@@ -51257,9 +51288,9 @@ CMD:setgodmode(playerid, params[])
 
 CMD:apanel(playerid, params[])
 {
-    if(PI[playerid][pAdmin] < 8)
+    if(PI[playerid][pAdmin] < 9)
 	{
-	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	    return -1;
 	}
 	
 	new string[1536] = "Admin List\tDiscription";
@@ -51277,7 +51308,7 @@ CMD:apanel(playerid, params[])
 
 CMD:amenu(playerid, params[])
 {
-    if(PI[playerid][pAdmin] < 8)
+    if(PI[playerid][pAdmin] < 9)
 	{
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
@@ -52140,8 +52171,14 @@ CMD:goto(playerid, params[])
 	}
 	else if(!strcmp(params, "mech", true))
     {
-        TeleportToCoords(playerid, 1621.26, -1864.19, 13.54000, 315.0000, 0, 0);
+        TeleportToCoords(playerid, 1315.850830, -910.647888, 38.128238, 194.33, 0, 0);
         SCM(playerid, COLOR_GREY2, "Teleported to Mechanic.");
+        NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+	}
+	else if(!strcmp(params, "muthuk", true))
+    {
+        TeleportToCoords(playerid, 349.960968, -1777.760864, 5.332116, 1.64, 0, 0);
+        SCM(playerid, COLOR_GREY2, "Teleported to Muthuk Garage.");
         NotifyPlayer(playerid, 5, "~w~You are Teleported.");
 	}
 	else
@@ -67440,9 +67477,9 @@ CMD:uptune(playerid, params[]) {
 
 CMD:tune(playerid, params[]) {
 	new vehicleid = GetPlayerVehicleID(playerid);
-	if(!IsPlayerInRangeOfPoint(playerid, 5.0, 1595.756347,-2166.425781,13.659090) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.890380, -1837.990478, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.490234, -1828.360351, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.086425, -1820.359863, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.281616, -1815.920043, 13.473249) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.580322, -1826.470703, 13.488772))
+	if(!IsPlayerInUpgradeArea(playerid))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are not in range of the tuning place.");
+	    return SCM(playerid, COLOR_SYNTAX, "You are not in range at mechanic warehouse.");
 	}
 	if(PI[playerid][pFaction] <= 0) return SCM(playerid, COLOR_SYNTAX, "You are not allowed to use this command");
 	if((FactionInfo[PI[playerid][pFaction]][fType] != FACTION_MECHANIC))
@@ -67524,7 +67561,7 @@ CMD:upgradevehicle(playerid, params[])
 	{
 		return SCM(playerid, COLOR_SYNTAX, "The engine needs to be shut down before you upgrade this vehicle.");
 	}
-	if(!IsPlayerInRangeOfPoint(playerid, 5.0, 1582.320434,-2166.365234,13.659090) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1582.320434,-2166.365234,13.659090)&& !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.890380, -1837.990478, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.490234, -1828.360351, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1654.086425, -1820.359863, 13.725000) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.281616, -1815.920043, 13.473249) && !IsPlayerInRangeOfPoint(playerid, 5.0, 1609.580322, -1826.470703, 13.488772))
+	if(!IsPlayerInUpgradeArea(playerid))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not in range at mechanic warehouse.");
 	}
@@ -88912,7 +88949,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST3, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(General)", "{FF66FF}1.{3dcc3f} Employment\n{FF66FF}2.{3dcc3f} Yoo Toolz\n{FF66FF}3.{3dcc3f} City Hall\n{FF66FF}4.{3dcc3f} Bank\n{FF66FF}5.{3dcc3f} Police Department\n{FF66FF}6.{3dcc3f} Medical & Fire Department\n{FF66FF}7.{3dcc3f} DMV\n{FF66FF}8.{3dcc3f} Mechanic\n{FF66FF}9.{3dcc3f} VIP Lounge\n{FF66FF}10.{3dcc3f} Car Dealership\n{FF66FF}11.{3dcc3f} Premium Dealership\n{FF66FF}12.{3dcc3f}Muthuk Garage", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][43]) //gps points
 		{
@@ -91552,7 +91589,23 @@ RemoveBuildings(playerid)
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1656.250000, 16.421900, 0.250000);
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1636.234375, 16.421900, 0.250000);
 	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1619.054688, 16.421900, 0.250000);*/
+	
+	//Remove Buildings Muthuk///////////////////////////////////////////////////////////////////////////////////////////////
+    RemoveBuildingForPlayer(playerid, 1297, 313.664, -1811.819, 6.765, 0.250);
+    RemoveBuildingForPlayer(playerid, 1297, 326.375, -1811.819, 6.765, 0.250);
+    RemoveBuildingForPlayer(playerid, 1297, 339.289, -1811.819, 6.765, 0.250);
+    RemoveBuildingForPlayer(playerid, 1297, 352.296, -1811.819, 6.765, 0.250);
+    RemoveBuildingForPlayer(playerid, 1297, 348.703, -1753.800, 6.882, 0.250);
+    
+  
 
+
+     //Remove Buildings mech///////////////////////////////////////////////////////////////////////////////////////////////
+     RemoveBuildingForPlayer(playerid, 5762, 1315.369, -887.468, 41.702, 0.250);
+     RemoveBuildingForPlayer(playerid, 5852, 1315.369, -887.468, 41.702, 0.250);
+     RemoveBuildingForPlayer(playerid, 1522, 1314.729, -897.265, 38.467, 0.250);
+     RemoveBuildingForPlayer(playerid, 673, 1324.160, -904.726, 37.843, 0.250);
+    
 	// //tva gang house
 	// RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
 	// RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
