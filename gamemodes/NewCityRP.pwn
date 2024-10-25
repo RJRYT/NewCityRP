@@ -19635,8 +19635,9 @@ public OnGameModeInit()
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
 	
 	// publicLocker 
-	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 252, -1363, 0, 10.0, 0, 0);
-
+	Create3DTextLabel("New City Roleplay\n"GREEN"Public allatha locker "YELLOW"N.", COLOR_WHITE,252.135986, -1363.344482, 53.109375, 10.0, 0, 0);
+	
+	
  	// developer
     Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1017.836791, -917.820556, 42.179687, 10.0, 0, 0);
     Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 370.893463, -1880.214111, 2.069421, 10.0, 0, 0);
