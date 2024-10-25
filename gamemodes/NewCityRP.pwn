@@ -16686,6 +16686,22 @@ FUNCTION:DCC_FindAccount(userid[], ch[])
         return SendMessageToDiscord(ch, str);
     }
 }
+FUNCTION:DCC_FindAccountByIg(username[], ch[])
+{
+    new dcname[DCC_USERNAME_SIZE], dcid[DCC_ID_SIZE], id, str[200];
+    if(!cache_get_row_count(connectionID))
+	{
+		return SendMessageToDiscord(ch, "> Their is no record on this username");
+	}
+	else
+    {
+        id = cache_get_field_content_int(0, "uid");
+        cache_get_field_content(0, "discordname", dcname, connectionID, DCC_USERNAME_SIZE);
+        cache_get_field_content(0, "discordid", dcid, connectionID, DCC_ID_SIZE);
+        format(str, sizeof(str), "## Account Information\n> Discord id: %s(<@%s>)\n> Discord Name: %s\n> IG Name: %s\n> Uid: %d", dcid, dcid, dcname, username, id);
+        return SendMessageToDiscord(ch, str);
+    }
+}
 FUNCTION:LinkDiscord(username[], dcid[], discord[], channel[])
 {
     new DCC_Channel:ch =DCC_FindChannelById(channel);

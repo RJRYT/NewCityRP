@@ -1344,6 +1344,25 @@ DCMD:findaccbydc(author, channel, params[])
 	mysql_tquery(connectionID, queryBuffer, "DCC_FindAccount", "ss", user, ch);
 	return 1;
 }
+DCMD:findaccbyig(author, channel, params[])
+{
+	new user[MAX_PLAYER_NAME];
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
+	{
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
+		return 1;
+	}
+	if(sscanf(params, "s[24]", user))
+	{
+         DCC_SendChannelMessage(channel, "> Usage: !findaccbyig [ingame name]");
+         return 1;
+	}
+	new ch[DCC_ID_SIZE];
+	DCC_GetChannelId(channel, ch, sizeof(ch));
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT `uid`, `discordid`, `discordname` FROM `users` WHERE `username` = '%e'", user);
+	mysql_tquery(connectionID, queryBuffer, "DCC_FindAccountByIg", "ss", user, ch);
+	return 1;
+}
 DCMD:listvoucher(author, channel, params[])
 {
 	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
