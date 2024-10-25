@@ -1337,7 +1337,7 @@ stock ShowBank(playerid)
 
 stock HideBank(playerid)
 {
-    for(new i = 0; i < 38; i++) PlayerTextDrawHide(playerid, BankTD[playerid][i]);
+    for(new i = 0; i < 38; i++) PlayerTextDrawHideEx(playerid, BankTD[playerid][i]);
     return 1;
 }
 stock ShowReceipt(playerid)
@@ -1348,7 +1348,7 @@ stock ShowReceipt(playerid)
 
 stock HideReceipt(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawHide(playerid, BankReceiptTD[playerid][i]);
+    for(new i = 0; i < 8; i++) PlayerTextDrawHideEx(playerid, BankReceiptTD[playerid][i]);
     return 1;
 }
 stock ShowBank1(playerid)
@@ -1359,7 +1359,7 @@ stock ShowBank1(playerid)
 
 stock HideBank1(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawHide(playerid, BankTD1[playerid][i]);
+    for(new i = 0; i < 8; i++) PlayerTextDrawHideEx(playerid, BankTD1[playerid][i]);
     return 1;
 }
 stock GetCarBusiness(carid)
@@ -47266,13 +47266,13 @@ FUNCTION:RemoveInsta(playerid)
 	foreach(new i : Player)
 	{
 	    InstaInfo[instamessage] = 0;
-		PlayerTextDrawDestroy(i, InstaMessage[i][0]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][1]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][2]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][3]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][4]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][5]);
-		PlayerTextDrawDestroy(i, InstaMessage[i][6]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][0]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][1]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][2]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][3]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][4]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][5]);
+		HideAndDestroyPlayerTextDraw(i, InstaMessage[i][6]);
 	}
 	return 1;
 }
@@ -89334,6 +89334,10 @@ FUNCTION:HideAndDestroyPlayerTextDraw(playerid, &PlayerText:playertextid)
 FUNCTION:PlayerTextDrawShowEx(playerid, PlayerText:playertextid)
 {
 	if(IsValidDynamicPlayerTextDraw(playerid, playertextid)) PlayerTextDrawShow(playerid, playertextid); 
+}
+FUNCTION:PlayerTextDrawHideEx(playerid, PlayerText:playertextid)
+{
+	if(IsValidDynamicPlayerTextDraw(playerid, playertextid)) PlayerTextDrawHide(playerid, playertextid); 
 }
 
 FuelStationTD(playerid)
