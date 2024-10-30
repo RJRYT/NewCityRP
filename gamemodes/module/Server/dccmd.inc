@@ -10,7 +10,7 @@ DCMD:ahelp(author, channel, params[])
     format(string, sizeof(string), "```\nhelp, dcchaton, dcchatoff, wh, unwh, saveall, ban, unban, oban, kick,\
 	sendtomall, chat, tab, revive, setstatus, setupdc, link, info, pinfo,\
 	setupverify, setuplogger, rjryt, whinfo, createvoucher, createcoupon,\
-	findaccbydc, findaccbyig, listvoucher, ahelp\n```");
+	findaccbydc, findaccbyig, say, listvoucher, ahelp\n```");
     new DCC_Embed:embed = DCC_CreateEmbed(title, string);
     DCC_SetEmbedColor(embed, 0x0000FFFF);
     DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
@@ -399,6 +399,22 @@ DCMD:revive(author, channel, params[])
 	format(Strings, sizeof(Strings), "> AdmCmd: %s has revived %s.", user_name, GetRPName(targetid));
     DCC_SendChannelMessage(channel, Strings);
 	return 1;
+}
+
+DCMD:say(author, channel, params[])
+{
+    if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS))
+	{
+	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
+		return 1;
+	}
+    if(sscanf(params, "s[128]", params))
+    {
+        DCC_SendChannelMessage(channel, "`Usage: !say [Your message]`");
+        return 1;
+    }
+    SendEmbedMsg(channel, "New City Roleplay[NCRP] "VERSION"", params);
+    return 1;
 }
 
 DCMD:setstatus(author, channel, params[])

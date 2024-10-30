@@ -91216,10 +91216,10 @@ RemoveBuildings(playerid)
     RemoveBuildingForPlayer(playerid, 620, 1222.660, -1335.050, 12.296, 0.250);
 
 	//TVA gh//////////////////////////////////////////////////////////////////
-	RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
-	RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
+	//RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
+	//RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
+	//RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
+	//RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
 
 	//tg gh mapping
     RemoveBuildingForPlayer(playerid, 3873, -2081.908, -859.945, 48.522, 0.250);
@@ -91621,11 +91621,11 @@ RemoveBuildings(playerid)
   
 
 
-     //Remove Buildings mech///////////////////////////////////////////////////////////////////////////////////////////////
-     RemoveBuildingForPlayer(playerid, 5762, 1315.369, -887.468, 41.702, 0.250);
-     RemoveBuildingForPlayer(playerid, 5852, 1315.369, -887.468, 41.702, 0.250);
-     RemoveBuildingForPlayer(playerid, 1522, 1314.729, -897.265, 38.467, 0.250);
-     RemoveBuildingForPlayer(playerid, 673, 1324.160, -904.726, 37.843, 0.250);
+    //Remove Buildings mech///////////////////////////////////////////////////////////////////////////////////////////////
+    RemoveBuildingForPlayer(playerid, 5762, 1315.369, -887.468, 41.702, 0.250);
+    RemoveBuildingForPlayer(playerid, 5852, 1315.369, -887.468, 41.702, 0.250);
+    RemoveBuildingForPlayer(playerid, 1522, 1314.729, -897.265, 38.467, 0.250);
+    RemoveBuildingForPlayer(playerid, 673, 1324.160, -904.726, 37.843, 0.250);
     
 	// //tva gang house
 	// RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
