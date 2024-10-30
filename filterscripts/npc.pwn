@@ -20,8 +20,8 @@
 #include <colandreas>
 #include <mapandreas>
 
-/*-------- [ Used to disable the function recurison warning. ] --------*/
-#pragma disablerecursion
+#pragma warning disable 239
+#pragma warning disable 214
 
 #define SAN_ANDREAS
 #define COLOR_TOMATO                    0xFF6347FF
@@ -41,8 +41,7 @@ native IsValidVehicle(vehicleid);
 new CommandAccessList[][] =
 {
 	{"Simon_Josh"},
-	{"Cruz_Annan"},
-	{"Dark_Devil"}
+	{"Cruz_Annan"}
 };
 
 static 

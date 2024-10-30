@@ -1,13 +1,54 @@
+/********************************************************************************/
+/*>>>>>>>>>>>>>>>>>>>>>>>>>>>SCRIPT BY RJRYT<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<*/
+/********************************************************************************/
+/********************************************************************************/
+/************************** Version :- V1 ***************************************/
+/******************** Don't Remove Developer Credits ****************************/
+/********************************************************************************/
+/********************************************************************************/
+
+/*-------- [ Defining as Filterscript ] --------*/
 #define FILTERSCRIPT
 
+/*-------- [ Needed includes ] --------*/
 #include <a_samp>
 #include <streamer>
+
+#pragma warning disable 239
+#pragma warning disable 214
+
+#define COLOR_WHITE                     0xFFFFFFFF
 
 new isGhostRider[MAX_PLAYERS], ghostFire[MAX_PLAYERS][2], ghostExp[MAX_PLAYERS]; // Ghost Rider Objects
 new isTransforming;
 
 forward Step1(vehicleid); forward Step2(vehicleid); forward Step3(vehicleid); forward Step4(vehicleid);
 forward Step5(vehicleid); forward Step6(vehicleid); forward Step7(vehicleid);
+
+GetPlayerNameEx(playerid)
+{
+	new
+		name[MAX_PLAYER_NAME];
+
+	GetPlayerName(playerid, name, sizeof(name));
+	return name;
+}
+
+new CommandAccessList[][] =
+{
+	{"Simon_Josh"},
+	{"Cruz_Annan"},
+    {"Raju_Annan"}
+};
+
+stock isDeveloper(playerid)
+{
+	for(new i; i < sizeof(CommandAccessList); i++)
+	{
+	    if(strcmp(GetPlayerNameEx(playerid), CommandAccessList[i][0], true) == 0) return 1;
+	}
+	return 0;
+}
 
 public OnFilterScriptInit()
 {
@@ -72,6 +113,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
 {
 	if (strcmp("/ghostrider", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 463)
 		{
 		    if(isGhostRider[playerid] == 0)
@@ -95,11 +137,12 @@ public OnPlayerCommandText(playerid, cmdtext[])
 			    DestroyObject(ghostExp[playerid]);
 			}
 		}
-		else SendClientMessage(playerid,-1,"(!) Nu te afli pe o motocicleta Freeway!");
+		else SendClientMessage(playerid,-1,"(!) You are not on a Freeway motorcycle!");
 		return 1;
 	}
 	if (strcmp("/supertaxi", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 560)
 		{
 		    if(isTransforming == 0)
@@ -110,13 +153,14 @@ public OnPlayerCommandText(playerid, cmdtext[])
 				SetTimerEx("Step1",1500,false,"i",GetPlayerVehicleID(playerid));
 				PlayerPlaySound(playerid,1133,0,0,0);
 		    }
-		    else SendClientMessage(playerid,-1,"(!) Te rugam sa astepti!");
+		    else SendClientMessage(playerid,-1,"(!) Please wait!");
 		}
-		else SendClientMessage(playerid,-1,"(!) Nu te afli intr-un Sultan!");
+		else SendClientMessage(playerid,-1,"(!) You are not in a Sultan!");
 		return 1;
 	}
 	if (strcmp("/ufo", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 520)
 		{
 			LinkVehicleToInterior(GetPlayerVehicleID(playerid),1);
@@ -125,11 +169,12 @@ public OnPlayerCommandText(playerid, cmdtext[])
 		    tmpobjid = CreateObject(19134,0.0,0.0,-1000.0,0.0,0.0,0.0,300.0);
 		    AttachObjectToVehicle(tmpobjid, GetPlayerVehicleID(playerid), 0.000, -0.740, 0.679, 0.000, 90.000, 90.000);
 		}
-		else SendClientMessage(playerid,-1,"(!) Nu te afli intr-o Hydra!");
+		else SendClientMessage(playerid,-1,"(!) You are not in a Hydra!");
 		return 1;
 	}
     if (strcmp("/batmobile", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
         if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 568)
 		{
             new tmpobjid, carvid = GetPlayerVehicleID(playerid);
@@ -190,6 +235,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
     }
     if (strcmp("/slamvan", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 535)
 		{
             new tmpobjid, carvid = GetPlayerVehicleID(playerid);
@@ -237,6 +283,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
 	}
     if (strcmp("/sabre", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 475)
 		{
             new tmpobjid, carvid = GetPlayerVehicleID(playerid);
@@ -274,6 +321,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
 	}
     if (strcmp("/linerunner", cmdtext, true, 10) == 0)
 	{
+        if(!isDeveloper(playerid)) return SendClientMessage(playerid, COLOR_WHITE, "You dont have acces to here.");
 		if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 403)
 		{
             new tmpobjid, carvid = GetPlayerVehicleID(playerid);
