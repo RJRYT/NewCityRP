@@ -4,7 +4,8 @@ new const CommandAccessList[][] =
 	{"Simon_Josh"},
 	{"Cruz_Annan"},
     {"Mr_Dinkan"},
-	{"Dark_Devil"}
+	{"Dark_Devil"},
+    {"john_Loko"}
 };
 
 new const AutoMessages[][] =
