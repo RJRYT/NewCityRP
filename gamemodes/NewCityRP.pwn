@@ -91194,7 +91194,19 @@ FUNCTION:ChatApiRespond(index, response_code, data[])
         ShowChatBotTD(index, "Somthing bad is happened, Check after some times.");
     }
 }
-#include "module/Map/removeb.inc"
+RemoveBuildings(playerid)
+{
+#include "module/Map/RemoveBuilding/blackmarket.inc"
+#include "module/Map/RemoveBuilding/board.inc"
+#include "module/Map/RemoveBuilding/ferriswell.inc"
+#include "module/Map/RemoveBuilding/lspd.inc"
+#include "module/Map/RemoveBuilding/maingarage.inc"
+#include "module/Map/RemoveBuilding/mall.inc"
+#include "module/Map/RemoveBuilding/mech.inc"
+#include "module/Map/RemoveBuilding/muthuk.inc"
+#include "module/Map/RemoveBuilding/truck.inc"
+#include "module/Map/RemoveBuilding/yootools.inc"
+}
 InstagramTextDraw(playerid)
 {
 	InstaMessage[playerid][0] = CreatePlayerTextDraw(playerid, 523.000000, 289.000000, "_");
