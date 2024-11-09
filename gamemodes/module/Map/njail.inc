@@ -1,6 +1,4 @@
 
-//jail
-
 tmpobjid = CreateDynamicObject(18981, 285.890869, 1864.036132, 12.800605, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "sl_vicbrikwall01", 0x00000000);
 tmpobjid = CreateDynamicObject(18981, 285.890869, 1839.216430, 12.800605, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
@@ -255,7 +253,7 @@ tmpobjid = CreateDynamicObject(18766, 258.988769, 1889.384887, 28.940647, 0.0000
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 254.058898, 1889.384887, 28.940647, 0.000000, 90.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
-tmpobjid = CreateDynamicObject(18766, 249.288726, 1889.384887, 23.130636, 0.000000, 90.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(18766, 249.188720, 1889.384887, 23.130636, 0.000000, 89.999992, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 254.058898, 1877.934448, 28.940647, 0.000000, 90.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
@@ -529,8 +527,8 @@ tmpobjid = CreateDynamicObject(18766, 239.034881, 1899.806396, 23.130636, -0.000
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 239.034881, 1899.806396, 29.340644, -0.000018, 90.000000, 90.000030, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
-tmpobjid = CreateDynamicObject(18766, 239.034881, 1907.347290, 23.130636, -0.000015, 90.000000, 90.000030, -1, -1, -1, 300.00, 300.00); 
-SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 247.239700, 1885.671142, 19.910636, 0.000000, 89.999992, 90.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 239.034881, 1897.655395, 29.340644, -0.000015, 90.000000, 90.000030, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 239.024871, 1890.942260, 29.540645, -0.000015, 90.000000, 90.000030, -1, -1, -1, 300.00, 300.00); 
@@ -583,7 +581,7 @@ tmpobjid = CreateDynamicObject(19353, 209.072692, 1861.635864, 31.278852, 0.0000
 SetDynamicObjectMaterialText(tmpobjid, 0, "1003", 10, "Quartz MS", 10, 1, 0xFFFF0000, 0x00000000, 0);
 tmpobjid = CreateDynamicObject(19353, 198.362930, 1861.674438, 31.278852, 0.000000, 0.000000, 89.799942, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterialText(tmpobjid, 0, "1004", 10, "Quartz MS", 10, 1, 0xFFFF0000, 0x00000000, 0);
-tmpobjid = CreateDynamicObject(19353, 188.323135, 1861.708496, 31.278852, 0.000000, 0.000000, 89.799942, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(19353, 188.323135, 1861.708496, 31.278852, 0.000000, 0.000000, 89.799926, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterialText(tmpobjid, 0, "1005", 10, "Quartz MS", 10, 1, 0xFFFF0000, 0x00000000, 0);
 tmpobjid = CreateDynamicObject(19353, 177.543136, 1861.746093, 31.278852, 0.000000, 0.000000, 89.799942, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterialText(tmpobjid, 0, "1006", 10, "Quartz MS", 10, 1, 0xFFFF0000, 0x00000000, 0);
@@ -747,9 +745,9 @@ tmpobjid = CreateDynamicObject(18766, 191.817916, 1861.514404, 19.810636, 0.0000
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, 181.087905, 1861.514404, 19.810636, 0.000000, 90.000000, 360.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
-tmpobjid = CreateDynamicObject(18766, 171.317901, 1878.602905, 19.810636, 0.000000, 90.000000, 630.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(18766, 171.207931, 1878.602905, 19.810636, 0.000000, 90.000000, 630.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
-tmpobjid = CreateDynamicObject(18766, 171.317901, 1887.711914, 19.810636, 0.000000, 90.000000, 630.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(18766, 171.177932, 1887.711914, 19.810636, 0.000000, 90.000000, 630.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
 tmpobjid = CreateDynamicObject(1271, 207.950561, 1867.917846, 36.773090, 0.000000, -1.699987, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 14803, "bdupsnew", "Bdup2_wallpaperC", 0x00000000);
@@ -797,6 +795,38 @@ tmpobjid = CreateDynamicObject(1271, 203.204910, 1867.917846, 36.087749, 0.00000
 SetDynamicObjectMaterial(tmpobjid, 0, 14803, "bdupsnew", "Bdup2_wallpaperC", 0x00000000);
 tmpobjid = CreateDynamicObject(1271, 205.566680, 1867.917846, 35.973472, 0.000000, -1.699996, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 247.233489, 1847.128417, 18.500648, 0.000000, 90.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 226.908081, 1861.514404, 19.810636, 0.000000, 90.000000, 360.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 215.498138, 1861.514404, 19.810636, 0.000000, 90.000000, 0.000009, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 204.678146, 1861.514404, 19.810636, 0.000000, 90.000000, 0.000009, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 193.268157, 1861.514404, 19.810636, 0.000000, 90.000000, 0.000009, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 182.428131, 1861.514404, 19.810636, 0.000000, 90.000000, 0.000009, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 172.018112, 1861.514404, 19.810636, 0.000000, 90.000000, 0.000009, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 171.208129, 1888.524414, 19.810636, 0.000000, 90.000000, 90.000007, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16093, "a51_ext", "ws_trans_concr", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 247.209716, 1875.373657, 19.810636, 0.000000, 89.999992, 90.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 228.307617, 1861.025024, 30.378866, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 213.457275, 1861.125000, 30.578865, 0.000000, -0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 194.697341, 1861.224975, 30.578865, 0.000000, -0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 193.297836, 1861.125000, 30.478866, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 172.857208, 1861.205078, 30.578865, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 247.257644, 1885.675415, 32.978858, 0.000000, 89.999992, 90.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, 247.257644, 1875.377929, 32.978858, 0.000000, 89.999992, 90.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "concretemanky", 0x00000000);
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1076,3 +1106,23 @@ tmpobjid = CreateDynamicObject(16668, 357.937988, 2049.419921, 16.843799, 0.0000
 tmpobjid = CreateDynamicObject(3934, 355.855926, 2028.914672, 21.663196, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 tmpobjid = CreateDynamicObject(3036, 247.223449, 1878.400024, 21.400638, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
 tmpobjid = CreateDynamicObject(3036, 247.223449, 1868.089965, 21.400638, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 234.013427, 1861.639160, 21.400638, 0.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 247.223449, 1849.339965, 21.400638, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 222.603485, 1861.639160, 21.400638, 0.000000, 0.000001, -179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 211.783493, 1861.639160, 21.400638, 0.000000, 0.000004, -179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 200.373504, 1861.639160, 21.400638, 0.000000, 0.000007, -179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 189.533477, 1861.639160, 21.400638, 0.000000, 0.000009, -179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 179.123458, 1861.639160, 21.400638, 0.000000, 0.000012, -179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 171.393249, 1885.559448, 21.400638, 0.000000, 0.000012, -89.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 171.393249, 1895.710937, 21.400638, 0.000000, 0.000012, -89.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 247.303436, 1878.468505, 29.790643, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 247.303436, 1868.106933, 29.790643, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 247.303436, 1858.834960, 29.790643, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 237.973419, 1861.235839, 29.850645, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 223.283248, 1861.335815, 29.850645, 0.000000, 0.000000, 179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 209.923187, 1861.235839, 29.850645, 0.000000, 0.000000, 179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 204.303512, 1861.235839, 29.850645, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 188.383178, 1861.235839, 29.850645, 0.000000, 0.000000, 179.999984, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 182.613464, 1861.235839, 29.850645, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 170.973403, 1881.726074, 29.850645, 0.000000, 0.000000, 990.000000, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(3036, 170.973403, 1891.668212, 29.850645, 0.000000, 0.000000, 990.000000, -1, -1, -1, 300.00, 300.00); 

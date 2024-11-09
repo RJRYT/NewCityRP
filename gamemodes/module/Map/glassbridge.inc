@@ -84,7 +84,7 @@ tmpobjid = CreateDynamicObject(18766, -2232.419433, -1740.007934, 477.915924, 0.
 SetDynamicObjectMaterial(tmpobjid, 0, -1, "none", "none", 0xFF000000);
 tmpobjid = CreateDynamicObject(18766, -2252.178710, -1754.319213, 477.956176, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, -1, "none", "none", 0xFF000000);
-tmpobjid = CreateDynamicObject(18981, -2250.094482, -1703.555786, 479.166900, 0.000000, 90.000000, 41.299972, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(18981, -2250.094482, -1703.555786, 479.167297, 0.000000, 90.000000, 41.299972, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, 4835, "airoads_las", "concretenewb256", 0x00000000);
 tmpobjid = CreateDynamicObject(18766, -2242.260498, -1754.319213, 477.955963, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterial(tmpobjid, 0, -1, "none", "none", 0xFF000000);
@@ -256,6 +256,38 @@ tmpobjid = CreateDynamicObject(19362, -2233.621093, -1721.703125, 481.937347, -0
 SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
 tmpobjid = CreateDynamicObject(19353, -2238.864746, -1716.258300, 480.256896, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
 SetDynamicObjectMaterialText(tmpobjid, 0, "GE", 10, "Quartz MS", 15, 1, 0xFFFF0000, 0x00000000, 0);
+tmpobjid = CreateDynamicObject(19362, -2237.583251, -1730.642211, 481.937347, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(19362, -2236.021972, -1732.183349, 481.937347, 0.000000, 0.000000, 810.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(19362, -2237.583251, -1728.481933, 481.937347, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(19362, -2237.583251, -1722.871704, 481.937347, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(19362, -2237.583251, -1721.641357, 481.937347, 0.000000, 0.000000, 540.000000, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(19362, -2236.052246, -1719.973144, 481.937347, -0.000007, 0.000000, 90.000007, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 10871, "blacksky_sfse", "ws_glass_balustrade", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, -2286.650878, -1688.817626, 481.456909, 0.000000, -0.099999, -99.500198, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, -1, "none", "none", 0xFF000000);
+tmpobjid = CreateDynamicObject(5837, -2279.307861, -1701.751586, 481.317138, 0.000000, 0.000000, 51.000175, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14668, "711c", "CJ_CHIP_M2", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, -2285.734863, -1695.369018, 482.021270, 0.000000, 0.000000, -40.999958, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, -2278.860107, -1694.978515, 482.077392, 0.000000, 0.000000, 43.599964, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0x00000000);
+tmpobjid = CreateDynamicObject(18766, -2280.808837, -1654.147460, 486.216125, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0xFF000000);
+tmpobjid = CreateDynamicObject(18766, -2282.466796, -1663.957397, 486.216125, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0xFF000000);
+tmpobjid = CreateDynamicObject(18766, -2284.114746, -1673.708496, 486.216125, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0xFF000000);
+tmpobjid = CreateDynamicObject(18766, -2285.754150, -1683.410400, 486.216125, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0xFF000000);
+tmpobjid = CreateDynamicObject(18766, -2287.194580, -1691.937133, 486.216125, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, 14634, "blindinglite", "ws_volumetriclight", 0xFF000000);
+tmpobjid = CreateDynamicObject(18766, -2283.203125, -1668.342773, 481.465942, 0.000000, 0.000000, -99.600234, -1, -1, -1, 300.00, 300.00); 
+SetDynamicObjectMaterial(tmpobjid, 0, -1, "none", "none", 0xFF000000);
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -325,3 +357,5 @@ tmpobjid = CreateDynamicObject(3049, -2264.851318, -1751.238647, 482.221740, 0.0
 tmpobjid = CreateDynamicObject(3049, -2261.464843, -1753.250122, 482.187194, 0.000000, -0.499998, 160.600204, -1, -1, -1, 300.00, 300.00); 
 tmpobjid = CreateDynamicObject(3049, -2257.323486, -1754.794555, 482.134307, -2.599998, -0.499998, 173.900344, -1, -1, -1, 300.00, 300.00); 
 tmpobjid = CreateDynamicObject(3049, -2252.860107, -1755.270263, 482.094818, -2.600195, -0.498968, -176.054321, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(996, -2288.053466, -1693.667236, 480.350860, 0.000000, 0.000000, -40.799983, -1, -1, -1, 300.00, 300.00); 
+tmpobjid = CreateDynamicObject(996, -2281.971435, -1698.116821, 480.350860, 0.000000, 0.000000, 43.599990, -1, -1, -1, 300.00, 300.00); 

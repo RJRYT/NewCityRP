@@ -107,6 +107,7 @@
 #define MAX_FLEECA_ROBBERS          4
 #define MAX_LOCKERS         		20
 #define MAX_RADIOS 100
+#define MAX_SAFEZONES		50
 
 // Realistic Dealership
 #define INVALID_BUSINESS_ID 	-1
@@ -186,6 +187,7 @@
 #define MAX_INVENTORY (36)
 #define MAX_DROPPED_ITEMS (5000)
 #define MAX_LISTED_ITEMS (10)
+
 
 //==============>[ SERVER CONFIG ]<==============//
 

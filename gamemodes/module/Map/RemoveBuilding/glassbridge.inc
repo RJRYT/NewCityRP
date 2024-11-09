@@ -1,0 +1,1 @@
+RemoveBuildingForPlayer(playerid, 18368, -2236.459, -1730.930, 475.429, 0.250);

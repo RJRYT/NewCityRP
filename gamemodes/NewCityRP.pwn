@@ -3320,6 +3320,8 @@ Float:DistanceCameraTargetToLocation(Float:cx, Float:cy, Float:cz, Float:ox, Flo
 
 	return floatsqroot((x - ox) * (x - ox) + (y - oy) * (y - oy) + (z - oz) * (z - oz));
 }
+//safe
+
 LandDoorCheck(playerid)
 {
     new houseid = GetInsideHouse(playerid), landid = GetNearbyLand(playerid),id;
@@ -10260,6 +10262,37 @@ GetNearbyHouse(playerid)
 	return -1;
 }
 
+GetNearbySafezone(playerid)
+{
+	for(new i = 0; i < MAX_SAFEZONES; i ++)
+	{
+	    if(SafezoneInfo[i][szExists] && IsPlayerInRangeOfPoint(playerid, 3.0, SafezoneInfo[i][szPosX], SafezoneInfo[i][szPosY], SafezoneInfo[i][szPosZ]))
+	    {
+			SetPlayerArmedWeapon(playerid, 0);
+			
+	        return i;
+	    }
+	}
+	return -1;
+}
+
+ReloadSafezone(szid)
+{
+	new string[500];
+	if(SafezoneInfo[szid][szExists])
+	{
+	    DestroyDynamic3DTextLabel(SafezoneInfo[szid][szTextID]);
+	    DestroyDynamicObject(SafezoneInfo[szid][szPickup]);
+
+	    if(SafezoneInfo[szid][szLabel])
+	    {
+			format(string, sizeof(string), "Greenzone [%i]\nGreenzone Meter: %i\n\nYour damage within this area is disabled\n", szid, SafezoneInfo[szid][szSize]);
+			SafezoneInfo[szid][szTextID] = CreateDynamic3DTextLabel(string, -1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]+0.3,10.0);
+	    }
+	    SafezoneInfo[szid][szPickup] = CreateDynamicPickup(SafezoneInfo[szid][szIcon], 1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]);
+	}
+}
+
 GetInsideHouse(playerid)
 {
 	for(new i = 0; i < MAX_HOUSES; i ++)
@@ -16257,6 +16290,7 @@ FUNCTION:OnAdminCreateGarage(playerid, garageid, type, Float:x, Float:y, Float:z
 	mysql_tquery(connectionID, queryBuffer);
 
 	ReloadGarage(garageid);
+	
 	SM(playerid, SERVER_COLOR, "Garage %i created successfully.", garageid);
 }
 FUNCTION:OnAdminCreateGSstation(playerid, gsid, Float:x, Float:y, Float:z, Float:a)
@@ -16912,6 +16946,48 @@ FUNCTION:OnAdminOfflineFine(playerid, username[], amount, reason[])
 	}
 
 	return 1;
+}
+
+
+forward OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a);
+public OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a)
+{
+    SafezoneInfo[sz][szID] = cache_insert_id(connectionID);
+	SafezoneInfo[sz][szExists] = 1;
+    SafezoneInfo[sz][szPosX] = x;
+    SafezoneInfo[sz][szPosY] = y;
+    SafezoneInfo[sz][szPosZ] = z;
+    SafezoneInfo[sz][szPosA] = a;
+    SafezoneInfo[sz][szSize] = size;
+    SafezoneInfo[sz][szIcon] = 19134;
+    SafezoneInfo[sz][szPickup] = -1;
+	SafezoneInfo[sz][szTextID] = Text3D:INVALID_3DTEXT_ID;
+    SafezoneInfo[sz][szLabel] = 1;
+
+	ReloadSafezone(sz);
+	SendAdminMessage(COLOR_LIGHTRED, "AdmCmd: %s %s has created Safezone at %s.", GetStaffRank(playerid), GetRPName(playerid), GetZoneName(x, y, z));
+}
+
+forward LoadSafezones();
+public LoadSafezones()
+{
+	new rows = cache_get_row_count(connectionID);
+	for(new i = 0; i < rows && i < MAX_SAFEZONES; i ++)
+	{
+		SafezoneInfo[i][szID] = cache_get_field_content_int(i, "id");
+		SafezoneInfo[i][szSize] = cache_get_field_content_int(i, "size");
+		SafezoneInfo[i][szPosX] = cache_get_field_content_float(i, "pos_x");
+		SafezoneInfo[i][szPosY] = cache_get_field_content_float(i, "pos_y");
+		SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
+		SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
+		SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
+		SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
+		SafezoneInfo[i][szPickup] = -1;
+		SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
+		SafezoneInfo[i][szExists] = 1;
+		ReloadSafezone(i);
+	}
+	printf("[Script] %i safezones loaded", rows);
 }
 
 public OnQueryError(errorid, error[], callback[], query[], connectionHandle)
@@ -17916,6 +17992,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		        GarageInfo[i][gExists] = 1;
 
 				ReloadGarage(i);
+				
 		    }
 
 		    printf("[DATA] : %i garages loaded.", rows);
@@ -18647,6 +18724,26 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 			}
 			printf("[DATA] : %i gang Garage loaded", (rows < MAX_GANGGARAGE) ? (rows) : (MAX_GANGGARAGE));
 		}
+		case THREAD_LOAD_SAFEZONE:
+		{
+			for(new i = 0; i < rows && i < MAX_SAFEZONES; i ++)
+			{
+				SafezoneInfo[i][szID] = cache_get_field_content_int(i, "id");
+				SafezoneInfo[i][szSize] = cache_get_field_content_int(i, "size");
+				SafezoneInfo[i][szPosX] = cache_get_field_content_float(i, "pos_x");
+				SafezoneInfo[i][szPosY] = cache_get_field_content_float(i, "pos_y");
+				SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
+				SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
+				SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
+				SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
+				SafezoneInfo[i][szPickup] = -1;
+				SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
+				SafezoneInfo[i][szExists] = 1;
+				ReloadSafezone(i);
+			}
+			printf("[DATA] %i safezones loaded", rows);
+		}
+
 		case THREAD_LOAD_FACTIONGARAGE:
 		{
 		    for(new i = 0; i < rows && i < MAX_FACTIONGARAGE; i ++)
@@ -19433,6 +19530,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM gasstation", "OnQueryFinished", "ii", THREAD_LOAD_GSSTATION, 0);
 	mysql_tquery(connectionID, "SELECT * FROM ganggarage", "OnQueryFinished", "ii", THREAD_LOAD_GANGGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM factiongarage", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM safezones", "OnQueryFinished", "ii", THREAD_LOAD_SAFEZONE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
@@ -19961,7 +20059,7 @@ public OnGameModeInit()
     //added map
     #include "module/Map/muthuk.inc"
     #include "module/Map/mechanicbank.inc"
-    //#include "module/Map/ggbuild.inc"
+    //#include "module/Map/glassbridge.inc"
 
     
     
@@ -20058,6 +20156,8 @@ public OnPlayerConnect(playerid)
 	noclipdata[playerid][mode]   		= 0;
 	noclipdata[playerid][lastmove]   	= 0;
 	noclipdata[playerid][accelmul]   	= 0.0;
+
+	PI[playerid][pSafezoneEnter] = 0;
 
 	gConnections++;
 	gOnline += 1;
@@ -23171,7 +23271,7 @@ public OnPlayerUpdate(playerid)
 			  	}
 		    }
 		}
-
+        
 		if(!IsFireActive())
 		{
 		    new amount = 250;
@@ -23462,6 +23562,7 @@ public OnPlayerUpdate(playerid)
 
 	    PI[playerid][pAnimation] = index;
 	}
+
 	if(TurfStarted == 1)
     {
 		if(PI[playerid][pIsOnTurfWar] == 0 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
@@ -32015,23 +32116,35 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 		    if(response)
 		    {
+				new string[1536] = "Emotes";
 		        switch(listitem)
 		        {
+					
 					case 0: //sit
 		            {
-		                if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+						strcat(string, "\nSit 1");
+						strcat(string, "\nSit 2");
+						strcat(string, "\nSit 3");
+						strcat(string, "\nSit 4");
+						strcat(string, "\nSit 5");
+						strcat(string, "\nSit 6");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_SIT, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
 				        return 1;
 		            }
 					case 1: // Crossarms
 					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 0, 1, 1, 1, -1, 1);
+						strcat(string, "\nCrossarms 1");
+						strcat(string, "\nCrossarms 2");
+						strcat(string, "\nCrossarms 3");
+						strcat(string, "\nCrossarms 4");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_CROSSARMS, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
 				        return 1;
 					}
 					case 2: // Salute
-					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
+					{ 
+                    	if(!IsAblePedAnimation(playerid)) return 1;
 		                PlayAnimEx(playerid, "ON_LOOKERS", "Pointup_loop", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
@@ -32047,10 +32160,64 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                PlayAnimEx(playerid, "GRAVEYARD", "mrnF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
-					case 5: // Smoking
+					case 5: // Smoking  
 					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "SMOKING", "M_smk_drag", 4.0, 1, 0, 0, 0, 0, 1);
+                        strcat(string, "\nsmoke 1");
+						strcat(string, "\nsmoke 2");
+						strcat(string, "\nsmoke 3");
+						strcat(string, "\nsmoke 4");
+						strcat(string, "\nsmoke 5");
+						strcat(string, "\nsmoke 6");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_SMOKE, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
+				        return 1;
+					}
+					
+				}
+			}
+		}
+   
+	
+    if(dialogid == DIALOG_EMOTES_SIT)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 1: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "Lay_Bac_Loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_W_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "SitnWait_loop_W", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 5: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "FOOD", "FF_Sit_Look", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
 					case 6: //stopanim
@@ -32060,8 +32227,92 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		}
-   
-	
+    if(dialogid == DIALOG_EMOTES_CROSSARMS)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 0, 1, 1, 1, -1, 1);
+				        return 1;
+					}
+					case 1: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "DEALER", "DEALER_IDLE", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "GRAVEYARD", "mrnM_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "GRAVEYARD", "prst_loopa", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //stopanim
+					{
+						return callcmd::stopanim(playerid, "");
+					}
+				}
+			}
+		}
+	if(dialogid == DIALOG_EMOTES_SMOKE)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnim(playerid, "SMOKING", "M_smk_in", 4.0, 0, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 1: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smklean_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "F_smklean_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smk_tap", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid,  "SMOKING", "M_smk_drag", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 5: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smk_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 6: //smoke
+					{
+						return callcmd::stopanim(playerid, "");
+					}
+				}
+			}
+		}
 
 	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
 		if (response)
@@ -43457,6 +43708,66 @@ CMD:myangle(playerid, params[])
     SendMessageToDiscord(Dcc_Logs, szString);
     return 1;
 }
+
+//SAFEZONE
+
+CMD:createsz(playerid, params[])
+{
+    new Float:x, Float:y, Float:z, Float:a, size;
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+    if(sscanf(params, "i[32]", size))
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createsz [size]");
+		SendClientMessage(playerid, COLOR_WHITE, "** NOTE: The safezone will be created at the coordinates you are standing on.");
+		return 1;
+	}
+    GetPlayerPos(playerid, x, y, z);
+ 	GetPlayerFacingAngle(playerid, a);
+    for(new i = 0; i < MAX_SAFEZONES; i ++)
+	{
+		if(!SafezoneInfo[i][szExists])
+		{
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO safezones (size, pos_x, pos_y, pos_z, pos_r) VALUES('%i', '%f', '%f', '%f', '%f')", size, x, y, z, a);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateSafezone", "iiiffff", playerid, i, size, x, y, z, a);
+		    return 1;
+		}
+	}
+
+	SendClientMessage(playerid, COLOR_GREY, "Safezone slots are currently full. Ask developers to increase the internal limit.");
+	return 1;
+}
+
+CMD:removesz(playerid, params[])
+{
+	new loc;
+
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "i", loc))
+	{
+	    return SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /removesz [ID] (/nearest)");
+	}
+	if(!(0 <= loc < MAX_SAFEZONES) || !SafezoneInfo[loc][szExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Safezone or Static.");
+	}
+    DestroyDynamic3DTextLabel(SafezoneInfo[loc][szTextID]);
+    DestroyDynamicPickup(SafezoneInfo[loc][szPickup]);
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM safezones WHERE id = %i", SafezoneInfo[loc][szID]);
+	mysql_tquery(connectionID, queryBuffer);
+	SafezoneInfo[loc][szExists] = false;
+	SafezoneInfo[loc][szID] = 0;
+
+	SM(playerid, COLOR_WHITE, "** You have removed safezone [%i].", loc);
+	return 1;
+}
+
 
 CMD:cursor(playerid, params[]) {
 	SelectTextDraw(playerid, -1);
@@ -58075,6 +58386,7 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of speed camera ID %i.", id);
 	}
+
 	return 1;
 }
 
@@ -91206,6 +91518,9 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/muthuk.inc"
 #include "module/Map/RemoveBuilding/truck.inc"
 #include "module/Map/RemoveBuilding/yootools.inc"
+//#include "module/Map/RemoveBuilding/glassbridge.inc"
+//#include "module/Map/RemoveBuilding/new-jail-lv.inc"
+
 }
 InstagramTextDraw(playerid)
 {

@@ -18,6 +18,8 @@ new const AutoMessages[][] =
 	"~p~NCRP BOT ~r~~h~Mod vehicles with selfmod~p~ /selftune~r~~h~ if no mechanic is online"
 };
 
+
+
 new const RandomSong[][] =
 {
 	"http://"SERVER_MUSIC_URL"/music/kalame.mp3",
@@ -48,6 +50,7 @@ new const Float:upvehiclePositions[][] =
 	{1314.646484, -892.187988, 39.880733},
 	{1314.594116, -887.148498, 39.880733}
 };
+
 
 
 new AC_CODE[AC_MAX_CODES][AC_MAX_CODE_LENGTH] =
