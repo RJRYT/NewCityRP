@@ -1491,7 +1491,13 @@ enum pEnum
 	pNormalBikeCard,
 	pSportVehCard,
 	pRareVehCard,
-   
+
+	//GUN INVENTORY 
+	pHoldWeapon,
+	pUsedMagazine,
+    pWeapons,
+
+	
 	pDrivingProgress,
 
 	// Birthdate Fix
