@@ -109,6 +109,7 @@
 #define MAX_RADIOS 100
 #define MAX_SAFEZONES		50
 
+
 // Realistic Dealership
 #define INVALID_BUSINESS_ID 	-1
 #define MAX_BUSINESS_DEALERSHIP_VEHICLES	10

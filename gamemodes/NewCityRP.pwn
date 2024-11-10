@@ -158,7 +158,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	else if (!strcmp(name, "Pachila Seeds", true)) {
 	    callcmd::plantpot(playerid,"");
 	}
-	  else if (!strcmp(name, "Desert Eagle", true)) {
+	else if (!strcmp(name, "Desert Eagle", true)) {
         EquipWeapon(playerid, "Desert Eagle");
     }
     else if (!strcmp(name, "M4", true)) {
@@ -10675,19 +10675,19 @@ GetNearbyHouse(playerid)
 	return -1;
 }
 
-GetNearbySafezone(playerid)
-{
-	for(new i = 0; i < MAX_SAFEZONES; i ++)
-	{
-	    if(SafezoneInfo[i][szExists] && IsPlayerInRangeOfPoint(playerid, 3.0, SafezoneInfo[i][szPosX], SafezoneInfo[i][szPosY], SafezoneInfo[i][szPosZ]))
-	    {
-			SetPlayerArmedWeapon(playerid, 0);
+// GetNearbySafezone(playerid)
+// {
+// 	for(new i = 0; i < MAX_SAFEZONES; i ++)
+// 	{
+// 	    if(SafezoneInfo[i][szExists] && IsPlayerInRangeOfPoint(playerid, 3.0, SafezoneInfo[i][szPosX], SafezoneInfo[i][szPosY], SafezoneInfo[i][szPosZ]))
+// 	    {
+// 			SetPlayerArmedWeapon(playerid, 0);
 			
-	        return i;
-	    }
-	}
-	return -1;
-}
+// 	        return i;
+// 	    }
+// 	}
+// 	return -1;
+// }
 
 ReloadSafezone(szid)
 {
@@ -17362,6 +17362,8 @@ FUNCTION:OnAdminOfflineFine(playerid, username[], amount, reason[])
 }
 
 
+
+
 forward OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a);
 public OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a)
 {
@@ -20627,7 +20629,7 @@ public OnPlayerDisconnect(playerid, reason)
     {
        SvRemoveKey(playerid, 0x5A);
     }
-	 new amt = 0;
+	new amt = 0;
     for(new i = 0; i < 13; i ++)
 	{
 	    new weapon, ammo;
@@ -28537,11 +28539,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(listitem == 0) //M416
 			{
 			  if(Inventory_Count(playerid, "Black Money") <300000)
-			   {
-				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
-			   }
-			   new id = Inventory_Add(playerid, "M4",356);
-			   if (id == -1)
+			  {
+					return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  new id = Inventory_Add(playerid, "M4",356);
+			  if (id == -1)
 		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
 			  //PI[playerid][pDirtyCash] -=600000;
 			  GivePlayerDirtyCash(playerid, -600000);
