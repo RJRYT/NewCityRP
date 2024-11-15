@@ -607,8 +607,10 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 			Nav_RefreshTimer(playerid);
 			KillTimer(PI[playerid][pNavTimer]);
 			PI[playerid][pNavTimer] = SetTimerEx("Nav_RefreshTimer", 100, true, "d", playerid);
-			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][11]);
-			TextDrawShowForPlayer(playerid, PBottomBarGlobal[12]);
+			if(!PI[playerid][pToggleTextdraws]){
+				PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][11]);
+				TextDrawShowForPlayer(playerid, PBottomBarGlobal[12]);
+			}
 			PlayerPlaySound(playerid,1139,0.0,0.0,0.0);
 			PI[playerid][pNavState] = 1;
 		}
@@ -65814,6 +65816,7 @@ CMD:toggle(playerid, params[])
 				PlayerTextDrawHide(playerid, SpeedDrivingQuestion1[playerid][i]);
 			}
 	        TextDrawHideForPlayer(playerid, TimeTD);
+			RemovePlayerBottomBar(playerid);
 	        PI[playerid][pToggleTextdraws] = 1;
 	        SCM(playerid, COLOR_AQUA, "Textdraws toggled. You will no longer see any textdraws.");
 	    }
@@ -65838,6 +65841,7 @@ CMD:toggle(playerid, params[])
 	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
 	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
 	        }
+			InitBottomBar(playerid);
 
 	        PI[playerid][pToggleTextdraws] = 0;
 	        SCM(playerid, COLOR_AQUA, "Textdraws enabled. You will now see textdraws again.");
@@ -89955,11 +89959,13 @@ stock CreatePlayerTextDraws(playerid)
 }
 stock InitBottomBar(playerid)
 {
-	for(new i = 0; i < 11; i++){
-		TextDrawShowForPlayer(playerid, PBottomBarGlobal[i]);
-	}
-	for(new i = 0; i < 10; i++){
-		PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
+	if(!PI[playerid][pToggleTextdraws]){
+		for(new i = 0; i < 11; i++){
+			TextDrawShowForPlayer(playerid, PBottomBarGlobal[i]);
+		}
+		for(new i = 0; i < 10; i++){
+			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
+		}
 	}
 }
 stock RemovePlayerBottomBar(playerid)
