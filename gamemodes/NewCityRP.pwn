@@ -134,6 +134,9 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	else if (!strcmp(name, "PainKillers", true)) {
 	    callcmd::usedrug(playerid, "painkillers");
 	}
+	else if (!strcmp(name, "Magazine", true)) {
+	    callcmd::usemag(playerid, "");
+	}
 	else if (!strcmp(name, "baking soda", true)) {
 	    callcmd::cookmeth(playerid);
 	}
@@ -155,6 +158,36 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	else if (!strcmp(name, "Pachila Seeds", true)) {
 	    callcmd::plantpot(playerid,"");
 	}
+	else if (!strcmp(name, "Desert Eagle", true)) {
+        EquipWeapon(playerid, "Desert Eagle");
+    }
+    else if (!strcmp(name, "M4", true)) {
+        EquipWeapon(playerid, "M4");
+    }
+    else if (!strcmp(name, "Sniper", true)) {
+        EquipWeapon(playerid, "Sniper");
+    }
+    else if (!strcmp(name, "Rifle", true)) {
+        EquipWeapon(playerid, "Rifle");
+    }
+    else if (!strcmp(name, "MP5", true)) {
+        EquipWeapon(playerid, "MP5");
+    }
+    else if (!strcmp(name, "Tec-9", true)) {
+        EquipWeapon(playerid, "Tec-9");
+    }
+    else if (!strcmp(name, "Micro SMG", true)) {
+        EquipWeapon(playerid, "Micro SMG");
+    }
+    else if (!strcmp(name, "Colt 45", true)) {
+        EquipWeapon(playerid, "Colt 45");
+    }
+    else if (!strcmp(name, "AK-47", true)) {
+        EquipWeapon(playerid, "AK-47");
+    }
+	else if (!strcmp(name, "Shotgun", true)) {
+        EquipWeapon(playerid, "Shotgun");
+    }
     else if (!strcmp(name, "burger", true))
 	{
         if(PI[playerid][pHunger] >= 100)
@@ -308,6 +341,190 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
     }
     return 1;
 }
+stock EquipWeapon(playerid, weapon[])
+{
+
+	if (IsPlayerInAnyVehicle(playerid))
+	    return SCM(playerid,COLOR_RED, "You must exit the vehicle first.");
+
+	if (!strcmp(weapon, "Colt 45", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Colt 45"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 22))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 22);
+		Inventory_Remove(playerid, "Colt 45" );
+	}
+	if (!strcmp(weapon, "M4", true))
+	{
+	    if (!Inventory_HasItem(playerid, "M4"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 31))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 31);
+		Inventory_Remove(playerid, "M4" );
+	}
+	if (!strcmp(weapon, "MP5", true))
+	{
+	    if (!Inventory_HasItem(playerid, "MP5"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 29))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 29);
+		Inventory_Remove(playerid, "MP5" );
+	}
+	else if (!strcmp(weapon, "Desert Eagle", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Desert Eagle"))
+	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
+	
+	    if (PlayerHasWeapon(playerid, 24))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 24);
+		Inventory_Remove(playerid, "MP5" );
+
+	}
+	else if (!strcmp(weapon, "Shotgun", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Shotgun"))
+	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 25))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 25);
+		Inventory_Remove(playerid, "Shotgun" );
+
+	}
+	else if (!strcmp(weapon, "Micro SMG", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Micro SMG"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 28))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 28);
+        Inventory_Remove(playerid, "Micro SMG" );
+
+	}
+	else if (!strcmp(weapon, "Tec-9", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Tec-9"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 32))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 32);
+        Inventory_Remove(playerid, "Tec-9" );
+
+	}
+	else if (!strcmp(weapon, "MP5", true))
+	{
+	    if (!Inventory_HasItem(playerid, "MP5"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 29))
+	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 29);
+        Inventory_Remove(playerid, "MP5" );
+
+	}
+	else if (!strcmp(weapon, "AK-47", true))
+	{
+	    if (!Inventory_HasItem(playerid, "AK-47"))
+	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 30))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 30);
+        Inventory_Remove(playerid, "AK-47" );
+
+	}
+	else if (!strcmp(weapon, "Rifle", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Rifle"))
+	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 33))
+	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 33);
+        Inventory_Remove(playerid, "Rifle" );
+
+	}
+	else if (!strcmp(weapon, "Sniper", true))
+	{
+	    if (!Inventory_HasItem(playerid, "Sniper"))
+	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
+
+	    if (PlayerHasWeapon(playerid, 34))
+	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
+
+		if (PI[playerid][pHoldWeapon] > 0)
+		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
+
+		HoldWeapon(playerid, 34);
+		Inventory_Remove(playerid, "Sniper" );
+	}
+	return 1;
+}
+stock PlayReloadAnimation(playerid, weaponid)
+{
+	switch (weaponid)
+	{
+	    case 22: ApplyAnimation(playerid, "COLT45", "colt45_reload", 4.0, 0, 0, 0, 0, 0);
+		case 23: ApplyAnimation(playerid, "SILENCED", "Silence_reload", 4.0, 0, 0, 0, 0, 0);
+		case 24: ApplyAnimation(playerid, "PYTHON", "python_reload", 4.0, 0, 0, 0, 0, 0);
+		case 25, 27: ApplyAnimation(playerid, "BUDDY", "buddy_reload", 4.0, 0, 0, 0, 0, 0);
+		case 26: ApplyAnimation(playerid, "COLT45", "sawnoff_reload", 4.0, 0, 0, 0, 0, 0);
+		case 29..31, 33, 34: ApplyAnimation(playerid, "RIFLE", "rifle_load", 4.0, 0, 0, 0, 0, 0);
+		case 28, 32: ApplyAnimation(playerid, "TEC", "tec_reload", 4.0, 0, 0, 0, 0, 0);
+	}
+	return 1;
+}
+
 
 FUNCTION:RemoveAttachedObject(playerid, slot)
 {
@@ -444,6 +661,20 @@ stock FlyMode(playerid)
 	noclipdata[playerid][cameramode] = CAMERA_MODE_FLY;
 	return 1;
 }
+stock HoldWeapon(playerid, weaponid)
+{
+	RemovePlayerAttachedObject(playerid, 4);
+
+	PI[playerid][pHoldWeapon] = weaponid;
+    PI[playerid][pUsedMagazine] = 0;
+
+	if (weaponid != 0)
+	{
+		SetPlayerAttachedObject(playerid, 4, GetWeaponModel(weaponid), 6);
+  		SetPlayerArmedWeapon(playerid, 0);
+	}
+	return 1;
+}
 
 stock GetVehicleHood(vehicleid, &Float:x, &Float:y, &Float:z)
 {
@@ -491,9 +722,80 @@ GiveWeaponToPlayer(playerid, weaponid, ammo)
 	    return 0;
 
 	PI[playerid][pGuns][weaponSlotIDs[weaponid]] = weaponid;
-	PI[playerid][pAmmo][weaponSlotIDs[weaponid]] += 19999;
+	PI[playerid][pAmmo][weaponSlotIDs[weaponid]] += ammo;
 
 	return GivePlayerWeapon(playerid, weaponid, ammo);
+}
+stock MagUse(playerid)
+{
+    if (PI[playerid][pUsedMagazine])
+	{
+	    new weaponid = PI[playerid][pHoldWeapon];
+	
+	    switch (weaponid)
+	    {
+		    case 22:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 17);
+			}
+			case 24:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 30);
+			}
+			case 25:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 30);
+			}
+			case 28:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 150);
+			}
+			case 29:
+	   	{
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 150);
+			}
+			case 31:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 250);
+			}
+			case 32:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 200);
+			}
+			case 30:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 250);
+			}
+			case 33:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 20);
+			}
+	        case 34:
+		    {
+		        HoldWeapon(playerid, 0);
+				PlayReloadAnimation(playerid, weaponid);
+				GiveWeaponToPlayer(playerid, weaponid, 20);
+			}
+		}
+	}
 }
 stock TakeWeponsFromHand(playerid)
 {
@@ -513,22 +815,21 @@ SetWeapons(playerid)
 	}
 	return 1;
 }
-// stock UpdateWeapons(playerid)
-// {
-// 	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i])
-//     {
-// 		if ((i == 2 && PI[playerid][pTazer]))
-// 		    continue;
+stock UpdateWeapons(playerid)
+{
+	for (new i = 0; i < 13; i ++) if (PI[playerid][pGuns][i])
+    {
+		if ((i == 2 && PI[playerid][pTazer]))
+		    continue;
 
-//         GetPlayerWeaponData(playerid, i, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
+        GetPlayerWeaponData(playerid, i, PI[playerid][pGuns][i], PI[playerid][pAmmo][i]);
 
-//         if (PI[playerid][pGuns][i] != 0 && !PI[playerid][pAmmo][i]) {
-//             PI[playerid][pGuns][i] = 0;
-// 		}
-// 	}
-// 	return 1;
-// }
-
+        if (PI[playerid][pGuns][i] != 0 && !PI[playerid][pAmmo][i]) {
+            PI[playerid][pGuns][i] = 0;
+		}
+	}
+	return 1;
+}
 //Navigation system
 stock Float:Nav_Pointangle(playerid, Float:xa, Float:ya, Float:xb, Float:yb)
 {
@@ -807,7 +1108,35 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 		string[32];
 
 	strunpack(string, InventoryData[playerid][itemid][invItem]);
+    if (InventoryData[playerid][itemid][invQuantity] < 2)
+	{
+		if (!strcmp(string, "Colt 45") && PI[playerid][pHoldWeapon] == 22)
+			HoldWeapon(playerid, 0);
 
+		else if (!strcmp(string, "Desert Eagle") && PI[playerid][pHoldWeapon] == 24)
+			HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "Shotgun") && PI[playerid][pHoldWeapon] == 25)
+			HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "Micro SMG") && PI[playerid][pHoldWeapon] == 28)
+			HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "MP5") && PI[playerid][pHoldWeapon] == 29)
+			HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "Tec-9") && PI[playerid][pHoldWeapon] == 32)
+			HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "AK-47") && PI[playerid][pHoldWeapon] == 30)
+			HoldWeapon(playerid, 0);
+
+	 	else if (!strcmp(string, "Rifle") && PI[playerid][pHoldWeapon] == 33)
+		 	HoldWeapon(playerid, 0);
+
+		else if (!strcmp(string, "Sniper") && PI[playerid][pHoldWeapon] == 34)
+			HoldWeapon(playerid, 0);
+	}
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
 
@@ -3320,6 +3649,8 @@ Float:DistanceCameraTargetToLocation(Float:cx, Float:cy, Float:cz, Float:ox, Flo
 
 	return floatsqroot((x - ox) * (x - ox) + (y - oy) * (y - oy) + (z - oz) * (z - oz));
 }
+//safe
+
 LandDoorCheck(playerid)
 {
     new houseid = GetInsideHouse(playerid), landid = GetNearbyLand(playerid),id;
@@ -5845,11 +6176,45 @@ ResetPlayerWeaponsEx(playerid)
 	ResetPlayerWeapons(playerid);
 	SetPlayerArmedWeapon(playerid, 0);
 
+	
 	for (new i = 0; i < 13; i ++) {
 	  PI[playerid][pGuns][i] = 0;
       PI[playerid][pAmmo][i] = 0;
-	  PI[playerid][pTempWeapons][i] = 0;
     }
+    if (Inventory_HasItem(playerid, "Colt 45"))
+        Inventory_Remove(playerid, "Colt 45", Inventory_Count(playerid, "Colt 45"));
+    if (Inventory_HasItem(playerid, "Shotgun"))
+        Inventory_Remove(playerid, "Shotgun", Inventory_Count(playerid, "Shotgun"));
+    if (Inventory_HasItem(playerid, "M4"))
+        Inventory_Remove(playerid, "M4", Inventory_Count(playerid, "M4"));
+    if (Inventory_HasItem(playerid, "NiteStick"))
+        Inventory_Remove(playerid, "NiteStick", Inventory_Count(playerid, "NiteStick"));
+    if (Inventory_HasItem(playerid, "MP5"))
+        Inventory_Remove(playerid, "MP5", Inventory_Count(playerid, "MP5"));
+    if (Inventory_HasItem(playerid, "Tec-9"))
+        Inventory_Remove(playerid, "Tec-9", Inventory_Count(playerid, "Tec-9"));
+    if (Inventory_HasItem(playerid, "Micro SMG"))
+        Inventory_Remove(playerid, "Micro SMG", Inventory_Count(playerid, "Micro SMG"));
+    if (Inventory_HasItem(playerid, "Desert Eagle"))
+        Inventory_Remove(playerid, "Desert Eagle", Inventory_Count(playerid, "Desert Eagle"));
+    if (Inventory_HasItem(playerid, "Shovel"))
+        Inventory_Remove(playerid, "Shovel", Inventory_Count(playerid, "Shovel"));
+    if (Inventory_HasItem(playerid, "Knife"))
+        Inventory_Remove(playerid, "Knife", Inventory_Count(playerid, "Knife"));
+    if (Inventory_HasItem(playerid, "Katana"))
+        Inventory_Remove(playerid, "Katana", Inventory_Count(playerid, "Katana"));
+    if (Inventory_HasItem(playerid, "BaseBall Bat"))
+        Inventory_Remove(playerid, "BaseBall Bat", Inventory_Count(playerid, "BaseBall Bat"));
+    if (Inventory_HasItem(playerid, "Sniper"))
+        Inventory_Remove(playerid, "Sniper", Inventory_Count(playerid, "Sniper"));
+    if (Inventory_HasItem(playerid, "Rifle"))
+        Inventory_Remove(playerid, "Rifle", Inventory_Count(playerid, "Rifle"));
+    if (Inventory_HasItem(playerid, "AK-47"))
+        Inventory_Remove(playerid, "AK-47", Inventory_Count(playerid, "AK-47"));
+    if (Inventory_HasItem(playerid, "Magazine")){
+        new amount = Inventory_Count(playerid, "Magazine");
+        Inventory_Remove(playerid, "Magazine", amount);
+	}
 	PI[playerid][pACTime] = gettime() + 2;
 }
 
@@ -10028,6 +10393,56 @@ IsHouseOwner(playerid, houseid)
     if(HouseInfo[houseid][hOwnerID] == PI[playerid][pID]) return 1;
     return 0;
 }
+IsAWeapon(name[])
+{
+    if (!strcmp(name, "Sniper", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Rifle", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "AK-47", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Shotgun", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "M4", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "NiteStick", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "MP5", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Tec-9", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Micro SMG", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Desert Eagle", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Colt 45", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Shovel", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Knife", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "Katana", true)) {
+        return 1;
+    }
+    else if (!strcmp(name, "BaseBall Bat", true)) {
+        return 1;
+    }
+	else return -1;
+}
+
 
 GetCarTrunkLimit(vehicleid, name[])
 {
@@ -10258,6 +10673,37 @@ GetNearbyHouse(playerid)
 	}
 
 	return -1;
+}
+
+// GetNearbySafezone(playerid)
+// {
+// 	for(new i = 0; i < MAX_SAFEZONES; i ++)
+// 	{
+// 	    if(SafezoneInfo[i][szExists] && IsPlayerInRangeOfPoint(playerid, 3.0, SafezoneInfo[i][szPosX], SafezoneInfo[i][szPosY], SafezoneInfo[i][szPosZ]))
+// 	    {
+// 			SetPlayerArmedWeapon(playerid, 0);
+			
+// 	        return i;
+// 	    }
+// 	}
+// 	return -1;
+// }
+
+ReloadSafezone(szid)
+{
+	new string[500];
+	if(SafezoneInfo[szid][szExists])
+	{
+	    DestroyDynamic3DTextLabel(SafezoneInfo[szid][szTextID]);
+	    DestroyDynamicObject(SafezoneInfo[szid][szPickup]);
+
+	    if(SafezoneInfo[szid][szLabel])
+	    {
+			format(string, sizeof(string), "Greenzone [%i]\nGreenzone Meter: %i\n\nYour damage within this area is disabled\n", szid, SafezoneInfo[szid][szSize]);
+			SafezoneInfo[szid][szTextID] = CreateDynamic3DTextLabel(string, -1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]+0.3,10.0);
+	    }
+	    SafezoneInfo[szid][szPickup] = CreateDynamicPickup(SafezoneInfo[szid][szIcon], 1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]);
+	}
 }
 
 GetInsideHouse(playerid)
@@ -16257,6 +16703,7 @@ FUNCTION:OnAdminCreateGarage(playerid, garageid, type, Float:x, Float:y, Float:z
 	mysql_tquery(connectionID, queryBuffer);
 
 	ReloadGarage(garageid);
+	
 	SM(playerid, SERVER_COLOR, "Garage %i created successfully.", garageid);
 }
 FUNCTION:OnAdminCreateGSstation(playerid, gsid, Float:x, Float:y, Float:z, Float:a)
@@ -16912,6 +17359,50 @@ FUNCTION:OnAdminOfflineFine(playerid, username[], amount, reason[])
 	}
 
 	return 1;
+}
+
+
+
+
+forward OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a);
+public OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a)
+{
+    SafezoneInfo[sz][szID] = cache_insert_id(connectionID);
+	SafezoneInfo[sz][szExists] = 1;
+    SafezoneInfo[sz][szPosX] = x;
+    SafezoneInfo[sz][szPosY] = y;
+    SafezoneInfo[sz][szPosZ] = z;
+    SafezoneInfo[sz][szPosA] = a;
+    SafezoneInfo[sz][szSize] = size;
+    SafezoneInfo[sz][szIcon] = 19134;
+    SafezoneInfo[sz][szPickup] = -1;
+	SafezoneInfo[sz][szTextID] = Text3D:INVALID_3DTEXT_ID;
+    SafezoneInfo[sz][szLabel] = 1;
+
+	ReloadSafezone(sz);
+	SendAdminMessage(COLOR_LIGHTRED, "AdmCmd: %s %s has created Safezone at %s.", GetStaffRank(playerid), GetRPName(playerid), GetZoneName(x, y, z));
+}
+
+forward LoadSafezones();
+public LoadSafezones()
+{
+	new rows = cache_get_row_count(connectionID);
+	for(new i = 0; i < rows && i < MAX_SAFEZONES; i ++)
+	{
+		SafezoneInfo[i][szID] = cache_get_field_content_int(i, "id");
+		SafezoneInfo[i][szSize] = cache_get_field_content_int(i, "size");
+		SafezoneInfo[i][szPosX] = cache_get_field_content_float(i, "pos_x");
+		SafezoneInfo[i][szPosY] = cache_get_field_content_float(i, "pos_y");
+		SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
+		SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
+		SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
+		SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
+		SafezoneInfo[i][szPickup] = -1;
+		SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
+		SafezoneInfo[i][szExists] = 1;
+		ReloadSafezone(i);
+	}
+	printf("[Script] %i safezones loaded", rows);
 }
 
 public OnQueryError(errorid, error[], callback[], query[], connectionHandle)
@@ -17916,6 +18407,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		        GarageInfo[i][gExists] = 1;
 
 				ReloadGarage(i);
+				
 		    }
 
 		    printf("[DATA] : %i garages loaded.", rows);
@@ -18647,6 +19139,26 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 			}
 			printf("[DATA] : %i gang Garage loaded", (rows < MAX_GANGGARAGE) ? (rows) : (MAX_GANGGARAGE));
 		}
+		case THREAD_LOAD_SAFEZONE:
+		{
+			for(new i = 0; i < rows && i < MAX_SAFEZONES; i ++)
+			{
+				SafezoneInfo[i][szID] = cache_get_field_content_int(i, "id");
+				SafezoneInfo[i][szSize] = cache_get_field_content_int(i, "size");
+				SafezoneInfo[i][szPosX] = cache_get_field_content_float(i, "pos_x");
+				SafezoneInfo[i][szPosY] = cache_get_field_content_float(i, "pos_y");
+				SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
+				SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
+				SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
+				SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
+				SafezoneInfo[i][szPickup] = -1;
+				SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
+				SafezoneInfo[i][szExists] = 1;
+				ReloadSafezone(i);
+			}
+			printf("[DATA] %i safezones loaded", rows);
+		}
+
 		case THREAD_LOAD_FACTIONGARAGE:
 		{
 		    for(new i = 0; i < rows && i < MAX_FACTIONGARAGE; i ++)
@@ -19433,6 +19945,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM gasstation", "OnQueryFinished", "ii", THREAD_LOAD_GSSTATION, 0);
 	mysql_tquery(connectionID, "SELECT * FROM ganggarage", "OnQueryFinished", "ii", THREAD_LOAD_GANGGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM factiongarage", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM safezones", "OnQueryFinished", "ii", THREAD_LOAD_SAFEZONE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
@@ -19961,6 +20474,8 @@ public OnGameModeInit()
     //added map
     #include "module/Map/muthuk.inc"
     #include "module/Map/mechanicbank.inc"
+    //#include "module/Map/glassbridge.inc"
+
     
     
 
@@ -19975,6 +20490,7 @@ public OnGameModeInit()
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
+	//#include "module/Map/njail.inc"
 	//#include "module/Map/tvagh.inc"
 
 	#include library\MAP\bank
@@ -20056,6 +20572,8 @@ public OnPlayerConnect(playerid)
 	noclipdata[playerid][lastmove]   	= 0;
 	noclipdata[playerid][accelmul]   	= 0.0;
 
+	PI[playerid][pSafezoneEnter] = 0;
+
 	gConnections++;
 	gOnline += 1;
 	new str[200];
@@ -20111,6 +20629,20 @@ public OnPlayerDisconnect(playerid, reason)
     {
        SvRemoveKey(playerid, 0x5A);
     }
+	new amt = 0;
+    for(new i = 0; i < 13; i ++)
+	{
+	    new weapon, ammo;
+	    GetPlayerWeaponData(playerid, i, weapon, ammo);
+	    if(weapon)
+	    {
+	        amt++;
+		}
+	}
+    if (PI[playerid][pUsedMagazine]){
+		new id = Inventory_Add(playerid, "Magazine", 2039, amt);
+		if (id == -1) return 1;
+	}
     SavePlayerWeapons(playerid);
     Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);
@@ -23168,7 +23700,7 @@ public OnPlayerUpdate(playerid)
 			  	}
 		    }
 		}
-
+        
 		if(!IsFireActive())
 		{
 		    new amount = 250;
@@ -23459,6 +23991,7 @@ public OnPlayerUpdate(playerid)
 
 	    PI[playerid][pAnimation] = index;
 	}
+
 	if(TurfStarted == 1)
     {
 		if(PI[playerid][pIsOnTurfWar] == 0 && IsPlayerInDynamicArea(playerid, TurfInfo[WarTurf][tArea])){
@@ -25913,6 +26446,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else if (InventoryData[playerid][id][invQuantity] == 1)
 						{
+						    new wep = IsAWeapon(string);
+							if(wep != -1)
+							{
+						    	if((CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity] + 1) > GetTrunkCapacity(carid, TRUNK_CAPACITY_WEAPONS))
+						    	{
+						        	return SM(playerid,COLOR_RED, "vehicle have currently %d/%d %s cant add more.", CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity], GetTrunkCapacity(carid, TRUNK_CAPACITY_WEAPONS), string);
+						    	}
+							}
 							new trunkitem = GetCarTrunkLimit(carid, string);
 							if(trunkitem != -1)
 							{
@@ -27998,11 +28539,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(listitem == 0) //M416
 			{
 			  if(Inventory_Count(playerid, "Black Money") <300000)
-			   {
-				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
-			   }
-			  if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  GiveWeaponToPlayer(playerid, 31, 19999);
+			  {
+					return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  new id = Inventory_Add(playerid, "M4",356);
+			  if (id == -1)
+		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
 			  //PI[playerid][pDirtyCash] -=600000;
 			  GivePlayerDirtyCash(playerid, -600000);
 			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -300000$");
@@ -28014,8 +28556,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
-			  if(PlayerHasWeapon(playerid, 30)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  GiveWeaponToPlayer(playerid, 30, 19999);
+			  new id = Inventory_Add(playerid, "AK-47", 355);
+			  if (id == -1)
+		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
               GivePlayerDirtyCash(playerid, -500000);
 			  //PI[playerid][pDirtyCash] -=500000;
 			  SCM(playerid, COLOR_GREEN, "here is your AK47:.     -500000$");
@@ -32012,23 +32555,35 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 		    if(response)
 		    {
+				new string[1536] = "Emotes";
 		        switch(listitem)
 		        {
+					
 					case 0: //sit
 		            {
-		                if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+						strcat(string, "\nSit 1");
+						strcat(string, "\nSit 2");
+						strcat(string, "\nSit 3");
+						strcat(string, "\nSit 4");
+						strcat(string, "\nSit 5");
+						strcat(string, "\nSit 6");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_SIT, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
 				        return 1;
 		            }
 					case 1: // Crossarms
 					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 0, 1, 1, 1, -1, 1);
+						strcat(string, "\nCrossarms 1");
+						strcat(string, "\nCrossarms 2");
+						strcat(string, "\nCrossarms 3");
+						strcat(string, "\nCrossarms 4");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_CROSSARMS, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
 				        return 1;
 					}
 					case 2: // Salute
-					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
+					{ 
+                    	if(!IsAblePedAnimation(playerid)) return 1;
 		                PlayAnimEx(playerid, "ON_LOOKERS", "Pointup_loop", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
@@ -32044,10 +32599,64 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                PlayAnimEx(playerid, "GRAVEYARD", "mrnF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
-					case 5: // Smoking
+					case 5: // Smoking  
 					{
-                        if(!IsAblePedAnimation(playerid)) return 1;
-		                PlayAnimEx(playerid, "SMOKING", "M_smk_drag", 4.0, 1, 0, 0, 0, 0, 1);
+                        strcat(string, "\nsmoke 1");
+						strcat(string, "\nsmoke 2");
+						strcat(string, "\nsmoke 3");
+						strcat(string, "\nsmoke 4");
+						strcat(string, "\nsmoke 5");
+						strcat(string, "\nsmoke 6");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_SMOKE, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
+				        return 1;
+					}
+					
+				}
+			}
+		}
+   
+	
+    if(dialogid == DIALOG_EMOTES_SIT)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 1: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "Lay_Bac_Loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_W_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "SitnWait_loop_W", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "BEACH", "ParkSit_M_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 5: //sit
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "FOOD", "FF_Sit_Look", 4.0, 1, 0, 0, 0, 0, 1);
 				        return 1;
 					}
 					case 6: //stopanim
@@ -32057,8 +32666,92 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		}
-   
-	
+    if(dialogid == DIALOG_EMOTES_CROSSARMS)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 0, 1, 1, 1, -1, 1);
+				        return 1;
+					}
+					case 1: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "DEALER", "DEALER_IDLE", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "GRAVEYARD", "mrnM_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //Crossarms
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "GRAVEYARD", "prst_loopa", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //stopanim
+					{
+						return callcmd::stopanim(playerid, "");
+					}
+				}
+			}
+		}
+	if(dialogid == DIALOG_EMOTES_SMOKE)
+		{
+		    if(response)
+		    {
+		        switch(listitem)
+		        {
+					case 0: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnim(playerid, "SMOKING", "M_smk_in", 4.0, 0, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 1: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smklean_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 2: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "F_smklean_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 3: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smk_tap", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 4: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid,  "SMOKING", "M_smk_drag", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 5: //smoke
+		            {
+						if(!IsAblePedAnimation(playerid)) return 1;
+		                PlayAnimEx(playerid, "SMOKING", "M_smk_loop", 4.0, 1, 0, 0, 0, 0, 1);
+				        return 1;
+					}
+					case 6: //smoke
+					{
+						return callcmd::stopanim(playerid, "");
+					}
+				}
+			}
+		}
 
 	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
 		if (response)
@@ -36512,6 +37205,28 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a baseball bat.", GetRPName(playerid), price);
 	                        SCM(playerid, COLOR_WHITE, "Baseball Bat purchased.");
+				        }
+						case 3:
+				        {
+				            new price = BusinessInfo[businessid][bPrices][3];
+				            if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
+	                        }
+		                    if (Inventory_Count(playerid, "Magazine") >= 10)
+				                return SCM(playerid, COLOR_RED,"You have 10 ammo clip, you can't buy anymore.");
+		
+							new id = Inventory_Add(playerid, "Magazine", 2358);
+		
+							if (id == -1)
+		        				return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+		
+							GivePlayerCash(playerid, -price);
+							SCM(playerid, COLOR_WHITE, "Ammoclip purchased.");
+		
+							BusinessInfo[businessid][bCash] += price;
+		                    BusinessInfo[businessid][bProducts]--;
+						
 				        }
 					}
 				}
@@ -43454,6 +44169,168 @@ CMD:myangle(playerid, params[])
     SendMessageToDiscord(Dcc_Logs, szString);
     return 1;
 }
+
+CMD:usemag(playerid, params[])
+{
+	new weaponid = PI[playerid][pHoldWeapon];
+
+	if (!weaponid)
+	    return SCM(playerid,COLOR_RED,"You are not holding any empty weapon.");
+
+	if (!Inventory_HasItem(playerid, "Magazine"))
+	    return SCM(playerid,COLOR_RED,"You don't have any weapon magazines.");
+
+	if (PI[playerid][pUsedMagazine])
+	    return SCM(playerid,COLOR_RED,"You have already used a magazine on this weapon.");
+
+	switch (weaponid)
+	{
+	    case 22:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+			PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 24:
+	    {
+
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 25:
+	    {
+
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 27:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 28:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 29:
+	    {
+
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 31:
+	    {
+
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 32:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 30:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		case 33:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+        case 34:
+	    {
+			PI[playerid][pUsedMagazine] = 1;
+            PlayReloadAnimation(playerid, 24);
+	        Inventory_Remove(playerid, "Magazine");
+            MagUse(playerid);
+		}
+		default:
+		    return SCM(playerid,COLOR_RED,"You can't attach a magazine to this weapon.");
+	}
+	return 1;
+}
+
+//SAFEZONE
+
+CMD:createsz(playerid, params[])
+{
+    new Float:x, Float:y, Float:z, Float:a, size;
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+    if(sscanf(params, "i[32]", size))
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createsz [size]");
+		SendClientMessage(playerid, COLOR_WHITE, "** NOTE: The safezone will be created at the coordinates you are standing on.");
+		return 1;
+	}
+    GetPlayerPos(playerid, x, y, z);
+ 	GetPlayerFacingAngle(playerid, a);
+    for(new i = 0; i < MAX_SAFEZONES; i ++)
+	{
+		if(!SafezoneInfo[i][szExists])
+		{
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO safezones (size, pos_x, pos_y, pos_z, pos_r) VALUES('%i', '%f', '%f', '%f', '%f')", size, x, y, z, a);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateSafezone", "iiiffff", playerid, i, size, x, y, z, a);
+		    return 1;
+		}
+	}
+
+	SendClientMessage(playerid, COLOR_GREY, "Safezone slots are currently full. Ask developers to increase the internal limit.");
+	return 1;
+}
+
+CMD:removesz(playerid, params[])
+{
+	new loc;
+
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "i", loc))
+	{
+	    return SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /removesz [ID] (/nearest)");
+	}
+	if(!(0 <= loc < MAX_SAFEZONES) || !SafezoneInfo[loc][szExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid Safezone or Static.");
+	}
+    DestroyDynamic3DTextLabel(SafezoneInfo[loc][szTextID]);
+    DestroyDynamicPickup(SafezoneInfo[loc][szPickup]);
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM safezones WHERE id = %i", SafezoneInfo[loc][szID]);
+	mysql_tquery(connectionID, queryBuffer);
+	SafezoneInfo[loc][szExists] = false;
+	SafezoneInfo[loc][szID] = 0;
+
+	SM(playerid, COLOR_WHITE, "** You have removed safezone [%i].", loc);
+	return 1;
+}
+
 
 CMD:cursor(playerid, params[]) {
 	SelectTextDraw(playerid, -1);
@@ -58072,6 +58949,7 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of speed camera ID %i.", id);
 	}
+
 	return 1;
 }
 
@@ -63014,7 +63892,7 @@ CMD:buy(playerid, params[])
 	        {
 	           return SCM(playerid, COLOR_SYNTAX, "You must be at least level 2+ to buy weapons");
 	        }
-			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%s\nBASEBALL BAT\t%s",
+			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%s\nBASEBALL BAT\t%s\nAMMO CLIP\t%s",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
 				FormatNumber(BusinessInfo[businessid][bPrices][2]));
@@ -81133,6 +82011,223 @@ AddCommas(number, const separator[] = ",")
 	return output;
 }
 
+// CMD:craftgun(playerid, params[])
+// {
+// 	new option[14], param[32];
+// 	if(gettime() - PI[playerid][pLastSell] < 300)
+// 	{
+// 	    return SM(playerid, COLOR_SYNTAX, "You can only use this command every 5 minutes. Please wait %i more seconds.", 300 - (gettime() - PI[playerid][pLastSell]));
+// 	}
+// 	if(sscanf(params, "s[14]S()[32]", option, param))
+// 	{
+// 		SCM(playerid, COLOR_SYNTAX, "Usage: /craftgun [weapon]");
+// 		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [45000], Tec9 [50000]");
+// 		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [60000] , AK47[70000], 9mm[30000]");
+// 		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [80000], Sniper [95000]");
+// 		SCM(playerid, COLOR_YELLOW, "Gun: Katana [15000], Knife [15000]");
+// 		return 1;
+// 	}
+// 	if(!strcmp(option, "bat", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 1000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 5))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 5, 0);
+//    			GivePlayerMaterials(playerid, -1000);
+//    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Bat.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "shovel", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 1000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 6))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 6, 0);
+//    			GivePlayerMaterials(playerid, -1000);
+//    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Shovel.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "katana", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 15000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 8))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//   		  	GiveWeaponToPlayer(playerid, 8, 0);
+//    			GivePlayerMaterials(playerid, -15000);
+//    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Katana.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "knife", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 17000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 17000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 4))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 4, 0);
+//    			GivePlayerMaterials(playerid, -17000);
+//    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Knife.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "9mm", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 30000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 30000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 22))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    		    GiveWeaponToPlayer(playerid, 22, 19999);
+//    		    GivePlayerMaterials(playerid, -30000);
+//    		    SM(playerid, COLOR_YELLOW, "You have crafted your self a 9mm Pistol");
+// 		}
+// 	}
+// 	if(!strcmp(option, "shotgun", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 45000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 45000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 25))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 25, 19999);
+//    			GivePlayerMaterials(playerid, -45000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Shotgun");
+// 		}
+// 	}
+// 	if(!strcmp(option, "mp5", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 60000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 60000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 29))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 29, 19999);
+//    			GivePlayerMaterials(playerid, -60000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a mp5.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "tec9", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 50000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 50000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 32))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 32, 19999);
+//    			GivePlayerMaterials(playerid, -50000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Tec9.");
+// 		}
+// 	}
+// 	if(!strcmp(option, "m4a1", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 80000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 80000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 31))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 31, 19999);
+//    			GivePlayerMaterials(playerid, -80000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a M4A1");
+// 		}
+// 	}
+// 	if(!strcmp(option, "ak47", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 70000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 70000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 30))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 30, 19999);
+//    			GivePlayerMaterials(playerid, -70000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a AK47");
+// 		}
+// 	}
+// 	if(!strcmp(option, "sniper", true))
+// 	{
+// 		if(Inventory_Count(playerid, "Materials") < 95000)
+// 	    {
+// 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 95000 materials");
+// 		}
+// 		if(PlayerHasWeapon(playerid, 34))
+// 		{
+// 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+// 		}
+// 		else
+// 		{
+// 		    PI[playerid][pLastSell] = gettime();
+//    			GiveWeaponToPlayer(playerid, 34, 19999);
+//    			GivePlayerMaterials(playerid, -95000);
+//    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Sniper");
+// 		}
+// 	}
+// 	return 1;
+// }
+
 CMD:craftgun(playerid, params[])
 {
 	new option[14], param[32];
@@ -81143,207 +82238,229 @@ CMD:craftgun(playerid, params[])
 	if(sscanf(params, "s[14]S()[32]", option, param))
 	{
 		SCM(playerid, COLOR_SYNTAX, "Usage: /craftgun [weapon]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [45000], Tec9 [50000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [60000] , AK47[70000], 9mm[30000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [80000], Sniper [95000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Katana [15000], Knife [15000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [4500], Tec9 [5000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [6000] , AK47[7000], 9mm[3000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [8000], Sniper [15000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Katana [5500], Knife [3500]");
 		return 1;
 	}
 	if(!strcmp(option, "bat", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 1000)
+		if(Inventory_Count(playerid, "Materials") < 50)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
-		if(PlayerHasWeapon(playerid, 5))
+		if(Inventory_HasItem(playerid, "BaseBall Bat"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 5, 0);
-   			GivePlayerMaterials(playerid, -1000);
+   			new id = Inventory_Add(playerid, "BaseBall Bat", 336);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -50);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Bat.");
 		}
 	}
 	if(!strcmp(option, "shovel", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 1000)
+		if(Inventory_Count(playerid, "Materials") < 50)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
-		if(PlayerHasWeapon(playerid, 6))
+		if(Inventory_HasItem(playerid, "Shovel"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 6, 0);
-   			GivePlayerMaterials(playerid, -1000);
+   			new id = Inventory_Add(playerid, "Shovel", 337);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -50);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Shovel.");
 		}
 	}
 	if(!strcmp(option, "katana", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 15000)
+		if(Inventory_Count(playerid, "Materials") < 500)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 500 materials");
 		}
-		if(PlayerHasWeapon(playerid, 8))
+		if(Inventory_HasItem(playerid, "Katana"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-  		  	GiveWeaponToPlayer(playerid, 8, 0);
-   			GivePlayerMaterials(playerid, -15000);
+  		  	new id = Inventory_Add(playerid, "Katana", 339);
+  		  	if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -500);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Katana.");
 		}
 	}
 	if(!strcmp(option, "knife", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 17000)
+		if(Inventory_Count(playerid, "Materials") < 3500)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 17000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3500 materials");
 		}
-		if(PlayerHasWeapon(playerid, 4))
+		if(Inventory_HasItem(playerid, "Knife"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 4, 0);
-   			GivePlayerMaterials(playerid, -17000);
+   			new id = Inventory_Add(playerid, "Knife", 335);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -3500);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Knife.");
 		}
 	}
 	if(!strcmp(option, "9mm", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 30000)
+		if(Inventory_Count(playerid, "Materials") < 3000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 30000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 22))
+		if(Inventory_HasItem(playerid, "Colt 45"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   		    GiveWeaponToPlayer(playerid, 22, 19999);
-   		    GivePlayerMaterials(playerid, -30000);
+   		    new id = Inventory_Add(playerid, "Colt 45", 346);
+   		    if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   		    GivePlayerMaterials(playerid, -3000);
    		    SM(playerid, COLOR_YELLOW, "You have crafted your self a 9mm Pistol");
 		}
 	}
 	if(!strcmp(option, "shotgun", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 45000)
+		if(Inventory_Count(playerid, "Materials") < 4500)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 45000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 4500 materials");
 		}
-		if(PlayerHasWeapon(playerid, 25))
+		if(Inventory_HasItem(playerid, "Shotgun"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 25, 19999);
-   			GivePlayerMaterials(playerid, -45000);
+   			new id = Inventory_Add(playerid, "Shotgun", 349);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -4500);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Shotgun");
 		}
 	}
 	if(!strcmp(option, "mp5", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 60000)
+		if(Inventory_Count(playerid, "Materials") < 6000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 60000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 6000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 29))
+		if(Inventory_HasItem(playerid, "MP5"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 29, 19999);
-   			GivePlayerMaterials(playerid, -60000);
+   			new id = Inventory_Add(playerid, "MP5", 353);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -6000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a mp5.");
 		}
 	}
 	if(!strcmp(option, "tec9", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 50000)
+		if(Inventory_Count(playerid, "Materials") < 5000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 50000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 5000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 32))
+		if(Inventory_HasItem(playerid, "Tec-9"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 32, 19999);
-   			GivePlayerMaterials(playerid, -50000);
+   			new id = Inventory_Add(playerid, "Tec-9", 372);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -5000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Tec9.");
 		}
 	}
 	if(!strcmp(option, "m4a1", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 80000)
+		if(Inventory_Count(playerid, "Materials") < 8000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 80000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 8000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 31))
+		if(Inventory_HasItem(playerid, "M4"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 31, 19999);
-   			GivePlayerMaterials(playerid, -80000);
+   			new id = Inventory_Add(playerid, "M4",356);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -8000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a M4A1");
 		}
 	}
 	if(!strcmp(option, "ak47", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 70000)
+		if(Inventory_Count(playerid, "Materials") < 7000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 70000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 7000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 30))
+		if(Inventory_HasItem(playerid, "AK-47"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 30, 19999);
-   			GivePlayerMaterials(playerid, -70000);
+   			new id = Inventory_Add(playerid, "AK-47", 355);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -7000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a AK47");
 		}
 	}
 	if(!strcmp(option, "sniper", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 95000)
+		if(Inventory_Count(playerid, "Materials") < 15000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 95000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
 		}
-		if(PlayerHasWeapon(playerid, 34))
+		if(Inventory_HasItem(playerid, "Sniper"))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			GiveWeaponToPlayer(playerid, 34, 19999);
-   			GivePlayerMaterials(playerid, -95000);
+   			new id = Inventory_Add(playerid, "Sniper", 358);
+   			if (id == -1)
+		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+   			GivePlayerMaterials(playerid, -15000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Sniper");
 		}
 	}
@@ -91191,449 +92308,22 @@ FUNCTION:ChatApiRespond(index, response_code, data[])
         ShowChatBotTD(index, "Somthing bad is happened, Check after some times.");
     }
 }
-
 RemoveBuildings(playerid)
 {
-	//main garage ls hospital///////////////////////////////////////////////////////////////////////////////////////////////
-	RemoveBuildingForPlayer(playerid, 1297, 1231.640, -1389.869, 15.671, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1374.609, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1356.550, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1335.050, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1317.739, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1300.920, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1300.920, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1317.739, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1335.050, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1356.550, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1222.660, -1374.609, 12.296, 0.250);
-	RemoveBuildingForPlayer(playerid, 739, 1231.140, -1356.209, 12.734, 0.250);
-	RemoveBuildingForPlayer(playerid, 739, 1231.140, -1328.089, 12.734, 0.250);
-	RemoveBuildingForPlayer(playerid, 739, 1231.140, -1341.849, 12.734, 0.250);
-	RemoveBuildingForPlayer(playerid, 1297, 1210.800, -1367.380, 15.773, 0.250);
-	RemoveBuildingForPlayer(playerid, 5812, 1230.890, -1337.979, 12.539, 0.250);
-	RemoveBuildingForPlayer(playerid, 5929, 1230.890, -1337.979, 12.539, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1240.920, -1317.739, 12.296, 0.250);
-    RemoveBuildingForPlayer(playerid, 620, 1222.660, -1335.050, 12.296, 0.250);
+#include "module/Map/RemoveBuilding/blackmarket.inc"
+#include "module/Map/RemoveBuilding/board.inc"
+#include "module/Map/RemoveBuilding/ferriswell.inc"
+#include "module/Map/RemoveBuilding/lspd.inc"
+#include "module/Map/RemoveBuilding/maingarage.inc"
+#include "module/Map/RemoveBuilding/mall.inc"
+#include "module/Map/RemoveBuilding/mech.inc"
+#include "module/Map/RemoveBuilding/muthuk.inc"
+#include "module/Map/RemoveBuilding/truck.inc"
+#include "module/Map/RemoveBuilding/yootools.inc"
+//#include "module/Map/RemoveBuilding/glassbridge.inc"
+//#include "module/Map/RemoveBuilding/new-jail-lv.inc"
 
-	//TVA gh//////////////////////////////////////////////////////////////////
-	//RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
-	//RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
-	//RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
-	//RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
-
-	//tg gh mapping
-    RemoveBuildingForPlayer(playerid, 3873, -2081.908, -859.945, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 3874, -2081.908, -859.945, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 3873, -2081.908, -911.179, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 3874, -2081.908, -911.179, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 3873, -2081.908, -808.718, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 3874, -2081.908, -808.718, 48.522, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -754.242, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -754.328, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -768.250, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -767.789, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -781.390, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -794.937, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -781.796, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -795.335, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -813.968, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -827.515, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -808.476, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -822.023, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -835.562, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -841.054, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -854.593, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -865.296, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -862.648, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -876.617, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -890.156, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -878.843, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -892.382, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -903.703, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -917.242, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -905.921, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -917.242, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -930.789, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -944.328, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -930.789, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -944.328, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2129.408, -957.867, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, -2153.510, -957.867, 31.014, 0.250);
-    RemoveBuildingForPlayer(playerid, 669, -2000.848, -990.125, 31.437, 0.250);
-    RemoveBuildingForPlayer(playerid, 11364, -2073.708, -859.945, 30.569, 0.250);
-    RemoveBuildingForPlayer(playerid, 11141, -2073.708, -859.945, 30.569, 0.250);
-    RemoveBuildingForPlayer(playerid, 10939, -2073.708, -859.945, 30.569, 0.250);
-    RemoveBuildingForPlayer(playerid, 11370, -2073.708, -859.945, 30.569, 0.250);
-    RemoveBuildingForPlayer(playerid, 703, -2023.729, -728.773, 31.156, 0.250);
-    RemoveBuildingForPlayer(playerid, 705, -2053.620, -726.093, 31.444, 0.250);
-    RemoveBuildingForPlayer(playerid, 703, -2054.040, -992.710, 31.054, 0.250);
-    RemoveBuildingForPlayer(playerid, 671, -2060.590, -995.312, 31.256, 0.250);
-	//ferriswell
-    RemoveBuildingForPlayer(playerid, 6463, 389.7734, -2028.4688, 19.8047, 0.5);
-	RemoveBuildingForPlayer(playerid, 3751, 389.8750, -2035.3828, 29.9531, 50);
-	RemoveBuildingForPlayer(playerid, 6298, 389.7734, -2028.4688, 19.8047, 0.5);
-	RemoveBuildingForPlayer(playerid, 6461, 389.7734, -2028.5000, 20.1094, 0.5);
-	RemoveBuildingForPlayer(playerid, 3752, 389.8750, -2028.5000, 32.2266, 50);
-	
-	//black market
-    RemoveBuildingForPlayer(playerid, 3718, 2098.781, -1145.757, 28.992, 0.250);
-	RemoveBuildingForPlayer(playerid, 645, 2093.296, -1157.625, 24.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 2093.085, -1136.953, 23.906, 0.250);
-	RemoveBuildingForPlayer(playerid, 3639, 2098.781, -1145.757, 28.992, 0.250);
-	RemoveBuildingForPlayer(playerid, 700, 2110.289, -1154.734, 25.117, 0.250);
-	RemoveBuildingForPlayer(playerid, 3414, 2351.830, -652.921, 129.188, 0.250);
-	RemoveBuildingForPlayer(playerid, 3421, 2351.830, -652.921, 129.188, 0.250);
-
-	// mech
-    RemoveBuildingForPlayer(playerid, 1226, 1526.839, -2190.379, 16.312, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1482.040, -2190.580, 16.312, 0.250);
-
-     //board
-    RemoveBuildingForPlayer(playerid, 5811, 1131.199, -1380.420, 17.070, 0.250);
-    
-    //yootools
-    RemoveBuildingForPlayer(playerid, 3719, 693.648, -1606.195, 17.515, 0.250);
-	RemoveBuildingForPlayer(playerid, 6237, 726.500, -1658.617, 9.750, 0.250);
-	RemoveBuildingForPlayer(playerid, 733, 681.265, -1612.492, 12.851, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 680.906, -1605.617, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 680.906, -1603.359, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 681.085, -1601.109, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 680.828, -1598.859, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 1297, 683.570, -1591.445, 16.242, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 683.414, -1598.859, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 3640, 693.648, -1606.195, 17.515, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 701.195, -1605.617, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 698.609, -1598.859, 12.968, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 702.945, -1598.421, 12.914, 0.250);
-	RemoveBuildingForPlayer(playerid, 759, 701.195, -1598.859, 12.968, 0.250);
-    // Trucker
-    RemoveBuildingForPlayer(playerid, 3567, 2446.8281, -2075.8438, 13.2578, 0.25);
-	RemoveBuildingForPlayer(playerid, 3567, 2438.3594, -2075.8438, 13.2578, 0.25);
-
-    // MALL
-	RemoveBuildingForPlayer(playerid, 792, 1128.7344, -1518.4922, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1111.2578, -1512.3594, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1106.4375, -1501.3750, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 712, 1134.0781, -1500.3750, 22.2813, 0.25);
-	RemoveBuildingForPlayer(playerid, 712, 1123.2500, -1500.5313, 22.2813, 0.25);
-	RemoveBuildingForPlayer(playerid, 712, 1124.3672, -1476.9844, 22.2813, 0.25);
-	RemoveBuildingForPlayer(playerid, 712, 1133.2266, -1476.2266, 22.2813, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1144.3984, -1512.7891, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1152.3828, -1502.5391, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1118.0156, -1467.4688, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1139.9219, -1467.4688, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1139.9219, -1456.4375, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1118.0156, -1456.4375, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1139.9219, -1445.1016, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1118.0156, -1445.1016, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1139.9219, -1434.0703, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1118.0156, -1434.0703, 15.2109, 0.25);
-	RemoveBuildingForPlayer(playerid, 762, 1175.3594, -1420.1875, 19.8828, 0.25);
-	RemoveBuildingForPlayer(playerid, 762, 1077.1797, -1420.8125, 17.9531, 0.25);
-	RemoveBuildingForPlayer(playerid, 615, 1075.1016, -1418.4844, 12.4766, 0.25);
-	RemoveBuildingForPlayer(playerid, 615, 1110.5469, -1416.7266, 13.9531, 0.25);
-	RemoveBuildingForPlayer(playerid, 615, 1166.3516, -1417.6953, 13.9531, 0.25);
-	RemoveBuildingForPlayer(playerid, 615, 1147.6016, -1416.8750, 13.9531, 0.25);
-	RemoveBuildingForPlayer(playerid, 792, 1190.2578, -1426.3516, 12.6641, 0.25);
-	RemoveBuildingForPlayer(playerid, 615, 1182.0469, -1418.6250, 13.9531, 0.25);
-	RemoveBuildingForPlayer(playerid, 759, 1183.1875, -1421.2734, 14.3047, 0.25);
-	RemoveBuildingForPlayer(playerid, 759, 1182.8125, -1418.8516, 14.3047, 0.25);
-	
-	// lspd
-	RemoveBuildingForPlayer(playerid, 1280, 1486.180, -1627.770, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1479.469, -1626.020, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1472.660, -1627.880, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 3985, 1479.560, -1631.449, 12.078, 0.250);
-	RemoveBuildingForPlayer(playerid, 4210, 1479.560, -1631.449, 12.078, 0.250);
-	RemoveBuildingForPlayer(playerid, 4206, 1479.550, -1639.609, 13.648, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1491.219, -1632.680, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1493.130, -1639.449, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1491.369, -1646.380, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1486.410, -1651.390, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1479.609, -1653.250, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1472.900, -1651.510, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1467.849, -1646.589, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1465.939, -1639.819, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1467.709, -1632.890, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1232, 1465.890, -1629.979, 15.531, 0.250);
-	RemoveBuildingForPlayer(playerid, 713, 1457.939, -1620.699, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1449.589, -1635.050, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1454.420, -1642.489, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1457.349, -1650.569, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1458.260, -1659.260, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1477.939, -1652.729, 15.632, 0.250);
-	RemoveBuildingForPlayer(playerid, 1232, 1494.410, -1629.979, 15.531, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 1501.280, -1624.579, 12.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1503.189, -1621.130, 11.835, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 1498.359, -1616.969, 12.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 1232, 1494.359, -1608.380, 15.375, 0.250);
-	RemoveBuildingForPlayer(playerid, 1232, 1465.839, -1608.380, 15.375, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1513.270, -1642.489, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1508.520, -1647.859, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1505.699, -1654.839, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1504.719, -1670.920, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1504.160, -1662.020, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1508.449, -1668.739, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1488.229, -1666.180, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1480.609, -1666.180, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1471.410, -1666.180, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 625, 1457.270, -1666.300, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 1258, 1445.010, -1692.229, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 1258, 1445.010, -1704.770, 13.695, 0.250);
-	RemoveBuildingForPlayer(playerid, 3981, 1460.050, -1725.989, 9.203, 0.250);
-	RemoveBuildingForPlayer(playerid, 4031, 1460.050, -1725.989, 9.203, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.699, -1716.699, 15.625, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.770, -1713.699, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.770, -1704.589, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 641, 1494.140, -1689.229, 11.101, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.770, -1693.729, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.770, -1682.670, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.380, -1682.310, 15.632, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.979, -1682.719, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 700, 1463.060, -1690.650, 13.726, 0.250);
-	RemoveBuildingForPlayer(playerid, 700, 1463.060, -1701.569, 13.726, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 1457.729, -1710.060, 12.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1461.660, -1707.689, 11.835, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 1457.550, -1697.290, 12.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 641, 1458.619, -1684.130, 11.101, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1461.130, -1687.560, 11.835, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.979, -1713.510, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.979, -1704.640, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.979, -1694.050, 13.453, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.380, -1692.390, 15.632, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.699, -1702.530, 15.625, 0.250);
-	RemoveBuildingForPlayer(playerid, 673, 1498.959, -1684.609, 12.398, 0.250);
-	RemoveBuildingForPlayer(playerid, 620, 1496.979, -1686.849, 11.835, 0.250);
-	RemoveBuildingForPlayer(playerid, 700, 1494.209, -1694.439, 13.726, 0.250);
-	RemoveBuildingForPlayer(playerid, 713, 1496.869, -1707.819, 13.406, 0.250);
-	RemoveBuildingForPlayer(playerid, 1285, 1504.750, -1694.040, 13.593, 0.250);
-	RemoveBuildingForPlayer(playerid, 1286, 1504.750, -1695.050, 13.593, 0.250);
-	RemoveBuildingForPlayer(playerid, 1287, 1504.750, -1704.469, 13.593, 0.250);
-	RemoveBuildingForPlayer(playerid, 1288, 1504.750, -1705.410, 13.593, 0.250);
-	RemoveBuildingForPlayer(playerid, 1289, 1504.750, -1711.880, 13.593, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1668.079, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1647.640, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1229, 1524.219, -1673.709, 14.109, 0.250);
-	RemoveBuildingForPlayer(playerid, 1283, 1528.949, -1605.859, 15.625, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1621.959, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1525.380, -1611.160, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 4186, 1479.550, -1693.140, 19.578, 0.250);
-	RemoveBuildingForPlayer(playerid, 4057, 1479.550, -1693.140, 19.578, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1449.849, -1655.939, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 712, 1445.810, -1650.020, 22.257, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709, -1636.229, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709, -1619.050, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709, -1656.250, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709, -1676.689, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709, -1702.359, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1231, 1466.469, -1637.959, 15.632, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1721.630, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1705.270, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1229, 1524.219, -1693.969, 14.109, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.829, -1688.089, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1505.180, -1727.670, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1485.170, -1727.670, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1467.979, -1727.670, 16.421, 0.250);
-	RemoveBuildingForPlayer(playerid, 1226, 1451.630, -1727.670, 16.421, 0.250);
-	
-	/*//=============================lspd parking===========================//
-	RemoveBuildingForPlayer(playerid, 955, 1928.729980, -1772.439941, 12.940000, 1.000000);
-	RemoveBuildingForPlayer(playerid, 955, 1154.719971, -1460.890015, 15.150000, 1.000000);
-	RemoveBuildingForPlayer(playerid, 955, 1729.780029, -1943.040039, 12.940000, 1.000000);
-	RemoveBuildingForPlayer(playerid, 955, 1789.209961, -1369.260010, 15.160000, 1.000000);
-	RemoveBuildingForPlayer(playerid, 713, 1304.773438, -1729.937500, 12.437500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1304.773438, -1839.867188, 12.437500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1098.414063, -1725.742188, 12.156300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1407.195313, -1749.312500, 13.093800, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1192.101563, -1738.000000, 13.039100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1258, 1510.890625, -1607.312500, 13.695300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 708, 1837.640625, -1968.343750, 12.187500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 691, 1411.710938, -1991.570313, 45.562500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 661, 1405.320313, -1958.546875, 35.828098, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1457.937500, -1620.695313, 13.453100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1496.867188, -1707.820313, 13.406300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1196.601563, -1840.382813, 12.351600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1240.554688, -1840.093750, 13.039100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1249.507813, -1840.382813, 12.351600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1235.835938, -1839.812500, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1192.828125, -1839.812500, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1244.500000, -1839.812500, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1839.812500, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1192.828125, -1829.281250, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1828.421875, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1820.742188, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1074.976563, -1800.687500, 14.312500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1286.304688, -1808.609375, 12.351600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1796.898438, 14.070300, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1074.976563, -1794.578125, 14.312500, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1104.242188, -1786.671875, 14.242200, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1107.625000, -1779.835938, 13.976600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1117.796875, -1765.257813, 13.976600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1133.585938, -1764.546875, 13.976600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1765.734375, 14.343800, 0.250000);
-	RemoveBuildingForPlayer(playerid, 647, 1284.976563, -1761.171875, 14.343800, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1457.726563, -1710.062500, 12.398400, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1463.062500, -1701.570313, 13.726600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1457.554688, -1697.289063, 12.398400, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1480.609375, -1666.179688, 22.257799, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1109.695313, -1752.617188, 11.851600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4057, 1479.553955, -1693.140015, 19.577999, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4210, 1479.562012, -1631.453003, 12.078000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1457.937012, -1620.694946, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 713, 1496.866943, -1707.819946, 13.406000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1283, 1430.171021, -1719.468018, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1451.625000, -1727.671021, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1467.984009, -1727.671021, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1485.171021, -1727.671021, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.984009, -1713.506958, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.694946, -1716.703003, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1505.178955, -1727.671021, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.765015, -1713.703003, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1289, 1504.750000, -1711.881958, 13.593000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1516.000000, -1748.600952, 13.007000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1258, 1445.006958, -1704.765015, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709961, -1702.359009, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709961, -1676.687012, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1258, 1445.006958, -1692.234009, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709961, -1656.250000, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709961, -1636.234009, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1445.812012, -1650.022949, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.709961, -1619.053955, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1283, 1443.203003, -1592.944946, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1457.725952, -1710.062012, 12.398000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1461.656006, -1707.687012, 11.835000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.984009, -1704.640015, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1463.062012, -1701.569946, 13.726000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.694946, -1702.531006, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1457.553955, -1697.288940, 12.398000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.984009, -1694.046021, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.381958, -1692.390015, 15.632000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4186, 1479.553955, -1693.140015, 19.577999, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1461.125000, -1687.562012, 11.835000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1463.062012, -1690.647949, 13.726000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 641, 1458.616943, -1684.131958, 11.101000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1457.272949, -1666.296021, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1468.984009, -1682.718018, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1471.406006, -1666.178955, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1479.381958, -1682.312012, 15.632000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1458.256958, -1659.256958, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1449.850952, -1655.937012, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1477.937012, -1652.725952, 15.632000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1479.609009, -1653.250000, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1457.350952, -1650.569946, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1454.421021, -1642.491943, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1467.850952, -1646.593018, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1472.897949, -1651.506958, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1465.937012, -1639.819946, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1231, 1466.468018, -1637.959961, 15.632000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1449.593018, -1635.046021, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1467.709961, -1632.890015, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1232, 1465.890015, -1629.975952, 15.531000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1472.663940, -1627.881958, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1479.468018, -1626.022949, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 3985, 1479.562012, -1631.453003, 12.078000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4206, 1479.553955, -1639.609009, 13.648000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1232, 1465.834961, -1608.375000, 15.375000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1229, 1466.484009, -1598.093018, 14.109000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1451.334961, -1596.703003, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1471.350952, -1596.703003, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.765015, -1704.593018, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 700, 1494.209961, -1694.437012, 13.726000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.765015, -1693.734009, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1496.975952, -1686.850952, 11.835000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 641, 1494.140015, -1689.234009, 11.101000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1488.765015, -1682.671021, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1480.609009, -1666.178955, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1488.225952, -1666.178955, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1486.406006, -1651.390015, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1491.366943, -1646.381958, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1493.131958, -1639.453003, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1486.178955, -1627.765015, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1491.218018, -1632.678955, 13.453000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1232, 1494.413940, -1629.975952, 15.531000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1232, 1494.359009, -1608.375000, 15.375000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1488.531006, -1596.703003, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1229, 1498.053955, -1598.093018, 14.109000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1288, 1504.750000, -1705.406006, 13.593000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1287, 1504.750000, -1704.468018, 13.593000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1286, 1504.750000, -1695.053955, 13.593000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1285, 1504.750000, -1694.038940, 13.593000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1498.959961, -1684.609009, 12.398000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1504.163940, -1662.015015, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1504.718018, -1670.921021, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 620, 1503.187012, -1621.125000, 11.835000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1501.281006, -1624.578003, 12.398000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 673, 1498.359009, -1616.968018, 12.398000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1504.890015, -1596.703003, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 712, 1508.444946, -1668.741943, 22.257000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1505.694946, -1654.834961, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1508.515015, -1647.859009, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 625, 1513.272949, -1642.491943, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1258, 1510.890015, -1607.312012, 13.695000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1721.631958, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1705.272949, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1229, 1524.218018, -1693.968018, 14.109000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1688.084961, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1229, 1524.218018, -1673.709961, 14.109000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1668.078003, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1647.640015, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1524.828003, -1621.959961, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1525.381958, -1611.156006, 16.421000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1283, 1528.953003, -1605.859009, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4229, 1597.906006, -1699.750000, 30.209999, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4230, 1597.906006, -1699.750000, 30.209999, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1074.959961, -1783.078003, 13.000000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1065.312012, -1783.078003, 13.000000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1084.609009, -1783.078003, 13.000000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1280, 1094.265015, -1783.078003, 13.000000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4049, 1330.375000, -1793.078125, 22.968800, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4194, 1360.382813, -1840.617188, 26.804701, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4219, 1330.328125, -1792.593750, 23.492201, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1265, 1336.156250, -1844.015625, 12.984400, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1372, 1336.335938, -1842.851563, 12.664100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1265, 1336.375000, -1841.539063, 13.039100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1265, 1337.257813, -1841.875000, 13.000000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4193, 1360.382813, -1840.617188, 26.804701, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1220, 1340.890625, -1835.367188, 12.929700, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1230, 1340.132813, -1835.039063, 12.976600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1220, 1340.867188, -1834.484375, 12.929700, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1265, 1336.875000, -1818.226563, 12.984400, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1372, 1336.789063, -1816.304688, 12.664100, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1220, 1338.125000, -1816.578125, 12.929700, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1230, 1338.078125, -1815.757813, 12.976600, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1220, 1338.898438, -1816.164063, 12.929700, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4231, 1342.054688, -1800.218750, 25.429701, 0.250000);
-	RemoveBuildingForPlayer(playerid, 4112, 1330.375000, -1793.078125, 22.968800, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1283, 1430.171875, -1719.468750, 15.625000, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1702.359375, 16.421900, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1676.687500, 16.421900, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1656.250000, 16.421900, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1636.234375, 16.421900, 0.250000);
-	RemoveBuildingForPlayer(playerid, 1226, 1433.710938, -1619.054688, 16.421900, 0.250000);*/
-	
-	//Remove Buildings Muthuk///////////////////////////////////////////////////////////////////////////////////////////////
-    RemoveBuildingForPlayer(playerid, 1297, 313.664, -1811.819, 6.765, 0.250);
-    RemoveBuildingForPlayer(playerid, 1297, 326.375, -1811.819, 6.765, 0.250);
-    RemoveBuildingForPlayer(playerid, 1297, 339.289, -1811.819, 6.765, 0.250);
-    RemoveBuildingForPlayer(playerid, 1297, 352.296, -1811.819, 6.765, 0.250);
-    RemoveBuildingForPlayer(playerid, 1297, 348.703, -1753.800, 6.882, 0.250);
-    
-  
-
-
-    //Remove Buildings mech///////////////////////////////////////////////////////////////////////////////////////////////
-    RemoveBuildingForPlayer(playerid, 5762, 1315.369, -887.468, 41.702, 0.250);
-    RemoveBuildingForPlayer(playerid, 5852, 1315.369, -887.468, 41.702, 0.250);
-    RemoveBuildingForPlayer(playerid, 1522, 1314.729, -897.265, 38.467, 0.250);
-    RemoveBuildingForPlayer(playerid, 673, 1324.160, -904.726, 37.843, 0.250);
-    
-	// //tva gang house
-	// RemoveBuildingForPlayer(playerid, 6056, 701.437, -1417.130, 17.664, 0.250);
-	// RemoveBuildingForPlayer(playerid, 1529, 730.445, -1482.010, 2.250, 0.250);
-	// RemoveBuildingForPlayer(playerid, 1226, 695.546, -1410.030, 16.312, 0.250);
-	// RemoveBuildingForPlayer(playerid, 1226, 753.031, -1410.030, 16.312, 0.250);
 }
-
 InstagramTextDraw(playerid)
 {
 	InstaMessage[playerid][0] = CreatePlayerTextDraw(playerid, 523.000000, 289.000000, "_");

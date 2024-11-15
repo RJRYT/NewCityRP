@@ -410,6 +410,9 @@ enum
 	DIALOG_PHONE_RECHARGE_SHOP,
 	DIALOG_PHONE_RECHARGE1_SHOP,
 	DIALOG_EMOTES,
+	DIALOG_EMOTES_SIT,
+	DIALOG_EMOTES_CROSSARMS,
+	DIALOG_EMOTES_SMOKE,
 	DIALOG_EMSMENU,
 	DIALOG_EMSHEAL,
 	DIALOG_EMSGPT,
@@ -924,6 +927,9 @@ enum pEnum
 	pDiscordId[36],
 	pVoiceChat,
 	pID,
+	pSafezone,
+	pSafezoneTimer,
+	pSafezoneEnter,
 	pLogged,
 	pOnLoginPage,
 	pKicked,
@@ -1485,7 +1491,13 @@ enum pEnum
 	pNormalBikeCard,
 	pSportVehCard,
 	pRareVehCard,
-   
+
+	//GUN INVENTORY 
+	pHoldWeapon,
+	pUsedMagazine,
+    pWeapons,
+
+	
 	pDrivingProgress,
 
 	// Birthdate Fix
@@ -1506,6 +1518,21 @@ enum pEnum
 	Float:pNavY,
 	Float:pNavZ,
 	pPbpoint
+};
+
+enum szInfo
+{
+    szID,
+	szExists,
+	Float:szPosX,
+ 	Float:szPosY,
+ 	Float:szPosZ,
+ 	Float:szPosA,
+ 	szSize,
+ 	szIcon,
+ 	szLabel,
+ 	szPickup,
+ 	Text3D: szTextID,
 };
 
 enum rEnum

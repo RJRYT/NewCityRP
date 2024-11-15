@@ -3,8 +3,8 @@ new const CommandAccessList[][] =
 {
 	{"Simon_Josh"},
 	{"Cruz_Annan"},
-    {"Mr_Dinkan"},
-	{"Dark_Devil"}
+    {"Debil_Debin"},
+    {"john_Loko"}
 };
 
 new const AutoMessages[][] =
@@ -17,6 +17,8 @@ new const AutoMessages[][] =
 	"~p~NCRP BOT ~r~~h~are you bored?  Chat with bot ~p~/chatbot",
 	"~p~NCRP BOT ~r~~h~Mod vehicles with selfmod~p~ /selftune~r~~h~ if no mechanic is online"
 };
+
+
 
 new const RandomSong[][] =
 {
@@ -48,6 +50,7 @@ new const Float:upvehiclePositions[][] =
 	{1314.646484, -892.187988, 39.880733},
 	{1314.594116, -887.148498, 39.880733}
 };
+
 
 
 new AC_CODE[AC_MAX_CODES][AC_MAX_CODE_LENGTH] =
@@ -1287,21 +1290,35 @@ new const g_aInventoryItems[][e_InventoryItems] = {
 	{"white money",1212},
 	{"Pachila Seeds", 2328},
 	{"Black Money",1550},
+	{"BaseBall Bat", 336},
+	{"Katana", 339},
+	{"Knife", 335},
+	{"Shovel", 337},
+	{"Colt 45", 346},
 	{"banana",19578},
+	{"Desert Eagle", 348},
+	{"Micro SMG", 352},
+	{"Tec-9", 372},
+	{"MP5", 353},
+	{"NiteStick", 334},
+	{"M4",356},
+	{"Shotgun", 349},
+	{"AK-47", 355},
+	{"Rifle", 357},
+	{"Sniper", 358},
+	{"Magazine", 2039},
 	{"Burger", 2703},
 	{"Pizza", 2702},
 	{"Driving License", 1581},
 	{"Spray Can", 365},
 	{"Water", 2958},
 	{"milk", 19569},
-    {"Sprunk", 1546},
-    {"Beer", 1544},
-    {"Wine", 1517},
-    {"Whiskey", 1512},
 	{"Opium", 19896},
 	{"Ephedrine", 19897},
 	{"Cigars", 19897},
 	{"Crack", 2891},
+	{"Camera", 367},
+	{"Grenade", 342},
 	{"muriatic acid",1644},
 	{"baking soda",19573},
     {"Fuel Can", 1650},

@@ -107,6 +107,8 @@
 #define MAX_FLEECA_ROBBERS          4
 #define MAX_LOCKERS         		20
 #define MAX_RADIOS 100
+#define MAX_SAFEZONES		50
+
 
 // Realistic Dealership
 #define INVALID_BUSINESS_ID 	-1
@@ -187,6 +189,7 @@
 #define MAX_DROPPED_ITEMS (5000)
 #define MAX_LISTED_ITEMS (10)
 
+
 //==============>[ SERVER CONFIG ]<==============//
 
 #define MODE_CITY               1       // 1 == Main  |  0 == Test             This is used to change script mode (Test/Main)
@@ -198,3 +201,4 @@
 
 #define Dcc_RJRYT "770988400047947796"
 #define Dcc_BOSS "610513919601279005"
+#define Dcc_DRAGON "732916886668312578"
