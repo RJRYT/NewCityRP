@@ -34698,6 +34698,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		}
+
+		//_________________________________PUBLIC LOCKER____________________________________\\
+
+        case DIALOG_PUBLIC_LOCKER:
+		{
+			if(response)
+			{
+				if(listitem == 0)
+				{
+					
+				}
+			}
+		}
+
+		//______________________________________END_________________________________________\\
+
 		case DIALOG_HOSPITAL:
 	    {
 	        if(response)

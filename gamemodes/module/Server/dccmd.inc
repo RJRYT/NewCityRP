@@ -105,6 +105,8 @@ DCMD:wh(author, channel, params[])
 	mysql_tquery(connectionID, queryBuffer, "OnAdminDCLockAccount", "iss", playerid, username, ch);
 	return 1;
 }
+	
+
 DCMD:unwh(author, channel, params[])
 {
 	new username[MAX_PLAYER_NAME], playerid;
