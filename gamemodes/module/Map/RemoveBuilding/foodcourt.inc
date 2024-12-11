@@ -1,0 +1,15 @@
+    RemoveBuildingForPlayer(playerid, 6257, 801.148, -1618.489, 19.804, 0.250);
+    RemoveBuildingForPlayer(playerid, 6201, 801.148, -1618.489, 19.804, 0.250);
+    RemoveBuildingForPlayer(playerid, 1500, 810.101, -1616.989, 12.515, 0.250);
+    RemoveBuildingForPlayer(playerid, 1224, 1900.160, -1824.130, 3.592, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1906.770, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1912.050, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1917.318, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1922.588, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1927.848, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1933.130, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1938.390, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1943.688, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1412, 1948.979, -1797.420, 13.812, 0.250);
+    RemoveBuildingForPlayer(playerid, 1260, 1565.410, -1722.310, 25.039, 0.250);
+    RemoveBuildingForPlayer(playerid, 1266, 1565.410, -1722.310, 25.039, 0.250);

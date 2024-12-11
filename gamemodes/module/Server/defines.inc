@@ -108,6 +108,7 @@
 #define MAX_LOCKERS         		20
 #define MAX_RADIOS 100
 #define MAX_SAFEZONES		50
+#define MAX_PUBLICLOCKERS		10
 
 
 // Realistic Dealership

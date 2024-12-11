@@ -2289,6 +2289,19 @@ enum PlayerBit:(<<= 1) {
 	pTurfRadar
 };
 
+enum PlEnum
+{
+	plID,
+	bool:plExists,
+	Float:plPosX,
+	Float:plPosY,
+	Float:plPosZ,
+	Float:plPosA,
+	Text3D:plText,
+	plObject,
+	plMapIcon
+};
+
 enum pgEnum
 {
 	aID,

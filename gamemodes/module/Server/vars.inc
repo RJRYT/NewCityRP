@@ -401,3 +401,5 @@ new FGInfo[MAX_FACTIONGARAGE][FgEnum];
 new JGInfo[MAX_JOBGARAGE][JgEnum];
 
 new GSInfo[MAX_GSSTATION][GsEnum];
+
+new PLInfo[MAX_PUBLICLOCKERS][PlEnum];

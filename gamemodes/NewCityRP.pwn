@@ -5464,6 +5464,28 @@ GetNearbyGSstation(playerid)
 	}
 	return -1;
 }
+GetNearbyPublicLocker(playerid)
+{
+	for(new i = 0; i < MAX_PUBLICLOCKERS; i ++)
+	{
+	    if(PLInfo[i][plExists] && IsPlayerInRangeOfPoint(playerid, 5.0, PLInfo[i][plPosX], PLInfo[i][plPosY], PLInfo[i][plPosZ]))
+	    {
+	        return i;
+	    }
+	}
+	return -1;
+}
+IsPlayerNearPublicLocker(playerid)
+{
+	for(new i = 0; i < MAX_PUBLICLOCKERS; i ++)
+	{
+	    if(PLInfo[i][plExists] && IsPlayerInRangeOfPoint(playerid, 5.0, PLInfo[i][plPosX], PLInfo[i][plPosY], PLInfo[i][plPosZ]))
+	    {
+	        return 1;
+	    }
+	}
+	return 0;
+}
 GetNearbyPG(playerid)
 {
 	for(new i = 0; i < MAX_PGARAGE; i ++)
@@ -5505,6 +5527,22 @@ ReloadPG(atmid)
 		PGInfo[atmid][aText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"GREEN"[Y]", COLOR_TEAL, PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aDpText] = CreateDynamic3DTextLabel("PUBLIC GARAGE\n"RED"[Y]", COLOR_TEAL, PGInfo[atmid][aDpPosx], PGInfo[atmid][aDpPosy], PGInfo[atmid][aDpPosz] + 0.4, 20.0, .worldid = 0, .interiorid = 0);
 		PGInfo[atmid][aMapIcon] = CreateDynamicMapIcon(PGInfo[atmid][aPosX], PGInfo[atmid][aPosY], PGInfo[atmid][aPosZ], 60, 1, -1, -1, -1, 500.0);
+	}
+	return 1;
+}
+
+ReloadPublicLocker(plId)
+{
+	if(plId < 0) return 1;
+	if(PLInfo[plId][plExists])
+	{
+		DestroyDynamic3DTextLabel(PLInfo[plId][plText]);
+	    DestroyDynamicObject(PLInfo[plId][plObject]);
+		DestroyDynamicMapIcon(PLInfo[plId][plMapIcon]);
+
+		PLInfo[plId][plText] = CreateDynamic3DTextLabel("Public Locker\nPress "WHITE"'Y'"TEAL" to access.", COLOR_TEAL, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ] + 0.4, 10.0);
+        PLInfo[plId][plObject] = CreateDynamicObject(2007, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 0.0, 0.0, PLInfo[plId][plPosA]);
+		PLInfo[plId][plMapIcon] = CreateDynamicMapIcon(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 35, 1, -1, -1, -1, 500.0);
 	}
 	return 1;
 }
@@ -9903,7 +9941,7 @@ ReloadBusiness(businessid)
 		    case BUSINESS_STORE: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 38, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_GUNSHOP: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 6, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_CLOTHES: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 45, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_RESTAURANT: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 14, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
+		    case BUSINESS_RESTAURANT: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 50, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_GYM: 			BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 54, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_BARCLUB: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 49, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 		    case BUSINESS_DEALERSHIP: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 55, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
@@ -16327,6 +16365,18 @@ FUNCTION:OnAdminCreatePG(playerid, atm, Float:x, Float:y, Float:z, Float:a,Float
 	ReloadPG(atm);
 	SM(playerid, COLOR_TEAL, "Public Garage "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", atm, x, y, z);
 }
+FUNCTION:OnAdminCreatePublicLocker(playerid, lockerId, Float:x, Float:y, Float:z, Float:a)
+{
+    PLInfo[lockerId][plID] = cache_insert_id(connectionID);
+	PLInfo[lockerId][plExists] = true;
+    PLInfo[lockerId][plPosX] = x;
+    PLInfo[lockerId][plPosY] = y;
+    PLInfo[lockerId][plPosZ] = z;
+    PLInfo[lockerId][plPosA] = a;
+    
+	ReloadPublicLocker(lockerId);
+	SM(playerid, COLOR_TEAL, "Public Locker "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", lockerId, x, y, z);
+}
 FUNCTION:OnAdminCreateLocker(playerid, lockerid, factionid, Float:x, Float:y, Float:z, interior, world)
 {
 	LockerInfo[lockerid][lID] = cache_insert_id(connectionID);
@@ -18687,6 +18737,20 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 			}
 			printf("[DATA] : %i Fuel Station loaded", (rows < MAX_GSSTATION) ? (rows) : (MAX_GSSTATION));
 		}
+		case THREAD_LOAD_PUBLICLOCKERS:
+		{
+			for(new i = 0; i < rows && i < MAX_PUBLICLOCKERS; i ++)
+		    {
+				PLInfo[i][plID] = cache_get_field_content_int(i, "id");
+		        PLInfo[i][plPosX] = cache_get_field_content_float(i, "pos_x");
+		        PLInfo[i][plPosY] = cache_get_field_content_float(i, "pos_y");
+				PLInfo[i][plPosZ] = cache_get_field_content_float(i, "pos_z");
+				PLInfo[i][plPosA] = cache_get_field_content_float(i, "pos_a");
+				PLInfo[i][plExists] = true;
+				ReloadPublicLocker(i);
+			}
+			printf("[DATA] : %i Public Locker loaded", (rows < MAX_PUBLICLOCKERS) ? (rows) : (MAX_PUBLICLOCKERS));
+		}
 		case THREAD_LOAD_PGARAGE:
 		{
 		    for(new i = 0; i < rows && i < MAX_PGARAGE; i ++)
@@ -19534,6 +19598,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM factiongarage", "OnQueryFinished", "ii", THREAD_LOAD_FACTIONGARAGE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM safezones", "OnQueryFinished", "ii", THREAD_LOAD_SAFEZONE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM jobgarage", "OnQueryFinished", "ii", THREAD_LOAD_JOBGARAGE, 0);
+	mysql_tquery(connectionID, "SELECT * FROM publiclocker", "OnQueryFinished", "ii", THREAD_LOAD_PUBLICLOCKERS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM `gates`", "Gate_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `vendors`", "Vendor_Load", "");
 	mysql_tquery(connectionID, "SELECT * FROM `speedcameras`", "Speed_Load", "");
@@ -20078,6 +20143,7 @@ public OnGameModeInit()
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
 	#include "module/Map/xmasncrp.inc"
+	#include "module/Map/foodcourt.inc"
 	//#include "module/Map/njail.inc"
 	//#include "module/Map/tvagh.inc"
 
@@ -24500,6 +24566,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		else if(IsPlayerNearAtm(playerid))
 		{
 			callcmd::atm(playerid, "");
+		}
+		else if(IsPlayerNearPublicLocker(playerid))
+		{
+			SCM(playerid, COLOR_WHITE, "Locker done bro. check later :)");
 		}
 		else if(IsPlayerInRangeOfPoint(playerid, 7.0, 1591.15, -1608.98, 12.95))
 		{
@@ -58382,6 +58452,10 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of fuel station ID %i.", id);
 	}
+	if((id = GetNearbyPublicLocker(playerid)) >= 0)
+	{
+	    SM(playerid, COLOR_GREY2, "You are in range of public locker ID %i.", id);
+	}
 	if((id = Speed_Nearest(playerid)) >= 0)
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of speed camera ID %i.", id);
@@ -61869,6 +61943,127 @@ CMD:removefuel(playerid, params[])
 	SM(playerid, COLOR_WHITE, "You have removed fuelstation [%i]", gssid);
 	return 1;
 }
+
+CMD:gotopl(playerid, params[])
+{
+	new plid;
+
+	if(PI[playerid][pAdmin] < 5)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	if(!PI[playerid][pAdminDuty] && PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
+	}
+	if(sscanf(params, "i", plid))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gotopl [Public locker id]");
+	}
+	if(!(0 <= plid < MAX_PUBLICLOCKERS) || !PLInfo[plid][plExists])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid Public locker.");
+	}
+
+	NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+
+	SetPlayerPos(playerid, PLInfo[plid][plPosX], PLInfo[plid][plPosY], PLInfo[plid][plPosZ]+2);
+	SetPlayerFacingAngle(playerid, PLInfo[plid][plPosA]);
+	SetCameraBehindPlayer(playerid);
+	return 1;
+}
+
+CMD:editpl(playerid, params[])
+{
+    new plid, option[14], param[32];
+    if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "is[14]S()[32]", plid, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editpl [lockerid] [option]");
+	    SCM(playerid, COLOR_GREY2, "List of options: location");
+	    return 1;
+	}
+	if(!(0 <= plid < MAX_PUBLICLOCKERS) || !PLInfo[plid][plExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid public locker.");
+	}
+    if(!strcmp(option, "location", true))
+	{
+	    GetPlayerPos(playerid, PLInfo[plid][plPosX], PLInfo[plid][plPosY], PLInfo[plid][plPosZ]);
+        GetPlayerFacingAngle(playerid, PLInfo[plid][plPosA]);
+
+    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE publiclocker SET pos_x = '%f', pos_y = '%f', pos_x = '%f', pos_a = '%f' WHERE id = %i", PLInfo[plid][plPosX], PLInfo[plid][plPosY], PLInfo[plid][plPosZ], PLInfo[plid][plPosA], PLInfo[plid][plID]);
+	    mysql_tquery(connectionID, queryBuffer);
+	
+        ReloadPublicLocker(plid);
+	    SendClientMessage(playerid, COLOR_GREY, "Locker location updated");
+		return 1;
+	}
+	else SCM(playerid, COLOR_SYNTAX, "Enter a valid option.");
+    return 1;
+}
+
+CMD:createpl(playerid, params[])
+{
+    new Float:x, Float:y, Float:z, Float:a;
+	if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
+	}
+    if(isnull(params) || strcmp(params, "confirm", true) != 0)
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createpl [confirm]");
+		return 1;
+	}
+    GetPlayerPos(playerid, x, y, z);
+    GetPlayerFacingAngle(playerid, a);
+
+    for(new i = 0; i < MAX_PUBLICLOCKERS; i ++)
+	{
+		if(!PLInfo[i][plExists])
+		{ 
+		  mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO publiclocker (pos_x, pos_y, pos_z, pos_a) VALUES('%f', '%f', '%f', '%f')", x, y, z, a);
+          mysql_tquery(connectionID, queryBuffer, "OnAdminCreatePublicLocker", "iiffff", playerid, i, x, y, z, a);
+		  return 1;
+		}
+	}
+   
+	SendClientMessage(playerid, COLOR_GREY, "public locker is over");
+	return 1;
+}
+
+CMD:removepl(playerid, params[])
+{
+	new plid;
+
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
+	}
+	if(sscanf(params, "i", plid))
+	{
+	    return SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /removepl [plid]");
+	}
+	if(!(0 <= plid < MAX_PUBLICLOCKERS) || !PLInfo[plid][plExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid locker.");
+	}
+    DestroyDynamic3DTextLabel(PLInfo[plid][plText]);
+    DestroyDynamicMapIcon(PLInfo[plid][plMapIcon]);
+	DestroyDynamicObject(PLInfo[plid][plObject]);
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM publiclocker WHERE id = %i", PLInfo[plid][plID]);
+	mysql_tquery(connectionID, queryBuffer);
+	PLInfo[plid][plExists] = false;
+	PLInfo[plid][plID] = 0;
+
+	SM(playerid, COLOR_WHITE, "You have removed fuelstation [%i]", plid);
+	return 1;
+}
+
 CMD:createpg(playerid, params[])
 {
     new Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s;
@@ -91523,6 +91718,7 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/truck.inc"
 #include "module/Map/RemoveBuilding/yootools.inc"
 #include "module/Map/RemoveBuilding/xmasncrp.inc"
+#include "module/Map/RemoveBuilding/foodcourt.inc"
 //#include "module/Map/RemoveBuilding/glassbridge.inc"
 //#include "module/Map/RemoveBuilding/new-jail-lv.inc"
 }
