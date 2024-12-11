@@ -20077,6 +20077,7 @@ public OnGameModeInit()
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
+	#include "module/Map/xmasncrp.inc"
 	//#include "module/Map/njail.inc"
 	//#include "module/Map/tvagh.inc"
 
@@ -24298,11 +24299,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			    PI[playerid][pContainer] =1;
 		    }
 		}
-		//publiclocker
-		if(IsPlayerInRangeOfPoint(playerid, 4.0, 252.135986, -1363.344482, 53.109375))
-	    {
-			ShowPlayerDialog(playerid, DIALOG_PUBLIC_LOCKER, DIALOG_STYLE_LIST, "PUBLIC LOCKER", "Open own locker\nOpen other's locker\nPassword Reset", "Select", "Cancel");
-	    }
+		
 	    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 2354.396728, 81.470878, 1501.990234))
 	    {
 		    if(!IsLawEnforcement(playerid))
@@ -34698,21 +34695,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		}
-
-		//_________________________________PUBLIC LOCKER____________________________________\\
-
-        case DIALOG_PUBLIC_LOCKER:
-		{
-			if(response)
-			{
-				if(listitem == 0)
-				{
-					
-				}
-			}
-		}
-
-		//______________________________________END_________________________________________\\
 
 		case DIALOG_HOSPITAL:
 	    {
@@ -91540,9 +91522,9 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/muthuk.inc"
 #include "module/Map/RemoveBuilding/truck.inc"
 #include "module/Map/RemoveBuilding/yootools.inc"
+#include "module/Map/RemoveBuilding/xmasncrp.inc"
 //#include "module/Map/RemoveBuilding/glassbridge.inc"
 //#include "module/Map/RemoveBuilding/new-jail-lv.inc"
-
 }
 InstagramTextDraw(playerid)
 {
