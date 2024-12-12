@@ -5486,6 +5486,17 @@ IsPlayerNearPublicLocker(playerid)
 	}
 	return 0;
 }
+IsPlayerNearPLByRadius(playerid, Float:radius)
+{
+	for(new i = 0; i < MAX_PUBLICLOCKERS; i ++)
+	{
+	    if(PLInfo[i][plExists] && IsPlayerInRangeOfPoint(playerid, radius, PLInfo[i][plPosX], PLInfo[i][plPosY], PLInfo[i][plPosZ]))
+	    {
+	        return 1;
+	    }
+	}
+	return 0;
+}
 GetNearbyPG(playerid)
 {
 	for(new i = 0; i < MAX_PGARAGE; i ++)
@@ -5536,12 +5547,14 @@ ReloadPublicLocker(plId)
 	if(plId < 0) return 1;
 	if(PLInfo[plId][plExists])
 	{
+		new string[128];
 		DestroyDynamic3DTextLabel(PLInfo[plId][plText]);
 	    DestroyDynamicObject(PLInfo[plId][plObject]);
 		DestroyDynamicMapIcon(PLInfo[plId][plMapIcon]);
 
-		PLInfo[plId][plText] = CreateDynamic3DTextLabel("Public Locker\nPress "WHITE"'Y'"TEAL" to access.", COLOR_TEAL, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ] + 0.4, 10.0);
-        PLInfo[plId][plObject] = CreateDynamicObject(2007, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 0.0, 0.0, PLInfo[plId][plPosA]);
+		format(string, sizeof(string), "[ Public Locker ]\n"WHITE"Location: %s\nPress "WHITE"'Y'"TEAL" to access.", GetZoneName(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ]));
+		PLInfo[plId][plText] = CreateDynamic3DTextLabel(string, COLOR_TEAL, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 15.0);
+        PLInfo[plId][plObject] = CreateDynamicObject(2007, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ]-1, 0.0, 0.0, PLInfo[plId][plPosA]);
 		PLInfo[plId][plMapIcon] = CreateDynamicMapIcon(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 35, 1, -1, -1, -1, 500.0);
 	}
 	return 1;
@@ -18807,7 +18820,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				SafezoneInfo[i][szExists] = 1;
 				ReloadSafezone(i);
 			}
-			printf("[DATA] %i safezones loaded", rows);
+			printf("[DATA] : %i safezones loaded", rows);
 		}
 
 		case THREAD_LOAD_FACTIONGARAGE:
@@ -24569,7 +24582,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 		else if(IsPlayerNearPublicLocker(playerid))
 		{
-			SCM(playerid, COLOR_WHITE, "Locker done bro. check later :)");
+			showLockerDialog(playerid);
 		}
 		else if(IsPlayerInRangeOfPoint(playerid, 7.0, 1591.15, -1608.98, 12.95))
 		{
@@ -34762,6 +34775,25 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					cache_delete(Result);
 					ShowPlayerDialog(playerid, 0, DIALOG_STYLE_TABLIST, "NCRP City PB POINT", cString, "Okay","");
+				}
+			}
+		}
+
+		case DIALOG_PUBLIC_LOCKER:
+		{
+			if(response)
+			{
+				if(listitem == 0) //open your locker/create new locker
+				{
+					SCM(playerid, COLOR_WHITE, "Locker: your locker");
+				}
+				else if(listitem == 1) //open locker by id
+				{
+					SCM(playerid, COLOR_WHITE, "Locker: by id");
+				}
+				else if(listitem == 2) //update locker
+				{
+					SCM(playerid, COLOR_WHITE, "Locker: update");
 				}
 			}
 		}
@@ -62018,6 +62050,11 @@ CMD:createpl(playerid, params[])
 	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createpl [confirm]");
 		return 1;
 	}
+	if(IsPlayerNearPLByRadius(playerid, 50))
+	{
+		SendClientMessage(playerid, COLOR_ERROR, "Error: Their is already a public locker in 50 meter radius.");
+		return 1;
+	}
     GetPlayerPos(playerid, x, y, z);
     GetPlayerFacingAngle(playerid, a);
 
@@ -62060,7 +62097,7 @@ CMD:removepl(playerid, params[])
 	PLInfo[plid][plExists] = false;
 	PLInfo[plid][plID] = 0;
 
-	SM(playerid, COLOR_WHITE, "You have removed fuelstation [%i]", plid);
+	SM(playerid, COLOR_WHITE, "You have removed public locker [%i]", plid);
 	return 1;
 }
 
@@ -66005,12 +66042,15 @@ CMD:toggle(playerid, params[])
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][4]);
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
 
-			for(new i = 0; i < 10; i ++) {
-				PlayerTextDrawHide(playerid, SpeedDrivingQuestion1[playerid][i]);
-			}
-	        TextDrawHideForPlayer(playerid, TimeTD);
-			RemovePlayerBottomBar(playerid);
+			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER && VehicleHasEngine(GetPlayerVehicleID(playerid)))
+	        {
+				for(new i = 0; i < 10; i ++) {
+					PlayerTextDrawHide(playerid, SpeedDrivingQuestion1[playerid][i]);
+				}
+	        }
 	        PI[playerid][pToggleTextdraws] = 1;
+	        TextDrawHideForPlayer(playerid, TimeTD);
+			HidePlayerBottomBar(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws toggled. You will no longer see any textdraws.");
 	    }
 	    else
@@ -66034,9 +66074,8 @@ CMD:toggle(playerid, params[])
 	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
 	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
 	        }
-			InitBottomBar(playerid);
-
 	        PI[playerid][pToggleTextdraws] = 0;
+			InitBottomBar(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws enabled. You will now see textdraws again.");
 	    }
 	}
@@ -75011,6 +75050,11 @@ CMD:paytickets(playerid, params[])
 
 	SM(playerid, COLOR_AQUA, "You have paid $%i in unpaid tickets. This vehicle now has $%i left in unpaid tickets.", amount, VehicleInfo[vehicleid][vTickets]);
 	return 1;
+}
+
+//Public Locker
+stock showLockerDialog(playerid) {
+	ShowPlayerDialog(playerid, DIALOG_PUBLIC_LOCKER, DIALOG_STYLE_LIST, "Public Locker", "1. Open your locker\n2. Open locker by ID\n3. Update locker", "Select", "Cancel");
 }
 
 CMD:carinfo(playerid, params[])
@@ -90159,6 +90203,15 @@ stock InitBottomBar(playerid)
 		for(new i = 0; i < 10; i++){
 			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
 		}
+	}
+}
+stock HidePlayerBottomBar(playerid)
+{
+	for(new i = 0;i<=12;i++){
+		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][i]);
+	}
+	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
+		TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
 	}
 }
 stock RemovePlayerBottomBar(playerid)

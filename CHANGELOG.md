@@ -118,3 +118,12 @@
 - New mapping added (muthuk & mech)
 - Mech loaction changed to new mapping and removed old
 - added muthuk to /locate & /goto
+
+### ---------------------V6.05.3--------------------------
+
+- Xmas Map added
+- Bottom bar hide added(bug fixed)
+- Public locker added(on work)
+- safezone added(on work)
+- foodcourt mapping added
+- /animlist updated
