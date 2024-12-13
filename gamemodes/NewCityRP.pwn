@@ -19828,6 +19828,13 @@ public OnGameModeInit()
 	// newbie welcome
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
 	
+
+	//foodcourt
+	ActorJob[0] = CreateActor(72,  1937.361572, -1823.974365, 14.009426, 85.94);
+    ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
+	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
+	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 50000.0);
+
 	// publicLocker 
 	Create3DTextLabel("New City Roleplay\n"GREEN"Public allatha locker "YELLOW"N.", COLOR_WHITE,252.135986, -1363.344482, 53.109375, 10.0, 0, 0);
 	
@@ -20157,6 +20164,7 @@ public OnGameModeInit()
 	#include "module/Map/tggh_int.inc"
 	#include "module/Map/xmasncrp.inc"
 	#include "module/Map/foodcourt.inc"
+	#include "module/Map/24nrds.inc"
 	//#include "module/Map/njail.inc"
 	//#include "module/Map/tvagh.inc"
 
@@ -24364,6 +24372,15 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				SetTimerEx("TimerGiveMeatEx", 20000, false, "i", playerid);
 			}
 		}
+		//foodcourt
+		if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
+	    {
+			new string[1024];
+			{
+			    format(string, sizeof(string), "Burger\t1000\nPizza\t1000\nMilk\t700\nWater\t700");
+	            ShowPlayerDialog(playerid, DIALOG_FBUY, DIALOG_STYLE_TABLIST, "NC_CAFE", string, "Select", "Cancel");
+		    }
+	    }
 	    if(IsPlayerInRangeOfPoint(playerid, 4.0, 1256.114379, -1282.012573, 1061.149169))
 	    {
 			ShowPlayerDialog(playerid, DIALOG_HOSPITAL, DIALOG_STYLE_LIST, "Hospital", "Checkin (2,500)\nInsurance (2,000)\nBandage (2,500)\nMedkit (5,000)", "Select", "Cancel");
@@ -24593,17 +24610,17 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			callcmd::meatchop(playerid, "");
 		}
 		else if(IsPlayerInRangeOfPoint(playerid, 5.0, 1323.521118, -898.203186, 39.649326))
-		{
-		    if(Inventory_Count(playerid, "Repair Kit") + 1 > 10)
-      		{
-        		return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
-        	}
-        	GivePlayerCash(playerid, -2500);
-			AddToTaxVault(2500);
-		    SCM(playerid, COLOR_WHITE, "You paid 2500 to mechanic and you get a repairkit.");
-		    new id = Inventory_Add(playerid, "Repair Kit", 920, 1);
-			if (id == -1) SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-		}
+        {
+            if(Inventory_Count(playerid, "Repair Kit") + 1 > 10)
+              {
+                return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
+            }
+            GivePlayerCash(playerid, -5000);
+            AddToTaxVault(5000);
+            SCM(playerid, COLOR_WHITE, "You paid 5000 to mechanic and you get a repairkit.");
+            new id = Inventory_Add(playerid, "Repair Kit", 920, 1);
+            if (id == -1) SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+        }
 		else if(GetNearbyGSstation(playerid) != -1)
 		{
 			if(GetPVarInt(playerid, "fueltd") != 1)
@@ -37084,6 +37101,32 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 	        }
 	    }
+		case DIALOG_FBUY:
+				{
+				    switch(listitem)
+				    {
+				        case 0:
+				        {
+				           ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				           PI[playerid][pBselected] =11;
+						}
+						case 1:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =12;
+						}
+						case 2:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =13;
+						}
+						case 3:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =14;
+						}
+					}
+			}
 	    case DIALOG_BUYQUANTITY:
 	    {
 	       if(response)
@@ -37422,6 +37465,91 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Whiskey.", GetRPName(playerid), price, amount);
 	                PI[playerid][pBselected]=-1;
 				 }
+				 //foodcourt
+				  if(PI[playerid][pBselected]==11)
+		         {
+           				new price = 1000;
+           				new money = price *amount;
+          				if(Inventory_Count(playerid, "white money") < money)
+              			{
+		                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+		                }
+		
+						if (Inventory_Count(playerid, "burger") >10)
+		                    return SCM(playerid, COLOR_RED, "You have 10 burger ,you can't buy anymore.");
+		
+						new id = Inventory_Add(playerid, "burger", 2703, amount);
+		
+					   	if (id == -1)
+						  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		              
+		              
+		               	GivePlayerCash(playerid, -money);
+						ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d Burger.", GetRPName(playerid), price,amount);
+		               	PI[playerid][pBselected]=-1;
+		         }
+		         if(PI[playerid][pBselected]==12)
+		         {
+		                new price = 1000;
+	                    new money = price *amount;
+			            if(Inventory_Count(playerid, "white money") < money)
+	                    {
+	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    }
+	                    if (Inventory_Count(playerid, "pizza") >10)
+		                    return SCM(playerid, COLOR_RED,"You have 10 PIZZA ,you can't buy anymore.");
+	
+					    new id = Inventory_Add(playerid, "pizza", 2702,amount);
+	
+					    if (id == -1)
+	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                    GivePlayerCash(playerid, -money);
+	                    ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d pizza.", GetRPName(playerid), price, amount);
+	                    PI[playerid][pBselected]=-1;
+		         }
+		         if(PI[playerid][pBselected]==13)
+		         {
+		                new price = 700;
+	                    new money = price *amount;
+			            if(Inventory_Count(playerid, "white money") < money)
+	                    {
+	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    }
+	
+						if (Inventory_Count(playerid, "milk") >10)
+		                    return SCM(playerid, COLOR_RED,"You have 10 MILK ,you can't buy anymore.");
+	
+					    new id = Inventory_Add(playerid, "milk", 19569, amount);
+	
+					    if (id == -1)
+	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                    GivePlayerCash(playerid, -money);
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price, amount);
+	                    PI[playerid][pBselected]=-1;
+		         }
+		         if(PI[playerid][pBselected]==14)
+		         {
+		                new price = 700;
+	                    new money = price *amount;
+			            if(Inventory_Count(playerid, "white money") < money)
+	                    {
+	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    }
+	                    if (Inventory_Count(playerid, "water") >10)
+		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
+	
+					    new id = Inventory_Add(playerid, "water", 1484,amount);
+	
+					    if (id == -1)
+	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                    GivePlayerCash(playerid, -money);
+	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+	                    PI[playerid][pBselected]=-1;
+		         }
+				 
 		     }
 		    else{
 		        PI[playerid][pBselected]=-1;
@@ -46807,13 +46935,14 @@ FUNCTION:repairtimer(playerid, vehicleid)
 }
 FUNCTION:selfrepair(playerid, vehicleid)
 {
-	GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
-	RepairVehicle(vehicleid);
-	TogglePlayerControllable(playerid, 1);
-	SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
-	SetVehicleHealth(vehicleid, 1000.0);
-	ShowActionBubble(playerid, "* %s repairs the vehicle.", GetRPName(playerid));
-	PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
+    GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
+    GivePlayerCash(playerid, -10000);
+    RepairVehicle(vehicleid);
+    TogglePlayerControllable(playerid, 1);
+    SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
+    SetVehicleHealth(vehicleid, 1000.0);
+    ShowActionBubble(playerid, "* %s repairs the vehicle.", GetRPName(playerid));
+    PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
 }
 
 CMD:engine(playerid, params[])
@@ -91772,6 +91901,7 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/yootools.inc"
 #include "module/Map/RemoveBuilding/xmasncrp.inc"
 #include "module/Map/RemoveBuilding/foodcourt.inc"
+#include "module/Map/RemoveBuilding/24nrds.inc"
 //#include "module/Map/RemoveBuilding/glassbridge.inc"
 //#include "module/Map/RemoveBuilding/new-jail-lv.inc"
 }
