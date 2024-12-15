@@ -1,0 +1,13 @@
+RemoveBuildingForPlayer(playerid, 951, 1019.520, -2185.750, 38.843, 0.250);
+RemoveBuildingForPlayer(playerid, 951, 1025.630, -2196.260, 38.843, 0.250);
+RemoveBuildingForPlayer(playerid, 1280, 1026.790, -2181.290, 39.781, 0.250);
+RemoveBuildingForPlayer(playerid, 1280, 1024.920, -2179.560, 39.796, 0.250);
+RemoveBuildingForPlayer(playerid, 3663, 1882.270, -2395.780, 14.468, 0.250);
+RemoveBuildingForPlayer(playerid, 951, 1019.520, -2185.750, 38.843, 0.250);
+RemoveBuildingForPlayer(playerid, 1280, 1024.920, -2179.560, 39.796, 0.250);
+RemoveBuildingForPlayer(playerid, 4812, 1023.400, -2166.100, 23.101, 0.250);
+RemoveBuildingForPlayer(playerid, 4908, 1023.400, -2166.100, 23.101, 0.250);
+RemoveBuildingForPlayer(playerid, 1739, 2330.370, -1022.690, 1050.109, 0.250);
+RemoveBuildingForPlayer(playerid, 4809, 1036.520, -2204.439, 14.164, 0.250);
+RemoveBuildingForPlayer(playerid, 4904, 1036.520, -2204.439, 14.164, 0.250);
+RemoveBuildingForPlayer(playerid, 5082, 1037.630, -2196.389, 14.289, 0.250);

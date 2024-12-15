@@ -20152,7 +20152,7 @@ public OnGameModeInit()
     
 
 	#include "module/Map/blackmarket.inc"
-	//#include "module/Map/mechanic.inc"
+	#include "module/Map/atmmaps.inc"
 	#include "module/Map/whitehouse.inc"
 	#include "module/Map/yootoolz.inc" 
 	#include "module/Map/openhp.inc"
@@ -20165,7 +20165,9 @@ public OnGameModeInit()
 	#include "module/Map/xmasncrp.inc"
 	#include "module/Map/foodcourt.inc"
 	#include "module/Map/24nrds.inc"
-	//#include "module/Map/njail.inc"
+	#include "module/Map/glassbridge.inc"
+	#include "module/Map/couplecourner.inc"
+
 	//#include "module/Map/tvagh.inc"
 
 	#include library\MAP\bank
@@ -91957,8 +91959,8 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/xmasncrp.inc"
 #include "module/Map/RemoveBuilding/foodcourt.inc"
 #include "module/Map/RemoveBuilding/24nrds.inc"
-//#include "module/Map/RemoveBuilding/glassbridge.inc"
-//#include "module/Map/RemoveBuilding/new-jail-lv.inc"
+#include "module/Map/RemoveBuilding/glassbridge.inc"
+#include "module/Map/RemoveBuilding/couplecourner.inc"
 }
 InstagramTextDraw(playerid)
 {
