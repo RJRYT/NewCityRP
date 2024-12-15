@@ -165,7 +165,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		    SetPlayerAttachedObject(playerid, 4, 2703, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
-        PI[playerid][pHunger] += 15;
+        PI[playerid][pHunger] += 20;
 	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
 	    PI[playerid][pHungerTimer] = 0;
 		Inventory_Remove(playerid, "Burger");
@@ -197,7 +197,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		    SetPlayerAttachedObject(playerid, 4, 2702, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
-        PI[playerid][pHunger] += 10;
+        PI[playerid][pHunger] += 30;
 	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
 	    PI[playerid][pHungerTimer] = 0;
 		Inventory_Remove(playerid, "Pizza");
@@ -213,7 +213,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		    SetPlayerAttachedObject(playerid, 4, 19569, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
-        PI[playerid][pThirst] += 20;
+        PI[playerid][pThirst] += 30;
 	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 	    PI[playerid][pThirstTimer] = 0;
 		Inventory_Remove(playerid, "milk");
@@ -245,7 +245,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		    SetPlayerAttachedObject(playerid, 4, 1546, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
 			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
 		}
-        PI[playerid][pThirst] += 10;
+        PI[playerid][pThirst] += 20;
 	    ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.0, 1, 0, 0, 0, 0, 1);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_DRINK_SPRUNK);
 	    PI[playerid][pThirstTimer] = 0;
@@ -20834,26 +20834,26 @@ public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 		SendClientMessageEx(playerid, COLOR_GREY, "You cannot enter this vehicle. This is a Ems Doctor vehicle.");
 	    ClearAnimations(playerid);
 	}
-	if(PI[playerid][pMethUsed] >= 1)
-	{
-	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
-		ClearAnimations(playerid);
-	}
-	if(PI[playerid][pWeedUsed] >= 1)
-	{
-	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
-		ClearAnimations(playerid);
-	}
-	if(PI[playerid][pDrugsUsed] >= 4)
-	{
-	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
-		ClearAnimations(playerid);
-	}
-	if(PI[playerid][pShitDrugUsed] >= 6)
-	{
-	    SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
-		ClearAnimations(playerid);
-	}
+	// if(PI[playerid][pMethUsed] >= 1)
+	// {
+	//     SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+	// 	ClearAnimations(playerid);
+	// }
+	// if(PI[playerid][pWeedUsed] >= 1)
+	// {
+	//     SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+	// 	ClearAnimations(playerid);
+	// }
+	// if(PI[playerid][pDrugsUsed] >= 4)
+	// {
+	//     SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+	// 	ClearAnimations(playerid);
+	// }
+	// if(PI[playerid][pShitDrugUsed] >= 6)
+	// {
+	//     SCM(playerid, COLOR_SYNTAX, "You are stoned and therefore can't enter vehicles right now.");
+	// 	ClearAnimations(playerid);
+	// }
 	
 	ExBJck[playerid] = 0;
 	return 1;
@@ -24377,7 +24377,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	    {
 			new string[1024];
 			{
-			    format(string, sizeof(string), "Burger\t1000\nPizza\t1000\nMilk\t700\nWater\t700");
+			    format(string, sizeof(string), "Burger\t2000\nPizza\t3000\nMilk\t2000\nWater\t1000\nBanana\t1000");
 	            ShowPlayerDialog(playerid, DIALOG_FBUY, DIALOG_STYLE_TABLIST, "NC_CAFE", string, "Select", "Cancel");
 		    }
 	    }
@@ -37148,6 +37148,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
 				            PI[playerid][pBselected] =14;
 						}
+						case 4:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =15;
+						}
 					}
 			}
 	    case DIALOG_BUYQUANTITY:
@@ -37489,9 +37494,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                PI[playerid][pBselected]=-1;
 				 }
 				 //foodcourt
+				
 				 if(PI[playerid][pBselected]==11)
 		         {
-           				new price = 1000;
+           				new price = 2000;
            				new money = price *amount;
           				if(Inventory_Count(playerid, "white money") < money)
               			{
@@ -37513,7 +37519,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		         }
 		         if(PI[playerid][pBselected]==12)
 		         {
-		                new price = 1000;
+		                new price = 3000;
 	                    new money = price *amount;
 			            if(Inventory_Count(playerid, "white money") < money)
 	                    {
@@ -37533,7 +37539,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		         }
 		         if(PI[playerid][pBselected]==13)
 		         {
-		                new price = 700;
+		                new price = 2000;
 	                    new money = price *amount;
 			            if(Inventory_Count(playerid, "white money") < money)
 	                    {
@@ -37554,7 +37560,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		         }
 		         if(PI[playerid][pBselected]==14)
 		         {
-		                new price = 700;
+		                new price = 1000;
 	                    new money = price *amount;
 			            if(Inventory_Count(playerid, "white money") < money)
 	                    {
@@ -37570,6 +37576,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	
 	                    GivePlayerCash(playerid, -money);
 	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+	                    PI[playerid][pBselected]=-1;
+		         }
+				  
+				 if(PI[playerid][pBselected]==15)//banana
+		         {
+		                new price = 1000;
+	                    new money = price *amount;
+			            if(Inventory_Count(playerid, "white money") < money)
+	                    {
+	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    }
+	                    if (Inventory_Count(playerid, "water") >10)
+		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
+	
+					    new id = Inventory_Add(playerid, "banana", 1484,amount);
+	
+					    if (id == -1)
+	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	
+	                    GivePlayerCash(playerid, -money);
+	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d banana", GetRPName(playerid), price, amount);
 	                    PI[playerid][pBselected]=-1;
 		         }
 				 
@@ -46349,20 +46376,20 @@ CMD:shout(playerid, params[])
 	}
 	return 1;
 }
-/*CMD:fmenu(playerid, params[])
-{
-    new string[2048]; 
-    if(PI[playerid][pTazedTime] > 0 || PI[playerid][pInjured] > 0 || PI[playerid][pHospital] > 0 || PI[playerid][pTied] > 0 || PI[playerid][pCuffed] > 0)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are unable to use Fmenu at the moment.");
-	}
-    strcat(string, "ITEM\tAMOUNT\tDESCRIPTION");
-    format(string, sizeof(string), "%s\nBURGER\t%i\tHunger +10\
-		\nPIZZA\t%i\thunger +20\nMILK\t%i\tThirst +20\
-        \nWATER\t%i\tThirst +10", string, PI[playerid][pBurger],PI[playerid][pPizza],PI[playerid][pMilk],PI[playerid][pWater]);
-    ShowPlayerDialog(playerid, DIALOG_FMENU, DIALOG_STYLE_TABLIST_HEADERS, "FOOD MENU NCRP", string, "SELECT", "CLOSE");
-    return 1;
-}*/
+// CMD:fmenu(playerid, params[])
+// {
+//     new string[2048]; 
+//     if(PI[playerid][pTazedTime] > 0 || PI[playerid][pInjured] > 0 || PI[playerid][pHospital] > 0 || PI[playerid][pTied] > 0 || PI[playerid][pCuffed] > 0)
+// 	{
+// 	    return SCM(playerid, COLOR_SYNTAX, "You are unable to use Fmenu at the moment.");
+// 	}
+//     strcat(string, "ITEM\tAMOUNT\tDESCRIPTION");
+//     format(string, sizeof(string), "%s\nBURGER\t%i\tHunger +10\
+// 		\nPIZZA\t%i\thunger +20\nMILK\t%i\tThirst +20\
+//         \nWATER\t%i\tThirst +10", string, PI[playerid][pBurger],PI[playerid][pPizza],PI[playerid][pMilk],PI[playerid][pWater]);
+//     ShowPlayerDialog(playerid, DIALOG_FMENU, DIALOG_STYLE_TABLIST_HEADERS, "FOOD MENU NCRP", string, "SELECT", "CLOSE");
+//     return 1;
+// }
 CMD:vcode(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
@@ -73030,7 +73057,7 @@ FUNCTION:UseMedkit(playerid)
 	ClearAnimations(playerid, 1);
 	//PI[playerid][pMedkit] -= 1;
 	Inventory_Remove(playerid, "First Aid");
-	GivePlayerHealth(playerid, 40.0);
+	GivePlayerHealth(playerid, 50.0);
 
 	//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET medkit = %i WHERE uid = %i", PI[playerid][pMedkit], PI[playerid][pID]);
 	//mysql_tquery(connectionID, queryBuffer);
