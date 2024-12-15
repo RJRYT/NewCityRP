@@ -24374,6 +24374,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				SetTimerEx("TimerGiveMeatEx", 20000, false, "i", playerid);
 			}
 		}
+		if(IsPlayerInRangeOfPoint(playerid, 3.0,  1086.467163, -1365.734130, 14.221241))
+		{
+			BdoATM(playerid);
+	   		return 1;
+		}
 		//foodcourt
 		if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
 	    {
@@ -37592,14 +37597,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    if (Inventory_Count(playerid, "water") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "banana", 1484,amount);
+					    new id = Inventory_Add(playerid, "banana", 19578,amount);
 	
 					    if (id == -1)
 	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
 	
 	                    GivePlayerCash(playerid, -money);
 	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d banana", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+	                    PI[playerid][pBselected]=-1; 
 		         }
 				 
 		     }
@@ -92663,7 +92668,9 @@ stock ATMClick(playerid, PlayerText:playertextid)
 	}
 	if(playertextid == ATMTextdraw[playerid][34]) // close
 	{
-		 callcmd::atm(playerid, "");
+		CancelSelectTextDraw(playerid);
+		Bit_Off(arrPlayerBits[playerid], atm_bitState);
+		ShowATMMachine(playerid, false);
 	}
 	return 1;
 }
