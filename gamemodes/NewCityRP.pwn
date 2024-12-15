@@ -24377,7 +24377,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	    {
 			new string[1024];
 			{
-			    format(string, sizeof(string), "Burger\t2000\nPizza\t3000\nMilk\t2000\nWater\t1000\nBanana\t1000");
+			    format(string, sizeof(string), "Burger\t2000\nPizza\t3000\nMilk\t3000\nWater\t1000\nBanana\t1000");
 	            ShowPlayerDialog(playerid, DIALOG_FBUY, DIALOG_STYLE_TABLIST, "NC_CAFE", string, "Select", "Cancel");
 		    }
 	    }
@@ -37539,7 +37539,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		         }
 		         if(PI[playerid][pBselected]==13)
 		         {
-		                new price = 2000;
+		                new price = 3000;
 	                    new money = price *amount;
 			            if(Inventory_Count(playerid, "white money") < money)
 	                    {
