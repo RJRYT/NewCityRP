@@ -4690,11 +4690,11 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOCATE:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Businesses\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles", "Select", "Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATE, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination", "{FF66FF}1.{3dcc3f} Job Sites\n{FF66FF}2.{3dcc3f} Stores\n{FF66FF}3.{3dcc3f} General Areas\n{FF66FF}4.{3dcc3f} Points\n{FF66FF}5.{3dcc3f} Turfs\n{FF66FF}6.{3dcc3f} Own Properties\n{FF66FF}7.{3dcc3f} Garages\n{FF66FF}8.{3dcc3f} Fuel Station\n{FF66FF}9.{3dcc3f} Own vehicles\n{FF66FF}10.{3dcc3f} Bussiness", "Select", "Close");
 		}
 		case DIALOG_LOCATEOTHERS:
 		{
-		    ShowPlayerDialog(playerid, DIALOG_LOCATEOTHERS, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination(Others)", "{FF66FF}1.{3dcc3f} Points\n{FF66FF}2.{3dcc3f} Turfs\n{FF66FF}3.{3dcc3f} Own Properties\n{FF66FF}4.{3dcc3f} Garages\n{FF66FF}5.{3dcc3f} Fuel Station\n{FF66FF}6.{3dcc3f} Own vehicles", "Select", "Close");
+		    ShowPlayerDialog(playerid, DIALOG_LOCATEOTHERS, DIALOG_STYLE_LIST, "{3dcc3f}List of Destination(Others)", "{FF66FF}1.{3dcc3f} Points\n{FF66FF}2.{3dcc3f} Turfs\n{FF66FF}3.{3dcc3f} Own Properties\n{FF66FF}4.{3dcc3f} Garages\n{FF66FF}5.{3dcc3f} Fuel Station\n{FF66FF}6.{3dcc3f} Own vehicles\n{FF66FF}7.{3dcc3f} Bussiness", "Select", "Close");
 		}
 		case DIALOG_LOCATEPROPERTIES:
 		{
@@ -19833,7 +19833,7 @@ public OnGameModeInit()
 	ActorJob[0] = CreateActor(72,  1937.361572, -1823.974365, 14.009426, 85.94);
     ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
 	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
-	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 50000.0);
+	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
 
 	// publicLocker 
 	Create3DTextLabel("New City Roleplay\n"GREEN"Public allatha locker "YELLOW"N.", COLOR_WHITE,252.135986, -1363.344482, 53.109375, 10.0, 0, 0);
@@ -35331,6 +35331,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						callcmd::findcar(playerid, "");
 					}
+					case 6: // bussiness 
+					{
+						ShowPlayerDialog(playerid, DIALOG_LOCATE_BUSINES, DIALOG_STYLE_LIST,"{3dcc3f}Select Destination(Bussiness)", "NC-Cafe", "Select", "Back");
+					}
 				}
 			}
 		}
@@ -35410,8 +35414,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						callcmd::findcar(playerid, "");
 					}
+					case 9:
+					{
+						ShowPlayerDialog(playerid, DIALOG_LOCATE_BUSINES, DIALOG_STYLE_LIST,"{3dcc3f}Select Destination(Bussiness)", "NC-Cafe", "Select", "Back");
+				    }
 				}
       		}
+		}
+		case DIALOG_LOCATE_BUSINES:
+		{
+			if(response)
+			{
+			    switch(listitem)
+			    {
+					case 0:
+					{
+						PI[playerid][pCP] = CHECKPOINT_MISC;
+					    NavigateLocation(playerid, 1937.361572, -1823.974365, 14.009426, 3.0);
+					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of NC-Cafe.");
+					}
+				}
+			}
 		}
 		case DIALOG_LOCATELIST1:
 		{
@@ -37466,7 +37489,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                PI[playerid][pBselected]=-1;
 				 }
 				 //foodcourt
-				  if(PI[playerid][pBselected]==11)
+				 if(PI[playerid][pBselected]==11)
 		         {
            				new price = 1000;
            				new money = price *amount;
@@ -58621,6 +58644,11 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of speed camera ID %i.", id);
 	}
+	if((id = GetNearbySafezone(playerid)) >= 0)
+	{
+	    SM(playerid, COLOR_GREY2, "You are in range of Safezone ID %i.", id);
+	}
+	
 
 	return 1;
 }

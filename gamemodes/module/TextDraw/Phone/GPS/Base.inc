@@ -83,7 +83,7 @@
 	PlayerTextDrawSetProportional(playerid, PhoneGPSScreenTD[playerid][37], 1);
 	PlayerTextDrawSetSelectable(playerid, PhoneGPSScreenTD[playerid][37], 1);
 
-	PhoneGPSScreenTD[playerid][38] = CreatePlayerTextDraw(playerid, 401.000000, 252.000000, "Businesses");
+	PhoneGPSScreenTD[playerid][38] = CreatePlayerTextDraw(playerid, 401.000000, 252.000000, "Store");
 	PlayerTextDrawFont(playerid, PhoneGPSScreenTD[playerid][38], 1);
 	PlayerTextDrawLetterSize(playerid, PhoneGPSScreenTD[playerid][38], 0.237498, 1.349997);
 	PlayerTextDrawTextSize(playerid, PhoneGPSScreenTD[playerid][38], 506.500000, 120.000000);
