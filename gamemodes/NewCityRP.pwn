@@ -47001,6 +47001,17 @@ FUNCTION:selfrepair(playerid, vehicleid)
     ShowActionBubble(playerid, "* %s repairs the vehicle.", GetRPName(playerid));
     PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
 }
+FUNCTION:mechrepair(playerid, vehicleid)
+{
+    GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
+    GivePlayerCash(playerid, -3000);
+    RepairVehicle(vehicleid);
+    TogglePlayerControllable(playerid, 1);
+    SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
+    SetVehicleHealth(vehicleid, 1000.0);
+    ShowActionBubble(playerid, "* %s repairs the vehicle.", GetRPName(playerid));
+    PlayerPlaySound(playerid, 1133, 0.0, 0.0, 0.0);
+}
 
 CMD:engine(playerid, params[])
 {
@@ -65348,7 +65359,7 @@ CMD:repair(playerid, params[])
 		PI[playerid][pLastRepair] = gettime();
 
 		GameTextForPlayer(playerid, "Fixing Vehicle", 5000, 3);
-		SetTimerEx("selfrepair", 5000, false, "ii", playerid, vehicleid);
+		SetTimerEx("mechrepair", 5000, false, "ii", playerid, vehicleid);
 	}
 	return 1;
 }
