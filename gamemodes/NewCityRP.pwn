@@ -19899,10 +19899,6 @@ public OnGameModeInit()
     ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
 	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
 	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
-
-	// publicLocker 
-	Create3DTextLabel("New City Roleplay\n"GREEN"Public allatha locker "YELLOW"N.", COLOR_WHITE,252.135986, -1363.344482, 53.109375, 10.0, 0, 0);
-	
 	
  	// developer
     Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1017.836791, -917.820556, 42.179687, 10.0, 0, 0);
