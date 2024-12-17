@@ -127,3 +127,6 @@
 - safezone added(on work)
 - foodcourt mapping added
 - /animlist updated
+- Added glass bridge mapping on chilyad
+- Added ATM mapping in front of mall
+- Added Couple corner mapping

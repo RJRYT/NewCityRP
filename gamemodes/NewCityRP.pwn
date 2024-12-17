@@ -17915,6 +17915,68 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 		    }
 		}
+		case THREAD_CHECK_PUBLICLOCKER:
+		{
+			if(rows)
+		    {
+				new trackid = cache_get_field_content_int(0, "lockertrackid");
+				SM(extraid, SERVER_COLOR, "Locker slot found with id: #%d", trackid);
+			}
+			else
+			{
+				ShowPlayerDialog(extraid, DIALOG_PL_CREATE_REQ, DIALOG_STYLE_MSGBOX, "Public Locker", "Their is no slot for you in this locker. Dont worry!... You can borrow one now. Did you like to proceed to create it?", "Create", "Cancel");
+			}
+		}
+		case THREAD_CHECK_PUBLICLOCKERBYID:
+		{
+			if(rows)
+		    {
+				new username[MAX_PLAYER_NAME];
+				cache_get_field_content(0, "username", username);
+				SM(extraid, SERVER_COLOR, "Locker slot found. owner: %s", username);
+				DeletePVar(extraid,"PublicLockerSlotID");
+			}
+			else
+			{
+				SM(extraid, COLOR_ERROR, "Provided details are invalid");
+			}
+		}
+		case THREAD_CHECK_PL_SLOT_TRACKID:
+		{
+			if(rows)
+		    {
+				new lockerid = GetNearbyPublicLocker(extraid);
+				if(GetPVarInt(extraid, "PLSlotTrackIDCheckRetries") > 4) SM(extraid, COLOR_ERROR, "Slot allocation failed due to unavaliability of locker track id");
+				else if(lockerid < 0) SM(extraid, COLOR_ERROR, "Their is no valid public locker found nearby");
+				else {
+					new lockertrackid = Random(1111, 9999);
+
+					SetPVarInt(extraid, "PLSlotTrackID", lockertrackid);
+					SetPVarInt(extraid, "PLSlotTrackIDCheckRetries", GetPVarInt(extraid, "PLSlotTrackIDCheckRetries")+1);
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id FROM publiclockerslots WHERE lockertrackid = %d AND lockerid = %d", lockertrackid, PLInfo[lockerid][plID]);
+					mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CHECK_PL_SLOT_TRACKID, extraid);
+				}
+			}
+			else
+			{
+				new lockertrackid, lockerid, password[24];
+				lockertrackid = GetPVarInt(extraid, "PLSlotTrackID");
+				lockerid = GetNearbyPublicLocker(extraid);
+				GetPVarString(extraid, "PublicLockerSlotPass", password, sizeof(password));
+				if(lockerid < 0) SM(extraid, COLOR_ERROR, "Their is no valid public locker found nearby");
+				else if(isnull(password)) SM(extraid, COLOR_ERROR, "Password missing. try again");
+				else {
+					new hashedPass[129];
+					WP_Hash(hashedPass, sizeof(hashedPass), password);
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO publiclockerslots (uid, lockerid, username, lockertrackid, password) VALUES(%i, %i, '%s', %i, '%s')", PI[extraid][pID], PLInfo[lockerid][plID], GetPlayerNameEx(extraid), lockertrackid, hashedPass);
+          			mysql_tquery(connectionID, queryBuffer);
+					DeletePVar(extraid,"PLSlotTrackID");
+					DeletePVar(extraid,"PublicLockerSlotPass");
+					DeletePVar(extraid,"PLSlotTrackIDCheckRetries");
+					SM(extraid, SERVER_COLOR, "Locker slot is created with id: #%d", lockertrackid);
+				}
+			}
+		}
 		case THREAD_DUPLICATE_LANDOBJ:
 		{
 			if(cache_get_row_int(0, 0) >= GetLandObjectCapacity(LandInfo[PI[extraid][pObjectLand]][lLevel]))
@@ -24604,7 +24666,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 		else if(IsPlayerNearPublicLocker(playerid))
 		{
-			showLockerDialog(playerid);
+			ShowPlayerDialog(playerid, DIALOG_PUBLIC_LOCKER, DIALOG_STYLE_LIST, "Public Locker", "1. Open your locker\n2. Open locker by ID\n3. Update locker", "Select", "Cancel");
 		}
 		else if(IsPlayerInRangeOfPoint(playerid, 7.0, 1591.15, -1608.98, 12.95))
 		{
@@ -34805,17 +34867,113 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(response)
 			{
+				new lockerid = GetNearbyPublicLocker(playerid);
 				if(listitem == 0) //open your locker/create new locker
 				{
-					SCM(playerid, COLOR_WHITE, "Locker: your locker");
+					if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM publiclockerslots WHERE uid = %i AND lockerid = %i", PI[playerid][pID], PLInfo[lockerid][plID]);
+					mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CHECK_PUBLICLOCKER, playerid);
 				}
 				else if(listitem == 1) //open locker by id
 				{
-					SCM(playerid, COLOR_WHITE, "Locker: by id");
+					if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					ShowPlayerDialog(playerid, DIALOG_PL_INPUT_ID, DIALOG_STYLE_INPUT, "Public Locker", "Enter the locker id(eg:4567)", "Proceed", "Cancel");
 				}
 				else if(listitem == 2) //update locker
 				{
 					SCM(playerid, COLOR_WHITE, "Locker: update");
+				}
+			}
+		}
+		case DIALOG_PL_INPUT_ID:
+		{
+			if(response)
+			{
+				new lid;
+	            if(sscanf(inputtext, "i", lid))
+	            {
+					return ShowPlayerDialog(playerid, DIALOG_PL_INPUT_ID, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker id to continue.\nEnter the locker id(eg:4567)", "Proceed", "Cancel");
+	            }
+				SetPVarInt(playerid, "PublicLockerSlotID", lid);
+				ShowPlayerDialog(playerid, DIALOG_PL_INPUT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Enter the locker password to access", "Check", "Cancel");
+			}
+		}
+		case DIALOG_PL_INPUT_PASS:
+		{
+			if(response)
+			{
+				new password[129];
+				if(isnull(inputtext))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_INPUT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nEnter the locker password to access", "Check", "Cancel");
+				    return 1;
+				}
+				new lockerid = GetNearbyPublicLocker(playerid);
+				if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+				new lockertrackid = GetPVarInt(playerid, "PublicLockerSlotID");
+				if(!lockertrackid) return SM(playerid, COLOR_ERROR, "LockerID missing. try again");
+
+				WP_Hash(password, sizeof(password), inputtext);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM publiclockerslots WHERE lockertrackid = %d AND password = '%s' AND lockerid = %d", lockertrackid, password, PLInfo[lockerid][plID]);
+				mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CHECK_PUBLICLOCKERBYID, playerid);
+			}
+		}
+		case DIALOG_PL_CREATE_REQ:
+		{
+			if(response)
+			{
+				ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Enter the password for your new locker slot.", "Next", "Cancel");
+			}
+		}
+		case DIALOG_PL_CREATE_PASS:
+		{
+			if(response)
+			{
+				if(isnull(inputtext))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nEnter the password for your new locker slot.", "Check", "Cancel");
+				    return 1;
+				}
+				if(strlen(inputtext) < 4)
+				{
+					ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide a password which is atleast 4 characters long.\nEnter the password for your new locker slot.", "Check", "Cancel");
+				    return 1;
+				}
+				SetPVarString(playerid, "PublicLockerSlotPass", inputtext);
+				ShowPlayerDialog(playerid, DIALOG_PL_CREATE_CPASS, DIALOG_STYLE_INPUT, "Public Locker", "Confirm your password for the locker slot.", "Create", "Cancel");
+			}
+		}
+		case DIALOG_PL_CREATE_CPASS:
+		{
+			if(response)
+			{
+				if(isnull(inputtext))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_CREATE_CPASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nConfirm your password for the locker slot.", "Create", "Cancel");
+				    return 1;
+				}
+				new password[24];
+				GetPVarString(playerid, "PublicLockerSlotPass", password, sizeof(password));
+				if(isnull(password))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nEnter the password for your new locker slot.", "Check", "Cancel");
+				    return 1;
+				}
+				if(!strcmp(inputtext, password))
+				{
+					new lockerid = GetNearbyPublicLocker(playerid);
+					if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					new lockertrackid = Random(1111, 9999);
+					
+					SetPVarInt(playerid, "PLSlotTrackIDCheckRetries", 0);
+					SetPVarInt(playerid, "PLSlotTrackID", lockertrackid);
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id FROM publiclockerslots WHERE lockertrackid = %d AND lockerid = %d", lockertrackid, PLInfo[lockerid][plID]);
+					mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_CHECK_PL_SLOT_TRACKID, playerid);
+				}
+				else
+				{
+					ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Password mismatch.\nEnter the password for your new locker slot.", "Check", "Cancel");
+				    return 1;
 				}
 			}
 		}
@@ -75308,11 +75466,6 @@ CMD:paytickets(playerid, params[])
 
 	SM(playerid, COLOR_AQUA, "You have paid $%i in unpaid tickets. This vehicle now has $%i left in unpaid tickets.", amount, VehicleInfo[vehicleid][vTickets]);
 	return 1;
-}
-
-//Public Locker
-stock showLockerDialog(playerid) {
-	ShowPlayerDialog(playerid, DIALOG_PUBLIC_LOCKER, DIALOG_STYLE_LIST, "Public Locker", "1. Open your locker\n2. Open locker by ID\n3. Update locker", "Select", "Cancel");
 }
 
 CMD:carinfo(playerid, params[])
