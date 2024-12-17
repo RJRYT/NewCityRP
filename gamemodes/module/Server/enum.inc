@@ -2192,6 +2192,7 @@ enum aEnum
 {
 	aID,
 	bool:aExists,
+	aObjectEnabled,
 	Float:aPosX,
 	Float:aPosY,
 	Float:aPosZ,

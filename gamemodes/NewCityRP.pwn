@@ -5552,7 +5552,7 @@ ReloadPublicLocker(plId)
 	    DestroyDynamicObject(PLInfo[plId][plObject]);
 		DestroyDynamicMapIcon(PLInfo[plId][plMapIcon]);
 
-		format(string, sizeof(string), "[ Public Locker ]\n"WHITE"Location: %s\nPress "WHITE"'Y'"TEAL" to access.", GetZoneName(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ]));
+		format(string, sizeof(string), "[ Public Locker ]\nPress "WHITE"'Y'"TEAL" to access\n"TEAL"Location:"WHITE" %s", GetZoneName(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ]));
 		PLInfo[plId][plText] = CreateDynamic3DTextLabel(string, COLOR_TEAL, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 15.0);
         PLInfo[plId][plObject] = CreateDynamicObject(2007, PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ]-1, 0.0, 0.0, PLInfo[plId][plPosA]);
 		PLInfo[plId][plMapIcon] = CreateDynamicMapIcon(PLInfo[plId][plPosX], PLInfo[plId][plPosY], PLInfo[plId][plPosZ], 35, 1, -1, -1, -1, 500.0);
@@ -7215,10 +7215,11 @@ ReloadAtm(atmid)
 	if(AtmInfo[atmid][aExists])
 	{
 	    DestroyDynamic3DTextLabel(AtmInfo[atmid][aText]);
-	    DestroyDynamicObject(AtmInfo[atmid][aObject]);
-
 		AtmInfo[atmid][aText] = CreateDynamic3DTextLabel("ATM machine\nPress "WHITE"'Y'"TEAL" to operate.", COLOR_TEAL, AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ] + 0.4, 10.0);
-        AtmInfo[atmid][aObject] = CreateDynamicObject(19324, AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ], 0.0, 0.0, AtmInfo[atmid][aPosA]);
+		if(IsValidDynamicObject(AtmInfo[atmid][aObject])) DestroyDynamicObject(AtmInfo[atmid][aObject]);
+		if(AtmInfo[atmid][aObjectEnabled]){
+			AtmInfo[atmid][aObject] = CreateDynamicObject(19324, AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ], 0.0, 0.0, AtmInfo[atmid][aPosA]);
+		}
 	}
 }
 IsPlayerInRangeOfLocker(playerid, factionid)
@@ -16428,6 +16429,7 @@ FUNCTION:OnAdminCreateAtm(playerid, atm, Float:x, Float:y, Float:z, Float:a)
 {
     AtmInfo[atm][aID] = cache_insert_id(connectionID);
 	AtmInfo[atm][aExists] = true;
+	AtmInfo[atm][aObjectEnabled] = 1;
     AtmInfo[atm][aPosX] = x;
     AtmInfo[atm][aPosY] = y;
     AtmInfo[atm][aPosZ] = z;
@@ -18148,6 +18150,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		        AtmInfo[i][aPosY] = cache_get_field_content_float(i, "pos_y");
 			   	AtmInfo[i][aPosZ] = cache_get_field_content_float(i, "pos_z");
 			   	AtmInfo[i][aPosA] = cache_get_field_content_float(i, "pos_r");
+			   	AtmInfo[i][aObjectEnabled] = cache_get_field_content_int(i, "object");
 				AtmInfo[i][aExists] = true;
 				ReloadAtm(i);
 			}
@@ -24373,11 +24376,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		        meatstartjob[playerid] = 1;
 				SetTimerEx("TimerGiveMeatEx", 20000, false, "i", playerid);
 			}
-		}
-		if(IsPlayerInRangeOfPoint(playerid, 3.0,  1086.467163, -1365.734130, 14.221241))
-		{
-			BdoATM(playerid);
-	   		return 1;
 		}
 		//foodcourt
 		if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
@@ -58738,7 +58736,7 @@ CMD:dynamichelp(playerid, params[])
 	SCM(playerid, SERVER_COLOR, "Fires:"WHITE" /randomfire, /killfire, /spawnfire,");
 	SCM(playerid, SERVER_COLOR, "Gates:"WHITE" /creategate, /destroygate, /editgate, /gotogate.");
 	SCM(playerid, SERVER_COLOR, "SpeedCameras:"WHITE" /createspeed, /destroyspeed, /gotospeed, /editspeed.");
-	SCM(playerid, SERVER_COLOR, "Atms:"WHITE" /createatm, /removeatm, /gotoatm.");
+	SCM(playerid, SERVER_COLOR, "Atms:"WHITE" /createatm, /removeatm, /gotoatm, /editatm.");
 	SCM(playerid, SERVER_COLOR, "Lands:"WHITE" /createland, /landcancel, /removeland, /gotoland, /asellland, /removelandobjects.");
 	SCM(playerid, SERVER_COLOR, "Fuel Station:"WHITE" /removefuel, /createfuel, /editfuel, /fuelmenu, /gotofuel.");
 	SCM(playerid, SERVER_COLOR, "Public garage:"WHITE" /removepg, /createpg, /editpg, /gotopg.");
@@ -58746,6 +58744,7 @@ CMD:dynamichelp(playerid, params[])
 	SCM(playerid, SERVER_COLOR, "Faction garage:"WHITE" /removefg, /createfg, /editfg, /gotofg.");
 	SCM(playerid, SERVER_COLOR, "Job garage:"WHITE" /removejg, /createjg, /editjg, /gotojg.");
 	SCM(playerid, SERVER_COLOR, "Faction Locker:"WHITE" /editlocker, /createlocker, /removelocker, /gotolocker.");
+	SCM(playerid, SERVER_COLOR, "Public Locker:"WHITE" /editpl, /createpl, /removepl, /gotopl.");
 	return 1;
 }
 
@@ -63089,7 +63088,7 @@ CMD:removeatm(playerid, params[])
 	    return SCM(playerid, COLOR_RED, "Invalid ATM or Static.");
 	}
     DestroyDynamic3DTextLabel(AtmInfo[loc][aText]);
-    DestroyDynamicObject(AtmInfo[loc][aObject]);
+    if(IsValidDynamicObject(AtmInfo[loc][aObject])) DestroyDynamicObject(AtmInfo[loc][aObject]);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM atms WHERE id = %i", AtmInfo[loc][aID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -63098,6 +63097,63 @@ CMD:removeatm(playerid, params[])
 
 	SM(playerid, COLOR_WHITE, " You have removed ATM %i.", loc);
 	return 1;
+}
+CMD:editatm(playerid, params[])
+{
+    new atmid, option[14], param[32];
+    if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "is[14]S()[32]", atmid, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editatm [atmid] [option]");
+	    SCM(playerid, COLOR_GREY2, "List of options: location, object");
+	    return 1;
+	}
+	if(!(0 <= atmid < MAX_ATMS) || !AtmInfo[atmid][aExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid atm.");
+	}
+    if(!strcmp(option, "location", true))
+	{
+	    GetPlayerPos(playerid, AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ]);
+        GetPlayerFacingAngle(playerid, AtmInfo[atmid][aPosA]);
+
+    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE atms SET pos_x = '%f', pos_y = '%f', pos_x = '%f', pos_r = '%f' WHERE id = %i", AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ], AtmInfo[atmid][aPosA], AtmInfo[atmid][aID]);
+	    mysql_tquery(connectionID, queryBuffer);
+	
+        ReloadAtm(atmid);
+	    SendClientMessage(playerid, COLOR_GREY, "ATM location updated");
+		return 1;
+	}
+	else if(!strcmp(option, "object", true))
+	{
+		if(AtmInfo[atmid][aObjectEnabled])
+		{
+			AtmInfo[atmid][aObjectEnabled] = 0;
+
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE atms SET object = '%d' WHERE id = %i", AtmInfo[atmid][aObjectEnabled], AtmInfo[atmid][aID]);
+	    	mysql_tquery(connectionID, queryBuffer);
+
+			ReloadAtm(atmid);
+	    	SendClientMessage(playerid, COLOR_GREY, "ATM object hidden");
+			return 1;
+		}
+		else
+		{
+			AtmInfo[atmid][aObjectEnabled] = 1;
+
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE atms SET object = '%d' WHERE id = %i", AtmInfo[atmid][aObjectEnabled], AtmInfo[atmid][aID]);
+	    	mysql_tquery(connectionID, queryBuffer);
+
+			ReloadAtm(atmid);
+	    	SendClientMessage(playerid, COLOR_GREY, "ATM object shown");
+			return 1;
+		}
+	}
+	else SCM(playerid, COLOR_SYNTAX, "Enter a valid option.");
+    return 1;
 }
 CMD:createbiz(playerid, params[])
 {
