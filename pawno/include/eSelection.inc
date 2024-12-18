@@ -108,7 +108,7 @@ stock HideModelSelectionMenu(playerid)
 			}
 		}
 		g_ePlayerMenuData[playerid][g_eMenuModels][i] = -1;
-		g_ePlayerMenuData[playerid][g_eMenuAmount][i] = 0;
+		g_ePlayerMenuData[playerid][g_eMenuAmount][i] = -1;
 	}
 	g_ePlayerMenuData[playerid][g_eMenuShown] = false;
 	g_ePlayerMenuData[playerid][g_eMenuTotalItems] = 0;
@@ -161,7 +161,7 @@ stock ShowModelSelectionMenu(playerid, header[], extraid, items[], size = sizeof
 		    if (items[i] == -1)
 			{
                 g_ePlayerMenuData[playerid][g_eMenuModels][i] = -1;
-                g_ePlayerMenuData[playerid][g_eMenuAmount][i] = 0;
+                g_ePlayerMenuData[playerid][g_eMenuAmount][i] = -1;
       		}
 	  		else
 	  		{
@@ -572,7 +572,7 @@ stock Menu_SetPage(playerid, page)
 
 		        if (g_ePlayerMenuData[playerid][g_eMenuAmounts][i - start] != PlayerText:INVALID_TEXT_DRAW)
 				{
-				    format(str, sizeof(str), "%d", g_ePlayerMenuData[playerid][g_eMenuAmount][i]);
+					if(g_ePlayerMenuData[playerid][g_eMenuAmount][i] != -1) format(str, sizeof(str), "%d", g_ePlayerMenuData[playerid][g_eMenuAmount][i]);
 					PlayerTextDrawSetString(playerid, g_ePlayerMenuData[playerid][g_eMenuAmounts][i - start], str);
 
 					PlayerTextDrawHide(playerid, g_ePlayerMenuData[playerid][g_eMenuAmounts][i - start]);

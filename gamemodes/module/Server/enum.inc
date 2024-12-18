@@ -424,6 +424,9 @@ enum
 	DIALOG_PL_CREATE_REQ,
 	DIALOG_PL_CREATE_PASS,
 	DIALOG_PL_CREATE_CPASS,
+	DIALOG_PL_STORAGE_OPTIONS,
+	DIALOG_PL_STORAGE_QUANTITY,
+	DIALOG_PL_STORAGE_QUANTITYTAKE,
 	//foodcourt
 	DIALOG_FBUY,
 	DIALOG_LOCATE_BUSINES
@@ -2032,6 +2035,14 @@ enum tEnum
 	tInfluence2,
 	tWarTime[2]
 };
+enum plStorageEnum {
+	plItemExists,
+	plItemID,
+	plItemName[32 char],
+	plItemModel,
+	plItemQuantity
+};
+
 enum inventoryData {
 	invExists,
 	invID,

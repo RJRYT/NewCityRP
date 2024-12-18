@@ -76,6 +76,31 @@ FUNCTION:PressJumpReset(playerid)
     PlayerPressedJump[playerid] = 0; // Reset the variable
     return 1;
 }
+FUNCTION:OpenPublicLockerSlot(playerid)
+{
+	new header[120];
+	static items[MAX_PL_SLOT_ITEMS], amounts[MAX_PL_SLOT_ITEMS];
+
+	GetPVarString(playerid, "PLDialogHeader", header, sizeof(header));
+
+	for (new i = 0; i < MAX_PL_SLOT_ITEMS; i ++)
+	{
+ 		if (PLStorage[playerid][i][plItemExists]) {
+   			items[i] = PLStorage[playerid][i][plItemModel];
+   			amounts[i] = PLStorage[playerid][i][plItemQuantity];
+		}
+		else {
+		    items[i] = 19475;
+		    amounts[i] = -1;
+		}
+	}
+	return ShowModelSelectionMenu(playerid, header, MODEL_SELECTION_PUBLICLOCKER, items, sizeof(items), 0.0, 0.0, 0.0, 1.0, -1, true, amounts);
+}
+FUNCTION:OnPublicLockerItemAdd(playerid, itemid)
+{
+	PLStorage[playerid][itemid][plItemID] = cache_insert_id(connectionID);
+	return 1;
+}
 
 FUNCTION:OpenInventory(playerid)
 {
@@ -615,6 +640,105 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 			PI[playerid][pNavState] = 1;
 		}
 	}
+}
+
+stock PublicLocker_Items(playerid)
+{
+    new count;
+
+    for (new i = 0; i != MAX_PL_SLOT_ITEMS; i ++) if (PLStorage[playerid][i][plItemExists]) {
+        count++;
+	}
+	return count;
+}
+
+stock PublicLocker_GetItemID(playerid, item[])
+{
+	for (new i = 0; i < MAX_PL_SLOT_ITEMS; i ++)
+	{
+	    if (!PLStorage[playerid][i][plItemExists])
+	        continue;
+
+		if (!strcmp(PLStorage[playerid][i][plItemName], item, true)) return i;
+	}
+	return -1;
+}
+
+stock PublicLocker_GetFreeID(playerid)
+{
+	if (PublicLocker_Items(playerid) >= PI[playerid][pCapacity])
+		return -1;
+
+	for (new i = 0; i < MAX_PL_SLOT_ITEMS; i ++)
+	{
+	    if (!PLStorage[playerid][i][plItemExists])
+	        return i;
+	}
+	return -1;
+}
+
+stock PublicLocker_Add(playerid, item[], model, quantity = 1)
+{
+	new itemid = PublicLocker_GetItemID(playerid, item);
+	new lockerid = GetPVarInt(playerid, "PLLockerID");
+	new slotid = GetPVarInt(playerid, "PLLockerSlotID");
+	if(!quantity) return -1;
+	if (itemid == -1)
+	{
+	    itemid = PublicLocker_GetFreeID(playerid);
+
+	    if(itemid != -1)
+	    {
+	        PLStorage[playerid][itemid][plItemExists] = true;
+	        PLStorage[playerid][itemid][plItemModel] = model;
+	        PLStorage[playerid][itemid][plItemQuantity] = quantity;
+
+	        strpack(PLStorage[playerid][itemid][plItemName], item, 32 char);
+
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `publiclockeritems` (`lockerid`, `slotid`, `itemname`, `itemid`, `quantity`) VALUES('%d', '%d', '%s', '%d', '%d')", lockerid, slotid, item, model, quantity);
+			mysql_tquery(connectionID, queryBuffer, "OnPublicLockerItemAdd", "dd", playerid, itemid);
+			
+	        return itemid;
+		}
+		return -1;
+	}
+	else{
+	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` + %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
+	    mysql_tquery(connectionID, queryBuffer);
+
+	    PLStorage[playerid][itemid][plItemQuantity] += quantity;
+	}
+	return itemid;
+}
+
+stock PublicLocker_Remove(playerid, item[], quantity = 1)
+{
+	new itemid = PublicLocker_GetItemID(playerid, item);
+	new slotid = GetPVarInt(playerid, "PLLockerSlotID");
+
+	if (itemid != -1)
+	{
+	    if (PLStorage[playerid][itemid][plItemQuantity] > 0)
+	    {
+	        PLStorage[playerid][itemid][plItemQuantity] -= quantity;
+		}
+		if (quantity == -1 || PLStorage[playerid][itemid][plItemQuantity] < 1)
+		{
+		    PLStorage[playerid][itemid][plItemExists] = false;
+		    PLStorage[playerid][itemid][plItemModel] = 0;
+		    PLStorage[playerid][itemid][plItemQuantity] = 0;
+
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM `publiclockeritems` WHERE `slotid` = '%d' AND `id` = '%d'", slotid, PLStorage[playerid][itemid][plItemID]);
+	        mysql_tquery(connectionID, queryBuffer);
+		}
+		else if (quantity != -1 && PLStorage[playerid][itemid][plItemQuantity] > 0)
+		{
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` - %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
+            mysql_tquery(connectionID, queryBuffer);
+		}
+		return 1;
+	}else printf("[RunTime Error]: The item %s cant remove from locker by %s", item, GetRPName(playerid));
+	return 0;
 }
 
 stock Inventory_DeadReset(playerid)
@@ -15977,6 +16101,26 @@ FUNCTION:OnPlayerEvict(playerid, username[])
 
 	return 1;
 }
+FUNCTION:OnPLItemsLookUp(playerid, header[], lockerid, slotid)
+{
+	static fields, rows, name[32];
+	cache_get_data(rows, fields, connectionID);
+	SetPVarString(playerid, "PLDialogHeader", header);
+	SetPVarInt(playerid, "PLLockerID", lockerid);
+	SetPVarInt(playerid, "PLLockerSlotID", slotid);
+
+	for (new i = 0; i < rows && i < MAX_PL_SLOT_ITEMS; i ++) {
+		PLStorage[playerid][i][plItemExists] = true;
+		PLStorage[playerid][i][plItemID] = cache_get_field_content_int(i, "id");
+		PLStorage[playerid][i][plItemModel] = cache_get_field_content_int(i, "itemid");
+		PLStorage[playerid][i][plItemQuantity] = cache_get_field_content_int(i, "quantity");
+
+		cache_get_field_content(i, "itemname", name, connectionID, sizeof(name));
+		strpack(PLStorage[playerid][i][plItemName], name, 32 char);
+	}
+	OpenPublicLockerSlot(playerid);
+	return 1;
+}
 FUNCTION:OnListPlayerFlags(playerid, targetid)
 {
 	new rows = cache_get_row_count(connectionID);
@@ -17919,8 +18063,15 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		{
 			if(rows)
 		    {
+				new headerText[120], username[MAX_PLAYER_NAME];
 				new trackid = cache_get_field_content_int(0, "lockertrackid");
-				SM(extraid, SERVER_COLOR, "Locker slot found with id: #%d", trackid);
+				new lockerid = cache_get_field_content_int(0, "lockerid");
+				new slotid = cache_get_field_content_int(0, "id");
+				cache_get_field_content(0, "username", username);
+				format(headerText, sizeof(headerText), "Your Locker - %d", trackid);
+
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM publiclockeritems WHERE slotid = %i AND lockerid = %i", slotid, lockerid);
+				mysql_tquery(connectionID, queryBuffer, "OnPLItemsLookUp", "isii", extraid, headerText, lockerid, slotid);
 			}
 			else
 			{
@@ -17931,10 +18082,16 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		{
 			if(rows)
 		    {
-				new username[MAX_PLAYER_NAME];
+				new headerText[120], username[MAX_PLAYER_NAME];
+				new trackid = cache_get_field_content_int(0, "lockertrackid");
+				new lockerid = cache_get_field_content_int(0, "lockerid");
+				new slotid = cache_get_field_content_int(0, "id");
 				cache_get_field_content(0, "username", username);
-				SM(extraid, SERVER_COLOR, "Locker slot found. owner: %s", username);
+				format(headerText, sizeof(headerText), "%s's Locker - %d", username, trackid);
 				DeletePVar(extraid,"PublicLockerSlotID");
+				
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM publiclockeritems WHERE slotid = %i AND lockerid = %i", slotid, lockerid);
+				mysql_tquery(connectionID, queryBuffer, "OnPLItemsLookUp", "isii", extraid, headerText, lockerid, slotid);
 			}
 			else
 			{
@@ -23482,7 +23639,7 @@ public OnPlayerUpdate(playerid)
     }
     else
     {
-        PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
+        if(IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][5])) PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
 	}
 
 	if(PI[playerid][pCurrentAmmo] != GetPlayerAmmo(playerid))
@@ -25265,9 +25422,54 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 				}
 				PI[playerid][pStorageSelect] = 0;
 			}
+			case 3:
+			{
+				new lockerid = GetNearbyPublicLocker(playerid);
+				if(lockerid >= 0)
+				{
+					if (InventoryData[playerid][index][invQuantity] == 1)
+					{
+						PublicLocker_Add(playerid, name, InventoryData[playerid][index][invModel], 1);
+		        		Inventory_Remove(playerid, name);
+
+				 	    OpenPublicLockerSlot(playerid);
+		        	}
+		        	else {
+		               format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", name, InventoryData[playerid][index][invQuantity]);
+			           ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
+			        }
+				}
+				PI[playerid][pStorageSelect] = 0;
+			}
 			default:
 			{
 				  ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out", "Select", "Cancel");
+			}
+		}
+	}
+	else if(extraid == MODEL_SELECTION_PUBLICLOCKER && response)
+	{
+		if(modelid == 19475)
+		{
+			OpenInventory(playerid);
+			PI[playerid][pStorageSelect] = 3;
+		}
+		else
+		{
+			if (PLStorage[playerid][index][plItemExists])
+			{
+				static string[640];
+				PI[playerid][pStorageItem] = index;
+
+				strunpack(string, PLStorage[playerid][index][plItemName]);
+
+				format(string, sizeof(string), "Public locker | %s (Quantity: %d)", string, PLStorage[playerid][index][plItemQuantity]);
+				ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_OPTIONS, DIALOG_STYLE_LIST, string,"Take Item\nStore Item", "Select", "Back");
+			}
+			else
+			{
+				OpenInventory(playerid);
+				PI[playerid][pStorageSelect] = 3;
 			}
 		}
 	}
@@ -26207,6 +26409,68 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 		}
 	}
+	if(dialogid == DIALOG_PL_STORAGE_OPTIONS)
+	{
+		static
+		itemid = -1,
+		Str[320],
+		string[32];
+
+		if (GetNearbyPublicLocker(playerid) != -1)
+		{
+			itemid = PI[playerid][pStorageItem];
+			strunpack(string, PLStorage[playerid][itemid][plItemName]);
+
+			if (response)
+			{
+				switch (listitem)
+				{
+				    case 0:
+				    {
+				        if (PLStorage[playerid][itemid][plItemQuantity] == 1)
+				        {
+				            new id = Inventory_Add(playerid, string, PLStorage[playerid][itemid][plItemModel], 1);
+	
+							if (id == -1)
+	        					return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+	
+	                       
+				            PublicLocker_Remove(playerid, string);
+	
+							OpenPublicLockerSlot(playerid);
+				        }
+				        else
+				        {
+				            format(Str, sizeof(Str),"Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to take for this item:",string, PLStorage[playerid][itemid][plItemQuantity]);
+			                ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITYTAKE, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
+				
+				        }
+				    }
+					case 1:
+					{
+						new id = Inventory_GetItemID(playerid, string);
+	
+						if (id == -1) {
+							return SCM(playerid,COLOR_RED, "You don't have anymore of this item to store!");
+						}
+						else if (InventoryData[playerid][id][invQuantity] == 1)
+						{
+						    PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel], 1);
+							Inventory_Remove(playerid, string);
+	
+							OpenPublicLockerSlot(playerid);
+						}
+						else if (InventoryData[playerid][id][invQuantity] > 1) {
+						    PI[playerid][pInventoryItem] = id;
+						
+							format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", string, InventoryData[playerid][id][invQuantity]);
+			           		ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
+						}
+					}
+				}
+			} else OpenPublicLockerSlot(playerid);
+		}
+	}
 	if(dialogid == DIALOG_PHONE_SMS)
 	{
 		if(response)
@@ -27105,6 +27369,53 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(str, sizeof(str), "You have successfully recharged your phone with a addon pack.\nPrice: $%d\nThis pack will provide extra\n+%dMB Data, +%d Voice and +%d SMS", RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RPrice], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RData], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RVoice], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RSms]);
 				ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "Recharge Sucess", str, "Close", "");
 			}
+		}
+	}
+	if(dialogid == DIALOG_PL_STORAGE_QUANTITY)
+	{
+	    static string[32];
+
+	    if (GetNearbyPublicLocker(playerid) != -1)
+		{
+		    strunpack(string, InventoryData[playerid][PI[playerid][pInventoryItem]][invItem]);
+	
+			if (response)
+			{
+				new amount = strval(inputtext);
+				if (amount < 1 || amount > InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity])
+				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", "Please enter the quantity that you wish to store for this item:", "Store", "Back");
+
+				PublicLocker_Add(playerid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount);
+				Inventory_Remove(playerid, string, amount);
+	
+				OpenPublicLockerSlot(playerid);
+			} else OpenPublicLockerSlot(playerid);
+		}
+	}
+	if(dialogid == DIALOG_PL_STORAGE_QUANTITYTAKE)
+	{
+	    static string[32];
+
+	    if (GetNearbyPublicLocker(playerid) != -1)
+		{
+		    strunpack(string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemName]);
+	
+			if (response)
+			{
+				new amount = strval(inputtext);
+	
+				if (amount < 1 || amount > PLStorage[playerid][PI[playerid][pStorageItem]][plItemQuantity])
+				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITYTAKE, DIALOG_STYLE_INPUT, "Car take", "Please enter the quantity that you wish to take for this item:", "Store", "Back");
+	
+				new id = Inventory_Add(playerid, string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemModel], amount);
+	
+				if (id == -1)
+					return SCM(playerid,COLOR_RED, "You don't have any inventory slots left.");
+	
+				PublicLocker_Remove(playerid, string, amount);
+	
+				OpenPublicLockerSlot(playerid);
+			} else OpenPublicLockerSlot(playerid);
 		}
 	}
 	if(dialogid == DIALOG_CARDEPOSIT)
@@ -34863,6 +35174,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(response)
 			{
+				for (new i = 0; i != MAX_PL_SLOT_ITEMS; i ++) {
+					PLStorage[playerid][i][plItemExists] = false;
+					PLStorage[playerid][i][plItemModel] = 0;
+					PLStorage[playerid][i][plItemQuantity] = 0;
+				}
+				DeletePVar(playerid, "PLLockerID");
+				DeletePVar(playerid, "PLLockerSlotID");
 				new lockerid = GetNearbyPublicLocker(playerid);
 				if(listitem == 0) //open your locker/create new locker
 				{
@@ -90430,7 +90748,7 @@ stock ShowSpeedoTD(playerid, bool:show)
 	else if(show == false)
 	{
 	    DeletePVar(playerid, "speedoTD");
-		for( new i = 0; i < 8; i ++)
+		for( new i = 0; i < 8; i ++) if(IsValidDynamicPlayerTextDraw(playerid, Speeddraw[playerid][i]))
 		{
 			PlayerTextDrawHide(playerid, Speeddraw[playerid][i]);
 			PlayerTextDrawDestroy(playerid, Speeddraw[playerid][i]);
@@ -91173,6 +91491,11 @@ Player_OnPlayerConnect(playerid)
 	    InventoryData[playerid][i][invExists] = false;
 	    InventoryData[playerid][i][invModel] = 0;
 	    InventoryData[playerid][i][invQuantity] = 0;
+	}
+	for (new i = 0; i != MAX_PL_SLOT_ITEMS; i ++) {
+	    PLStorage[playerid][i][plItemExists] = false;
+	    PLStorage[playerid][i][plItemModel] = 0;
+	    PLStorage[playerid][i][plItemQuantity] = 0;
 	}
 	PI[playerid][pCapacity] =36;
 	

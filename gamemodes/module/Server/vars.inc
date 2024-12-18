@@ -379,6 +379,7 @@ new InventoryData[MAX_PLAYERS][MAX_INVENTORY][inventoryData];
 new DroppedItems[MAX_DROPPED_ITEMS][droppedItems];
 new NearestItems[MAX_PLAYERS][MAX_LISTED_ITEMS];
 new CarStorage[MAX_VEHICLES][MAX_CAR_STORAGE][carStorage];
+new PLStorage[MAX_PLAYERS][MAX_PL_SLOT_ITEMS][plStorageEnum];
 
 new adminVehicle[MAX_VEHICLES char];
 new vehicleFuel[MAX_VEHICLES] = {100, ...};
