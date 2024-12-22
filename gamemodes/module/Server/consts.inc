@@ -1468,6 +1468,22 @@ new uf_VehicleSpeeds[] =
 	600, 110, 600, 160, 160, 200, 110, 160,165, 190, 160, 170, 120, 165, 260, 
 	200, 140, 200, 260, 120, 200, 200, 600,190, 200, 200, 200, 160, 165, 110
 };
+//carrob
+new const Float:RobVehicleSell[][] =
+{
+    {-541.539489, -74.196731, 62.859375}
+};
+new const Float:RobVehicleSpawn[][] =
+{
+     {2803.189941, -2512.937255, 13.727357, 97.72},
+     {2784.962890, -2523.383544, 13.731807, 357.56}
+};
+new const Float:RobVehicleList[][] =
+{
+     {436, "Previon"},
+     {458, "Solair"}
+};
+
 /*
 new const ColorTable[256] = {
     0x000000FF, 0xF5F5F5FF, 0x2A77A1FF, 0x840410FF, 0x263739FF, 0x86446EFF, 0xD78E10FF, 0x4C75B7FF, 0xBDBEC6FF, 0x5E7072FF,
@@ -1934,7 +1950,7 @@ new const vehicleArray[][carEnum] =
 	{"Cars",       		419, 350000},/*Esperanto*/
 	{"Cars",       		421, 320000},/*Washington*/
 	{"Cars",       		426, 420000},/*Premier*/
-	{"Cars",       		436, 410000},/*Previon*/
+	{"Cars",       		436, 410000},/*Previon*/  
 	{"Cars",       		439, 830000},/*Stallion*/
 	{"Cars",       		445, 310000}, /*Admiral*/
 	{"Cars",       		458, 420000},/*Solair*/
@@ -2001,6 +2017,7 @@ new const vehicleArray[][carEnum] =
 	{"Premium",			558, 10000000},/*uranus*/
 	{"Premium",			480, 100000000}/*comet*/
 };
+
 
 new const bizInteriorArray[][bizInts] =
 {
