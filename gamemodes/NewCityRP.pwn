@@ -20243,12 +20243,21 @@ public OnGameModeInit()
 	SetActorInvulnerable(BlackMarketActor, true);
 
     // Drug NPC
-	ESE = CreateActor(28, 2369.1262,-2540.2502,3.0000,176.6367);
+	ESE = CreateActor(248, 2369.1262,-2540.2502,3.0000,176.6367);
 	ApplyActorAnimation(ESE, "SMOKING", "M_smklean_loop", 4.0, 1, 1, 1, 1, 1);
 	SetActorInvulnerable(ESE, true);
 
 	// newbie welcome
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
+    
+    new CRB;
+
+	//carrobery
+	CRB = CreateActor(113, 2779.897460, -2502.522216, 13.754047,358.07);
+	ApplyActorAnimation(CRB, "PED", "IDLE_CHAT", 4.1, 1, 0, 0, 1, 01);
+	SetActorInvulnerable(CRB, true);
+	Create3DTextLabel("CAR ROBBERY\n"GREEN" PRESS "YELLOW"'N'"GREEN" TO TRIGGER.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
+	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
 	
 
 	//foodcourt
@@ -20585,6 +20594,8 @@ public OnGameModeInit()
 	#include "module/Map/24nrds.inc"
 	#include "module/Map/glassbridge.inc"
 	#include "module/Map/couplecourner.inc"
+	#include "module/Map/dressshop.inc"
+	#include "module/Map/247.inc"
 
 	//#include "module/Map/tvagh.inc"
 
@@ -92657,6 +92668,8 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/24nrds.inc"
 #include "module/Map/RemoveBuilding/glassbridge.inc"
 #include "module/Map/RemoveBuilding/couplecourner.inc"
+#include "module/Map/RemoveBuilding/247.inc"
+#include "module/Map/RemoveBuilding/dressshop.inc"
 }
 InstagramTextDraw(playerid)
 {
