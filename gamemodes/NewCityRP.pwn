@@ -642,6 +642,45 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 	}
 }
 
+FUNCTION:SendFormatedLog(const id[], const msg[], {Float,_}:...)
+{
+	static
+  	    args,
+	    str[192];
+
+	if((args = numargs()) <= 2)
+	{
+	    SendMessageToDiscord(id, msg);
+		Log_Write("log_others", msg);
+	}
+	else
+	{
+		while(--args >= 2)
+		{
+			#emit LCTRL 	5
+			#emit LOAD.alt 	args
+			#emit SHL.C.alt 2
+			#emit ADD.C 	12
+			#emit ADD
+			#emit LOAD.I
+			#emit PUSH.pri
+		}
+		#emit PUSH.S 	msg
+		#emit PUSH.C 	192
+		#emit PUSH.C 	str
+		#emit PUSH.S	8
+		#emit SYSREQ.C 	format
+		#emit LCTRL 	5
+		#emit SCTRL 	4
+
+		SendMessageToDiscord(id, str);
+		Log_Write("log_others", str);
+
+		#emit RETN
+	}
+	return 1;
+}
+
 stock PublicLocker_Items(playerid)
 {
     new count;
@@ -650,6 +689,24 @@ stock PublicLocker_Items(playerid)
         count++;
 	}
 	return count;
+}
+
+stock PublicLocker_GetTotalWeight(playerid)
+{
+	new sum = 0, string[32];
+
+    for (new i = 0; i != MAX_PL_SLOT_ITEMS; i ++) if (PLStorage[playerid][i][plItemExists]) {
+		strunpack(string, PLStorage[playerid][i][plItemName]);
+		new itemid = Inventory_GetDefinedItemID(string);
+        if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*PLStorage[playerid][i][plItemQuantity];
+	}
+	return sum;
+}
+
+stock PL_GetDefinedItemLimit(itemid)
+{
+	if(!Inventory_GetDefinedItemLimit(itemid)) return MAX_PL_SLOT_LIMIT; //10 cr
+	return Inventory_GetDefinedItemLimit(itemid)*4;
 }
 
 stock PublicLocker_GetItemID(playerid, item[])
@@ -679,16 +736,31 @@ stock PublicLocker_GetFreeID(playerid)
 
 stock PublicLocker_Add(playerid, item[], model, quantity = 1)
 {
+	if(PublicLocker_GetTotalWeight(playerid) > MAX_PL_WEIGHT)
+	{
+		SCM(playerid, COLOR_ERROR, "[PublicLocker]: Maximum PublicLocker weight reached(10000)");
+		return -3;
+	}
 	new itemid = PublicLocker_GetItemID(playerid, item);
+	new defineditemid = Inventory_GetDefinedItemID(item);
 	new lockerid = GetPVarInt(playerid, "PLLockerID");
 	new slotid = GetPVarInt(playerid, "PLLockerSlotID");
-	if(!quantity) return -1;
+	if(!quantity) 
+	{
+		SCM(playerid, COLOR_ERROR, "[PublicLocker]: Item Quantity is invalid");
+		return -1;
+	}
 	if (itemid == -1)
 	{
 	    itemid = PublicLocker_GetFreeID(playerid);
 
 	    if(itemid != -1)
 	    {
+			if(defineditemid != -1 && (PLStorage[playerid][itemid][plItemQuantity] + quantity) > PL_GetDefinedItemLimit(defineditemid)) 
+			{
+				SM(playerid, COLOR_ERROR, "[PublicLocker]: You can't hold this much %s(%d) in public locker. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, PL_GetDefinedItemLimit(defineditemid));
+				return -2;
+			}
 	        PLStorage[playerid][itemid][plItemExists] = true;
 	        PLStorage[playerid][itemid][plItemModel] = model;
 	        PLStorage[playerid][itemid][plItemQuantity] = quantity;
@@ -697,16 +769,24 @@ stock PublicLocker_Add(playerid, item[], model, quantity = 1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `publiclockeritems` (`lockerid`, `slotid`, `itemname`, `itemid`, `quantity`) VALUES('%d', '%d', '%s', '%d', '%d')", lockerid, slotid, item, model, quantity);
 			mysql_tquery(connectionID, queryBuffer, "OnPublicLockerItemAdd", "dd", playerid, itemid);
+			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) stored %s(%d) to public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
 			
 	        return itemid;
 		}
+		SCM(playerid, COLOR_ERROR, "[PublicLocker]: Their is no slot left to add this item");
 		return -1;
 	}
 	else{
+		if(defineditemid != -1 && PLStorage[playerid][itemid][plItemQuantity] > PL_GetDefinedItemLimit(defineditemid)) 
+		{
+			SM(playerid, COLOR_ERROR, "[PublicLocker]: Maximum limit of item %s(%d) is reached. can't add it to public locker.", Inventory_GetDefinedItemName(defineditemid), PL_GetDefinedItemLimit(defineditemid));
+			return -2;
+		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` + %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    PLStorage[playerid][itemid][plItemQuantity] += quantity;
+		SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) stored %d+ %s(%d) to public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], quantity, item, PLStorage[playerid][itemid][plItemQuantity], lockerid, slotid);
 	}
 	return itemid;
 }
@@ -715,6 +795,7 @@ stock PublicLocker_Remove(playerid, item[], quantity = 1)
 {
 	new itemid = PublicLocker_GetItemID(playerid, item);
 	new slotid = GetPVarInt(playerid, "PLLockerSlotID");
+	new lockerid = GetPVarInt(playerid, "PLLockerID");
 
 	if (itemid != -1)
 	{
@@ -730,11 +811,13 @@ stock PublicLocker_Remove(playerid, item[], quantity = 1)
 
 		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM `publiclockeritems` WHERE `slotid` = '%d' AND `id` = '%d'", slotid, PLStorage[playerid][itemid][plItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) fully taken %s(%d) from public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
 		}
 		else if (quantity != -1 && PLStorage[playerid][itemid][plItemQuantity] > 0)
 		{
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` - %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
             mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) taken %s(%d) from public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
 		}
 		return 1;
 	}else printf("[RunTime Error]: The item %s cant remove from locker by %s", item, GetRPName(playerid));
@@ -806,6 +889,50 @@ stock Inventory_GetItemID(playerid, item[])
 	return -1;
 }
 
+stock Inventory_GetDefinedItemID(item[])
+{
+	for (new i = 0; i < sizeof(g_aInventoryItems); i ++)
+	{
+		if (!strcmp(g_aInventoryItems[i][e_InventoryItem], item, true)) return i;
+	}
+	return -1;
+}
+
+stock Inventory_GetDefinedItemWeight(itemid)
+{
+	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	return g_aInventoryItems[itemid][e_InventoryWeight];
+}
+
+stock Inventory_GetDefinedItemLimit(itemid)
+{
+	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	return g_aInventoryItems[itemid][e_InventoryLimit];
+}
+
+stock Inventory_GetDefinedItemName(itemid)
+{
+	return g_aInventoryItems[itemid][e_InventoryItem];
+}
+
+stock Inventory_GetDefinedItemModel(itemid)
+{
+	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	return g_aInventoryItems[itemid][e_InventoryModel];
+}
+
+stock Inventory_GetTotalWeight(playerid)
+{
+	new Float:sum = 0, string[32];
+
+    for (new i = 0; i != MAX_INVENTORY; i ++) if (InventoryData[playerid][i][invExists]) {
+		strunpack(string, InventoryData[playerid][i][invItem]);
+		new itemid = Inventory_GetDefinedItemID(string);
+        if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*InventoryData[playerid][i][invQuantity];
+	}
+	return floatround(sum);
+}
+
 stock Inventory_GetFreeID(playerid)
 {
 	if (Inventory_Items(playerid) >= PI[playerid][pCapacity])
@@ -860,15 +987,30 @@ stock Inventory_SetQuantity(playerid, item[], quantity)
 
 stock Inventory_Add(playerid, item[], model, quantity = 1)
 {
-	new
-		itemid = Inventory_GetItemID(playerid, item);
-	if(!quantity) return -1;
+	if(Inventory_GetTotalWeight(playerid) > MAX_INVENTORY_WEIGHT)
+	{
+		SCM(playerid, COLOR_ERROR, "[Inventory]: Maximum inventory weight reached(5000)");
+		return -3;
+	}
+	new itemid = Inventory_GetItemID(playerid, item);
+	new defineditemid = Inventory_GetDefinedItemID(item);
+	if(!quantity) 
+	{
+		SCM(playerid, COLOR_ERROR, "[Inventory]: Item Quantity is invalid");
+		return -1;
+	}
 	if (itemid == -1)
 	{
 	    itemid = Inventory_GetFreeID(playerid);
 
 	    if(itemid != -1)
 	    {
+			if(defineditemid != -1 && Inventory_GetDefinedItemLimit(defineditemid) && (InventoryData[playerid][itemid][invQuantity] + quantity) > Inventory_GetDefinedItemLimit(defineditemid)) 
+			{
+				if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "You can only have one %s in inventory.", Inventory_GetDefinedItemName(defineditemid));
+				else SM(playerid, COLOR_ERROR, "[Inventory]: You can't hold this much %s(%d) to inventory. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, Inventory_GetDefinedItemLimit(defineditemid));
+				return -2;
+			}
 	        InventoryData[playerid][itemid][invExists] = true;
 	        InventoryData[playerid][itemid][invModel] = model;
 	        InventoryData[playerid][itemid][invQuantity] = quantity;
@@ -877,16 +1019,25 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `inventory` (`ID`, `invItem`, `invModel`, `invQuantity`) VALUES('%d', '%s', '%d', '%d')", PI[playerid][pID], item, model, quantity);
 			mysql_tquery(connectionID, queryBuffer, "OnInventoryAdd", "dd", playerid, itemid);
+			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) stored %s(%d) to Inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
 			
 	        return itemid;
 		}
+		SCM(playerid, COLOR_ERROR, "[Inventory]: Their is no slot left to add this item");
 		return -1;
 	}
 	else{
+		if(defineditemid != -1  && Inventory_GetDefinedItemLimit(defineditemid) && InventoryData[playerid][itemid][invQuantity] > Inventory_GetDefinedItemLimit(defineditemid)) 
+		{
+			if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "[Inventory]: You can only have one %s in inventory.", Inventory_GetDefinedItemName(defineditemid));
+			else SM(playerid, COLOR_ERROR, "[Inventory]: Maximum limit of item %s(%d) is reached. can't add it to inventory.", Inventory_GetDefinedItemName(defineditemid), Inventory_GetDefinedItemLimit(defineditemid));
+			return -2;
+		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `inventory` SET `invQuantity` = `invQuantity` + %d WHERE `ID` = '%d' AND `invID` = '%d'", quantity, PI[playerid][pID], InventoryData[playerid][itemid][invID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    InventoryData[playerid][itemid][invQuantity] += quantity;
+		SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) stored %d+ %s(%d) to Inventory", GetRPName(playerid), PI[playerid][pID], quantity, item, InventoryData[playerid][itemid][invQuantity]);
 	}
 	return itemid;
 }
@@ -910,11 +1061,13 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
 
 		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM `inventory` WHERE `ID` = '%d' AND `invID` = '%d'", PI[playerid][pID], InventoryData[playerid][itemid][invID]);
 	        mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) fully taken %s(%d) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
 		}
 		else if (quantity != -1 && InventoryData[playerid][itemid][invQuantity] > 0)
 		{
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `inventory` SET `invQuantity` = `invQuantity` - %d WHERE `ID` = '%d' AND `invID` = '%d'", quantity, PI[playerid][pID], InventoryData[playerid][itemid][invID]);
             mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) taken %s(%d) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
 		}
 		return 1;
 	}else printf("[RunTime Error]: The item %s cant remove from player %s", item, GetRPName(playerid));
@@ -943,6 +1096,22 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
     ShowActionBubble(playerid, "**{C2A2DA}%s has dropped a %s", GetRPName(playerid),string);
 	return 1;
+}
+
+DropItemEx(playerid, item[], quantity = 1)
+{
+	new itemid = Inventory_GetDefinedItemID(item);
+	new Float:x, Float:y, Float:z, Float:angle;
+
+	GetPlayerPos(playerid, x, y, z);
+	GetPlayerFacingAngle(playerid, angle);
+
+	DropItem(item, GetRPName(playerid), Inventory_GetDefinedItemModel(itemid), quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+    Inventory_Remove(playerid, item, quantity);
+
+	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
+    ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", Inventory_GetDefinedItemName(itemid));
+	SM(playerid, COLOR_ERROR, "Item %s(%d) dropped", Inventory_GetDefinedItemName(itemid), quantity);
 }
 
 DropItem(item[], player[], model, quantity, Float:x, Float:y, Float:z, interior, world, weaponid = 0, ammo = 0)
@@ -1038,13 +1207,27 @@ PickupItem(playerid, itemid)
 	if (itemid != -1 && DroppedItems[itemid][droppedModel])
 	{
 	    new id = Inventory_Add(playerid, DroppedItems[itemid][droppedItem], DroppedItems[itemid][droppedModel], DroppedItems[itemid][droppedQuantity]);
-       
-	    if (id == -1)
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have any inventory slots left.");
-       
-	    Item_Delete(itemid);
+	    if (id >= 0) Item_Delete(itemid);
 	}
 	return 1;
+}
+
+stock Car_GetTotalWeight(carid)
+{
+	new sum = 0, string[32];
+
+    for (new i = 0; i != MAX_CAR_STORAGE; i ++) if (CarStorage[carid][i][cItemExists]) {
+		strunpack(string, CarStorage[carid][i][cItemName]);
+		new itemid = Inventory_GetDefinedItemID(string);
+        if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*CarStorage[carid][i][cItemQuantity];
+	}
+	return sum;
+}
+
+stock Car_GetDefinedItemLimit(itemid)
+{
+	if(!Inventory_GetDefinedItemLimit(itemid)) return MAX_TRUNK_SLOT_LIMIT; //10 cr
+	return Inventory_GetDefinedItemLimit(itemid)*2;
 }
 
 stock Car_GetItemID(carid, item[])
@@ -1081,14 +1264,23 @@ FUNCTION:OnCarTrunkAdd(carid, itemid)
 	return 1;
 }
 
-stock Car_AddItem(carid, item[], model, quantity = 1, slotid = -1)
+stock Car_AddItem(playerid, carid, item[], model, quantity = 1, slotid = -1)
 {
     if (carid == -1 )
-	    return 0;
+	    return -1;
 
-	new
-		itemid = Car_GetItemID(carid, item);
-
+	if(Car_GetTotalWeight(carid) > MAX_TRUNK_WEIGHT)
+	{
+		SCM(playerid, COLOR_ERROR, "[Trunk]: Maximum vechicle trunk capacity reached(2000)");
+		return -3;
+	}
+	new itemid = Car_GetItemID(carid, item);
+	new defineditemid = Inventory_GetDefinedItemID(item);
+	if(!quantity) 
+	{
+		SCM(playerid, COLOR_ERROR, "[Trunk]: Item Quantity is invalid");
+		return -1;
+	}
 	if (itemid == -1)
 	{
 	    itemid = Car_GetFreeID(carid);
@@ -1098,6 +1290,11 @@ stock Car_AddItem(carid, item[], model, quantity = 1, slotid = -1)
 	        if (slotid != -1)
 	            itemid = slotid;
 
+			if(defineditemid != -1 && (CarStorage[carid][itemid][cItemQuantity] + quantity) > Car_GetDefinedItemLimit(defineditemid)) 
+			{
+				SM(playerid, COLOR_ERROR, "[Trunk]: You can't hold this much %s(%d) in this vehicle's trunk. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, Car_GetDefinedItemLimit(defineditemid));
+				return -2;
+			}
 	        CarStorage[carid][itemid][cItemExists] = true;
 	        CarStorage[carid][itemid][cItemModel] = model;
 	        CarStorage[carid][itemid][cItemQuantity] = quantity;
@@ -1106,22 +1303,30 @@ stock Car_AddItem(carid, item[], model, quantity = 1, slotid = -1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `carstorage`(`itemName`, `itemModel`, `itemQuantity`, `id`) VALUES ('%e','%d','%d','%d')", item, model, quantity, VehicleInfo[carid][vID]);
 			mysql_tquery(connectionID, queryBuffer, "OnCarTrunkAdd", "dd", carid, itemid);
+			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) stored %s(%d) to vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
 
 	        return itemid;
 		}
+		SCM(playerid, COLOR_ERROR, "[Trunk]: Their is no slot left to add this item");
 		return -1;
 	}
 	else
 	{
+		if(defineditemid != -1 && CarStorage[carid][itemid][cItemQuantity] > Car_GetDefinedItemLimit(defineditemid)) 
+		{
+			SM(playerid, COLOR_ERROR, "[Trunk]: Maximum limit of item %s(%d) is reached. can't add it to this vehicle's trunk.", Inventory_GetDefinedItemName(defineditemid), Car_GetDefinedItemLimit(defineditemid));
+			return -2;
+		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `carstorage` SET `itemQuantity` = `itemQuantity` + '%d' WHERE `id` = '%d' AND `itemID` = '%d'", quantity, VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    CarStorage[carid][itemid][cItemQuantity] += quantity;
+		SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) stored +%d %s(%d) to vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], quantity, item, CarStorage[carid][itemid][cItemQuantity], GetVehicleName(carid), VehicleInfo[carid][vID]);
 	}
 	return itemid;
 }
 
-stock Car_RemoveItem(carid, item[], quantity = 1)
+stock Car_RemoveItem(playerid, carid, item[], quantity = 1)
 {
     if (carid == -1)
 	    return 0;
@@ -1143,11 +1348,13 @@ stock Car_RemoveItem(carid, item[], quantity = 1)
 
 	        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM carstorage WHERE id = %d AND itemID = %d ",VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) fully taken %s(%d) from vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
 		} 
 		else if (quantity != -1 && CarStorage[carid][itemid][cItemQuantity] > 0)
 		{
             mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE carstorage SET `itemQuantity` = `itemQuantity` - %d WHERE `id` = '%d' AND `itemID` = '%d'",quantity, VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
+			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) taken %s(%d) from vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
 		}
 		return 1;
 	}
@@ -3945,8 +4152,7 @@ GivePlayerMaterials(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "Materials", 1279, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "Materials") <= 0)
 		{
 			Inventory_Remove(playerid, "Materials");
@@ -3960,8 +4166,7 @@ GivePlayerMeth(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "meth", 3027, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "meth") <= 0)
 		{
 			Inventory_Remove(playerid, "meth");
@@ -3975,8 +4180,7 @@ GivePlayerPot(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "Pachila", 1578, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "Pachila") <= 0)
 		{
 			Inventory_Remove(playerid, "Pachila");
@@ -3990,8 +4194,7 @@ GivePlayerCrack(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "Crack", 2891, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "Crack") <= 0)
 		{
 			Inventory_Remove(playerid, "Crack");
@@ -4005,8 +4208,7 @@ GivePlayerOpium(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "Opium", 19896, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "Opium") <= 0)
 		{
 			Inventory_Remove(playerid, "Opium");
@@ -4020,8 +4222,7 @@ GivePlayerPainkiller(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "PainKillers", 1241, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
 		if(Inventory_Count(playerid, "PainKillers") <= 0)
 		{
 			Inventory_Remove(playerid, "PainKillers");
@@ -4046,8 +4247,7 @@ GivePlayerDirtyCash(playerid, amount)
         	NotifyPlayer(playerid, 1, string);
 		}
 		new id = Inventory_Add(playerid, "Black Money", 1550, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
         if(Inventory_Count(playerid, "Black Money") <= 0)
 		{
 			Inventory_Remove(playerid, "Black Money");
@@ -4108,9 +4308,10 @@ GivePlayerCash(playerid, amount)
 		{
             format(string, sizeof(string), "~g~%d $ ~w~has credited to your wallet", amount);
         	NotifyPlayer(playerid, 1, string);
-        	new id = Inventory_Add(playerid, "white money", 1212, amount);
-			if (id == -1)
- 				return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+			if(Inventory_Add(playerid, "white money", 1212, amount) < 0) 
+			{
+				DropItemEx(playerid, "white money", amount);
+			}
 		}
 	}
 	return 1;
@@ -4132,8 +4333,7 @@ GivePlayerGold(playerid, amount)
         	NotifyPlayer(playerid, 1, string);
 		}
 		new id = Inventory_Add(playerid, "Gold", 19941, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
         if(Inventory_Count(playerid, "Gold") <= 0)
 		{
 			Inventory_Remove(playerid, "Gold");
@@ -4147,8 +4347,7 @@ GivePlayerDiamond(playerid, amount)
 	if(PI[playerid][pLogged])
 	{
 		new id = Inventory_Add(playerid, "Diamond", 1559, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if(id < 0) return id;
         if(Inventory_Count(playerid, "Diamond") <= 0)
 		{
 			Inventory_Remove(playerid, "Diamond");
@@ -16118,6 +16317,7 @@ FUNCTION:OnPLItemsLookUp(playerid, header[], lockerid, slotid)
 		cache_get_field_content(i, "itemname", name, connectionID, sizeof(name));
 		strpack(PLStorage[playerid][i][plItemName], name, 32 char);
 	}
+	SM(playerid, SERVER_COLOR, "[PublicLocker]: Total weight: %dkg/10000kg", PublicLocker_GetTotalWeight(playerid));
 	OpenPublicLockerSlot(playerid);
 	return 1;
 }
@@ -17914,7 +18114,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				        SCM(extraid, COLOR_WHITE, "You are no longer on admin duty. Your account's statistics have been preserved.");
 				        new strings[128];
 	                    format(strings, sizeof(strings), " ```%s is no longer on admin duty.```", GetRPName(extraid));
-                        SendMessageToDiscord(Dcc_Logs, strings);
+                        SendMessageToDiscord(Dcc_AdminLog, strings);
 				    }
 				    else
 				    {
@@ -21201,12 +21401,9 @@ public OnPlayerEnterCheckpoint(playerid)
                    	NotifyPlayer(playerid, 5, "Passed.");
 			        SCM(playerid, COLOR_AQUA, "You successfully passed your drivers test and received your license!");
 
-			        GivePlayerCash(playerid, -1000);
-					AddToTaxVault(1000);
-			        new id = Inventory_Add(playerid, "Driving License", 1581);
-	
-					if (id == -1)
-	        				return SCM(playerid,COLOR_RED, "You don't have any inventory slots left.");
+					if(Inventory_Add(playerid, "Driving License", 1581) < 0) {
+						DropItemEx(playerid, "Driving License");
+					}
 			    }
 
 	    		DisablePlayerCheckpoint(playerid);
@@ -22420,25 +22617,25 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 	}
 	if(textid == FuelTD[playerid][30]) // buyfuel
 	{
-	      new gsid = GetNearbyGSstation(playerid);
-	      if(Inventory_Count(playerid, "white money") < GSInfo[gsid][gsPrice])
-	      {
-	             return SCM(playerid, COLOR_RED," You dont have enough cash");
-	      }
-	      if(GSInfo[gsid][gsStock] <=0)
-	      {
-	             return SCM(playerid, COLOR_RED,"out of stock");
-	      }
-	      //PI[playerid][pGasCan] ++;
-	      new id = Inventory_Add(playerid, "Fuel Can", 1650);
-	      if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	      GSInfo[gsid][gsStock] --;
-	      GivePlayerCash(playerid, -GSInfo[gsid][gsPrice]);
-	      GameTextForPlayer(playerid, "~g~+1 Gascan",1000,1);
-	      GSInfo[gsid][gsCash] += GSInfo[gsid][gsPrice];
-	      mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gasstation SET cash = %i WHERE id = %i", GSInfo[gsid][gsCash], GSInfo[gsid][gsID]);
-	      mysql_tquery(connectionID, queryBuffer);
+		new gsid = GetNearbyGSstation(playerid);
+		if(Inventory_Count(playerid, "white money") < GSInfo[gsid][gsPrice])
+		{
+			return SCM(playerid, COLOR_RED," You dont have enough cash");
+		}
+		if(GSInfo[gsid][gsStock] <=0)
+		{
+			return SCM(playerid, COLOR_RED,"out of stock");
+		}
+		//PI[playerid][pGasCan] ++;
+		if (Inventory_Add(playerid, "Fuel Can", 1650) >= 0)
+		{
+			GSInfo[gsid][gsStock] --;
+			GivePlayerCash(playerid, -GSInfo[gsid][gsPrice]);
+			GameTextForPlayer(playerid, "~g~+1 Gascan",1000,1);
+			GSInfo[gsid][gsCash] += GSInfo[gsid][gsPrice];
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gasstation SET cash = %i WHERE id = %i", GSInfo[gsid][gsCash], GSInfo[gsid][gsID]);
+			mysql_tquery(connectionID, queryBuffer);
+		}
 	}
 	
 	if(_:textid != INVALID_TEXT_DRAW )
@@ -24835,11 +25032,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
               {
                 return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
             }
-            GivePlayerCash(playerid, -5000);
-            AddToTaxVault(5000);
-            SCM(playerid, COLOR_WHITE, "You paid 5000 to mechanic and you get a repairkit.");
-            new id = Inventory_Add(playerid, "Repair Kit", 920, 1);
-            if (id == -1) SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+            if (Inventory_Add(playerid, "Repair Kit", 920) >= 0) 
+			{
+				GivePlayerCash(playerid, -5000);
+            	AddToTaxVault(5000);
+            	SCM(playerid, COLOR_WHITE, "You paid 5000 to mechanic and you get a repairkit.");
+			}
         }
 		else if(GetNearbyGSstation(playerid) != -1)
 		{
@@ -25400,7 +25598,7 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 
 		        if (InventoryData[playerid][index][invQuantity] != 1)
 				{
-					ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out", "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
 				}
 				PI[playerid][pStorageSelect] = 0;
 			}
@@ -25410,10 +25608,11 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 				{
 					if (InventoryData[playerid][index][invQuantity] == 1)
 					{
-		        		Car_AddItem(id, name, InventoryData[playerid][index][invModel], 1);
-		        		Inventory_Remove(playerid, name);
-
-				 	    Car_ShowTrunk(playerid, id);
+						if(Car_AddItem(playerid, id, name, InventoryData[playerid][index][invModel]) >= 0)
+						{
+							Inventory_Remove(playerid, name);
+							Car_ShowTrunk(playerid, id);
+						}
 		        	}
 		        	else {
 		               format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", name, InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity]);
@@ -25429,10 +25628,11 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 				{
 					if (InventoryData[playerid][index][invQuantity] == 1)
 					{
-						PublicLocker_Add(playerid, name, InventoryData[playerid][index][invModel], 1);
-		        		Inventory_Remove(playerid, name);
-
-				 	    OpenPublicLockerSlot(playerid);
+						if(PublicLocker_Add(playerid, name, InventoryData[playerid][index][invModel]) >= 0)
+						{
+							Inventory_Remove(playerid, name);
+							OpenPublicLockerSlot(playerid);
+						}
 		        	}
 		        	else {
 		               format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", name, InventoryData[playerid][index][invQuantity]);
@@ -25443,7 +25643,7 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 			}
 			default:
 			{
-				  ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out", "Select", "Cancel");
+				  ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
 			}
 		}
 	}
@@ -26072,6 +26272,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				        ShowPlayerDialog(playerid, DIALOG_DROPITEM, DIALOG_STYLE_INPUT, "Drop Item", Str, "Drop", "Cancel");
 				    }
 		        }
+				case 3:
+				{
+					new defineditemid = Inventory_GetDefinedItemID(string);
+					if(defineditemid != -1)
+					{
+						new formatString[600], description[120], name[32];
+						new limit = Inventory_GetDefinedItemLimit(defineditemid);
+						new weight = Inventory_GetDefinedItemWeight(defineditemid);
+						strcpy(description, g_aInventoryItems[defineditemid][e_InventoryDescription]);
+						strcpy(name, g_aInventoryItems[defineditemid][e_InventoryItem]);
+
+						format(formatString, sizeof(formatString), "\nItem: %s\n%s\nWeight per unit: %fkg\nLimit per slot: %d.\n\nCurrent quantity: %d\nTotal weight: %fkg", name, description, weight/100.0, limit, InventoryData[playerid][itemid][invQuantity], (weight/100.0)*InventoryData[playerid][itemid][invQuantity]);
+						ShowPlayerDialog(playerid, DIALOG_INVENTORYDETAILS, DIALOG_STYLE_MSGBOX, name, formatString, "Ok", "Close");
+					}
+				}
 		    }
 		}
 	}
@@ -26347,16 +26562,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    {
 				        if (CarStorage[carid][itemid][cItemQuantity] == 1)
 				        {
-				            new id = Inventory_Add(playerid, string, CarStorage[carid][itemid][cItemModel], 1);
-	
-							if (id == -1)
-	        					return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
-	
-	                       
-				            Car_RemoveItem(carid, string);
-	
-				            SCM(playerid,COLOR_RED,"taked");
-							Car_ShowTrunk(playerid, carid);
+							if (Inventory_Add(playerid, string, CarStorage[carid][itemid][cItemModel]) >= 0) {
+								Car_RemoveItem(playerid, carid, string);
+								Car_ShowTrunk(playerid, carid);
+							}
 				        }
 				        else
 				        {
@@ -26389,10 +26598,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						        	return SM(playerid,COLOR_RED, "vehicle have currently the %d/%d, cant add more.", CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity], trunkitem);
 						    	}
 							}
-						    Car_AddItem(carid, string, InventoryData[playerid][id][invModel], 1);
-							Inventory_Remove(playerid, string);
-	
-							Car_ShowTrunk(playerid, carid);
+							if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], 1) >= 0)
+							{
+								Inventory_Remove(playerid, string);
+								Car_ShowTrunk(playerid, carid);
+							}
 						}
 						else if (InventoryData[playerid][id][invQuantity] > 1) {
 						    PI[playerid][pInventoryItem] = id;
@@ -26429,15 +26639,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    {
 				        if (PLStorage[playerid][itemid][plItemQuantity] == 1)
 				        {
-				            new id = Inventory_Add(playerid, string, PLStorage[playerid][itemid][plItemModel], 1);
-	
-							if (id == -1)
-	        					return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
-	
-	                       
-				            PublicLocker_Remove(playerid, string);
-	
-							OpenPublicLockerSlot(playerid);
+							if (Inventory_Add(playerid, string, PLStorage[playerid][itemid][plItemModel]) >= 0)
+							{
+								PublicLocker_Remove(playerid, string);
+								OpenPublicLockerSlot(playerid);
+							}
 				        }
 				        else
 				        {
@@ -26455,10 +26661,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						}
 						else if (InventoryData[playerid][id][invQuantity] == 1)
 						{
-						    PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel], 1);
-							Inventory_Remove(playerid, string);
-	
-							OpenPublicLockerSlot(playerid);
+							if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel]) >= 0)
+							{
+								Inventory_Remove(playerid, string);
+								OpenPublicLockerSlot(playerid);
+							}
 						}
 						else if (InventoryData[playerid][id][invQuantity] > 1) {
 						    PI[playerid][pInventoryItem] = id;
@@ -27385,10 +27592,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if (amount < 1 || amount > InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity])
 				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", "Please enter the quantity that you wish to store for this item:", "Store", "Back");
 
-				PublicLocker_Add(playerid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount);
-				Inventory_Remove(playerid, string, amount);
-	
-				OpenPublicLockerSlot(playerid);
+				if(PublicLocker_Add(playerid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount) >= 0)
+				{
+					Inventory_Remove(playerid, string, amount);
+					OpenPublicLockerSlot(playerid);
+				}
 			} else OpenPublicLockerSlot(playerid);
 		}
 	}
@@ -27407,14 +27615,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if (amount < 1 || amount > PLStorage[playerid][PI[playerid][pStorageItem]][plItemQuantity])
 				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITYTAKE, DIALOG_STYLE_INPUT, "Car take", "Please enter the quantity that you wish to take for this item:", "Store", "Back");
 	
-				new id = Inventory_Add(playerid, string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemModel], amount);
-	
-				if (id == -1)
-					return SCM(playerid,COLOR_RED, "You don't have any inventory slots left.");
-	
-				PublicLocker_Remove(playerid, string, amount);
-	
-				OpenPublicLockerSlot(playerid);
+				if (Inventory_Add(playerid, string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemModel], amount) >= 0)
+				{
+					PublicLocker_Remove(playerid, string, amount);
+					OpenPublicLockerSlot(playerid);
+				}
 			} else OpenPublicLockerSlot(playerid);
 		}
 	}
@@ -27442,10 +27647,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if (amount < 1 || amount > InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity])
 				    return ShowPlayerDialog(playerid, DIALOG_CARDEPOSIT, DIALOG_STYLE_INPUT, "Car Deposit", "Please enter the quantity that you wish to store for this item:", "Store", "Back");
 
-				Car_AddItem(carid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount);
-				Inventory_Remove(playerid, string, amount);
-	
-				Car_ShowTrunk(playerid, carid);
+				if(Car_AddItem(playerid, carid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount) >= 0)
+				{
+					Inventory_Remove(playerid, string, amount);
+					Car_ShowTrunk(playerid, carid);
+				}
 			}
 			else Car_ShowTrunk(playerid, carid);
 		}
@@ -27467,14 +27673,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if (amount < 1 || amount > CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity])
 				    return ShowPlayerDialog(playerid, DIALOG_CARTAKE, DIALOG_STYLE_INPUT, "Car take", "Please enter the quantity that you wish to take for this item:", "Store", "Back");
 	
-				new id = Inventory_Add(playerid, string, CarStorage[carid][PI[playerid][pStorageItem]][cItemModel], amount);
-	
-				if (id == -1)
-					return SCM(playerid,COLOR_RED, "You don't have any inventory slots left.");
-	
-				Car_RemoveItem(carid, string, amount);
-	
-				Car_ShowTrunk(playerid, carid);
+				if (Inventory_Add(playerid, string, CarStorage[carid][PI[playerid][pStorageItem]][cItemModel], amount) >= 0)
+				{
+					Car_RemoveItem(playerid, carid, string, amount);
+					Car_ShowTrunk(playerid, carid);
+				}
 			}
 			else Car_ShowTrunk(playerid, carid);
 		}
@@ -35364,16 +35567,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    {
 				        return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 bandage.");
 				    }
-                    new id = Inventory_Add(playerid, "Bandage", 11747, 1);
-					if (id == -1)
-		   			    return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-				    //PI[playerid][pBandage] += 1;
-                    GivePlayerCash(playerid, -price);
+					if (Inventory_Add(playerid, "Bandage", 11747) >= 0)
+					{
+						//PI[playerid][pBandage] += 1;
+						GivePlayerCash(playerid, -price);
 
-                    //mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bandage = %i WHERE uid = %i", PI[playerid][pBandage], PI[playerid][pID]);
-                    //mysql_tquery(connectionID, queryBuffer);
+						//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bandage = %i WHERE uid = %i", PI[playerid][pBandage], PI[playerid][pID]);
+						//mysql_tquery(connectionID, queryBuffer);
 
-                    SCM(playerid, COLOR_WHITE, "Medkit purchased. /use bandage to use.");
+						SCM(playerid, COLOR_WHITE, "Medkit purchased. /use bandage to use.");											
+					}
                 }
                 else if(listitem == 3) // medkit
                 {
@@ -35387,16 +35590,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    {
 				        return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 first aid.");
 				    }
-                    new id = Inventory_Add(playerid, "First Aid", 11738, 1);
-					if (id == -1)
-		       			return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-				    //PI[playerid][pMedkit] += 1;
-                    GivePlayerCash(playerid, -price);
+					if (Inventory_Add(playerid, "First Aid", 11738) >= 0)
+					{
+						//PI[playerid][pMedkit] += 1;
+						GivePlayerCash(playerid, -price);
 
-                    //mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET medkit = %i WHERE uid = %i", PI[playerid][pMedkit], PI[playerid][pID]);
-                    //mysql_tquery(connectionID, queryBuffer);
+						//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET medkit = %i WHERE uid = %i", PI[playerid][pMedkit], PI[playerid][pID]);
+						//mysql_tquery(connectionID, queryBuffer);
 
-                    SCM(playerid, COLOR_WHITE, "Medkit purchased. /use medkit to use.");
+						SCM(playerid, COLOR_WHITE, "Medkit purchased. /use medkit to use.");
+					}
                 }
                 else if(listitem == 4)//painkiller
                 {
@@ -35464,9 +35667,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 4:
 					{
 						if(Inventory_Count(playerid, "First Aid") >= 10) return SM(playerid, COLOR_RED, "You cant hold more than 10 first aid.");
-						new id = Inventory_Add(playerid, "First Aid", 11738);
-						if (id == -1)
- 							return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+						Inventory_Add(playerid, "First Aid", 11738);
 						NotifyPlayer(playerid, 5, "You have bought a First aid kit for FREE.");
 					}
 				}
@@ -36910,23 +37111,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
 						    if (Inventory_HasItem(playerid, "Portable Radio"))
-			                return SCM(playerid,COLOR_RED,  "You have this item already.");
+			                	return SCM(playerid,COLOR_RED,  "You have this item already.");
 	
-						    new id = Inventory_Add(playerid, "Portable Radio", 18868);
-	
-						    if (id == -1)
-	        			  	return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+						    if (Inventory_Add(playerid, "Portable Radio", 18868) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-	                        GivePlayerCash(playerid, -price);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Portable Radio.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Radio purchased. ");
+								ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Portable Radio.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Radio purchased. ");
+							}
 						}
 						case 2:
 						{
@@ -36963,22 +37162,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
 						    if (Inventory_HasItem(playerid, "rope"))
-			                return SCM(playerid,COLOR_RED,  "You have this item already.");
+			                	return SCM(playerid,COLOR_RED,  "You have this item already.");
 	
-						    new id = Inventory_Add(playerid, "rope", 19469, 2);
-						    if (id == -1)
-	        			  	return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
-	
-	                        GivePlayerCash(playerid, -price);
+						    if (Inventory_Add(playerid, "rope", 19469, 2) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received 2 ropes.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Rope purchased.");
+								ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received 2 ropes.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Rope purchased.");
+							}
 						}
 						case 4:
 						{
@@ -36990,22 +37188,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
 						    if (Inventory_HasItem(playerid, "Music Player"))
-			                return SCM(playerid,COLOR_RED,  "You have this item already.");
+			                	return SCM(playerid,COLOR_RED,  "You have this item already.");
 
-						    new id = Inventory_Add(playerid, "Music Player", 2103);
-						    if (id == -1)
-	        			  	return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+						    if (Inventory_Add(playerid, "Music Player", 2103) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-	                        GivePlayerCash(playerid, -price);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a music player.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Music Player purchased.");
+								ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a music player.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Music Player purchased.");
+							}
 						}
                         case 5:
 						{
@@ -37044,20 +37241,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						    if (Inventory_HasItem(playerid, "Cigars"))
 			                return SCM(playerid,COLOR_RED,  "You have this item already.");
 
-						    new id = Inventory_Add(playerid, "Cigars", 19897, 10);
-						    if (id == -1)
-	        			  	return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+						    if (Inventory_Add(playerid, "Cigars", 19897, 10) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-	                        GivePlayerCash(playerid, -price);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a 10 cigars.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "10 Cigars purchased.");
+								ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a 10 cigars.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "10 Cigars purchased.");
+							}
 						}
 						case 7:
 						{
@@ -37150,23 +37346,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						    {
 						        return SCM(playerid, COLOR_SYNTAX, "You can't have more than 20 spraycans.");
 						    }
+   							if (Inventory_Add(playerid, "Spray Can", 365) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-						    new id = Inventory_Add(playerid, "Spray Can", 365);
-   							if (id == -1)
-		       					return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	                        GivePlayerCash(playerid, -price);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET spraycans = %i WHERE uid = %i", PI[playerid][pSpraycans], PI[playerid][pID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET spraycans = %i WHERE uid = %i", PI[playerid][pSpraycans], PI[playerid][pID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 10 spraycans.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "> Spraycans purchased. Use /colorcar and /paintcar in a vehicle to use them.");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 10 spraycans.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "> Spraycans purchased. Use /colorcar and /paintcar in a vehicle to use them.");
+							}
 						}
 						case 2:
 				        {
@@ -37211,18 +37406,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						        return SCM(playerid, COLOR_SYNTAX, "You have a mask already.");
 						    }
 
-						    new id = Inventory_Add(playerid, "Mask", 11704);
-						    if(id == -1) return SCM(playerid, COLOR_WHITE, "No slot left in inventory");
-	                        GivePlayerCash(playerid, -price);
+						    if(Inventory_Add(playerid, "Mask", 11704) >= 0) 
+							{
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a fishing rod.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Fishing rod purchased. Use /mask to use it");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a fishing rod.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Fishing rod purchased. Use /mask to use it");
+							}
 						}
                         case 4:
 				        {
@@ -37237,19 +37433,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
       						{
         						return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
         					}
-		    				new id = Inventory_Add(playerid, "Repair Kit", 920, 1);
-							if (id == -1)
-		   						return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	                        GivePlayerCash(playerid, -price);
+							if (Inventory_Add(playerid, "Repair Kit", 920) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a repairkit.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /repairkit to use it");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a repairkit.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /repairkit to use it");
+							}
 						}
                         case 5:
 				        {
@@ -37264,19 +37460,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
       						{
         						return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 muriatic acid.");
         					}
-		    				new id = Inventory_Add(playerid, "muriatic acid", 1644, 2);
-							if (id == -1)
-		   						return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	                        GivePlayerCash(playerid, -price);
+							if (Inventory_Add(playerid, "muriatic acid", 1644, 2) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 2 muriatic acid.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "2 packet of muriatic acid purchased.");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 2 muriatic acid.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "2 packet of muriatic acid purchased.");
+							}
 						}
                         case 6:
 				        {
@@ -37291,19 +37487,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
       						{
         						return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 baking soda.");
         					}
-		    				new id = Inventory_Add(playerid, "baking soda", 19573, 1);
-							if (id == -1)
-		   						return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	                        GivePlayerCash(playerid, -price);
+							if(Inventory_Add(playerid, "baking soda", 19573, 2) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 2 baking soda.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "2 packet of baking soda purchased.");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received 2 baking soda.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "2 packet of baking soda purchased.");
+							}
 						}
 					}
 				}
@@ -37648,75 +37844,70 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	             }
 		         if(PI[playerid][pBselected]==1)
 		         {
-           				new price = BusinessInfo[businessid][bPrices][0];
-           				new money = price *amount;
-          				if(Inventory_Count(playerid, "white money") < money)
-              			{
-		                    return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
-		                }
-              			if(amount > BusinessInfo[businessid][bProducts])
-	                    {
-	                        return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
-	                    }
+					new price = BusinessInfo[businessid][bPrices][0];
+					new money = price *amount;
+					if(Inventory_Count(playerid, "white money") < money)
+					{
+						return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+					}
+					if(amount > BusinessInfo[businessid][bProducts])
+					{
+						return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+					}
+	
+					if (Inventory_Count(playerid, "burger") >10)
+						return SCM(playerid, COLOR_RED, "You have 10 burger ,you can't buy anymore.");
+	
+					if (Inventory_Add(playerid, "burger", 2703, amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+					
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
 		
-						if (Inventory_Count(playerid, "burger") >10)
-		                    return SCM(playerid, COLOR_RED, "You have 10 burger ,you can't buy anymore.");
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
 		
-						new id = Inventory_Add(playerid, "burger", 2703, amount);
-		
-					   	if (id == -1)
-						  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-		              
-		              
-		               	GivePlayerCash(playerid, -money);
-		              
-					   	BusinessInfo[businessid][bCash] += money;
-		               	BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
-		               	if(BusinessInfo[businessid][bProducts] < 0)
-		               	{
-		                    BusinessInfo[businessid][bProducts] = 0;
-		               	}
-		
-		               	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-		               	mysql_tquery(connectionID, queryBuffer);
-		
-		               	ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Burger.", GetRPName(playerid), price,amount);
-		               	PI[playerid][pBselected]=-1;
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Burger.", GetRPName(playerid), price,amount);
+						PI[playerid][pBselected]=-1;
+					}
 		         }
 		         if(PI[playerid][pBselected]==2)
 		         {
-		                new price = BusinessInfo[businessid][bPrices][1];
-	                    new money = price *amount;
-			            if(Inventory_Count(playerid, "white money") < money)
-	                    {
-	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
-	                    }
-	                    if(amount > BusinessInfo[businessid][bProducts])
-	                    {
-	                        return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
-	                    }
-	                    if (Inventory_Count(playerid, "pizza") >10)
-		                    return SCM(playerid, COLOR_RED,"You have 10 PIZZA ,you can't buy anymore.");
-	
-					    new id = Inventory_Add(playerid, "pizza", 2702,amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	
+					new price = BusinessInfo[businessid][bPrices][1];
+					new money = price *amount;
+					if(Inventory_Count(playerid, "white money") < money)
+					{
+						return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+					}
+					if(amount > BusinessInfo[businessid][bProducts])
+					{
+						return SendClientMessage(playerid, COLOR_GREY, "Business have no enough products.");
+					}
+					if (Inventory_Count(playerid, "pizza") >10)
+						return SCM(playerid, COLOR_RED,"You have 10 PIZZA ,you can't buy anymore.");
+
+					if (Inventory_Add(playerid, "pizza", 2702,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+
 						BusinessInfo[businessid][bCash] += money;
-	                    BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-	                    if(BusinessInfo[businessid][bProducts] < 0)
-		               	{
-		                    BusinessInfo[businessid][bProducts] = 0;
-		               	}
-	
-	                    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                    mysql_tquery(connectionID, queryBuffer);
-	
-	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d pizza.", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d pizza.", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 		         }
 		         if(PI[playerid][pBselected]==3)
 		         {
@@ -37734,25 +37925,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if (Inventory_Count(playerid, "milk") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 MILK ,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "milk", 19569, amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	
-						BusinessInfo[businessid][bCash] += money;
-	                    BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-	                    if(BusinessInfo[businessid][bProducts] < 0)
-		               	{
-		                    BusinessInfo[businessid][bProducts] = 0;
-		               	}
-	
-	                    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                    mysql_tquery(connectionID, queryBuffer);
-	
-	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+					    if (Inventory_Add(playerid, "milk", 19569, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+		
+							BusinessInfo[businessid][bCash] += money;
+							BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+		
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+		
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 		         if(PI[playerid][pBselected]==4)
 		         {
@@ -37770,25 +37959,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    if (Inventory_Count(playerid, "water") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "water", 1484,amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	
-						BusinessInfo[businessid][bCash] += money;
-	                    BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                        if(BusinessInfo[businessid][bProducts] < 0)
-		                {
-		                    BusinessInfo[businessid][bProducts] = 0;
-		                }
-	
-	                    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                    mysql_tquery(connectionID, queryBuffer);
-	
-	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+					    if (Inventory_Add(playerid, "water", 1484,amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+		
+							BusinessInfo[businessid][bCash] += money;
+							BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+		
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+		
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 				 if(PI[playerid][pBselected]==5)
 		         {
@@ -37806,25 +37993,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "water") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "water", 1484,amount);
-
-					if (id == -1)
-	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                GivePlayerCash(playerid, -money);
-	
-					BusinessInfo[businessid][bCash] += money;
-	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                    if(BusinessInfo[businessid][bProducts] < 0)
-	                {
-		                BusinessInfo[businessid][bProducts] = 0;
-		            }
-	
-	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                mysql_tquery(connectionID, queryBuffer);
-	
-	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
-	                PI[playerid][pBselected]=-1;
+					if (Inventory_Add(playerid, "water", 1484,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+		
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+		
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+		
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 				 }
 				 if(PI[playerid][pBselected]==6)
 		         {
@@ -37842,25 +38027,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "Sprunk") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 Sprunk, you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "Sprunk", 1546,amount);
-
-					if (id == -1)
-	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                GivePlayerCash(playerid, -money);
-	
-					BusinessInfo[businessid][bCash] += money;
-	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                    if(BusinessInfo[businessid][bProducts] < 0)
-	                {
-		                BusinessInfo[businessid][bProducts] = 0;
-		            }
-	
-	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                mysql_tquery(connectionID, queryBuffer);
-	
-	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d sprunk.", GetRPName(playerid), price, amount);
-	                PI[playerid][pBselected]=-1;
+					if (Inventory_Add(playerid, "Sprunk", 1546,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+		
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+		
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+		
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d sprunk.", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 				 }
 				 if(PI[playerid][pBselected]==7)
 		         {
@@ -37878,25 +38061,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "Beer") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 Beer, you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "Beer", 1544,amount);
-
-					if (id == -1)
-	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                GivePlayerCash(playerid, -money);
-	
-					BusinessInfo[businessid][bCash] += money;
-	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                    if(BusinessInfo[businessid][bProducts] < 0)
-	                {
-		                BusinessInfo[businessid][bProducts] = 0;
-		            }
-	
-	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                mysql_tquery(connectionID, queryBuffer);
-	
-	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Beer.", GetRPName(playerid), price, amount);
-	                PI[playerid][pBselected]=-1;
+					if (Inventory_Add(playerid, "Beer", 1544,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+		
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+		
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+		
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Beer.", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 				 }
 				 if(PI[playerid][pBselected]==8)
 		         {
@@ -37914,25 +38095,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "Wine") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 Wine, you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "Wine", 1517,amount);
-
-					if (id == -1)
-	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                GivePlayerCash(playerid, -money);
-	
-					BusinessInfo[businessid][bCash] += money;
-	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                    if(BusinessInfo[businessid][bProducts] < 0)
-	                {
-		                BusinessInfo[businessid][bProducts] = 0;
-		            }
-	
-	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                mysql_tquery(connectionID, queryBuffer);
-	
-	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Wine.", GetRPName(playerid), price, amount);
-	                PI[playerid][pBselected]=-1;
+					if (Inventory_Add(playerid, "Wine", 1517,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+		
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+		
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+		
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Wine.", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 				 }
 				 if(PI[playerid][pBselected]==9)
 		         {
@@ -37950,25 +38129,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                if (Inventory_Count(playerid, "Whiskey") >10)
 		                return SCM(playerid, COLOR_RED,"You have 10 Whiskey, you can't buy anymore.");
 	
-					new id = Inventory_Add(playerid, "Whiskey", 1512,amount);
-
-					if (id == -1)
-	    			  	return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                GivePlayerCash(playerid, -money);
-	
-					BusinessInfo[businessid][bCash] += money;
-	                BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
-                    if(BusinessInfo[businessid][bProducts] < 0)
-	                {
-		                BusinessInfo[businessid][bProducts] = 0;
-		            }
-	
-	                mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                mysql_tquery(connectionID, queryBuffer);
-	
-	                ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Whiskey.", GetRPName(playerid), price, amount);
-	                PI[playerid][pBselected]=-1;
+					if (Inventory_Add(playerid, "Whiskey", 1512,amount) >= 0)
+					{
+						GivePlayerCash(playerid, -money);
+		
+						BusinessInfo[businessid][bCash] += money;
+						BusinessInfo[businessid][bProducts]=BusinessInfo[businessid][bProducts] -amount;
+						if(BusinessInfo[businessid][bProducts] < 0)
+						{
+							BusinessInfo[businessid][bProducts] = 0;
+						}
+		
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+		
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle Whiskey.", GetRPName(playerid), price, amount);
+						PI[playerid][pBselected]=-1;
+					}
 				 }
 				 //foodcourt
 				
@@ -37984,15 +38161,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if (Inventory_Count(playerid, "burger") >10)
 		                    return SCM(playerid, COLOR_RED, "You have 10 burger ,you can't buy anymore.");
 		
-						new id = Inventory_Add(playerid, "burger", 2703, amount);
-		
-					   	if (id == -1)
-						  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-		              
-		              
-		               	GivePlayerCash(playerid, -money);
-						ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d Burger.", GetRPName(playerid), price,amount);
-		               	PI[playerid][pBselected]=-1;
+					   	if (Inventory_Add(playerid, "burger", 2703, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+							ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d Burger.", GetRPName(playerid), price,amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 		         if(PI[playerid][pBselected]==12)
 		         {
@@ -38005,14 +38179,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    if (Inventory_Count(playerid, "pizza") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 PIZZA ,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "pizza", 2702,amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	                    ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d pizza.", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+					    if (Inventory_Add(playerid, "pizza", 2702,amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+							ShowActionBubble(playerid, " %s paid $%i to the cafe and received %d pizza.", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 		         if(PI[playerid][pBselected]==13)
 		         {
@@ -38026,14 +38198,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if (Inventory_Count(playerid, "milk") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 MILK ,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "milk", 19569, amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+					    if (Inventory_Add(playerid, "milk", 19569, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 		         if(PI[playerid][pBselected]==14)
 		         {
@@ -38046,14 +38216,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    if (Inventory_Count(playerid, "water") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "water", 1484,amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1;
+					    if (Inventory_Add(playerid, "water", 1484,amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d bottle water", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1;
+						}
 		         }
 				  
 				 if(PI[playerid][pBselected]==15)//banana
@@ -38067,14 +38235,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    if (Inventory_Count(playerid, "water") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
-					    new id = Inventory_Add(playerid, "banana", 19578,amount);
-	
-					    if (id == -1)
-	    				  return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-	
-	                    GivePlayerCash(playerid, -money);
-	                    ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d banana", GetRPName(playerid), price, amount);
-	                    PI[playerid][pBselected]=-1; 
+					    if (Inventory_Add(playerid, "banana", 19578,amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money);
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d banana", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1; 
+						}
 		         }
 				 
 		     }
@@ -39532,9 +39698,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					            if (Inventory_Count(playerid, "First Aid") > 5)
 	                                 return SCM(playerid, COLOR_RED,"you can only take 5 first-aid kit.");
 	
-	                            new id = Inventory_Add(playerid,"First Aid",11738,5);
-							    if (id == -1)
-							        return SCM(playerid, COLOR_RED,"You don't have any inventory slots left.");
+	                            Inventory_Add(playerid,"First Aid",11738,5);
 								return 1;
 					        }
 					        case 1:
@@ -39575,11 +39739,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        }
 					        case 1:
 					        {
-					            new id = Inventory_Add(playerid, "First Aid", 11738);
-								if (id == -1)
-		 						      return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-					            GameTextForPlayer(playerid, "~g~+5 ~w~Medkit", 5000, 1);
-					            ShowActionBubble(playerid, "* %s grabs a medkit from the locker and opens it.", GetRPName(playerid));
+								if (Inventory_Add(playerid, "First Aid", 11738) >= 0)
+								{
+									GameTextForPlayer(playerid, "~g~+5 ~w~Medkit", 5000, 1);
+									ShowActionBubble(playerid, "* %s grabs a medkit from the locker and opens it.", GetRPName(playerid));
+								}
 					            return 1;
 					        }
 					        case 2:
@@ -39601,11 +39765,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						        {
 						            return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
 						        }
-						        //PI[playerid][pRepairkit] += 1;
-						        new id = Inventory_Add(playerid, "Repair Kit", 920);
-								if (id == -1)
-		 						      return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-					            ShowActionBubble(playerid, " %s grabs a repairkit from the locker.", GetRPName(playerid));
+								if (Inventory_Add(playerid, "Repair Kit", 920) >= 0)
+								{
+					            	ShowActionBubble(playerid, "%s grabs a repairkit from the locker.", GetRPName(playerid));
+								}
 					        }
 					        case 1:
 					        {
@@ -39613,10 +39776,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						        {
 						            return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 spraycans.");
 						        }
-						        new id = Inventory_Add(playerid, "Spray Can", 365);
-   								if (id == -1)
-		       						return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-					            ShowActionBubble(playerid, " %s grabs a spray can from the locker and opens it.", GetRPName(playerid));
+   								if (Inventory_Add(playerid, "Spray Can", 365) >= 0)
+								{
+					            	ShowActionBubble(playerid, " %s grabs a spray can from the locker and opens it.", GetRPName(playerid));
+								}
 					        }
 					        case 2:
 					        {
@@ -43531,17 +43694,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	            }
 
 				new cost = GangInfo[PI[playerid][pDealerGang]][gArmsPrices][9] * amount;
-                new id = Inventory_Add(playerid, "Magazine", 2039, amount);
-				if (id == -1) return SCM(playerid, COLOR_RED, "Inventory dont have space to add");
-				GangInfo[PI[playerid][pDealerGang]][gArmsAmmo] -= amount;
-				GangInfo[PI[playerid][pDealerGang]][gCash] += cost;
-				GivePlayerCash(playerid, -cost);
+				if (Inventory_Add(playerid, "Magazine", 2039, amount) >= 0)
+				{
+					GangInfo[PI[playerid][pDealerGang]][gArmsAmmo] -= amount;
+					GangInfo[PI[playerid][pDealerGang]][gCash] += cost;
+					GivePlayerCash(playerid, -cost);
 
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET armsammo = %i, cash = %i WHERE id = %i", GangInfo[PI[playerid][pDealerGang]][gArmsAmmo], GangInfo[PI[playerid][pDealerGang]][gCash], PI[playerid][pDealerGang]);
-				mysql_tquery(connectionID, queryBuffer);
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET armsammo = %i, cash = %i WHERE id = %i", GangInfo[PI[playerid][pDealerGang]][gArmsAmmo], GangInfo[PI[playerid][pDealerGang]][gCash], PI[playerid][pDealerGang]);
+					mysql_tquery(connectionID, queryBuffer);
 
-				ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received %i magazine.", GetRPName(playerid), cost, amount);
-				SM(playerid, COLOR_AQUA, "You have purchased %i rounds of "SVRCLR"magazine{CCFFFF} for $%i.", amount, cost);
+					ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received %i magazine.", GetRPName(playerid), cost, amount);
+					SM(playerid, COLOR_AQUA, "You have purchased %i rounds of "SVRCLR"magazine{CCFFFF} for $%i.", amount, cost);
+				}
 			}
 			else
 			{
@@ -43688,14 +43852,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return ShowDialogToPlayer(playerid, DIALOG_GANGAMMOWITHDRAWS);
         		}
 
-                new id = Inventory_Add(playerid, "Magazine", 2039, amount);
-				if (id == -1) return SCM(playerid, COLOR_RED, "Inventory dont have space to add.");
-				GangInfo[PI[playerid][pGang]][gArmsAmmo] -= amount;
+				if (Inventory_Add(playerid, "Magazine", 2039, amount) >= 0)
+				{
+					GangInfo[PI[playerid][pGang]][gArmsAmmo] -= amount;
 
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET armsammo = %i WHERE id = %i", GangInfo[PI[playerid][pGang]][gArmsAmmo], PI[playerid][pGang]);
-				mysql_tquery(connectionID, queryBuffer);
+					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET armsammo = %i WHERE id = %i", GangInfo[PI[playerid][pGang]][gArmsAmmo], PI[playerid][pGang]);
+					mysql_tquery(connectionID, queryBuffer);
 
-				SM(playerid, COLOR_AQUA, "You have withdrawn %i rounds of "SVRCLR"magazine{CCFFFF} from your arms dealer NPC.", amount);
+					SM(playerid, COLOR_AQUA, "You have withdrawn %i rounds of "SVRCLR"magazine{CCFFFF} from your arms dealer NPC.", amount);
+				}
 			}
 			else
 			{
@@ -50249,21 +50414,20 @@ CMD:accept(playerid, params[])
 				    return SM(playerid, COLOR_SYNTAX, "You currently have %i/%i seeds. You can't carry anymore until you upgrade your inventory skill.", Inventory_Count(playerid, "Pachila Seeds"), GetPlayerCapacity(CAPACITY_SEEDS));
 				}
 
-			    GivePlayerCash(playerid, -price);
-			    GivePlayerCash(offeredby, price);
+				if (Inventory_Add(playerid, "Pachila Seeds", 2328, amount) >= 0)
+				{
+					GivePlayerCash(playerid, -price);
+			    	GivePlayerCash(offeredby, price);
+					Inventory_Remove(offeredby, "Pachila Seeds", amount);
 
-			    new id = Inventory_Add(playerid, "Pachila Seeds", 2328, amount);
-				if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-			    Inventory_Remove(offeredby, "Pachila Seeds", amount);
+					SM(playerid, COLOR_AQUA, "You have purchased %i seeds from %s for $%i.", amount, GetRPName(offeredby), price);
+					SM(offeredby, COLOR_AQUA, "%s has purchased your %i seeds for $%i.", GetRPName(playerid), amount, price);
+					Log_Write("log_give", "%s (uid: %i) has sold their %i seeds to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
 
-			    SM(playerid, COLOR_AQUA, "You have purchased %i seeds from %s for $%i.", amount, GetRPName(offeredby), price);
-			    SM(offeredby, COLOR_AQUA, "%s has purchased your %i seeds for $%i.", GetRPName(playerid), amount, price);
-			    Log_Write("log_give", "%s (uid: %i) has sold their %i seeds to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
+					TurfTaxCheck(offeredby, price);
 
-			    TurfTaxCheck(offeredby, price);
-
-			    PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
+					PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
+				}
 			}
             case ITEM_EPHEDRINE:
 			{
@@ -50275,23 +50439,23 @@ CMD:accept(playerid, params[])
 				{
 				    return SM(playerid, COLOR_SYNTAX, "You currently have %i/%i ephedrine. You can't carry anymore until you upgrade your inventory skill.", Inventory_Count(playerid, "Ephedrine"), GetPlayerCapacity(CAPACITY_EPHEDRINE));
 				}
-
-			    GivePlayerCash(playerid, -price);
-			    GivePlayerCash(offeredby, price);
 			    
-			    new id = Inventory_Add(playerid, "Ephedrine", 19897, amount);
-				if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-                Inventory_Remove(offeredby, "Ephedrine", amount);
+				if (Inventory_Add(playerid, "Ephedrine", 19897, amount) >= 0)
+				{
+					GivePlayerCash(playerid, -price);
+			    	GivePlayerCash(offeredby, price);
 
-			    SM(playerid, COLOR_AQUA, "You have purchased %i grams of ephedrine from %s for $%i.", amount, GetRPName(offeredby), price);
-			    SM(offeredby, COLOR_AQUA, "%s has purchased your %i grams of ephedrine for $%i.", GetRPName(playerid), amount, price);
-			    Log_Write("log_give", "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
-			    new szString[128];
-				format(szString, sizeof(szString), "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
-			    TurfTaxCheck(offeredby, price);
+					Inventory_Remove(offeredby, "Ephedrine", amount);
 
-			    PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
+					SM(playerid, COLOR_AQUA, "You have purchased %i grams of ephedrine from %s for $%i.", amount, GetRPName(offeredby), price);
+					SM(offeredby, COLOR_AQUA, "%s has purchased your %i grams of ephedrine for $%i.", GetRPName(playerid), amount, price);
+					Log_Write("log_give", "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
+					new szString[128];
+					format(szString, sizeof(szString), "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
+					TurfTaxCheck(offeredby, price);
+
+					PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
+				}
 			}
 		}
 	}
@@ -52506,7 +52670,7 @@ CMD:aduty(playerid, params[])
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s is now on admin duty.", GetRPName(playerid));
         new string[128];
 	    format(string, sizeof(string), " ```AdmCmd: %s is now on admin duty.```", GetRPName(playerid));
-        SendMessageToDiscord(Dcc_Logs, string);
+        SendMessageToDiscord(Dcc_AdminLog, string);
 		SCM(playerid, COLOR_WHITE, "You are now on admin duty. Your stats will not be saved until you're off duty.");
 
         PI[playerid][pAdminDuty] = 1;
@@ -55025,7 +55189,7 @@ CMD:veh(playerid, params[])
 	SAMS(COLOR_LIGHTRED, "AdmCmd: %s spawned a %s.", GetRPName(playerid), GetVehicleName(vehicleid));
 	new string[128];
     format(string, sizeof(string), " ```AdmCmd: %s is spawned a %s.```", GetRPName(playerid), GetVehicleName(vehicleid));
-    SendMessageToDiscord(Dcc_Logs, string);
+    SendMessageToDiscord(Dcc_AdminLog, string);
 	SM(playerid, COLOR_WHITE, "%s (ID %i) spawned. Use '/savevehicle %i' to save this vehicle to the database.", GetVehicleName(vehicleid), vehicleid, vehicleid);
 	return 1;
 }
@@ -55075,7 +55239,7 @@ CMD:savevehicle(playerid, params[])
 
     new string[128];
     format(string, sizeof(string), " ```AdmCmd: %s is saved vehicle %s.```", GetRPName(playerid), GetVehicleName(vehicleid));
-    SendMessageToDiscord(Dcc_Logs, string);
+    SendMessageToDiscord(Dcc_AdminLog, string);
     if(job >= 0)
     {
     	SM(playerid, COLOR_WHITE, "The vehicle %s is saved for the job %s", GetVehicleName(vehicleid), GetJobName(job));
@@ -57709,9 +57873,7 @@ CMD:setstat(playerid, params[])
 		    Inventory_Remove(targetid, "Boombox");
 		    return 1;
 		}
-        new id = Inventory_Add(targetid, "Boombox", 2226);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "He don't have any inventory slots left.");
+        Inventory_Add(targetid, "Boombox", 2226);
 		//PI[targetid][pBoombox] = value;
 	    SM(playerid, COLOR_WHITE, "You have set %s's boombox to %i.", GetRPName(targetid), value);
 
@@ -57777,9 +57939,7 @@ CMD:setstat(playerid, params[])
 			return SCM(playerid, COLOR_SYNTAX, "Usage: /setstat [playerid] [seeds] [value]");
 		}
 
-		new id = Inventory_Add(targetid, "Pachila Seeds", 2328, value);
-		if (id == -1)
-			return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		Inventory_Add(targetid, "Pachila Seeds", 2328, value);
 	    SM(playerid, COLOR_WHITE, "You have set %s's seeds to %i.", GetRPName(targetid), value);
 	}
 	else if(!strcmp(option, "ephedrine", true))
@@ -57789,9 +57949,7 @@ CMD:setstat(playerid, params[])
 			return SCM(playerid, COLOR_SYNTAX, "Usage: /setstat [playerid] [ephedrine] [value]");
 		}
 
-		new id = Inventory_Add(targetid, "Ephedrine", 19897, value);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		Inventory_Add(targetid, "Ephedrine", 19897, value);
 	    SM(playerid, COLOR_WHITE, "You have set %s's ephedrine to %i.", GetRPName(targetid), value);
 	}
 	else if(!strcmp(option, "job", true))
@@ -57842,9 +58000,7 @@ CMD:setstat(playerid, params[])
 		    Inventory_Remove(targetid, "Music Player");
 		    return 1;
 		}
-        new id = Inventory_Add(targetid, "Music Player", 2103);
-		if (id == -1)
-			return SCM(playerid, COLOR_RED, "He don't have any inventory slots left.");
+        Inventory_Add(targetid, "Music Player", 2103);
 		//PI[targetid][pMP3Player] = value;
 	    SM(playerid, COLOR_WHITE, "You have set %s's MP3 player to %i.", GetRPName(targetid), value);
 
@@ -57935,9 +58091,7 @@ CMD:setstat(playerid, params[])
 		}
 
 		//PI[targetid][pGasCan] = value;
-		new id = Inventory_Add(targetid, "Fuel Can", 1650, value);
-		if (id == -1)
-			return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		Inventory_Add(targetid, "Fuel Can", 1650, value);
 	    SM(playerid, COLOR_WHITE, "You have set %s's gas can to %i.", GetRPName(targetid), value);
 
 	    //mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gascan = %i WHERE uid = %i", value, PI[targetid][pID]);
@@ -67235,7 +67389,7 @@ CMD:giveitem(playerid, params[])
 	    new id = Inventory_Add(targetid, g_aInventoryItems[i][e_InventoryItem], g_aInventoryItems[i][e_InventoryModel], amount);
 
 	    if (id == -1)
-	        return SCM(playerid, COLOR_RED,  "The server has reached a limit for spawned items.");
+	        return SCM(playerid, COLOR_RED,  "Player inventory is full");
 
 		SM(playerid, COLOR_WHITE,"You have gived a %s %d to %s", g_aInventoryItems[i][e_InventoryItem], amount, GetRPName(targetid));
 		return 1;
@@ -74725,7 +74879,7 @@ CMD:saveaccounts(playerid, params[])
 	}
     new string[128];
     format(string, sizeof(string), "```AdmCmd: %s has saved all player accounts.```", GetRPName(playerid));
-    SendMessageToDiscord(Dcc_Logs, string);
+    SendMessageToDiscord(Dcc_AdminLog, string);
 	foreach(new i : Player)
 	{
 	    SavePlayerVariables(i);
@@ -74910,7 +75064,7 @@ CMD:refundcar(playerid, params[])
 
     new string[128];
     format(string, sizeof(string), "```AdmCmd: %s has given %s their own %s.```", GetRPName(playerid), GetRPName(targetid), vehicleNames[modelid - 400]);
-    SendMessageToDiscord(Dcc_Logs, string);
+    SendMessageToDiscord(Dcc_AdminLog, string);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has given %s their own %s.", GetRPName(playerid), GetRPName(targetid), vehicleNames[modelid - 400]);
 	Log_Write("log_admin", "%s (uid: %i) has given %s (uid: %i) their own %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], vehicleNames[modelid - 400]);
 	new szString[128];
@@ -75909,14 +76063,13 @@ CMD:getdrug(playerid, params[])
 
 		gSeedsStock -= amount;
 		StoreServerData();
-		new id = Inventory_Add(playerid, "Pachila Seeds", 2328, amount);
-		if (id == -1)
-			return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if (Inventory_Add(playerid, "Pachila Seeds", 2328, amount) >= 0)
+		{
+			GivePlayerCash(playerid, -cost);
+			AddPointMoney(POINT_DRUGDEN, cost);
 
-		GivePlayerCash(playerid, -cost);
-		AddPointMoney(POINT_DRUGDEN, cost);
-
-		SM(playerid, COLOR_AQUA, "You have purchased %i marijuana seeds for $%i. /planthelp for more help.", amount, cost);
+			SM(playerid, COLOR_AQUA, "You have purchased %i marijuana seeds for $%i. /planthelp for more help.", amount, cost);
+		}
 	}
 	else if(!strcmp(option, "ephedrine", true))
 	{
@@ -75943,14 +76096,13 @@ CMD:getdrug(playerid, params[])
 
 		gEphedrineStock -= amount;
 		StoreServerData();
-		new id = Inventory_Add(playerid, "Ephedrine", 19897, amount);
-		if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+		if (Inventory_Add(playerid, "Ephedrine", 19897, amount) >= 0)
+		{
+			GivePlayerCash(playerid, -cost);
+			AddPointMoney(POINT_DRUGDEN, cost);
 
-		GivePlayerCash(playerid, -cost);
-		AddPointMoney(POINT_DRUGDEN, cost);
-
-		SM(playerid, COLOR_AQUA, "You have purchased %i grams of raw ephedrine for $%i.", amount, cost);
+			SM(playerid, COLOR_AQUA, "You have purchased %i grams of raw ephedrine for $%i.", amount, cost);
+		}
 	}
 	else if(!strcmp(option, "crack", true))
 	{
@@ -90946,13 +91098,13 @@ stock RemovePlayerBottomBar(playerid)
 		PlayerTextDrawDestroy(playerid, PBottomBarPlayer[playerid][i]);
 	}
 	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
-		TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
+		if(IsValidDynamicTextDraw(PBottomBarGlobal[i])) TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
 	}
 }
 stock DestroyBottomBar()
 {
 	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
-		TextDrawDestroy(PBottomBarGlobal[i]);
+		if(IsValidDynamicTextDraw(PBottomBarGlobal[i])) TextDrawDestroy(PBottomBarGlobal[i]);
 	}
 }
 stock UpdateBottomBar(playerid)

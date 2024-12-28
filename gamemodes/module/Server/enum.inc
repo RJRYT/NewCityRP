@@ -357,6 +357,7 @@ enum
 	DIALOG_RADIO,
 	DIALOG_HEALTHINFO,
 	DIALOG_INVENTORY,
+	DIALOG_INVENTORYDETAILS,
 	DIALOG_PICKUPITEM,
 	DIALOG_APANEL,
 	DIALOG_APANEL_TAX,
@@ -2052,7 +2053,10 @@ enum inventoryData {
 };
 enum e_InventoryItems {
 	e_InventoryItem[32],
-	e_InventoryModel
+	e_InventoryModel,
+	e_InventoryLimit,
+	e_InventoryWeight,
+	e_InventoryDescription[120]
 };
 enum e_UnRemovableItems {
 	e_UnRemoveItem[32],

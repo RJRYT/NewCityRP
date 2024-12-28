@@ -1,6 +1,6 @@
 // --- Server Information --- //
 #define SERVER_BOT       "NCRP Manager"
-#define VERSION          "V6.05.3"
+#define VERSION          "V6.05.4"
 #define REVISION         "NCRP V6"
 #define SERVER_NAME      "NEW CITY ROLEPLAY"
 #define SERVER_UPDATE    "V6"
@@ -109,6 +109,11 @@
 #define MAX_RADIOS 100
 #define MAX_SAFEZONES		50
 #define MAX_PUBLICLOCKERS		10
+#define MAX_PL_SLOT_LIMIT		100000000
+#define MAX_TRUNK_SLOT_LIMIT		100000000
+#define MAX_PL_WEIGHT		10000
+#define MAX_INVENTORY_WEIGHT		5000
+#define MAX_TRUNK_WEIGHT		2000
 
 
 // Realistic Dealership

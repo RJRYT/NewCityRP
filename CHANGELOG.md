@@ -130,3 +130,16 @@
 - Added glass bridge mapping on chilyad
 - Added ATM mapping in front of mall
 - Added Couple corner mapping
+
+### ---------------------V6.05.4--------------------------
+
+- Public Locker completed
+- Updated public locker slot to unlimited
+
+### ---------------------V6.05.5--------------------------
+
+- Public locker slot limited(added slot limit and weight)
+- Inventory updated with limit and weight
+- vehicle trunk updated with limit and weight
+- Inventory/Trunk/Public Locker Log added
+- New option added to inventory item click. Ability to view item details such as weight, limit, description
