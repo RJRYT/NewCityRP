@@ -1296,7 +1296,7 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Knife",           335,    1,          500,     "A versatile blade useful for cutting, carving, or as a weapon."},
     {"Shovel",          337,    1,          100,     "A tool designed for digging, useful for gardening or treasure hunting."},
     {"Colt 45",         346,    1,          500,     "A classic handgun renowned for its reliability and stopping power."},
-    {"banana",          19578,  40,         200,     "A nutritious and energy-packed fruit, perfect for a quick snack."},
+    {"banana",          19578,  40,         20,     "A nutritious and energy-packed fruit, perfect for a quick snack."},
     {"Desert Eagle",    348,    1,          600,     "A powerful and iconic handgun favored by enthusiasts and professionals."},
     {"Micro SMG",       352,    1,          800,     "A compact submachine gun suitable for close-quarters combat."},
     {"Tec-9",           372,    1,          800,     "A lightweight submachine gun favored for its rapid-fire capability."},

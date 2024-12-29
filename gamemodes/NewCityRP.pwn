@@ -120,6 +120,7 @@ FUNCTION:OpenInventory(playerid)
 		}
 	}
 	PI[playerid][pStorageSelect] = 0;
+	SM(playerid, SERVER_COLOR, "[Inventory]: Total Weight: %dkg/%dkg", Inventory_GetTotalWeight(playerid), MAX_INVENTORY_WEIGHT);
 	return ShowModelSelectionMenu(playerid, "Inventory", MODEL_SELECTION_INVENTORY, items, sizeof(items), 0.0, 0.0, 0.0, 1.0, -1, true, amounts);
 }
 FUNCTION:OnInventoryAdd(playerid, itemid)
@@ -646,7 +647,7 @@ FUNCTION:SendFormatedLog(const id[], const msg[], {Float,_}:...)
 {
 	static
   	    args,
-	    str[192];
+	    str[600];
 
 	if((args = numargs()) <= 2)
 	{
@@ -666,7 +667,7 @@ FUNCTION:SendFormatedLog(const id[], const msg[], {Float,_}:...)
 			#emit PUSH.pri
 		}
 		#emit PUSH.S 	msg
-		#emit PUSH.C 	192
+		#emit PUSH.C 	600
 		#emit PUSH.C 	str
 		#emit PUSH.S	8
 		#emit SYSREQ.C 	format
@@ -693,14 +694,14 @@ stock PublicLocker_Items(playerid)
 
 stock PublicLocker_GetTotalWeight(playerid)
 {
-	new sum = 0, string[32];
+	new Float:sum = 0, string[32];
 
     for (new i = 0; i != MAX_PL_SLOT_ITEMS; i ++) if (PLStorage[playerid][i][plItemExists]) {
 		strunpack(string, PLStorage[playerid][i][plItemName]);
 		new itemid = Inventory_GetDefinedItemID(string);
         if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*PLStorage[playerid][i][plItemQuantity];
 	}
-	return sum;
+	return floatround(sum);
 }
 
 stock PL_GetDefinedItemLimit(itemid)
@@ -756,9 +757,9 @@ stock PublicLocker_Add(playerid, item[], model, quantity = 1)
 
 	    if(itemid != -1)
 	    {
-			if(defineditemid != -1 && (PLStorage[playerid][itemid][plItemQuantity] + quantity) > PL_GetDefinedItemLimit(defineditemid)) 
+			if(defineditemid != -1 && quantity > PL_GetDefinedItemLimit(defineditemid)) 
 			{
-				SM(playerid, COLOR_ERROR, "[PublicLocker]: You can't hold this much %s(%d) in public locker. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, PL_GetDefinedItemLimit(defineditemid));
+				SM(playerid, COLOR_ERROR, "[PublicLocker]: You can't hold this much %s(%d) in public locker. maximum limit is %d", item, quantity, PL_GetDefinedItemLimit(defineditemid));
 				return -2;
 			}
 	        PLStorage[playerid][itemid][plItemExists] = true;
@@ -769,7 +770,10 @@ stock PublicLocker_Add(playerid, item[], model, quantity = 1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `publiclockeritems` (`lockerid`, `slotid`, `itemname`, `itemid`, `quantity`) VALUES('%d', '%d', '%s', '%d', '%d')", lockerid, slotid, item, model, quantity);
 			mysql_tquery(connectionID, queryBuffer, "OnPublicLockerItemAdd", "dd", playerid, itemid);
-			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) stored %s(%d) to public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[PublicLocker] %s(%d) stored %s(%i) to public locker %i(slot:%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+			SendFormatedLog(Dcc_Logs, logString);
 			
 	        return itemid;
 		}
@@ -777,16 +781,19 @@ stock PublicLocker_Add(playerid, item[], model, quantity = 1)
 		return -1;
 	}
 	else{
-		if(defineditemid != -1 && PLStorage[playerid][itemid][plItemQuantity] > PL_GetDefinedItemLimit(defineditemid)) 
+		if(defineditemid != -1 && (PLStorage[playerid][itemid][plItemQuantity] + quantity) > PL_GetDefinedItemLimit(defineditemid)) 
 		{
-			SM(playerid, COLOR_ERROR, "[PublicLocker]: Maximum limit of item %s(%d) is reached. can't add it to public locker.", Inventory_GetDefinedItemName(defineditemid), PL_GetDefinedItemLimit(defineditemid));
+			SM(playerid, COLOR_ERROR, "[PublicLocker]: Maximum limit of item %s(%d) is reached. can't add it to public locker.", item, PL_GetDefinedItemLimit(defineditemid));
 			return -2;
 		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` + %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    PLStorage[playerid][itemid][plItemQuantity] += quantity;
-		SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) stored %d+ %s(%d) to public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], quantity, item, PLStorage[playerid][itemid][plItemQuantity], lockerid, slotid);
+
+		new logString[600];
+		format(logString, sizeof(logString), "[PublicLocker] %s(%d) stored %i+ %s(%i) to public locker %i(slot:%i)", GetRPName(playerid), PI[playerid][pID], quantity, item, PLStorage[playerid][itemid][plItemQuantity], lockerid, slotid);
+		SendFormatedLog(Dcc_Logs, logString);
 	}
 	return itemid;
 }
@@ -811,13 +818,19 @@ stock PublicLocker_Remove(playerid, item[], quantity = 1)
 
 		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM `publiclockeritems` WHERE `slotid` = '%d' AND `id` = '%d'", slotid, PLStorage[playerid][itemid][plItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) fully taken %s(%d) from public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[PublicLocker] %s(%d) fully taken %s(%i) from public locker %i(slot:%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+			SendFormatedLog(Dcc_Logs, logString);
 		}
 		else if (quantity != -1 && PLStorage[playerid][itemid][plItemQuantity] > 0)
 		{
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `publiclockeritems` SET `quantity` = `quantity` - %d WHERE `slotid` = '%d' AND `id` = '%d'", quantity, slotid, PLStorage[playerid][itemid][plItemID]);
             mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[PublicLocker] %s(%d) taken %s(%d) from public locker %d(slot:%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[PublicLocker] %s(%d) taken %s(%i) from public locker %i(slot:%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, lockerid, slotid);
+			SendFormatedLog(Dcc_Logs, logString);
 		}
 		return 1;
 	}else printf("[RunTime Error]: The item %s cant remove from locker by %s", item, GetRPName(playerid));
@@ -900,24 +913,19 @@ stock Inventory_GetDefinedItemID(item[])
 
 stock Inventory_GetDefinedItemWeight(itemid)
 {
-	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	if(itemid >= sizeof(g_aInventoryItems)) return -1;
 	return g_aInventoryItems[itemid][e_InventoryWeight];
 }
 
 stock Inventory_GetDefinedItemLimit(itemid)
 {
-	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	if(itemid >= sizeof(g_aInventoryItems)) return -1;
 	return g_aInventoryItems[itemid][e_InventoryLimit];
-}
-
-stock Inventory_GetDefinedItemName(itemid)
-{
-	return g_aInventoryItems[itemid][e_InventoryItem];
 }
 
 stock Inventory_GetDefinedItemModel(itemid)
 {
-	if(itemid < sizeof(g_aInventoryItems)) return -1;
+	if(itemid >= sizeof(g_aInventoryItems)) return -1;
 	return g_aInventoryItems[itemid][e_InventoryModel];
 }
 
@@ -1005,10 +1013,10 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 
 	    if(itemid != -1)
 	    {
-			if(defineditemid != -1 && Inventory_GetDefinedItemLimit(defineditemid) && (InventoryData[playerid][itemid][invQuantity] + quantity) > Inventory_GetDefinedItemLimit(defineditemid)) 
+			if(defineditemid != -1 && Inventory_GetDefinedItemLimit(defineditemid) && quantity > Inventory_GetDefinedItemLimit(defineditemid)) 
 			{
-				if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "You can only have one %s in inventory.", Inventory_GetDefinedItemName(defineditemid));
-				else SM(playerid, COLOR_ERROR, "[Inventory]: You can't hold this much %s(%d) to inventory. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, Inventory_GetDefinedItemLimit(defineditemid));
+				if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "You can only have one %s in inventory.", item);
+				else SM(playerid, COLOR_ERROR, "[Inventory]: You can't hold this much %s(%d) to inventory. maximum limit is %d", item, quantity, Inventory_GetDefinedItemLimit(defineditemid));
 				return -2;
 			}
 	        InventoryData[playerid][itemid][invExists] = true;
@@ -1019,7 +1027,10 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `inventory` (`ID`, `invItem`, `invModel`, `invQuantity`) VALUES('%d', '%s', '%d', '%d')", PI[playerid][pID], item, model, quantity);
 			mysql_tquery(connectionID, queryBuffer, "OnInventoryAdd", "dd", playerid, itemid);
-			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) stored %s(%d) to Inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Inventory] %s(%d) stored %s(%i) to Inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+			SendFormatedLog(Dcc_Logs, logString);
 			
 	        return itemid;
 		}
@@ -1027,17 +1038,20 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 		return -1;
 	}
 	else{
-		if(defineditemid != -1  && Inventory_GetDefinedItemLimit(defineditemid) && InventoryData[playerid][itemid][invQuantity] > Inventory_GetDefinedItemLimit(defineditemid)) 
+		if(defineditemid != -1  && Inventory_GetDefinedItemLimit(defineditemid) && (InventoryData[playerid][itemid][invQuantity] + quantity) > Inventory_GetDefinedItemLimit(defineditemid)) 
 		{
-			if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "[Inventory]: You can only have one %s in inventory.", Inventory_GetDefinedItemName(defineditemid));
-			else SM(playerid, COLOR_ERROR, "[Inventory]: Maximum limit of item %s(%d) is reached. can't add it to inventory.", Inventory_GetDefinedItemName(defineditemid), Inventory_GetDefinedItemLimit(defineditemid));
+			if(Inventory_GetDefinedItemLimit(defineditemid) == 1) SM(playerid, COLOR_ERROR, "[Inventory]: You can only have one %s in inventory.", item);
+			else SM(playerid, COLOR_ERROR, "[Inventory]: Maximum limit of item %s(%i) is reached. can't add it to inventory.", item, Inventory_GetDefinedItemLimit(defineditemid));
 			return -2;
 		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `inventory` SET `invQuantity` = `invQuantity` + %d WHERE `ID` = '%d' AND `invID` = '%d'", quantity, PI[playerid][pID], InventoryData[playerid][itemid][invID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    InventoryData[playerid][itemid][invQuantity] += quantity;
-		SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) stored %d+ %s(%d) to Inventory", GetRPName(playerid), PI[playerid][pID], quantity, item, InventoryData[playerid][itemid][invQuantity]);
+
+		new logString[600];
+		format(logString, sizeof(logString), "[Inventory] %s(%d) stored %i+ %s(%i) to Inventory", GetRPName(playerid), PI[playerid][pID], quantity, item, InventoryData[playerid][itemid][invQuantity]);
+		SendFormatedLog(Dcc_Logs, logString);
 	}
 	return itemid;
 }
@@ -1061,13 +1075,19 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
 
 		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM `inventory` WHERE `ID` = '%d' AND `invID` = '%d'", PI[playerid][pID], InventoryData[playerid][itemid][invID]);
 	        mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) fully taken %s(%d) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Inventory] %s(%d) fully taken %s(%i) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+			SendFormatedLog(Dcc_Logs, logString);
 		}
 		else if (quantity != -1 && InventoryData[playerid][itemid][invQuantity] > 0)
 		{
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `inventory` SET `invQuantity` = `invQuantity` - %d WHERE `ID` = '%d' AND `invID` = '%d'", quantity, PI[playerid][pID], InventoryData[playerid][itemid][invID]);
             mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[Inventory] %s(%d) taken %s(%d) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Inventory] %s(%d) taken %s(%i) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+			SendFormatedLog(Dcc_Logs, logString);
 		}
 		return 1;
 	}else printf("[RunTime Error]: The item %s cant remove from player %s", item, GetRPName(playerid));
@@ -1110,8 +1130,8 @@ DropItemEx(playerid, item[], quantity = 1)
     Inventory_Remove(playerid, item, quantity);
 
 	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-    ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", Inventory_GetDefinedItemName(itemid));
-	SM(playerid, COLOR_ERROR, "Item %s(%d) dropped", Inventory_GetDefinedItemName(itemid), quantity);
+    ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", item);
+	SM(playerid, COLOR_ERROR, "Item %s(%d) dropped", item, quantity);
 }
 
 DropItem(item[], player[], model, quantity, Float:x, Float:y, Float:z, interior, world, weaponid = 0, ammo = 0)
@@ -1214,14 +1234,14 @@ PickupItem(playerid, itemid)
 
 stock Car_GetTotalWeight(carid)
 {
-	new sum = 0, string[32];
+	new Float:sum = 0, string[32];
 
     for (new i = 0; i != MAX_CAR_STORAGE; i ++) if (CarStorage[carid][i][cItemExists]) {
 		strunpack(string, CarStorage[carid][i][cItemName]);
 		new itemid = Inventory_GetDefinedItemID(string);
         if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*CarStorage[carid][i][cItemQuantity];
 	}
-	return sum;
+	return floatround(sum);
 }
 
 stock Car_GetDefinedItemLimit(itemid)
@@ -1290,9 +1310,9 @@ stock Car_AddItem(playerid, carid, item[], model, quantity = 1, slotid = -1)
 	        if (slotid != -1)
 	            itemid = slotid;
 
-			if(defineditemid != -1 && (CarStorage[carid][itemid][cItemQuantity] + quantity) > Car_GetDefinedItemLimit(defineditemid)) 
+			if(defineditemid != -1 && quantity > Car_GetDefinedItemLimit(defineditemid)) 
 			{
-				SM(playerid, COLOR_ERROR, "[Trunk]: You can't hold this much %s(%d) in this vehicle's trunk. maximum limit is %d", Inventory_GetDefinedItemName(defineditemid), quantity, Car_GetDefinedItemLimit(defineditemid));
+				SM(playerid, COLOR_ERROR, "[Trunk]: You can't hold this much %s(%d) in this vehicle's trunk. maximum limit is %d", item, quantity, Car_GetDefinedItemLimit(defineditemid));
 				return -2;
 			}
 	        CarStorage[carid][itemid][cItemExists] = true;
@@ -1303,7 +1323,10 @@ stock Car_AddItem(playerid, carid, item[], model, quantity = 1, slotid = -1)
 
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `carstorage`(`itemName`, `itemModel`, `itemQuantity`, `id`) VALUES ('%e','%d','%d','%d')", item, model, quantity, VehicleInfo[carid][vID]);
 			mysql_tquery(connectionID, queryBuffer, "OnCarTrunkAdd", "dd", carid, itemid);
-			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) stored %s(%d) to vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Trunk] %s(%d) stored %s(%i) to vehicle %s(%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+			SendFormatedLog(Dcc_Logs, logString);
 
 	        return itemid;
 		}
@@ -1312,16 +1335,19 @@ stock Car_AddItem(playerid, carid, item[], model, quantity = 1, slotid = -1)
 	}
 	else
 	{
-		if(defineditemid != -1 && CarStorage[carid][itemid][cItemQuantity] > Car_GetDefinedItemLimit(defineditemid)) 
+		if(defineditemid != -1 && (CarStorage[carid][itemid][cItemQuantity] + quantity) > Car_GetDefinedItemLimit(defineditemid)) 
 		{
-			SM(playerid, COLOR_ERROR, "[Trunk]: Maximum limit of item %s(%d) is reached. can't add it to this vehicle's trunk.", Inventory_GetDefinedItemName(defineditemid), Car_GetDefinedItemLimit(defineditemid));
+			SM(playerid, COLOR_ERROR, "[Trunk]: Maximum limit of item %s(%d) is reached. can't add it to this vehicle's trunk.", item, Car_GetDefinedItemLimit(defineditemid));
 			return -2;
 		}
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `carstorage` SET `itemQuantity` = `itemQuantity` + '%d' WHERE `id` = '%d' AND `itemID` = '%d'", quantity, VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	    mysql_tquery(connectionID, queryBuffer);
 
 	    CarStorage[carid][itemid][cItemQuantity] += quantity;
-		SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) stored +%d %s(%d) to vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], quantity, item, CarStorage[carid][itemid][cItemQuantity], GetVehicleName(carid), VehicleInfo[carid][vID]);
+
+		new logString[600];
+		format(logString, sizeof(logString), "[Trunk] %s(%d) stored +%i %s(%i) to vehicle %s(%i)", GetRPName(playerid), PI[playerid][pID], quantity, item, CarStorage[carid][itemid][cItemQuantity], GetVehicleName(carid), VehicleInfo[carid][vID]);
+		SendFormatedLog(Dcc_Logs, logString);
 	}
 	return itemid;
 }
@@ -1348,13 +1374,19 @@ stock Car_RemoveItem(playerid, carid, item[], quantity = 1)
 
 	        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM carstorage WHERE id = %d AND itemID = %d ",VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) fully taken %s(%d) from vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Trunk] %s(%d) fully taken %s(%i) from vehicle %s(%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+			SendFormatedLog(Dcc_Logs, logString);
 		} 
 		else if (quantity != -1 && CarStorage[carid][itemid][cItemQuantity] > 0)
 		{
             mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE carstorage SET `itemQuantity` = `itemQuantity` - %d WHERE `id` = '%d' AND `itemID` = '%d'",quantity, VehicleInfo[carid][vID], CarStorage[carid][itemid][cItemID]);
 	        mysql_tquery(connectionID, queryBuffer);
-			SendFormatedLog(Dcc_Logs, "[Trunk] %s(%d) taken %s(%d) from vehicle %s(%d)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+
+			new logString[600];
+			format(logString, sizeof(logString), "[Trunk] %s(%d) taken %s(%i) from vehicle %s(%i)", GetRPName(playerid), PI[playerid][pID], item, quantity, GetVehicleName(carid), VehicleInfo[carid][vID]);
+			SendFormatedLog(Dcc_Logs, logString);
 		}
 		return 1;
 	}
@@ -1437,7 +1469,7 @@ Car_ShowTrunk(playerid, carid)
 			else format(string, sizeof(string), "%s%s (%d)\n", string, name, CarStorage[carid][i][cItemQuantity]);
 		}
 	}
-    format(title, sizeof(title), "Car Trunk (%s)", GetVehicleName(carid));
+    format(title, sizeof(title), "Car Trunk (%s) %dkg/%dkg", GetVehicleName(carid), Car_GetTotalWeight(carid), MAX_TRUNK_WEIGHT);
 	PI[playerid][pStorageSelect] = 0;
 	ShowPlayerDialog(playerid, DIALOG_CARTRUNK, DIALOG_STYLE_LIST, title, string,"Select", "Cancel");
 	return 1;
@@ -17689,7 +17721,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
                  cache_get_field_content(0, "DccStaffRole", Dcc_StaffRole, connectionID, 36);
                  if(!gDiamondRate) gDiamondRate = 1000;
                  if(!gGoldRate) gGoldRate = 600;
-                 if(!RateFuel) RateFuel = 5000;
+                 if(!RateFuel) RateFuel = 20;
                  if(!RateConstruction) RateConstruction = 100;
                  if(!RateFarmer) RateFarmer = 100;
                  if(!RatePizza) RatePizza = 110;
@@ -26288,14 +26320,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					new defineditemid = Inventory_GetDefinedItemID(string);
 					if(defineditemid != -1)
 					{
-						new formatString[600], description[120], name[32];
+						new formatString[1000], description[120], name[32];
 						new limit = Inventory_GetDefinedItemLimit(defineditemid);
 						new weight = Inventory_GetDefinedItemWeight(defineditemid);
 						strcpy(description, g_aInventoryItems[defineditemid][e_InventoryDescription]);
 						strcpy(name, g_aInventoryItems[defineditemid][e_InventoryItem]);
 
-						format(formatString, sizeof(formatString), "\nItem: %s\n%s\nWeight per unit: %fkg\nLimit per slot: %d.\n\nCurrent quantity: %d\nTotal weight: %fkg", name, description, weight/100.0, limit, InventoryData[playerid][itemid][invQuantity], (weight/100.0)*InventoryData[playerid][itemid][invQuantity]);
-						ShowPlayerDialog(playerid, DIALOG_INVENTORYDETAILS, DIALOG_STYLE_MSGBOX, name, formatString, "Ok", "Close");
+						format(formatString, sizeof(formatString), "\nItem: %s\n\n%s\nWeight per unit: %.0f%kg\nLimit per slot: %d.\n\nCurrent quantity: %d\nTotal weight: %.0f%kg", name, description, weight/100.0, limit, InventoryData[playerid][itemid][invQuantity], (weight/100.0)*InventoryData[playerid][itemid][invQuantity]);
+						ShowPlayerDialog(playerid, DIALOG_INVENTORYDETAILS, DIALOG_STYLE_TABLIST, name, formatString, "Ok", "Close");
 					}
 				}
 		    }
@@ -50885,7 +50917,7 @@ CMD:ah(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:ahelp(playerid, params[]) return callcmd::adminhelp(playerid, params);
 CMD:adminhelp(playerid, params[])
 {
-    static str[4096];
+    static str[5096];
 	if(PI[playerid][pAdmin] > 1)
 	{
 		if(PI[playerid][pAdmin] >= 1)
@@ -50932,20 +50964,26 @@ CMD:adminhelp(playerid, params[])
 	    if(PI[playerid][pAdmin] >= 7)
 		{
 		    strcat(str, "\n\n"WHITE"[Government Agent]"SVRCLR" /veh /deleteaccount /poll1 /smsall /forcepayday /setstat /anticheat /doublexp /setstaff /makeadmin /omakeadmin /setformeradmin");
-            strcat(str, "\n\n"WHITE"[Government Agent}"SVRCLR" /giveobject, /delock, /togadmin, /hheal, /attack");
+            strcat(str, "\n"WHITE"[Government Agent]"SVRCLR" /giveobject, /delock, /togadmin, /hheal, /attack");
 		}
 		if(PI[playerid][pFactionMod])
 		{
-		    strcat(str, "\nFaction Mod: /createfaction, /editfaction, /setfaction, /purgefaction, /addfactionveh.");
+		    strcat(str, "\n\n"WHITE"[Faction Mod]"SVRCLR" /createfaction, /editfaction, /setfaction, /purgefaction, /addfactionveh.");
 		}
 		if(PI[playerid][pGangMod])
 		{
-		    strcat(str, "\nGang Mod: /creategang, /editgang, /removegang, /gangstrike, /setgang.");
-		    strcat(str, "\nGang Mod: /createpoint, /editpoint, /removepoint, /addgangveh.");
+		    strcat(str, "\n\n"WHITE"[Gang Mod]"SVRCLR" /creategang, /editgang, /removegang, /gangstrike, /setgang.");
+		    strcat(str, "\n"WHITE"[Gang Mod]"SVRCLR" /createpoint, /editpoint, /removepoint, /addgangveh.");
 		}
 		if(PI[playerid][pBanAppealer])
 		{
-		    strcat(str, "\nBan Appealer: /banip, /baninfo, /banhistory, /unbanip, /unban.");
+		    strcat(str, "\n\n"WHITE"[Ban Appealer]"SVRCLR" /banip, /baninfo, /banhistory, /unbanip, /unban.");
+		}
+		if(isDeveloper(playerid))
+		{
+			strcat(str, "\n\n"WHITE"[Developer]"SVRCLR" /upgradespeed, /flip, /nearplayer, /rescar, /upbrake, /setpassword, /deleteaccount.");
+			strcat(str, "\n"WHITE"[Developer]"SVRCLR" /setgodmode, /god, /godmode, /cveh, /reloaddata, /reloadinfo, /rjr, /upvehicle.");
+			strcat(str, "\n"WHITE"[Developer]"SVRCLR" /uptune, /givepayday, /givedoublexp, /bage, /wep, /gp, /sk, /fws, /settitle, /setstaff.");
 		}
 		ShowPlayerDialog(playerid, DIALOG_ADMINHELP, DIALOG_STYLE_MSGBOX, ""GREY"ADMINISTRATOR HELP", str, "Okay", "Cancel");
 	}
@@ -60361,17 +60399,7 @@ CMD:makeadmin(playerid, params[])
 	Log_Write("log_admin", "%s (uid: %i) set %s's (uid: %i) admin level to %i", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], level);
 	return 1;
 }
-CMD:devhelp(playerid, params[])
-{
-	if(!isDeveloper(playerid))
-	{
-	    return -1;
-	}
-	SM(playerid, COLOR_CYAN, "Dev Help: /settitle, /deleteaccount, /wep, /sk, /setstaff, /flip, /god, /cveh");
-	SM(playerid, COLOR_CYAN, "Dev Help: /uptune, /givepayday, /givedoublexp, /bage, /upgradespeed, /godmode");
-	SM(playerid, COLOR_CYAN, "Dev Help: /nearplayer, /rescar, /upbrake, /setpassword, /upvehicle, /setgodmode");
-	return 1;
-}
+
 CMD:wep(playerid, params[])
 {
 	if(!isDeveloper(playerid))
@@ -60458,6 +60486,22 @@ CMD:cveh(playerid, params[])
 	}
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE vehicles SET customobj = %i WHERE id = %i", VehicleInfo[vehicleid][vCustomObject], VehicleInfo[vehicleid][vID]);
 	mysql_tquery(connectionID, queryBuffer);
+	return 1;
+}
+
+CMD:reloaddata(playerid, params[])
+{
+	if(!isDeveloper(playerid)) return -1;
+	LoadServerData();
+	SCM(playerid, SERVER_COLOR, "Reload completed");
+	return 1;
+}
+
+CMD:reloadinfo(playerid, params[])
+{
+	if(!isDeveloper(playerid)) return -1;
+	LoadServerInfo();
+	SCM(playerid, SERVER_COLOR, "Reload completed");
 	return 1;
 }
 

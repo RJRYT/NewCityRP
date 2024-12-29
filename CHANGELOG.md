@@ -143,3 +143,4 @@
 - vehicle trunk updated with limit and weight
 - Inventory/Trunk/Public Locker Log added
 - New option added to inventory item click. Ability to view item details such as weight, limit, description
+- Fuel job rate bug fixed
