@@ -20931,6 +20931,7 @@ public OnPlayerSpawn(playerid)
 	FCNPC_ShowInTabListForPlayer(Doc_Id, playerid);
 	ResetChatBotVar(playerid);
 	InitBottomBar(playerid);
+	ShowNameTagTD(playerid);
     
     TextDrawShowForPlayer(playerid, Textdraw3);
 	if(PI[playerid][pSetup])
@@ -24686,19 +24687,11 @@ FUNCTION:DEATHACTOR(playerid)
 		DestroyDynamic3DTextLabel(PI[playerid][pDeathInfo]);
     return 1;
 }
-FUNCTION:ANNHIDE(playerid)
-{
-	for(new i = 0; i < 3; i ++)
-	{
-		TextDrawHideForPlayer(playerid, ANN[i]);
-	}
-    return 1;
-}
-FUNCTION:ANNH(playerid)
+FUNCTION:HideAnnouncement(playerid)
 {
 	for(new i = 0; i < 8; i ++)
 	{
-		TextDrawHideForPlayer(playerid, BossTD[i]);
+		TextDrawHideForPlayer(playerid, NCRPAnnounceTD[i]);
 	}
     return 1;
 }
@@ -56056,30 +56049,6 @@ CMD:respawncars(playerid, params[])
 	return 1;
 }
 
-CMD:announce(playerid, params[])
-{
-	new text[128];
-    if(PI[playerid][pAdmin] < 3)
-	{
-	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
-	}
-	if(sscanf(params, "s[328]", text))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /announce [text]");
-	}
-	foreach(new i : Player)
-	{
-		TextDrawSetString(ANN[2], text);
-		for(new f = 0; f < 3; f ++)
-		{
-			TextDrawShowForPlayer(i, ANN[f]);
-		}
-
-		SetTimerEx("ANNHIDE", 10000, false, "i", i);
-		PlayerPlaySound(i,1150,0.0,0.0,0.0);
-	}
-	return 1;
-}
 CMD:countdown(playerid, params[]) callcmd::count(playerid, "");
 CMD:count(playerid, params[])
 {
@@ -56102,14 +56071,15 @@ CMD:count(playerid, params[])
 }
 FUNCTION:ShowAnnouncement(playerid, text[])
 {
-	TextDrawSetString(BossTD[2], text);
+	TextDrawSetString(NCRPAnnounceTD[6], text);
 	for(new f = 0; f < 8; f ++)
 	{
-		TextDrawShowForPlayer(playerid, BossTD[f]);
+		TextDrawShowForPlayer(playerid, NCRPAnnounceTD[f]);
 	}
-	SetTimerEx("ANNH", 10000, false, "i", playerid);
+	SetTimerEx("HideAnnouncement", 10000, false, "i", playerid);
 	PlayerPlaySound(playerid,1150,0.0,0.0,0.0);
 }
+CMD:announce(playerid, params[]) { return callcmd::ann(playerid,params); }
 CMD:ann(playerid, params[])
 {
 	new text[128];
@@ -56123,14 +56093,7 @@ CMD:ann(playerid, params[])
 	}
 	foreach(new i : Player)
 	{
-		TextDrawSetString(BossTD[2], text);
-		for(new f = 0; f < 8; f ++)
-		{
-			TextDrawShowForPlayer(i, BossTD[f]);
-		}
-
-		SetTimerEx("ANNH", 10000, false, "i", i);
-		PlayerPlaySound(i,1150,0.0,0.0,0.0);
+		ShowAnnouncement(i, text);
 	}
 	return 1;
 }
@@ -66994,6 +66957,7 @@ CMD:toggle(playerid, params[])
 	        PI[playerid][pToggleTextdraws] = 1;
 	        TextDrawHideForPlayer(playerid, TimeTD);
 			HidePlayerBottomBar(playerid);
+			HideNameTagTD(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws toggled. You will no longer see any textdraws.");
 	    }
 	    else
@@ -67019,6 +66983,7 @@ CMD:toggle(playerid, params[])
 	        }
 	        PI[playerid][pToggleTextdraws] = 0;
 			InitBottomBar(playerid);
+			ShowNameTagTD(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws enabled. You will now see textdraws again.");
 	    }
 	}
@@ -73498,8 +73463,6 @@ CMD:gbackup(playerid, params[])
 
 	return 1;
 }
-
-
 
 CMD:bk(playerid, params[])
 {
@@ -91130,6 +91093,14 @@ stock CreatePlayerTextDraws(playerid)
 	#include "module/TextDraw/influence.inc"
 	#include "module/TextDraw/bottombarplayer.inc"
 }
+stock ShowNameTagTD(playerid)
+{
+	if(!PI[playerid][pToggleTextdraws]){
+		for(new i = 0; i < 3; i++){
+			TextDrawShowForPlayer(playerid, NCRPNameTag[i]);
+		}
+	}
+}
 stock InitBottomBar(playerid)
 {
 	if(!PI[playerid][pToggleTextdraws]){
@@ -91139,6 +91110,12 @@ stock InitBottomBar(playerid)
 		for(new i = 0; i < 10; i++){
 			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
 		}
+	}
+}
+stock HideNameTagTD(playerid)
+{
+	for(new i = 0; i < 3; i++){
+		TextDrawHideForPlayer(playerid, NCRPNameTag[i]);
 	}
 }
 stock HidePlayerBottomBar(playerid)

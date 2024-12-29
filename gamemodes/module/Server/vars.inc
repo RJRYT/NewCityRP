@@ -292,8 +292,8 @@ new PlayerText:WalkieTD[MAX_PLAYERS][2];
 
 new Text:AnimationTD;
 new Text:TimeTD;
-new Text:ANN[3];
-new Text:BossTD[8];
+new Text:NCRPAnnounceTD[7];
+new Text:NCRPNameTag[3];
 
 // GTA V inspired
 new Text:BannedTD[5];
