@@ -343,6 +343,7 @@ new gDoubleXP;
 new gGMX;
 new gLastSave;
 new gLastFix;
+new gServerInitCompleted = 0;
 new gAnticheat = 1;
 new gParachutes[2];
 new gSeedsStock = 500, gCrackStock = 500, gEphedrineStock = 500;

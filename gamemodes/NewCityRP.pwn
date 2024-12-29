@@ -5484,17 +5484,19 @@ stock LoadServerData()
 
 SaveServerInfo()
 {
-	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
-	`connections` = '%i', `tax` = '%i', `govvault` = '%i', `players` = '%i', `date` = '%s', `server_motd` = '%e', `registered` = '%i', `kills` = '%i', `deaths` = '%i', `hours` = '%i', `bans` = '%i', `admin_motd` = '%e', `helper_motd` = '%e', `maxcapcount1` = '%i', `maxcapcount2` = '%i', `blackcode` = '%i'", gConnections, gTax, gVault, gPlayerRecord, GetDate(), gServerMOTD,gTotalRegistered, gTotalKills, gTotalDeaths, gTotalHours, gAnticheatBans, adminMOTD, helperMOTD, MaxCapCount[0], MaxCapCount[1], gBlackCode);
-	mysql_tquery(connectionID, queryBuffer);
-	
-	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
-	`minerate` = '%i', `fuelrate` = '%i', `truckrate` = '%i', `garbagerate` = '%i', `fishrate` = '%i', `choprate` = '%i', `pizzarate` = '%i', `farmerrate` = '%i', `constructionrate` = '%i', `diamondrate` = '%i', `goldrate` = '%i'", RateMiner, RateFuel, RateTrucker, RateGarbage, RateFishing, RateChop, RatePizza, RateFarmer, RateConstruction, gDiamondRate, gGoldRate);
-	mysql_tquery(connectionID, queryBuffer);
-	
-	/*mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
-	`DccAnnounce` = '%i', `DccLogs` = '%e', `DccSqlError` = '%e', `DccGChat` = '%e', `DccCmdLog` = '%e', `DccModLog` = '%e', `DccWhitelist` = '%e', `DccKillLog` = '%e', `DccGangChat` = '%e', `DccFactionLog` = '%e', `DccAdminLog` = '%e', `DccCashLog` = '%e', `DccReport` = '%e', `DccCheatLog` = '%e', `DccWhRole` = '%e', `DccGuild` = '%e', `DccTabChannel` = '%e', `DccStaffRole` = '%e'", Dcc_Announce, Dcc_Logs, Dcc_SqlError, Dcc_GChat, Dcc_CmdLog, Dcc_ModLog, Dcc_Whitelist, Dcc_KillLog, Dcc_GangChat, Dcc_FactionLog, Dcc_AdminLog, Dcc_CashLog, Dcc_Report, Dcc_CheatLog, Dcc_WhRole, Dcc_Guild, Dcc_TabChannel, Dcc_StaffRole);
-	mysql_tquery(connectionID, queryBuffer);*/
+	if(gServerInitCompleted){
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
+		`connections` = '%i', `tax` = '%i', `govvault` = '%i', `players` = '%i', `date` = '%s', `server_motd` = '%e', `registered` = '%i', `kills` = '%i', `deaths` = '%i', `hours` = '%i', `bans` = '%i', `admin_motd` = '%e', `helper_motd` = '%e', `maxcapcount1` = '%i', `maxcapcount2` = '%i', `blackcode` = '%i'", gConnections, gTax, gVault, gPlayerRecord, GetDate(), gServerMOTD,gTotalRegistered, gTotalKills, gTotalDeaths, gTotalHours, gAnticheatBans, adminMOTD, helperMOTD, MaxCapCount[0], MaxCapCount[1], gBlackCode);
+		mysql_tquery(connectionID, queryBuffer);
+		
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
+		`minerate` = '%i', `fuelrate` = '%i', `truckrate` = '%i', `garbagerate` = '%i', `fishrate` = '%i', `choprate` = '%i', `pizzarate` = '%i', `farmerrate` = '%i', `constructionrate` = '%i', `diamondrate` = '%i', `goldrate` = '%i'", RateMiner, RateFuel, RateTrucker, RateGarbage, RateFishing, RateChop, RatePizza, RateFarmer, RateConstruction, gDiamondRate, gGoldRate);
+		mysql_tquery(connectionID, queryBuffer);
+		
+		/*mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `server_info` SET \
+		`DccAnnounce` = '%i', `DccLogs` = '%e', `DccSqlError` = '%e', `DccGChat` = '%e', `DccCmdLog` = '%e', `DccModLog` = '%e', `DccWhitelist` = '%e', `DccKillLog` = '%e', `DccGangChat` = '%e', `DccFactionLog` = '%e', `DccAdminLog` = '%e', `DccCashLog` = '%e', `DccReport` = '%e', `DccCheatLog` = '%e', `DccWhRole` = '%e', `DccGuild` = '%e', `DccTabChannel` = '%e', `DccStaffRole` = '%e'", Dcc_Announce, Dcc_Logs, Dcc_SqlError, Dcc_GChat, Dcc_CmdLog, Dcc_ModLog, Dcc_Whitelist, Dcc_KillLog, Dcc_GangChat, Dcc_FactionLog, Dcc_AdminLog, Dcc_CashLog, Dcc_Report, Dcc_CheatLog, Dcc_WhRole, Dcc_Guild, Dcc_TabChannel, Dcc_StaffRole);
+		mysql_tquery(connectionID, queryBuffer);*/
+	}
 }
 
 LoadServerInfo()
@@ -17733,6 +17735,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				 
 				 printf("[DATA] : Server info loaded.");
 				 main();
+				 gServerInitCompleted = 1;
 			}
 		}
 	    case THREAD_PROCESS_LOGIN:
@@ -20689,6 +20692,7 @@ public OnGameModeExit()
 	gNpc[Doc_Id][E_Vehicle] = -1;
 	FCNPC_Destroy(Vale_Id);
 	FCNPC_Destroy(Doc_Id);
+	gServerInitCompleted = 0;
 	return 1;
 }
 
