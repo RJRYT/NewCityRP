@@ -24689,7 +24689,7 @@ FUNCTION:DEATHACTOR(playerid)
 }
 FUNCTION:HideAnnouncement(playerid)
 {
-	for(new i = 0; i < 8; i ++)
+	for(new i = 0; i < 7; i ++)
 	{
 		TextDrawHideForPlayer(playerid, NCRPAnnounceTD[i]);
 	}
@@ -56072,7 +56072,7 @@ CMD:count(playerid, params[])
 FUNCTION:ShowAnnouncement(playerid, text[])
 {
 	TextDrawSetString(NCRPAnnounceTD[6], text);
-	for(new f = 0; f < 8; f ++)
+	for(new f = 0; f < 7; f ++)
 	{
 		TextDrawShowForPlayer(playerid, NCRPAnnounceTD[f]);
 	}
