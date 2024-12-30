@@ -53371,6 +53371,11 @@ CMD:goto(playerid, params[])
 		TeleportToCoords(playerid, 1544.4407, -1675.5522, 13.5584, 90.0000, 0, 0);
         SCM(playerid, COLOR_GREY2, "Teleported to Los Santos.");
         NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+    }if(!strcmp(params, "ncbc", true))
+    {
+		TeleportToCoords(playerid, 1445.045043, 24.605531, 32.459648, 241.95, 0, 0);
+        SCM(playerid, COLOR_GREY2, "Teleported to ncbc bussiness area.");
+        NotifyPlayer(playerid, 5, "~w~You are Teleported.");
     }
     else if(!strcmp(params, "sf", true))
     {
