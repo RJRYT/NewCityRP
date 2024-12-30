@@ -20291,8 +20291,8 @@ public OnGameModeInit()
 	CRB = CreateActor(113, 2779.897460, -2502.522216, 13.754047,358.07);
 	ApplyActorAnimation(CRB, "PED", "IDLE_CHAT", 4.1, 1, 0, 0, 1, 01);
 	SetActorInvulnerable(CRB, true);
-	Create3DTextLabel("CAR ROBBERY\n"GREEN" PRESS "YELLOW"'N'"GREEN" TO TRIGGER.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
-	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
+	Create3DTextLabel("CAR ROBBERY\n"GREEN" PRESS "YELLOW"'N'"GREEN" TO TRIGGER.", COLOR_WHITE, 2779.897460, -2502.522216, 13.754047, 10.0, 0, 0);
+	CreateDynamicMapIcon(2779.897460, -2502.522216, 13.754047, 49, 1, -1, -1, -1, 500.0);
 	
 
 	//foodcourt
@@ -24839,6 +24839,33 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	            ShowPlayerDialog(playerid, DIALOG_FBUY, DIALOG_STYLE_TABLIST, "NC_CAFE", string, "Select", "Cancel");
 		    }
 	    }
+		// //carrobery
+        // if (IsPlayerInRangeOfPoint(playerid, 5.0, 2779.897460, -2502.522216, 13.754047)) {
+
+		// 	 new Float:playerX, Float:playerY, Float:playerZ;
+        //      GetPlayerPos(playerid, playerX, playerY, playerZ);
+            
+        //     new randomIndex = random(sizeof(RobVehicleSpawn));
+        //     new Float:spawnX = RobVehicleSpawn[randomIndex][0];
+        //     new Float:spawnY = RobVehicleSpawn[randomIndex][1];
+        //     new Float:spawnZ = RobVehicleSpawn[randomIndex][2];
+        //     new Float:spawnAngle = RobVehicleSpawn[randomIndex][3];
+
+         
+        //     new vehicleIndex = random(sizeof(RobVehicleList));
+        //     new vehicleID = floatround(RobVehicleList[vehicleIndex][0]);
+        //     // new vehicleName[] = RobVehicleList[vehicleIndex][1];
+
+          
+        //     new vehicle = CreateVehicle(vehicleID, spawnX, spawnY, spawnZ, spawnAngle, -1, -1, 60);
+
+        //     PutPlayerInVehicle(playerid, vehicle, 0);
+
+           
+        //     new message[128];
+        //     format(message, sizeof(message), "The vehicle is spawned " );
+        //     SCM(playerid, 0x00FF00FF, message);
+       	// 	 }
 	    if(IsPlayerInRangeOfPoint(playerid, 4.0, 1256.114379, -1282.012573, 1061.149169))
 	    {
 			ShowPlayerDialog(playerid, DIALOG_HOSPITAL, DIALOG_STYLE_LIST, "Hospital", "Checkin (2,500)\nInsurance (2,000)\nBandage (2,500)\nMedkit (5,000)", "Select", "Cancel");
