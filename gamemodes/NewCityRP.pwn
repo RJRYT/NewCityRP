@@ -20631,6 +20631,7 @@ public OnGameModeInit()
 	#include "module/Map/couplecourner.inc"
 	#include "module/Map/dressshop.inc"
 	#include "module/Map/247.inc"
+	#include "module/Map/ncbc.inc"
 
 	//#include "module/Map/tvagh.inc"
 
