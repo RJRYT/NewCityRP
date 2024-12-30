@@ -1333,7 +1333,11 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"PainKillers",     1241,   30,         20,      "Medication used to relieve pain and discomfort."},
     {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
     {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},
-    {"Portable Radio",  18868,  1,          100,     "A compact device for listening to radio broadcasts anywhere."}
+    {"Portable Radio",  18868,  1,          100,     "A compact device for listening to radio broadcasts anywhere."},
+    {"Sprunk",          1546,   100,        30,      "A refreshing carbonated beverage, perfect for quenching thirst."},
+    {"Wine",            1517,   50,         50,      "A fermented alcoholic drink made from grapes, enjoyed worldwide."},
+    {"Beer",            1544,   80,         40,      "A popular alcoholic beverage brewed from grains and hops."},
+    {"Whiskey",         1512,   50,         50,      "A distilled alcoholic drink known for its purity and high alcohol content."}
 };
 
 
