@@ -190,6 +190,9 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
     else if (!strcmp(name, "M4", true)) {
         EquipWeapon(playerid, "M4");
     }
+	else if (!strcmp(name, "AK-47", true)) {
+        EquipWeapon(playerid, "AK-47");
+    }
     else if (!strcmp(name, "Sniper", true)) {
         EquipWeapon(playerid, "Sniper");
     }
