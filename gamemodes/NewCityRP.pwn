@@ -5516,23 +5516,23 @@ SetPlayerToFacePlayer(playerid, targetid)
 	SetPlayerFacingAngle(playerid, 180.0 - atan2(px - tx, py - ty));
 }
 
-SavePlayerWeapons(playerid)
-{
-	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
-	{
-		// Saving weapons.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
-	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
+// SavePlayerWeapons(playerid)
+// {
+// 	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
+// 	{
+// 		// Saving weapons.
+// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
+// 	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
+// 		mysql_tquery(connectionID, queryBuffer);
 
-		// Saving ammo.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
-	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
+// 		// Saving ammo.
+// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
+// 	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
+// 		mysql_tquery(connectionID, queryBuffer);
 
-		//UpdateWeapons(playerid);
-	}
-}
+// 		//UpdateWeapons(playerid);
+// 	}
+// }
 
 ResetBackpack(playerid)
 {
@@ -5568,7 +5568,7 @@ FUNCTION:SavePlayerVariables(playerid)
 	{
 	    if(GetPlayerState(playerid) != PLAYER_STATE_SPECTATING && !IsPlayerInRangeOfPoint(playerid, 2.0, 0.0, 0.0, 0.0) && !PI[playerid][pJoinedEvent] &&  PI[playerid][pPaintball] == 0 && !PI[playerid][pAcceptedHelp] && PI[playerid][pDueling] == INVALID_PLAYER_ID)
 		{
-		    SavePlayerWeapons(playerid);
+		    //SavePlayerWeapons(playerid);
 
             GetPlayerCameraPos(playerid, PI[playerid][pCameraX], PI[playerid][pCameraY], PI[playerid][pCameraZ]);
 			GetPlayerPos(playerid, PI[playerid][pPosX], PI[playerid][pPosY], PI[playerid][pPosZ]);
@@ -6681,7 +6681,7 @@ RemovePlayerWeapon(playerid, weaponid)
 	// Set the player's weapons.
 	SetWeapons(playerid);
 	// Save them to prevent rollbacks.
-	SavePlayerWeapons(playerid);
+	//SavePlayerWeapons(playerid);
 }
 
 GiveWeapon(playerid, weaponid, bool:temp = false)
@@ -6723,7 +6723,7 @@ GiveWeapon(playerid, weaponid, bool:temp = false)
 		    SetPlayerArmedWeapon(playerid, weaponid);
 		}
 
-		SavePlayerWeapons(playerid);
+	//	SavePlayerWeapons(playerid);
 
 		PI[playerid][pACTime] = gettime() + 2;
 	}
@@ -6815,7 +6815,7 @@ GivePlayerWeaponEx(playerid, weaponid, ammo)
 		    SetPlayerArmedWeapon(playerid, weaponid);
 		}
 
-		SavePlayerWeapons(playerid);
+	//	SavePlayerWeapons(playerid);
 
 		PI[playerid][pACTime] = gettime() + 2;
 	}
@@ -21175,7 +21175,22 @@ public OnPlayerDisconnect(playerid, reason)
     {
        SvRemoveKey(playerid, 0x5A);
     }
-    SavePlayerWeapons(playerid);
+	new amt = 0;
+    for(new i = 0; i < 13; i ++)
+	{
+	    new weapon, ammo;
+	    GetPlayerWeaponData(playerid, i, weapon, ammo);
+	    if(weapon)
+	    {
+	        amt++;
+		}
+	}
+    if (PI[playerid][pUsedMagazine]){
+		new id = Inventory_Add(playerid, "Magazine", 2039, amt);
+		if (id == -1) return 1;
+	}
+	PI[playerid][pUsedMagazine] = 0;
+   // SavePlayerWeapons(playerid);
     Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);
 	Bit_Off(arrPlayerBits[playerid], atm_bitState);
@@ -65069,6 +65084,27 @@ CMD:buy(playerid, params[])
 	return 1;
 }
 
+// cmd:buyammo(playerid, params[])
+// {
+// 	new businessid = GetInsideBusiness(playerid);
+// 	if(BusinessInfo[businessid][bType] != BUSINESS_GUNSHOP)
+// 	{
+// 		return SCM(playerid, COLOR_SYNTAX, "You must be in a gunshop to use this command");
+// 	}
+// 	if(PI[playerid][pWeaponLicense] == 0)
+// 	{
+// 		return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
+// 	}
+// 	if(Inventory_Count(playerid, "white money") <= 5000) return SM(playerid, COLOR_RED, "Sorry i cant give magazine for free");
+// 	if(Inventory_Count(playerid, "Magazine") >= 10) return SM(playerid, COLOR_RED, "You cant hold more than 10 Ammo.");
+//     new id = Inventory_Add(playerid, "Magazine", 2039);
+// 	if (id == -1)
+// 		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+// 	GivePlayerCash(playerid,-5000);
+// 	SM(playerid, COLOR_GREY, "You have bought a set of magazine");
+// 	return 1;
+// }
+
 // CMD:buyammo(playerid, params[])
 // {
 // 	new ammo = GetPlayerAmmo(playerid), weaponid = GetScriptWeapon(playerid),  businessid = GetInsideBusiness(playerid);
@@ -92182,11 +92218,11 @@ Player_OnPlayerConnect(playerid)
 	    chattingWith[playerid]{i} = false;
 	}
 
-	for (new i = 0; i < 13; i ++) {
-		PI[playerid][pGuns][i] = 0;
-      	PI[playerid][pAmmo][i] = 0;
-	    PI[playerid][pTempWeapons][i] = 0;
-    }
+	// for (new i = 0; i < 13; i ++) {
+	// 	PI[playerid][pGuns][i] = 0;
+    //   	PI[playerid][pAmmo][i] = 0;
+	//     PI[playerid][pTempWeapons][i] = 0;
+    // }
 
 	for(new i = 0; i < 3; i ++)
 	{
