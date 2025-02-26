@@ -1485,8 +1485,8 @@ new const Float:RobVehicleSpawn[][] =
 };
 new const Float:RobVehicleList[][] =
 {
-     {436, "Previon"},
-     {458, "Solair"}
+     {436},
+     {458}
 };
 
 /*
