@@ -6,6 +6,7 @@ Nickk888 is the author of the NTD script
 #include <a_samp>
 
 new PlayerText: Text_Player[MAX_PLAYERS][41];
+new TDShow[MAX_PLAYERS];
 
 public OnFilterScriptInit()
 {
@@ -19,6 +20,13 @@ public OnFilterScriptExit()
 
 public OnPlayerConnect(playerid)
 {
+    TDShow[playerid] = false;
+	return 1;
+} 
+
+public ShowTextdraw(playerid)
+{
+    TDShow[playerid] = true;
 	Text_Player[playerid][0] = CreatePlayerTextDraw(playerid, 209.000, 122.000, "_");
     PlayerTextDrawLetterSize(playerid, Text_Player[playerid][0], 0.479, 22.899);
     PlayerTextDrawTextSize(playerid, Text_Player[playerid][0], 293.000, 171.500);
@@ -496,11 +504,17 @@ public OnPlayerConnect(playerid)
     PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][40], 51.000, 0.000, 0.000, 1.000);
     PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][40], 0, 0);  
 
+    for(new i = 0; i < 41; i++)
+    {
+	    PlayerTextDrawShow(playerid, Text_Player[playerid][i]);
+    }
+    SelectTextDraw(playerid, 0xFF0000FF);
 	return 1;
 } 
 
 public OnPlayerDisconnect(playerid, reason)
 {
+    TDShow[playerid] = false;
 	PlayerTextDrawDestroy(playerid, Text_Player[playerid][0]);
 	PlayerTextDrawDestroy(playerid, Text_Player[playerid][1]);
 	PlayerTextDrawDestroy(playerid, Text_Player[playerid][2]);
@@ -545,52 +559,28 @@ public OnPlayerDisconnect(playerid, reason)
 	return 1;
 }
 
+public HideTextdraw(playerid)
+{
+    TDShow[playerid] = false;
+    for(new i = 0; i < 41; i++)
+    {
+	    PlayerTextDrawDestroy(playerid, Text_Player[playerid][i]);
+    }
+	return 1;
+}
+
 public OnPlayerCommandText(playerid, cmdtext[])
 {
-	if(!strcmp(cmdtext, "/tdtest", true))
+	if(!strcmp(cmdtext, "/tdinv", true))
 	{
-		PlayerTextDrawShow(playerid, Text_Player[playerid][0]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][1]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][2]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][3]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][4]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][5]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][6]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][7]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][8]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][9]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][10]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][11]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][12]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][13]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][14]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][15]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][16]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][17]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][18]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][19]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][20]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][21]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][22]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][23]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][24]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][25]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][26]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][27]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][28]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][29]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][30]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][31]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][32]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][33]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][34]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][35]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][36]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][37]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][38]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][39]);
-		PlayerTextDrawShow(playerid, Text_Player[playerid][40]);
-		SelectTextDraw(playerid, 0xFF0000FF);
+		if(TDShow[playerid])
+        {
+            HideTextdraw(playerid);
+        }
+        else
+        {
+            ShowTextdraw(playerid);
+        }
 		return 1;
 	}
 	return 0;
