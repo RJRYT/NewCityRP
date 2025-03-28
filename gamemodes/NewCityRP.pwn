@@ -25160,6 +25160,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		}
 		if(IsPlayerInRangeOfPoint(playerid,5, -21.8623, 1545.5533, 12.7560))
 			{
+			if(meatstartjob[playerid] == 1){
 			new string[256];
 			DisablePlayerCheckpoint(playerid);
 			SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
@@ -25206,6 +25207,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 			SetPlayerCheckpoint(playerid, -21.8623, 1545.5533, 12.7560, 5.0);
 			SCM(playerid, COLOR_YELLOW, "Goto Correct checkpoint.Marked on map.");
+			}
 			}
 			}
 		//foodcourt
@@ -26623,7 +26625,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	            { 
 	                if(PI[i][pAdmin]>0)
 	                {
-	                      ShowPlayerDialog(i, DIALOG_ADMINCALL, DIALOG_STYLE_MSGBOX, "ADMIN REQUEST.", string, "OK", "");
+	                      ShowPlayerDialog(i, DIALOG_ADMINCALL, DIALOG_STYLE_MSGBOX, "ADMIN REQUEST.", string, "Goto", "cancel");
 	                 }
 	            }
 	            SCM(playerid, SERVER_COLOR, "> "WHITE" Your help request is sended to online admins.");
