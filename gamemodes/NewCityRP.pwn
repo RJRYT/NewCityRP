@@ -20443,6 +20443,7 @@ public OnGameModeInit()
     ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
 	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
 	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
+
 	
 	Create3DTextLabel("NC_CAFE\n"GREEN" BOSS MENU TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1936.650146, -1818.661499, 14, 10.0, 0, 0);
 	//dress shop
@@ -20739,6 +20740,9 @@ public OnGameModeInit()
 	Create3DTextLabel("Chop: {FFFF00}Big sized {FFFFFF}meat {00FF00}7\n{C1C1C1}To start chopping meats, just press 'N'.",0xFFFFFFFF,-1.7840,1557.8475,19.6841,30,0,1);
 	Create3DTextLabel("Chop: {FFFF00}Big sized {FFFFFF}meat {00FF00}8\n{C1C1C1}To start chopping meats, just press 'N'.",0xFFFFFFFF,-3.0651,1551.0083,19.6841,30,0,1);
     Create3DTextLabel("Meat Chopper Job\nPress [ Y ] to get this job.",0x00FF00FF,-16.943504, 1543.710571, 12.756023,20.0,0);
+    Create3DTextLabel("Press [ N ] To Sell Meat.",0x00FF00FF,-21.8623, 1545.5533, 12.7560,20.0,0);
+
+	
     CreateDynamicPickup(1275, 23, -16.943504, 1543.710571, 12.756023, 0);
     
     new tmpobjid;
@@ -21928,59 +21932,7 @@ public OnPlayerEnterCheckpoint(playerid)
 				//
 			}
 		}
-		case CHECKPOINT_MEATCHOP:
-		{
-			if(meatstartjob[playerid] == 1){
-			new string[256];
-			DisablePlayerCheckpoint(playerid);
-			SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-			meatstartjob[playerid] = 0;
-			RemovePlayerAttachedObject(playerid, 4);
-			SetPlayerAttachedObject(playerid, 3, 19583, 6, 0.078222, 0.000000, 0.110844, 298.897308, 264.126861, 193.350555, 1.000000, 1.000000, 1.000000);
-			if(ExtraMeatall[playerid] == 1)
-			{
-				prinesmeatEx[playerid] = RateChop + random(200) + 50;
-				countmeatEx[playerid] = countmeatEx[playerid] + prinesmeatEx[playerid];
-				GivePlayerDirtyCash(playerid, prinesmeatEx[playerid]);
-				// AddToPaycheck(playerid, prinesmeatEx[playerid]);
-				format(string, 256, "You brought {9ACD32}%d{FFFFFF} kg(s) big meat.", prinesmeatEx[playerid]);
-				SendClientMessage(playerid, -1, string);
-				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
-				format(string, 256, "+%d", prinesmeatEx[playerid]);
-				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
-				skladmeatall += prinesmeat[playerid];
-				prinesmeatEx[playerid] = 0;
-				g_Meats -= 15;
-				StoreServerData();
-			}
-			else
-			{
-				prinesmeat[playerid] = RateChop + random(100);
-				countmeat[playerid] = countmeat[playerid] + prinesmeat[playerid];
-				// AddToPaycheck(playerid, prinesmeat[playerid]);
-				GivePlayerDirtyCash(playerid, RateChop + random(100));
-				format(string, 256, "You brought {FFA500}%d{FFFFFF} kg(s) average meat.", prinesmeat[playerid]);
-				SendClientMessage(playerid, -1, string);
-				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
-				format(string, 256, "+%d", prinesmeat[playerid]);
-				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
-				skladmeatall += prinesmeat[playerid];
-				prinesmeat[playerid] = 0;
-				g_Meats -= 10;
-				StoreServerData();
-			}
-			format(string, 256, "{FFA500}Average: {FFFFFF}%d kg(s)|| {FFFF00}Big: {FFFFFF}%d kg(s)", countmeat[playerid], countmeatEx[playerid]);
-			SendClientMessage(playerid, -1, string);
-			} else {
-			if(PlayerRobberyData[playerid][robstarted] == 1){
-			SCM(playerid, COLOR_RED, "This is the wrong location!");
-
-			SetPlayerCheckpoint(playerid, -21.8623, 1545.5533, 12.7560, 5.0);
-			SCM(playerid, COLOR_YELLOW, "Goto Correct checkpoint.Marked on map.");
-			}
-			}
-			return 1;
-		}
+		
 	    case CHECKPOINT_FARMER:
 		{
 		    if(IsPlayerInRangeOfPoint(playerid, 10, -309.0990,-1381.1797,10.7049))
@@ -22605,6 +22557,14 @@ public BreakLgtOff(vehicleid, option)
 	}
 }
 
+forward BreakLgtOff1(vehicleid, option);
+public BreakLgtOff1(vehicleid, option)
+{
+	if(VehicleInfo[vehicleid][vCustomObject] == 1)
+	{
+		SetDynamicObjectMaterialText(VehicleInfo[vehicleid][vModObjects][2], 0, "JOKER", 120, "Engravers MT", 20, 1, -157998678, 0, 1);
+	}
+}
 public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &bodypart)
 {
 	if(playerid != INVALID_PLAYER_ID && issuerid != INVALID_PLAYER_ID && !FCNPC_IsValid(issuerid))
@@ -25095,6 +25055,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
          
          SetDynamicObjectMaterialText(VehicleInfo[vehicleid][vModObjects][1], 0, "!BO$$ | FOUNDER", 120, "Ariel", 20, 1, 0xFFFC0000 , 0, 1);
          SetTimerEx("BreakLgtOff", 5000, true, "ii", vehicleid);
+       }   
+	if(VehicleInfo[vehicleid][vCustomObject] == 2 )
+       {
+         
+         SetDynamicObjectMaterialText(VehicleInfo[vehicleid][vModObjects][2], 0, "JOKER", 120,  "Ariel", 20, 1, 0xFFFC0000 , 0, 1);
+         SetTimerEx("BreakLgtOff1", 5000, true, "ii", vehicleid);
        }    
     }
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
@@ -25178,6 +25144,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				GameTextForPlayer(playerid,"~w~Chopping..",10000,6);
 				ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.0, 1, 1, 1, 0, 0);
 		        meatstartjob[playerid] = 1;
+				
 				SetTimerEx("TimerGiveMeat", 10000, false, "i", playerid);
 			}
 			if(IsPlayerInRangeOfPoint(playerid, 1, 0.9510,1571.9641,19.6841)
@@ -25191,6 +25158,56 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				SetTimerEx("TimerGiveMeatEx", 20000, false, "i", playerid);
 			}
 		}
+		if(IsPlayerInRangeOfPoint(playerid,5, -21.8623, 1545.5533, 12.7560))
+			{
+			new string[256];
+			DisablePlayerCheckpoint(playerid);
+			SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
+			meatstartjob[playerid] = 0;
+			RemovePlayerAttachedObject(playerid, 4);
+			SetPlayerAttachedObject(playerid, 3, 19583, 6, 0.078222, 0.000000, 0.110844, 298.897308, 264.126861, 193.350555, 1.000000, 1.000000, 1.000000);
+			if(ExtraMeatall[playerid] == 1)
+			{
+				prinesmeatEx[playerid] = RateChop + random(200) + 50;
+				countmeatEx[playerid] = countmeatEx[playerid] + prinesmeatEx[playerid];
+				GivePlayerDirtyCash(playerid, prinesmeatEx[playerid]);
+				// AddToPaycheck(playerid, prinesmeatEx[playerid]);
+				format(string, 256, "You brought {9ACD32}%d{FFFFFF} kg(s) big meat.", prinesmeatEx[playerid]);
+				SendClientMessage(playerid, -1, string);
+				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
+				format(string, 256, "+%d", prinesmeatEx[playerid]);
+				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
+				skladmeatall += prinesmeat[playerid];
+				prinesmeatEx[playerid] = 0;
+				g_Meats -= 15;
+				StoreServerData();
+			}
+			else
+			{
+				prinesmeat[playerid] = RateChop + random(100);
+				countmeat[playerid] = countmeat[playerid] + prinesmeat[playerid];
+				// AddToPaycheck(playerid, prinesmeat[playerid]);
+				GivePlayerDirtyCash(playerid, RateChop + random(100));
+				format(string, 256, "You brought {FFA500}%d{FFFFFF} kg(s) average meat.", prinesmeat[playerid]);
+				SendClientMessage(playerid, -1, string);
+				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
+				format(string, 256, "+%d", prinesmeat[playerid]);
+				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
+				skladmeatall += prinesmeat[playerid];
+				prinesmeat[playerid] = 0;
+				g_Meats -= 10;
+				StoreServerData();
+			}
+			format(string, 256, "{FFA500}Average: {FFFFFF}%d kg(s)|| {FFFF00}Big: {FFFFFF}%d kg(s)", countmeat[playerid], countmeatEx[playerid]);
+			SendClientMessage(playerid, -1, string);
+			} else {
+			if(meatstartjob[playerid] == 1){
+			SCM(playerid, COLOR_RED, "This is the wrong location!");
+
+			SetPlayerCheckpoint(playerid, -21.8623, 1545.5533, 12.7560, 5.0);
+			SCM(playerid, COLOR_YELLOW, "Goto Correct checkpoint.Marked on map.");
+			}
+			}
 		//foodcourt
 		if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
 	    {
@@ -61230,9 +61247,9 @@ CMD:cveh(playerid, params[])
 				SCM(playerid, COLOR_CYAN, "sulthan mod added");
 				ReloadVehicle(vehicleid);
 			}
-			case 589:{
+			case 554:{
 				VehicleInfo[vehicleid][vCustomObject] = 2;
-				SCM(playerid, COLOR_CYAN, "club mod added");
+				SCM(playerid, COLOR_CYAN, "Raju Car added");
 				ReloadVehicle(vehicleid);
 			}
 			case 535:{
