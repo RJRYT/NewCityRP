@@ -5,8 +5,8 @@
 #define SERVER_NAME      "NEW CITY ROLEPLAY"
 #define SERVER_UPDATE    "V6"
 #define SERVER_DIALOG    "{EC7063}"SERVER_NAME" "WHITE""VERSION""
-#define SERVER_URL       "ncrpsamp.xyz"
-#define SERVER_MUSIC_URL "p.stacksdev.xyz:2456"
+#define SERVER_URL       "ncrp.gitbook.io"
+#define SERVER_MUSIC_URL "api.endcloudhost.com:5123"
 #define SERVER_FETCH_URL ""SERVER_MUSIC_URL"/api/music" 
 #define SERVER_ANTICHEAT "ANTICHEAT"
 
@@ -99,6 +99,7 @@
 #define MAX_GANGS                   20
 #define MAX_GANG_SKINS              10
 #define MAX_ATMS                    50
+#define MAX_SELF_REPAIR             20
 #define MAX_POINTS                  15
 #define MAX_TURFS                   150
 #define MAX_BANK_ROBBERS            7
@@ -160,6 +161,9 @@
 #define MAX_DAMAGES             (100)
 #define MAX_DIALOG_LIST        20
 #define MAX_VEH_OBJ        50
+
+//foodcourt
+#define DIALOG_CAFE_MENU 1001
 
 // Tune System
 #define COLOR_LIGHTBLUE 0x91C8FF//Server text messages

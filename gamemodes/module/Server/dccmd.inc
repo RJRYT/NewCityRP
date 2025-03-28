@@ -406,7 +406,7 @@ DCMD:revive(author, channel, params[])
 
 DCMD:say(author, channel, params[])
 {
-    if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+    if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -597,7 +597,7 @@ DCMD:setupverify(author, channel, params[])
 {
 	new username[32+1], choice, channelid[36], str[1500], title[50], footer[200], name[20];
     DCC_GetUserName(author, username);
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -787,7 +787,7 @@ DCMD:setuplogger(author, channel, params[])
 {
 	new username[32+1], choice, channelid[36], str[1500], title[50], footer[200], name[20];
     DCC_GetUserName(author, username);
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1078,7 +1078,7 @@ DCMD:whinfo(author, channel, params[])
     new username[32+1], str[2000], title[50], footer[200], name[50];
     DCC_GetUserName(author, username);
     new DCC_Channel:ch, DCC_Guild:guild, DCC_Role:role;
-    if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+    if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1241,7 +1241,7 @@ DCMD:whinfo(author, channel, params[])
 DCMD:createvoucher(author, channel, params[])
 {
 	new choice, count = 0, code, type, str[300], item;
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1308,7 +1308,7 @@ DCMD:createvoucher(author, channel, params[])
 DCMD:createcoupon(author, channel, params[])
 {
 	new choice, count, str[100], itemname[24];
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1343,7 +1343,7 @@ DCMD:createcoupon(author, channel, params[])
 DCMD:findaccbydc(author, channel, params[])
 {
 	new user[MAX_PLAYER_NAME];
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1366,7 +1366,7 @@ DCMD:findaccbydc(author, channel, params[])
 DCMD:findaccbyig(author, channel, params[])
 {
 	new user[MAX_PLAYER_NAME];
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;
@@ -1384,7 +1384,7 @@ DCMD:findaccbyig(author, channel, params[])
 }
 DCMD:listvoucher(author, channel, params[])
 {
-	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON))
+	if(author != DCC_FindUserById(Dcc_RJRYT) && author != DCC_FindUserById(Dcc_BOSS) && author != DCC_FindUserById(Dcc_DRAGON) )
 	{
 	    DCC_SendChannelMessage(channel, "> This command only permitted to developers");
 		return 1;

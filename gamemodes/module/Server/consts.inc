@@ -4,7 +4,9 @@ new const CommandAccessList[][] =
 	{"Simon_Josh"},
 	{"Cruz_Annan"},
     {"Debil_Debin"},
-    {"john_Loko"}
+    {"john_Loko"},
+    {"Mr_Dinkan"},
+    {"Starlord_Ak"}
 };
 
 new const AutoMessages[][] =
@@ -22,9 +24,7 @@ new const AutoMessages[][] =
 
 new const RandomSong[][] =
 {
-	"http://"SERVER_MUSIC_URL"/music/kalame.mp3",
-    "http://"SERVER_MUSIC_URL"/music/intro.mp3",
-    "http://"SERVER_MUSIC_URL"/music/halaballoo.mp3"
+	"http://"SERVER_MUSIC_URL"/music/kalame.mp3"
 };
 new ServerRandomNameCounter = 0;
 new const RandomServerNames[][] =
@@ -1045,6 +1045,7 @@ new const furnitureArray[][furnitureEnum] =
 
 };
 
+
 new const jobLocations[][jobEnum] =
 {
 	{"Pizzaman", 		2104.7771, -1805.1772, 13.5547},
@@ -1283,6 +1284,9 @@ new const g_aUnRemovableItems[][e_UnRemovableItems] = {
 	{"PainKillers", 1241},
 	{"Portable Radio", 18868}
 };
+
+
+
 new const g_aInventoryItems[][e_InventoryItems] = {
     //Name              model   capacity    Weight(actual weight is weight/100)          Description 
     {"Pachila",         1578,   50,         10,      "Pachila is a highly addictive drug harvested from the Pachila plant."},
@@ -1476,18 +1480,26 @@ new uf_VehicleSpeeds[] =
 //carrob
 new const Float:RobVehicleSell[][] =
 {
-    {-541.539489, -74.196731, 62.859375}
+    {-541.539489, -74.196731, 62.859375, 50000.00},
+    { -589.012207, -1080.980712, 23.106479, 32000.00}
 };
 new const Float:RobVehicleSpawn[][] =
 {
      {2803.189941, -2512.937255, 13.727357, 97.72},
-     {2784.962890, -2523.383544, 13.731807, 357.56}
+     {2784.962890, -2523.383544, 13.731807, 357.56},
+     {2784.962890, -2523.383544, 13.731807, 357.56},
+     {2786.409912, -2477.812500, 13.641814, 0.95},
+     {2786.667480, -2472.941406, 13.633936, 180.95}
 };
-new const Float:RobVehicleList[][] =
+new const RobVehicleList[][] =
 {
-     {436},
-     {458}
+     {436, "aa"},
+     {436, "aa"},
+     {436, "aa"},
+     {436, "aa"},
+     {458, "as"}
 };
+
 
 /*
 new const ColorTable[256] = {

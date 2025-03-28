@@ -182,6 +182,8 @@ enum
      DIALOG_GIVEITEM,
      DIALOG_GIVEQUANTITY,
      DIALOG_DROPITEM,
+	 //carrob
+	 DIALOG_ROBBERY_RESET,
      
      //____________________________________
  	DIALOG_GANGSTASH,
@@ -430,7 +432,11 @@ enum
 	DIALOG_PL_STORAGE_QUANTITYTAKE,
 	//foodcourt
 	DIALOG_FBUY,
-	DIALOG_LOCATE_BUSINES
+	DIALOG_LOCATE_BUSINES,
+	//tab
+	DIALOG_PCP,
+	DIALOG_PCP_KICK,
+	DIALOG_PCP_BAN1
 };
 
 enum
@@ -594,8 +600,24 @@ enum
 	CHECKPOINT_GARBAGE,
 	CHECKPOINT_FARMER,
 	CHECKPOINT_CONSTRUCTIONWORKER,
-	CHECKPOINT_TRACK
+	CHECKPOINT_TRACK,
+	CHECKPOINT_MEATCHOP
 };
+
+//carrobbery
+enum PlayerRobberyDataEnum {
+    robbedVehicle,
+	robstarted,
+	robgpstaked,
+    checkpointIndex,
+    robberyTime,
+	rejoinTime,
+    Float:spawnX,
+    Float:spawnY,
+    Float:spawnZ
+} 
+new PlayerRobberyData[MAX_PLAYERS][PlayerRobberyDataEnum];
+
 
 enum
 {
@@ -961,6 +983,7 @@ enum pEnum
 	pInterior,
 	pWorld,
 	pCash,
+
 	pBank,
  	pPaycheck,
 	pLevel,
@@ -1005,9 +1028,11 @@ enum pEnum
 	pStorageItem,
 	pGiveItem,
 	
-	
+	//FOODCOURT
+	pBizjob[21],
 	pPhone,
 	pAtm,
+	pSr,
 	pJob,
 	pSecondJob,
 	pCrimes,
@@ -2220,6 +2245,16 @@ enum aEnum
 	Float:aPosA,
 	Text3D:aText,
 	aObject
+};
+enum srEnum
+{
+	srID,
+	bool:srExists,
+	Float:srPosX,
+	Float:srPosY,
+	Float:srPosZ,
+	Float:srPosA,
+	Text3D:srText
 };
 
 enum LP

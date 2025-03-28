@@ -155,6 +155,11 @@ new pollQuestion[72];
 new pollAnswers[2][32];
 new pollAnswerCount[2];
 
+//carrob
+new PlayerTimers[MAX_PLAYERS];
+new LowNotify[MAX_PLAYERS];
+new LowNotifyCount[MAX_PLAYERS]; 
+
 // Seatbelt
 new ExBJck[MAX_PLAYERS];
 
@@ -288,7 +293,9 @@ new queryBuffer[1024];
 ////////////VEHICLE PANEL/////////////////////////////////
 new PlayerText:CentelockTD[MAX_PLAYERS][24];
 new PlayerText:FuelTD[MAX_PLAYERS][32];
-new PlayerText:WalkieTD[MAX_PLAYERS][2];
+new PlayerText:Radio_Home[MAX_PLAYERS][79];
+new PlayerText:Radio_Channel[MAX_PLAYERS][83];
+new PlayerText:Radio_Connect[MAX_PLAYERS][79];
 
 new Text:AnimationTD;
 new Text:TimeTD;
@@ -329,6 +336,9 @@ new g_CustomName = 0;
 new g_ServerCustomName[50];
 new g_NameStatus = 0;
 
+///carrob
+new g_carrobery = 1;
+
 new adminMOTD[128], helperMOTD[128];
 new gHour = 0, gWorldTime, gWeather = 2;
 new gCharity, gCharityHealth, gCharityArmor;
@@ -358,6 +368,7 @@ new PI[MAX_PLAYERS+1][pEnum];
 new PhoneInfo[MAX_PLAYERS+1][phoneEnum];
 new SavedPos[MAX_PLAYERS][SPEnum];
 new AtmInfo[MAX_ATMS][aEnum];
+new srInfo[MAX_SELF_REPAIR][srEnum];
 new ReportInfo[MAX_REPORTS][rEnum];
 new HouseInfo[MAX_HOUSES][hEnum];
 new GarageInfo[MAX_GARAGES][gEnum];

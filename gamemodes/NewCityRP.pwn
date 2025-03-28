@@ -181,36 +181,6 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	else if (!strcmp(name, "Pachila Seeds", true)) {
 	    callcmd::plantpot(playerid,"");
 	}
-	else if (!strcmp(name, "Magazine", true)) {
-	    callcmd::usemag(playerid, "");
-	}
-	else if (!strcmp(name, "Desert Eagle", true)) {
-        EquipWeapon(playerid, "Desert Eagle");
-    }
-    else if (!strcmp(name, "M4", true)) {
-        EquipWeapon(playerid, "M4");
-    }
-	else if (!strcmp(name, "AK-47", true)) {
-        EquipWeapon(playerid, "AK-47");
-    }
-    else if (!strcmp(name, "Sniper", true)) {
-        EquipWeapon(playerid, "Sniper");
-    }
-    else if (!strcmp(name, "Rifle", true)) {
-        EquipWeapon(playerid, "Rifle");
-    }
-    else if (!strcmp(name, "MP5", true)) {
-        EquipWeapon(playerid, "MP5");
-    }
-    else if (!strcmp(name, "Micro SMG", true)) {
-        EquipWeapon(playerid, "Micro SMG");
-    }
-    else if (!strcmp(name, "Colt 45", true)) {
-        EquipWeapon(playerid, "Colt 45");
-    }
-    else if (!strcmp(name, "Shotgun", true)) {
-        EquipWeapon(playerid, "Shotgun");
-    }
     else if (!strcmp(name, "burger", true))
 	{
         if(PI[playerid][pHunger] >= 100)
@@ -501,242 +471,6 @@ stock FlyMode(playerid)
 	return 1;
 }
 
-stock EquipWeapon(playerid, weapon[])
-{
-
-	if (IsPlayerInAnyVehicle(playerid))
-	    return SCM(playerid,COLOR_RED, "You must exit the vehicle first.");
-
-	if (!strcmp(weapon, "Colt 45", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Colt 45"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 22))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 22);
-	}
-	if (!strcmp(weapon, "M4", true))
-	{
-	    if (!Inventory_HasItem(playerid, "M4"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 31))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 31);
-	}
-	if (!strcmp(weapon, "MP5", true))
-	{
-	    if (!Inventory_HasItem(playerid, "MP5"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 29))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 29);
-	}
-	else if (!strcmp(weapon, "AK-47", true))
-	{
-	    if (!Inventory_HasItem(playerid, "AK-47"))
-	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 30))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 30);
-	}
-	else if (!strcmp(weapon, "Desert Eagle", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Desert Eagle"))
-	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
-	
-	    if (PlayerHasWeapon(playerid, 24))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 24);
-	}
-	else if (!strcmp(weapon, "Shotgun", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Shotgun"))
-	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 25))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 25);
-	}
-	else if (!strcmp(weapon, "Micro SMG", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Micro SMG"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 28))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 28);
-	}
-	else if (!strcmp(weapon, "Tec-9", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Tec-9"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 32))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid, COLOR_RED,"You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 32);
-	}
-	else if (!strcmp(weapon, "MP5", true))
-	{
-	    if (!Inventory_HasItem(playerid, "MP5"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 29))
-	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 29);
-	}
-	else if (!strcmp(weapon, "AK-47", true))
-	{
-	    if (!Inventory_HasItem(playerid, "AK-47"))
-	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 30))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 30);
-	}
-	else if (!strcmp(weapon, "Rifle", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Rifle"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 33))
-	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 33);
-	}
-	else if (!strcmp(weapon, "Sniper", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Sniper"))
-	        return SCM(playerid, COLOR_RED,"You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 34))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-		if (PI[playerid][pHoldWeapon] > 0)
-		    return SCM(playerid,COLOR_RED, "You're already holding a weapon (press 'N' to put it away).");
-
-		HoldWeapon(playerid, 34);
-	}
-	else if (!strcmp(weapon, "Knife", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Knife"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 4))
-	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
-
-	    GiveWeaponToPlayer(playerid, 4, 1);
-
-	    Inventory_Remove(playerid, "Knife");
-	}
-	else if (!strcmp(weapon, "Shovel", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Shovel"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 6))
-	        return SCM(playerid,COLOR_RED, "You already have this weapon.");
-
-	    GiveWeaponToPlayer(playerid, 6, 1);
-
-	    Inventory_Remove(playerid, "Shovel");
-	}
-    else if (!strcmp(weapon, "Katana", true))
-	{
-	    if (!Inventory_HasItem(playerid, "Katana"))
-	        return SCM(playerid,COLOR_RED, "You don't have this weapon.");
-
-	    if (PlayerHasWeapon(playerid, 8))
-	        return SCM(playerid, COLOR_RED,"You already have this weapon.");
-
-	    GiveWeaponToPlayer(playerid, 8, 1);
-
-	    Inventory_Remove(playerid, "Katana");
-	}
-	return 1;
-}
-stock PlayReloadAnimation(playerid, weaponid)
-{
-	switch (weaponid)
-	{
-	    case 22: ApplyAnimation(playerid, "COLT45", "colt45_reload", 4.0, 0, 0, 0, 0, 0);
-		case 23: ApplyAnimation(playerid, "SILENCED", "Silence_reload", 4.0, 0, 0, 0, 0, 0);
-		case 24: ApplyAnimation(playerid, "PYTHON", "python_reload", 4.0, 0, 0, 0, 0, 0);
-		case 25, 27: ApplyAnimation(playerid, "BUDDY", "buddy_reload", 4.0, 0, 0, 0, 0, 0);
-		case 26: ApplyAnimation(playerid, "COLT45", "sawnoff_reload", 4.0, 0, 0, 0, 0, 0);
-		case 29, 31, 33, 34: ApplyAnimation(playerid, "RIFLE", "rifle_load", 4.0, 0, 0, 0, 0, 0);
-		case 28, 32: ApplyAnimation(playerid, "TEC", "tec_reload", 4.0, 0, 0, 0, 0, 0);
-	}
-	return 1;
-}
-// FUNCTION:RemoveAttachedObject(playerid, slot)
-// {
-// 	if (IsPlayerConnected(playerid) && IsPlayerAttachedObjectSlotUsed(playerid, slot))
-// 	{
-// 	    RemovePlayerAttachedObject(playerid, slot);
-// 	}
-// 	return 1;
-// }
-stock HoldWeapon(playerid, weaponid)
-{
-	RemovePlayerAttachedObject(playerid, 4);
-
-	PI[playerid][pHoldWeapon] = weaponid;
-    PI[playerid][pUsedMagazine] = 0;
-
-	if (weaponid != 0)
-	{
-		SetPlayerAttachedObject(playerid, 4, GetWeaponModel(weaponid), 6);
-  		SetPlayerArmedWeapon(playerid, 0);
-	}
-	return 1;
-}
 stock GetVehicleHood(vehicleid, &Float:x, &Float:y, &Float:z)
 {
     if (!GetVehicleModel(vehicleid) || vehicleid == INVALID_VEHICLE_ID)
@@ -786,77 +520,6 @@ GiveWeaponToPlayer(playerid, weaponid, ammo)
 	PI[playerid][pAmmo][weaponSlotIDs[weaponid]] += 19999;
 
 	return GivePlayerWeapon(playerid, weaponid, ammo);
-}
-stock MagUse(playerid)
-{
-    if (PI[playerid][pUsedMagazine])
-	{
-	    new weaponid = PI[playerid][pHoldWeapon];
-	
-	    switch (weaponid)
-	    {
-		    case 22:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 17);
-			}
-			case 24:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 30);
-			}
-			case 25:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 30);
-			}
-			case 28:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 150);
-			}
-			case 29:
-	   	{
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 150);
-			}
-			case 31:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 250);
-			}
-			case 32:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 200);
-			}
-			case 30:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 250);
-			}
-			case 33:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 20);
-			}
-	        case 34:
-		    {
-		        HoldWeapon(playerid, 0);
-				PlayReloadAnimation(playerid, weaponid);
-				GiveWeaponToPlayer(playerid, weaponid, 20);
-			}
-		}
-	}
 }
 stock TakeWeponsFromHand(playerid)
 {
@@ -1443,37 +1106,6 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 		string[32];
 
 	strunpack(string, InventoryData[playerid][itemid][invItem]);
-
-	if (InventoryData[playerid][itemid][invQuantity] < 2)
-	{
-		if (!strcmp(string, "Colt 45") && PI[playerid][pHoldWeapon] == 22)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "Desert Eagle") && PI[playerid][pHoldWeapon] == 24)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "Shotgun") && PI[playerid][pHoldWeapon] == 25)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "Micro SMG") && PI[playerid][pHoldWeapon] == 28)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "MP5") && PI[playerid][pHoldWeapon] == 29)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "Tec-9") && PI[playerid][pHoldWeapon] == 32)
-			HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "AK-47") && PI[playerid][pHoldWeapon] == 30)
-			HoldWeapon(playerid, 0);
-
-	 	else if (!strcmp(string, "Rifle") && PI[playerid][pHoldWeapon] == 33)
-		 	HoldWeapon(playerid, 0);
-
-		else if (!strcmp(string, "Sniper") && PI[playerid][pHoldWeapon] == 34)
-			HoldWeapon(playerid, 0);
-	}
-
 
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
@@ -2694,6 +2326,20 @@ public OnPlayerClickMap(playerid, Float:fX, Float:fY, Float:fZ)
         SetPlayerCheckpoint(driverid, fX, fY, fZ,3.0);
 	}
     return 1;
+}
+
+public OnPlayerClickPlayer(playerid, clickedplayerid, source)
+{
+	new title[68], string[500], ip[32];
+	GetPlayerIp(playerid, ip, 32);
+	if(PI[playerid][pAdmin] >= 7)
+	{
+		format(string, sizeof(string), "%sKick Player\nSpectate Player\nBring Player\nGoto Player\nFreeze Player\nUnfreeze Player\nSlap Player\nRevive Player\nCheck inventory\nCheck Player", string);
+	}
+	SetPVarInt(playerid, "pClickedID", clickedplayerid);
+	format(title, sizeof(title), "{00FF5C}"SERVER_NAME" Panel {FFFFFF}ID: %d", clickedplayerid);
+	ShowPlayerDialog(playerid, DIALOG_PCP,DIALOG_STYLE_LIST,title,string,"Select","Cancel");
+	return 1;
 }
 
 public OnPlayerTeleport(playerid, Float:distance)
@@ -5516,23 +5162,23 @@ SetPlayerToFacePlayer(playerid, targetid)
 	SetPlayerFacingAngle(playerid, 180.0 - atan2(px - tx, py - ty));
 }
 
-// SavePlayerWeapons(playerid)
-// {
-// 	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
-// 	{
-// 		// Saving weapons.
-// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
-// 	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
-// 		mysql_tquery(connectionID, queryBuffer);
+SavePlayerWeapons(playerid)
+{
+	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
+	{
+		// Saving weapons.
+	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
+	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
 
-// 		// Saving ammo.
-// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
-// 	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
-// 		mysql_tquery(connectionID, queryBuffer);
+		// Saving ammo.
+	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
+	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
 
-// 		//UpdateWeapons(playerid);
-// 	}
-// }
+		//UpdateWeapons(playerid);
+	}
+}
 
 ResetBackpack(playerid)
 {
@@ -5568,7 +5214,7 @@ FUNCTION:SavePlayerVariables(playerid)
 	{
 	    if(GetPlayerState(playerid) != PLAYER_STATE_SPECTATING && !IsPlayerInRangeOfPoint(playerid, 2.0, 0.0, 0.0, 0.0) && !PI[playerid][pJoinedEvent] &&  PI[playerid][pPaintball] == 0 && !PI[playerid][pAcceptedHelp] && PI[playerid][pDueling] == INVALID_PLAYER_ID)
 		{
-		    //SavePlayerWeapons(playerid);
+		    SavePlayerWeapons(playerid);
 
             GetPlayerCameraPos(playerid, PI[playerid][pCameraX], PI[playerid][pCameraY], PI[playerid][pCameraZ]);
 			GetPlayerPos(playerid, PI[playerid][pPosX], PI[playerid][pPosY], PI[playerid][pPosZ]);
@@ -6630,40 +6276,6 @@ ResetPlayerWeaponsEx(playerid)
       PI[playerid][pAmmo][i] = 0;
 	  PI[playerid][pTempWeapons][i] = 0;
     }
-	if (Inventory_HasItem(playerid, "Colt 45"))
-        Inventory_Remove(playerid, "Colt 45");
-    if (Inventory_HasItem(playerid, "Shotgun"))
-        Inventory_Remove(playerid, "Shotgun");
-    if (Inventory_HasItem(playerid, "M4"))
-        Inventory_Remove(playerid, "M4");
-    if (Inventory_HasItem(playerid, "NiteStick"))
-        Inventory_Remove(playerid, "NiteStick");
-    if (Inventory_HasItem(playerid, "MP5"))
-        Inventory_Remove(playerid, "MP5");
-    if (Inventory_HasItem(playerid, "Tec-9"))
-        Inventory_Remove(playerid, "Tec-9");
-    if (Inventory_HasItem(playerid, "Micro SMG"))
-        Inventory_Remove(playerid, "Micro SMG");
-    if (Inventory_HasItem(playerid, "Desert Eagle"))
-        Inventory_Remove(playerid, "Desert Eagle");
-    if (Inventory_HasItem(playerid, "Shovel"))
-        Inventory_Remove(playerid, "Shovel");
-    if (Inventory_HasItem(playerid, "Knife"))
-        Inventory_Remove(playerid, "Knife");
-    if (Inventory_HasItem(playerid, "Katana"))
-        Inventory_Remove(playerid, "Katana");
-    if (Inventory_HasItem(playerid, "BaseBall Bat"))
-        Inventory_Remove(playerid, "BaseBall Bat");
-    if (Inventory_HasItem(playerid, "Sniper"))
-        Inventory_Remove(playerid, "Sniper");
-    if (Inventory_HasItem(playerid, "Rifle"))
-        Inventory_Remove(playerid, "Rifle");
-    if (Inventory_HasItem(playerid, "AK-47"))
-        Inventory_Remove(playerid, "AK-47");
-    if (Inventory_HasItem(playerid, "Magazine")){
-        new amount = Inventory_Count(playerid, "Magazine");
-        Inventory_Remove(playerid, "Magazine", amount);
-	}
 	PI[playerid][pACTime] = gettime() + 2;
 }
 
@@ -6681,7 +6293,7 @@ RemovePlayerWeapon(playerid, weaponid)
 	// Set the player's weapons.
 	SetWeapons(playerid);
 	// Save them to prevent rollbacks.
-	//SavePlayerWeapons(playerid);
+	SavePlayerWeapons(playerid);
 }
 
 GiveWeapon(playerid, weaponid, bool:temp = false)
@@ -6723,7 +6335,7 @@ GiveWeapon(playerid, weaponid, bool:temp = false)
 		    SetPlayerArmedWeapon(playerid, weaponid);
 		}
 
-	//	SavePlayerWeapons(playerid);
+		SavePlayerWeapons(playerid);
 
 		PI[playerid][pACTime] = gettime() + 2;
 	}
@@ -6815,7 +6427,7 @@ GivePlayerWeaponEx(playerid, weaponid, ammo)
 		    SetPlayerArmedWeapon(playerid, weaponid);
 		}
 
-	//	SavePlayerWeapons(playerid);
+		SavePlayerWeapons(playerid);
 
 		PI[playerid][pACTime] = gettime() + 2;
 	}
@@ -7979,6 +7591,27 @@ ReloadAtm(atmid)
 		if(AtmInfo[atmid][aObjectEnabled]){
 			AtmInfo[atmid][aObject] = CreateDynamicObject(19324, AtmInfo[atmid][aPosX], AtmInfo[atmid][aPosY], AtmInfo[atmid][aPosZ], 0.0, 0.0, AtmInfo[atmid][aPosA]);
 		}
+	}
+}
+GetNearbySelfrepair(playerid)
+{
+	for(new i = 0; i < MAX_SELF_REPAIR; i ++)
+	{
+	    if(srInfo[i][srExists] && IsPlayerInRangeOfPoint(playerid, 3.0, srInfo[i][srPosX], srInfo[i][srPosY], srInfo[i][srPosZ]))
+	    {
+	        return i;
+	    }
+	}
+	return -1;
+}
+ReloadSr(srid)
+{
+	if(srInfo[srid][srExists])
+	{
+	    DestroyDynamic3DTextLabel(srInfo[srid][srText]);
+		CreateDynamicMapIcon(srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ], 27, 1, -1, -1, -1, 500.0);
+		srInfo[srid][srText] = CreateDynamic3DTextLabel("self repair point\n"GREEN"use /selfrepair \nor use horn \n to start repair.", COLOR_TEAL, srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ] + 0.4, 10.0);
+		
 	}
 }
 IsPlayerInRangeOfLocker(playerid, factionid)
@@ -10921,7 +10554,6 @@ GetCarTrunkLimit(vehicleid, name[])
     else if (!strcmp(name, "Cigars", true)) {
         return GetTrunkCapacity(vehicleid, TRUNK_CAPACITY_CIGARS);
     }
-	
 	else return -1;
 }
 
@@ -15152,40 +14784,17 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
 {
     if(response_code == 200)
     {
-        new
-            buffer[2048],
-			strlist[2048],
-            string[288],
-			count,
-			start,
-			pos;
+        new buffer[2048];
+        strcpy(buffer, data);
 
-		strcpy(buffer, data);
-
+        new pos;
         while((pos = strfind(buffer, "<br>")) != -1)
         {
-            strdel(buffer, pos, pos + 5);
-
-            if(++count == 8)
-            {
-                strmid(string, buffer, start, pos);
-                format(strlist, sizeof(strlist), "%s%s", strlist, string);
-				start = pos;
-                count = 0;
-			}
-			else
-			{
-			    if((strlen(buffer) - pos) < 6)
-			    {
-			        strmid(string, buffer, start, pos);
-			        format(strlist, sizeof(strlist), "%s%s", strlist, string);
-			        break;
-			    }
-
-			    strins(buffer, "\n", pos);
-            }
+            strdel(buffer, pos, pos + 4); // Delete "<br>" (4 characters)
+            strins(buffer, "\n", pos);    // Insert newline
         }
-		ShowPlayerDialog(index, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", strlist, "Select", "Cancel");
+
+        ShowPlayerDialog(index, DIALOG_GSONGS, DIALOG_STYLE_LIST, "SONGS LIST", buffer, "Select", "Cancel");
     }
     else
     {
@@ -15193,44 +14802,22 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
     }
 }
 
+
 FUNCTION:Songs_FetchList(index, response_code, data[])
 {
     if(response_code == 200)
     {
-        new
-            buffer[2048],
-			strlist[2048],
-            string[288],
-			count,
-			start,
-			pos;
+        new buffer[2048];
+        strcpy(buffer, data);
 
-		strcpy(buffer, data);
-
+        new pos;
         while((pos = strfind(buffer, "<br>")) != -1)
         {
-            strdel(buffer, pos, pos + 5);
-
-            if(++count == 8)
-            {
-                strmid(string, buffer, start, pos);
-                format(strlist, sizeof(strlist), "%s%s", strlist, string);
-				start = pos;
-                count = 0;
-			}
-			else
-			{
-			    if((strlen(buffer) - pos) < 6)
-			    {
-			        strmid(string, buffer, start, pos);
-			        format(strlist, sizeof(strlist), "%s%s", strlist, string);
-			        break;
-			    }
-
-			    strins(buffer, "\n", pos);
-            }
+            strdel(buffer, pos, pos + 4); // Delete "<br>" (4 characters)
+            strins(buffer, "\n", pos);    // Insert newline
         }
-		ShowPlayerDialog(index, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", strlist, "Select", "Cancel");
+
+        ShowPlayerDialog(index, DIALOG_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", buffer, "Select", "Cancel");
     }
     else
     {
@@ -17219,6 +16806,18 @@ FUNCTION:OnAdminCreateAtm(playerid, atm, Float:x, Float:y, Float:z, Float:a)
 	ReloadAtm(atm);
 	SM(playerid, COLOR_GREEN, " ATM [%i] created at %.1f, %.1f, %.1f.", atm, x, y, z);
 }
+FUNCTION:OnAdminCreateSelfrepairpoint(playerid, srid, Float:x, Float:y, Float:z, Float:a)
+{
+	srInfo[srid][srID] = cache_insert_id(connectionID);
+	srInfo[srid][srExists] = true;
+    srInfo[srid][srPosX] = x;
+    srInfo[srid][srPosY] = y;
+    srInfo[srid][srPosZ] = z;
+    srInfo[srid][srPosA] = a;
+
+	ReloadSr(srid);
+	SM(playerid, COLOR_GREEN, " SELF REPAIR POINT  [%i] created at %.1f, %.1f, %.1f.", srid, x, y, z);
+}
 FUNCTION:OnAdminCreateGG(playerid, gid, Float:x, Float:y, Float:z, Float:a, Float:p, Float:q, Float:r, Float:s, gangid)
 {
     GGInfo[gid][gID] = cache_insert_id(connectionID);
@@ -17796,6 +17395,93 @@ FUNCTION:OnAdminOfflineFine(playerid, username[], amount, reason[])
 	return 1;
 }
 
+//carrob 
+forward NotifyLawEnforcement(playerid);
+public NotifyLawEnforcement(playerid)
+{
+	if(PlayerRobberyData[playerid][checkpointIndex] == 0){
+    // Check if the robbery timer is still active
+    if (LowNotifyCount[playerid] >= 5) {
+        KillTimer(LowNotify[playerid]);
+        LowNotify[playerid] = 0;
+        LowNotifyCount[playerid] = 0;
+        return 0;
+    }
+
+    // Get player's position
+    new Float:playerX, Float:playerY, Float:playerZ;
+    GetPlayerPos(playerid, playerX, playerY, playerZ);
+
+   
+	// foreach(new i : Player)
+	// {
+	// 	if(IsLawEnforcement(i))
+	// 	{
+	// 		SM(i, COLOR_ROYALBLUE, "HQ: The suspect is near location: X: %.2f, Y: %.2f, Z: %.2f", playerX, playerY, playerZ);
+	// 		SetPlayerCheckpoint(i,playerX,playerY,playerZ, 3.0);
+	// 	}
+	// }
+
+    // Increment notification count
+   
+    
+	}
+	return 1;
+}
+
+forward UpdateCheckpoint(playerid);
+public UpdateCheckpoint(playerid)
+{
+    // Check if 5 minutes have passed
+    if (GetTickCount() - PlayerRobberyData[playerid][robberyTime] > 300000) {
+        KillTimer(PlayerTimers[playerid]);
+        PlayerTimers[playerid] = 0;
+        return 0;
+    }
+
+    // Assign a new random checkpoint
+    new randomCheckpoint = random(sizeof(RobVehicleSell));
+    PlayerRobberyData[playerid][checkpointIndex] = randomCheckpoint;
+    SetPlayerCheckpoint(playerid, RobVehicleSell[randomCheckpoint][0], RobVehicleSell[randomCheckpoint][1], RobVehicleSell[randomCheckpoint][2], 5.0);
+
+    // Notify the player
+    SM(playerid, COLOR_GREEN, "Checkpoint updated. Head to the new location!");
+    return 1;
+}
+
+stock EndRobbery(playerid)
+{
+    if (LowNotify[playerid] != 0) {
+        KillTimer(LowNotify[playerid]);
+        LowNotify[playerid] = 0;
+    }
+    LowNotifyCount[playerid] = 0;
+
+}
+
+forward LoadPlayerJob(playerid);
+public LoadPlayerJob(playerid)
+{
+    new name[MAX_PLAYER_NAME];
+    GetPlayerName(playerid, name, sizeof(name));
+    
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT jobRole FROM users WHERE username = '%e'", name);
+	mysql_tquery(connectionID, queryBuffer, "OnPlayerJobLoaded", "i", playerid);
+    return 1;
+}
+
+forward OnPlayerJobLoaded(playerid);
+public OnPlayerJobLoaded(playerid)
+{
+    if(cache_num_rows())
+    {
+        new jobRole[32];
+		cache_get_field_content(0, "jobRole", jobRole);
+        
+        SetPVarString(playerid, "JobRole", jobRole);
+    }
+    return 1;
+}
 
 forward OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a);
 public OnAdminCreateSafezone(playerid, sz, size, Float:x, Float:y, Float:z, Float:a)
@@ -17836,6 +17522,32 @@ public LoadSafezones()
 		ReloadSafezone(i);
 	}
 	printf("[Script] %i safezones loaded", rows);
+}
+
+//npc 
+forward RespawnVale();
+public RespawnVale()
+{
+    new name[20];
+    format(name, sizeof(name), "[NCRP]Vale_Service");
+    Vale_Id = FCNPC_Create(name);
+	gNpc[Vale_Id][E_Valid] = true;
+    FCNPC_Spawn(Vale_Id, 189, 154.893173, -169.326202, 1.578125);
+	FCNPC_GiveAngle(Vale_Id, 275.01);
+    SetPlayerColor(Vale_Id, COLOR_GREEN);
+    FCNPC_SetInvulnerable(Vale_Id, true);
+}
+
+forward RespawnDoc();
+public RespawnDoc()
+{
+    new name[20];
+    format(name, sizeof(name), "[NCRP]Dr_Sasi");
+    Doc_Id = FCNPC_Create(name);
+    FCNPC_Spawn(Doc_Id, 70, 1173.54, -1313.26, 13.98);
+    FCNPC_GiveAngle(Doc_Id, 275.01);
+    SetPlayerColor(Doc_Id, COLOR_PINK);
+    FCNPC_SetInvulnerable(Doc_Id, true);
 }
 
 public OnQueryError(errorid, error[], callback[], query[], connectionHandle)
@@ -18179,6 +17891,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 	            cache_get_field_content(0, "passportname", PI[extraid][pPassportName], connectionID, MAX_PLAYER_NAME);
 	            cache_get_field_content(0, "customtitle", PI[extraid][pCustomTitle], connectionID, 64);
 	            cache_get_field_content(0, "callsign", PI[extraid][pCallSign], connectionID, 64);
+				cache_get_field_content(0, "jobName", PI[extraid][pBizjob], connectionID, 21);
 	            PI[extraid][pCustomTColor] = cache_get_field_content_int(0, "customcolor");
 
 	            PI[extraid][pID] = cache_get_field_content_int(0, "uid");
@@ -19012,6 +18725,20 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				ReloadAtm(i);
 			}
 			printf("[DATA] : %i atms loaded", (rows < MAX_ATMS) ? (rows) : (MAX_ATMS));
+		}
+		case THREAD_LOAD_SELFREPAIR:
+		{
+		    for(new i = 0; i < rows && i < MAX_SELF_REPAIR; i ++)
+		    {
+		        srInfo[i][srID] = cache_get_field_content_int(i, "srID");
+		        srInfo[i][srPosX] = cache_get_field_content_float(i, "srPosX");
+		        srInfo[i][srPosY] = cache_get_field_content_float(i, "srPosY");
+			   	srInfo[i][srPosZ] = cache_get_field_content_float(i, "srPosZ");
+			   	srInfo[i][srPosA] = cache_get_field_content_float(i, "srPosA");
+				srInfo[i][srExists] = true;
+				ReloadSr(i);
+			}
+			printf("[DATA] : %i Selfrepair loaded", (rows < MAX_SELF_REPAIR) ? (rows) : (MAX_SELF_REPAIR));
 		}
 		case THREAD_LOAD_CARTRUNK:
 		{
@@ -20459,6 +20186,7 @@ public OnGameModeInit()
     mysql_tquery(connectionID, "SELECT * FROM lands", "OnQueryFinished", "ii", THREAD_LOAD_LANDS, 0);
     mysql_tquery(connectionID, "SELECT * FROM landobjects", "OnQueryFinished", "ii", THREAD_LOAD_LANDOBJECTS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM atms", "OnQueryFinished", "ii", THREAD_LOAD_ATMS, 0);
+	mysql_tquery(connectionID, "SELECT * FROM selfrepair", "OnQueryFinished", "ii", THREAD_LOAD_SELFREPAIR, 0);
 
     //mysql_tquery(connectionID, "SELECT * FROM `dropped`", "Dropped_Load", "");
     //mysql_tquery(connectionID, "SELECT * FROM vehicles WHERE ownerid = 0", "OnQueryFinished", "ii", THREAD_LOAD_VEHICLES, 0);
@@ -20685,9 +20413,21 @@ public OnGameModeInit()
 	ApplyActorAnimation(ESE, "SMOKING", "M_smklean_loop", 4.0, 1, 1, 1, 1, 1);
 	SetActorInvulnerable(ESE, true);
 
+//spawn
+	ESE = CreateActor(11,  1572.178710, 1451.403076, 17.779771, 86.34);
+	ApplyActorAnimation(ESE, "DEALER", "DEALER_IDLE_01", 4.0, 1, 0, 0, 0, 0);
+	SetActorInvulnerable(ESE, true);
+	Create3DTextLabel(""GREEN"PRESS "WHITE"[N]"GREEN" TO CLAIM REWARD", COLOR_WHITE, 1572.178710, 1451.403076, 17.779771, 10.0, 0, 0);
+
 	// newbie welcome
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
-    
+
+
+    //blackmarket
+	Create3DTextLabel(""RED"/blackmarket\n"YELLOW"to grab guns", COLOR_WHITE, 266.183593, 2930.334228, 3.543010, 10.0, 0, 0);
+
+
+
     new CRB;
 
 	//carrobery
@@ -20695,7 +20435,7 @@ public OnGameModeInit()
 	ApplyActorAnimation(CRB, "PED", "IDLE_CHAT", 4.1, 1, 0, 0, 1, 01);
 	SetActorInvulnerable(CRB, true);
 	Create3DTextLabel("CAR ROBBERY\n"GREEN" PRESS "YELLOW"'N'"GREEN" TO TRIGGER.", COLOR_WHITE, 2779.897460, -2502.522216, 13.754047, 10.0, 0, 0);
-	CreateDynamicMapIcon(2779.897460, -2502.522216, 13.754047, 49, 1, -1, -1, -1, 500.0);
+	CreateDynamicMapIcon(2779.897460, -2502.522216, 13.754047, 55, 1, -1, -1, -1, 500.0);
 	
 
 	//foodcourt
@@ -20704,12 +20444,14 @@ public OnGameModeInit()
 	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
 	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
 	
+	Create3DTextLabel("NC_CAFE\n"GREEN" BOSS MENU TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1936.650146, -1818.661499, 14, 10.0, 0, 0);
+	//dress shop
+	ESE = CreateActor(11,   964.693298, -1365.611083, 13.693737, 174.72);
+	ApplyActorAnimation(ESE, "DEALER", "DEALER_IDLE_01", 4.0, 1, 0, 0, 0, 0);
+	SetActorInvulnerable(ESE, true);
+	Create3DTextLabel("NC DRESS SHOP\n"GREEN" CHANGE DRESS USING "WHITE"'N'.", COLOR_WHITE,  964.693298, -1365.611083, 13, 10.0, 0, 0);
  	// developer
-    Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1017.836791, -917.820556, 42.179687, 10.0, 0, 0);
-    Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 370.893463, -1880.214111, 2.069421, 10.0, 0, 0);
-    Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1800.239135, -1931.992675, 12.956347, 10.0, 0, 0);
-    Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1641.049194, 1314.370971, 10.358293, 10.0, 0, 0);
-    Create3DTextLabel("self repair point\n"GREEN"use /selfrepair \n to start repair.", COLOR_WHITE, 1640.396118, 1292.645385, 10.367129, 10.0, 0, 0);
+  
     Create3DTextLabel("NCRP POLICE\n"GREEN"Press N to onduty", COLOR_WHITE,2354.396728, 81.470878, 1501.990234, 5.0, 5000, 0);
     Create3DTextLabel("NCRP NEWS\n"GREEN"Press N to onduty", COLOR_WHITE, 1645.735107, -1789.861083, 13.783982, 5.0, 5000, 0);
     Create3DTextLabel("NCRP MECH\n"GREEN"Press N to onduty", COLOR_WHITE, 1317.581787, -893.332946, 48.153053, 5.0,0, 0);
@@ -21023,11 +20765,12 @@ public OnGameModeInit()
 	#include "module/Map/openhp.inc"
 	#include "module/Map/maingarage.inc"
 	#include "module/Map/mining.inc"
+	#include "module/Map/atmmaps.inc"
 	#include "module/Map/policeext.inc"
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
-	#include "module/Map/xmasncrp.inc"
+	// #include "module/Map/xmasncrp.inc"
 	#include "module/Map/foodcourt.inc"
 	#include "module/Map/24nrds.inc"
 	#include "module/Map/glassbridge.inc"
@@ -21035,6 +20778,11 @@ public OnGameModeInit()
 	#include "module/Map/dressshop.inc"
 	#include "module/Map/247.inc"
 	#include "module/Map/ncbc.inc"
+	#include "module/Map/ammunation.inc"
+	#include "module/Map/blackmarcket_new.inc"
+	#include "module/Map/airport.inc"
+	// #include "module/Map/Harvest.inc"
+
 
 	//#include "module/Map/tvagh.inc"
 
@@ -21125,6 +20873,14 @@ public OnPlayerConnect(playerid)
 	new str[200];
 	format(str, sizeof(str), "%d Players in "SERVER_NAME" "VERSION"", gOnline);
 	DCC_SetBotActivity(str);
+	//carrob
+	if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
+        new elapsedTime = GetTickCount() - PlayerRobberyData[playerid][rejoinTime];
+        if (elapsedTime > 1800000) {
+            DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
+            PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
+        }
+    }
     SaveServerInfo();
 	return true;
 }
@@ -21171,26 +20927,11 @@ public OnPlayerDisconnect(playerid, reason)
         SvDeleteStream(StreamFreq[playerid]);
         StreamFreq[playerid] = SV_NULL;
     }
-    if(SvHasKey(playerid, 0x5A))
+    if(SvHasKey(playerid, 0x42))
     {
-       SvRemoveKey(playerid, 0x5A);
+       SvRemoveKey(playerid, 0x42);
     }
-	new amt = 0;
-    for(new i = 0; i < 13; i ++)
-	{
-	    new weapon, ammo;
-	    GetPlayerWeaponData(playerid, i, weapon, ammo);
-	    if(weapon)
-	    {
-	        amt++;
-		}
-	}
-    if (PI[playerid][pUsedMagazine]){
-		new id = Inventory_Add(playerid, "Magazine", 2039, amt);
-		if (id == -1) return 1;
-	}
-	PI[playerid][pUsedMagazine] = 0;
-   // SavePlayerWeapons(playerid);
+    SavePlayerWeapons(playerid);
     Bit_Off(arrPlayerBits[playerid], phone_bitCamState);
 	Bit_Off(arrPlayerBits[playerid], phone_bitState);
 	Bit_Off(arrPlayerBits[playerid], atm_bitState);
@@ -21201,6 +20942,9 @@ public OnPlayerDisconnect(playerid, reason)
 	TerminateInfo(playerid, reason);
 	ResetNCRPV6PhoneVars(playerid);
 	gOnline -= 1;
+	if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
+        PlayerRobberyData[playerid][rejoinTime] = GetTickCount();
+    }
 	return true;
 }
 
@@ -22074,6 +21818,7 @@ public OnPlayerEnterCheckpoint(playerid)
 			{
 				//
 			}
+			
 	    }
 	    case CHECKPOINT_HOUSE:
 	    {
@@ -22182,6 +21927,59 @@ public OnPlayerEnterCheckpoint(playerid)
 			{
 				//
 			}
+		}
+		case CHECKPOINT_MEATCHOP:
+		{
+			if(meatstartjob[playerid] == 1){
+			new string[256];
+			DisablePlayerCheckpoint(playerid);
+			SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
+			meatstartjob[playerid] = 0;
+			RemovePlayerAttachedObject(playerid, 4);
+			SetPlayerAttachedObject(playerid, 3, 19583, 6, 0.078222, 0.000000, 0.110844, 298.897308, 264.126861, 193.350555, 1.000000, 1.000000, 1.000000);
+			if(ExtraMeatall[playerid] == 1)
+			{
+				prinesmeatEx[playerid] = RateChop + random(200) + 50;
+				countmeatEx[playerid] = countmeatEx[playerid] + prinesmeatEx[playerid];
+				GivePlayerDirtyCash(playerid, prinesmeatEx[playerid]);
+				// AddToPaycheck(playerid, prinesmeatEx[playerid]);
+				format(string, 256, "You brought {9ACD32}%d{FFFFFF} kg(s) big meat.", prinesmeatEx[playerid]);
+				SendClientMessage(playerid, -1, string);
+				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
+				format(string, 256, "+%d", prinesmeatEx[playerid]);
+				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
+				skladmeatall += prinesmeat[playerid];
+				prinesmeatEx[playerid] = 0;
+				g_Meats -= 15;
+				StoreServerData();
+			}
+			else
+			{
+				prinesmeat[playerid] = RateChop + random(100);
+				countmeat[playerid] = countmeat[playerid] + prinesmeat[playerid];
+				// AddToPaycheck(playerid, prinesmeat[playerid]);
+				GivePlayerDirtyCash(playerid, RateChop + random(100));
+				format(string, 256, "You brought {FFA500}%d{FFFFFF} kg(s) average meat.", prinesmeat[playerid]);
+				SendClientMessage(playerid, -1, string);
+				ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
+				format(string, 256, "+%d", prinesmeat[playerid]);
+				SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
+				skladmeatall += prinesmeat[playerid];
+				prinesmeat[playerid] = 0;
+				g_Meats -= 10;
+				StoreServerData();
+			}
+			format(string, 256, "{FFA500}Average: {FFFFFF}%d kg(s)|| {FFFF00}Big: {FFFFFF}%d kg(s)", countmeat[playerid], countmeatEx[playerid]);
+			SendClientMessage(playerid, -1, string);
+			} else {
+			if(PlayerRobberyData[playerid][robstarted] == 1){
+			SCM(playerid, COLOR_RED, "This is the wrong location!");
+
+			SetPlayerCheckpoint(playerid, -21.8623, 1545.5533, 12.7560, 5.0);
+			SCM(playerid, COLOR_YELLOW, "Goto Correct checkpoint.Marked on map.");
+			}
+			}
+			return 1;
 		}
 	    case CHECKPOINT_FARMER:
 		{
@@ -22655,51 +22453,81 @@ public OnPlayerEnterCheckpoint(playerid)
 	        SM(playerid, COLOR_GREEN, "You reached the destination");
 	    }
 	}
-    if(meatstartjob[playerid] == 1)
-	{
-	    new string[256];
-	    DisablePlayerCheckpoint(playerid);
-		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-		meatstartjob[playerid] = 0;
-	    RemovePlayerAttachedObject(playerid, 4);
-	    SetPlayerAttachedObject(playerid, 3, 19583, 6, 0.078222, 0.000000, 0.110844, 298.897308, 264.126861, 193.350555, 1.000000, 1.000000, 1.000000);
-        if(ExtraMeatall[playerid] == 1)
-	    {
-		    prinesmeatEx[playerid] = RateChop + random(200) + 50;
-        	countmeatEx[playerid] = countmeatEx[playerid] + prinesmeatEx[playerid];
-            AddToPaycheck(playerid, prinesmeatEx[playerid]);
-	    	format(string, 256, "You brought {9ACD32}%d{FFFFFF} kg(s) big meat.", prinesmeatEx[playerid]);
-		    SendClientMessage(playerid, -1, string);
-		    ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
-	  		format(string, 256, "+%d", prinesmeatEx[playerid]);
-	  		SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
-	  		skladmeatall += prinesmeat[playerid];
-	    	prinesmeatEx[playerid] = 0;
-	    	g_Meats -= 15;
-			StoreServerData();
-	    }
-	    else
-	    {
-	    	prinesmeat[playerid] = RateChop + random(100);
-        	countmeat[playerid] = countmeat[playerid] + prinesmeat[playerid];
-        	AddToPaycheck(playerid, prinesmeat[playerid]);
-        	format(string, 256, "You brought {FFA500}%d{FFFFFF} kg(s) average meat.", prinesmeat[playerid]);
-	    	SendClientMessage(playerid, -1, string);
-	    	ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 1, 0);
-	  		format(string, 256, "+%d", prinesmeat[playerid]);
-	  		SetPlayerChatBubble(playerid, string, 0x00FF00FF, 20.0, 3000);
-	  		skladmeatall += prinesmeat[playerid];
-	    	prinesmeat[playerid] = 0;
-	    	g_Meats -= 10;
-			StoreServerData();
-	    }
-	    format(string, 256, "{FFA500}Average: {FFFFFF}%d kg(s)|| {FFFF00}Big: {FFFFFF}%d kg(s)", countmeat[playerid], countmeatEx[playerid]);
-	    SendClientMessage(playerid, -1, string);
-		return 1;
+
+	//carrob
+	if (PlayerRobberyData[playerid][robbedVehicle] == INVALID_VEHICLE_ID) {
+		return 1; 
+	}
+
+	new sellIndex = PlayerRobberyData[playerid][checkpointIndex];
+	new Float:checkpointX = RobVehicleSell[sellIndex][0];
+	new Float:checkpointY = RobVehicleSell[sellIndex][1];
+	new Float:checkpointZ = RobVehicleSell[sellIndex][2];
+
+	new Float:cash = RobVehicleSell[sellIndex][3];
+
+
+	new Float:playerX, Float:playerY, Float:playerZ;
+	GetPlayerPos(playerid, playerX, playerY, playerZ);
+
+	new robberyStartTime = PlayerRobberyData[playerid][robberyTime]; 
+	new currentTime = GetTickCount();
+
+
+
+	if ((currentTime - robberyStartTime) > 1800000) {
+	if(PlayerRobberyData[playerid][robgpstaked] == 1){
+			PhoneInfo[playerid][PhLocation] = 1;
+			PlayerRobberyData[playerid][robgpstaked] = 0;
+		}
+			
+    return SCM(playerid, COLOR_RED, "Robbery time expired! Please start a new robbery.");
+	}
+
+	if (IsPlayerInRangeOfPoint(playerid, 5.0, checkpointX, checkpointY, checkpointZ)) {
+    new vehicleID = GetPlayerVehicleID(playerid);
+    if (vehicleID == PlayerRobberyData[playerid][robbedVehicle]) {
+        GivePlayerDirtyCash(playerid, floatround(cash)); 
+        SM(playerid, COLOR_GREEN, "Robbery completed!");
+
+        foreach (new i : Player) {
+		if (IsLawEnforcement(i)) {
+			SCM(i, COLOR_ROYALBLUE, "HQ: The car robbery has been completed.");
+		}
+		}
+		if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
+			DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
+		}
+
+		PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
+		PlayerRobberyData[playerid][checkpointIndex] = -1;
+
+		DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
+		PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
+		SetTimerEx("carrobfinished", 1800000, false, "i", playerid);
+
+		if(PlayerRobberyData[playerid][robgpstaked] == 1){
+		PhoneInfo[playerid][PhLocation] = 1;
+		PlayerRobberyData[playerid][robgpstaked] = 0;
+		}
+			
+
+
+        DisablePlayerCheckpoint(playerid); 
+    } else {
+        SCM(playerid, COLOR_RED, "This is not the robbed vehicle! Please return the correct car.");
+    }
+	} else {
+	if(PlayerRobberyData[playerid][robstarted] == 1){
+    SCM(playerid, COLOR_RED, "This is the wrong location!");
+
+    SetPlayerCheckpoint(playerid, checkpointX, checkpointY, checkpointZ, 5.0);
+    SCM(playerid, COLOR_YELLOW, "Return to the correct checkpoint to complete the robbery.");
+	}
 	}
 
 	return 1;
-}
+	}
 
 public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 {
@@ -22746,6 +22574,13 @@ ShowGivenDamgeFeed(playerid, Float:amount)
        gl_DmgGivenCount[playerid] =floatadd(amount, gl_DmgGivenCount[playerid]);
    }
 }
+forward carrobfinished(playerid);
+public carrobfinished(playerid)
+{
+	PlayerRobberyData[playerid][robstarted] = 0;
+	PlayerRobberyData[playerid][robberyTime] = 0;
+}
+
 forward HideTakenDamageFeed(playerid);
 public HideTakenDamageFeed(playerid)
 {
@@ -22923,6 +22758,8 @@ public OnCancelDynamicTextDraw(playerid)
 {
 	if(GetPVarInt(playerid, "fueltd") == 1) ShowFuelStationTD(playerid, false);
 	if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
+	if(GetPVarInt(playerid,"walkietdchannel") == 1) ShowWalkieTDchannel(playerid, false);
+	if(GetPVarInt(playerid,"walkietdconnect") == 1) ShowWalkieTDconnect(playerid, false);
 	if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
 	if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
     return 0;
@@ -23035,10 +22872,115 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
     //------------------[FUELTD]---------------------
 	///////////////////////////////////////////////////////////////////////
 	//walkietd
-    if(textid == WalkieTD[playerid][1])
+    if(textid == Radio_Home[playerid][15])//radio
 	{
-	       ShowDialogToPlayer(playerid, DIALOG_WALKIEID);
+	       ShowWalkieTDchannel(playerid, true);
 	}
+	if(textid == Radio_Home[playerid][55])//radio
+	{
+	       ShowWalkieTD(playerid, false);
+	}
+	if(textid == Radio_Channel[playerid][3])//radio
+	{
+	       ShowWalkieTDconnect(playerid, true);
+	}
+	if(textid == Radio_Channel[playerid][4])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 4");
+	}
+	if(textid == Radio_Channel[playerid][5])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 5");
+	}
+	if(textid == Radio_Channel[playerid][6])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 6");
+	}
+	if(textid == Radio_Channel[playerid][7])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 7");
+	}
+	if(textid == Radio_Channel[playerid][8])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 8");
+	}
+	if(textid == Radio_Channel[playerid][9])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 9");
+	}
+	if(textid == Radio_Channel[playerid][10])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 10");
+	}
+	if(textid == Radio_Channel[playerid][11])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 11");
+	}
+	if(textid == Radio_Channel[playerid][12])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 12");
+	}
+	if(textid == Radio_Channel[playerid][13])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 13");
+	}
+	if(textid == Radio_Channel[playerid][14])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 14");
+	}
+	if(textid == Radio_Channel[playerid][16])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 16");
+	}
+	if(textid == Radio_Channel[playerid][17])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 17");
+	}
+	if(textid == Radio_Channel[playerid][18])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 18");
+	}
+	if(textid == Radio_Channel[playerid][19])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 19");
+	}
+	if(textid == Radio_Channel[playerid][20])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 20");
+	}
+	if(textid == Radio_Channel[playerid][21])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 21");
+	}
+	if(textid == Radio_Channel[playerid][22])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 22");
+	}
+	if(textid == Radio_Channel[playerid][23])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 23");
+	}
+	if(textid == Radio_Channel[playerid][24])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 24");
+	}
+	if(textid == Radio_Channel[playerid][29])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 29");
+	}
+	if(textid == Radio_Channel[playerid][30])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 30");
+	}
+	if(textid == Radio_Channel[playerid][31])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 31");
+	}
+	if(textid == Radio_Channel[playerid][58])//radio
+	{
+	       SCM(playerid, COLOR_SYNTAX, "id 58");
+	}
+	
     if(textid == FuelTD[playerid][29]) // refuel
 	{
 	       callcmd::refueltd(playerid,"");
@@ -24179,6 +24121,7 @@ public OnPlayerUpdate(playerid)
 	    else
           	SetPlayerTime(playerid, 12, 0);
 	}
+
 	if((keys & KEY_FIRE) && IsFireActive() && GetFactionType(playerid) == FACTION_MEDIC)
 	{
 	    new
@@ -25135,7 +25078,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	//  ==========  ALL KEY BINDS FOR KEY CAR HORN ============ //
     if(newkeys & KEY_CROUCH && GetPlayerState(playerid) == PLAYER_STATE_DRIVER) 
     {
-        if(IsPlayerInRangeOfPoint(playerid, 5, 1017.836791, -917.820556, 42.179687)||IsPlayerInRangeOfPoint(playerid, 5, 370.893463, -1880.214111, 2.069421)||IsPlayerInRangeOfPoint(playerid, 5, 1800.239135, -1931.992675, 12.956347)||IsPlayerInRangeOfPoint(playerid, 5, 1641.049194, 1314.370971, 10.358293)||IsPlayerInRangeOfPoint(playerid, 5, 1640.396118, 1292.645385, 10.367129)||IsPlayerInRangeOfPoint(playerid, 5, -2026.346069, 123.672348, 28.704027))
+        if(GetNearbySelfrepair(playerid))
     	{
             callcmd::selfrepair(playerid, "");
         }else callcmd::open(playerid, "");
@@ -25155,10 +25098,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
        }    
     }
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-	{
-	    OpenInventory(playerid);
-	}
+	// if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	// {
+	//     OpenInventory(playerid);
+	// }
 	//  ==========  ALL KEY BINDS FOR KEY FORWARD ============ //
 	if(newkeys & KEY_VEHICLE_FORWARD && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
     { // modify the speed only if player is pressing the forward key without the brake or handbrake.
@@ -25257,6 +25200,90 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	            ShowPlayerDialog(playerid, DIALOG_FBUY, DIALOG_STYLE_TABLIST, "NC_CAFE", string, "Select", "Cancel");
 		    }
 	    }
+		if(IsPlayerInRangeOfPoint(playerid, 4.0, 1936.650146, -1818.661499, 14.009423))
+		{
+			if(strcmp(PI[playerid][pBizjob],"nc_cafe",true) == 0) 
+				{
+					ShowPlayerDialog(playerid, DIALOG_CAFE_MENU, DIALOG_STYLE_LIST, "Cafe Business Menu","Serve Coffee\nCheck Inventory\nManage Orders\nClose Shop","Select", "Cancel");        
+				}
+		}
+		//dress shop
+		if(IsPlayerInRangeOfPoint(playerid, 4.0,  964.693298, -1365.611083, 13.693737))
+		{
+			
+		}
+		//carrobery
+        if (IsPlayerInRangeOfPoint(playerid, 5.0, 2779.897460, -2502.522216, 13.754047)) {
+			new Float:playerX, Float:playerY, Float:playerZ, count = 0;
+			if(g_carrobery == 0){
+				return SCM(playerid, COLOR_GREY2, "Car robbery desabled by server");
+			}
+			if(PlayerRobberyData[playerid][robstarted] == 1){
+				return SCM(playerid, COLOR_GREY2, "You have cooldown");
+
+			}
+			foreach (new i : Player) {
+				if (IsLawEnforcement(i) && PI[i][pDuty] == 1) {
+					count++;
+				}
+			}
+
+			if (count < 1) {
+				return SCM(playerid, COLOR_GREY2, "There needs to be at least 1+ LEO on-duty in order to car stolen.");
+			}
+			GetPlayerPos(playerid, playerX, playerY, playerZ);\
+			new randomIndex = random(sizeof(RobVehicleSpawn));
+			new Float:localSpawnX = RobVehicleSpawn[randomIndex][0];
+			new Float:localSpawnY = RobVehicleSpawn[randomIndex][1];
+			new Float:localSpawnZ = RobVehicleSpawn[randomIndex][2];
+			new Float:spawnAngle = RobVehicleSpawn[randomIndex][3];
+			new vehicleIndex = random(sizeof(RobVehicleList));
+			new vehicleID = floatround(RobVehicleList[vehicleIndex][0]);
+			new vehicle = CreateVehicle(vehicleID, localSpawnX, localSpawnY, localSpawnZ, spawnAngle, -1, -1, 60);
+			PutPlayerInVehicle(playerid, vehicle, 0);
+			PlayerRobberyData[playerid][robbedVehicle] = vehicle;
+			PlayerRobberyData[playerid][spawnX] = localSpawnX;
+			PlayerRobberyData[playerid][spawnY] = localSpawnY;
+			PlayerRobberyData[playerid][spawnZ] = localSpawnZ;
+			PlayerRobberyData[playerid][robberyTime] = GetTickCount();
+
+			new sellIndex = random(sizeof(RobVehicleSell));
+			new Float:sellX = RobVehicleSell[sellIndex][0];
+			new Float:sellY = RobVehicleSell[sellIndex][1];
+			new Float:sellZ = RobVehicleSell[sellIndex][2];
+			SetPlayerCheckpoint(playerid, sellX, sellY, sellZ, 5.0);
+
+			PlayerRobberyData[playerid][checkpointIndex] = sellIndex;
+
+			foreach (new i : Player) {
+				if (IsLawEnforcement(i)) {
+					new message[128];
+					format(message, sizeof(message), "HQ: Car robbery started near X: %.2f, Y: %.2f, Z: %.2f.", localSpawnX, localSpawnY, localSpawnZ);
+					SM(i, COLOR_ROYALBLUE, message);
+
+					SetPlayerCheckpoint(i, localSpawnX, localSpawnY, localSpawnZ, 5.0);
+
+					LowNotifyCount[i] = 0; 
+					if (LowNotify[i] != 0) {
+						KillTimer(LowNotify[i]);
+					}
+					LowNotify[i] = SetTimerEx("NotifyLawEnforcement", 90000, true, "ii", i, playerid);
+				}
+			}
+			new message[128];
+			format(message, sizeof(message), "The vehicle is spawned! Deliver it to the assigned location to complete the robbery.");
+			SCM(playerid, 0x00FF00FF, message);
+			if(PhoneInfo[playerid][PhLocation] == 1){
+				PhoneInfo[playerid][PhLocation] = 0;
+				PlayerRobberyData[playerid][robgpstaked] = 1;
+			}
+
+			PlayerRobberyData[playerid][robstarted] = 1;
+
+			if (PlayerTimers[playerid] != 0) {
+				KillTimer(PlayerTimers[playerid]);
+			}
+		}
 	    if(IsPlayerInRangeOfPoint(playerid, 4.0, 1256.114379, -1282.012573, 1061.149169))
 	    {
 			ShowPlayerDialog(playerid, DIALOG_HOSPITAL, DIALOG_STYLE_LIST, "Hospital", "Checkin (2,500)\nInsurance (2,000)\nBandage (2,500)\nMedkit (5,000)", "Select", "Cancel");
@@ -25323,6 +25350,10 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			    SCM(playerid, COLOR_WHITE, "You have disabled your badge. You no longer appear on-duty for any players.");
 			}
 	    }
+		else if(IsPlayerInRangeOfPoint(playerid, 4.0, 1572.178710, 1451.403076, 17.779771))
+		{
+			callcmd::ilovencrp(playerid, "");
+		}
 	    else if(IsPlayerInRangeOfPoint(playerid, 4.0, 1317.581787, -893.332946, 48.153053))
 	    {
 		    if(GetFactionType(playerid) != FACTION_MECHANIC)
@@ -26486,7 +26517,36 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			ShowPlayerDialog(playerid, DIALOG_PAYCASH1, DIALOG_STYLE_MSGBOX, "PAY AMOUNT", "ENTER AMOUNT" ,"ENTER", "CANCEL"); 
 	    }
 	}
-	
+	// foodcourt
+	if(dialogid == DIALOG_CAFE_MENU)
+    {
+        if(!response) return 1; // Player clicked Cancel
+        
+        switch(listitem)
+        {
+            case 0: // Serve Coffee
+            {
+                SendClientMessage(playerid, -1, "You selected to serve coffee!");
+                // Add your coffee serving logic here
+            }
+            case 1: // Check Inventory
+            {
+                SendClientMessage(playerid, -1, "Checking cafe inventory...");
+                // Add inventory check logic here
+            }
+            case 2: // Manage Orders
+            {
+                SendClientMessage(playerid, -1, "Managing current orders...");
+                // Add order management logic here
+            }
+            case 3: // Close Shop
+            {
+                SendClientMessage(playerid, -1, "Closing the cafe...");
+                // Add shop closing logic here
+            }
+        }
+        return 1;
+    }
 	if(dialogid == DIALOG_SETTINGS)
 	{
 	    if(response)
@@ -26592,21 +26652,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    {
 			        SendClientMessage(playerid, -1, "The microphone could not be found.");
 			    }
-			    else  if(SvHasKey(playerid, 0x5A))
+			    else  if(SvHasKey(playerid, 0x42))
 			    {
 			        SendClientMessage(playerid, -1, "You are already connected to Voice");
 			    }
 			    else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, 0xFFFF00FF, "L")))
 			    {
-        			SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
-			        SvAddKey(playerid, 0x5A);
+        			SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'B'");
+			        SvAddKey(playerid, 0x42);
 			    }
 			}
 			if(listitem == 1)
 			{
-			    if(SvHasKey(playerid, 0x5A))
+			    if(SvHasKey(playerid, 0x42))
 			    {
-			         SvRemoveKey(playerid, 0x5A);
+			         SvRemoveKey(playerid, 0x42);
 			    }
 			    if(lstream[playerid])
 			    {
@@ -29241,23 +29301,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			   }
 			  if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  new id = Inventory_Add(playerid, "M4",356);
-			  if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+			  GiveWeaponToPlayer(playerid, 31, 19999);
+			  //PI[playerid][pDirtyCash] -=600000;
 			  GivePlayerDirtyCash(playerid, -600000);
 			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -300000$");
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
 			}
-			if(listitem == 1) // Community
+			if(listitem == 1) // akm
 			{
 			  if(Inventory_Count(playerid, "Black Money") <500000)
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
-			  new id = Inventory_Add(playerid, "AK-47", 355);
-			  if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+			  if(PlayerHasWeapon(playerid, 30)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToPlayer(playerid, 30, 19999);
               GivePlayerDirtyCash(playerid, -500000);
+			  //PI[playerid][pDirtyCash] -=500000;
 			  SCM(playerid, COLOR_GREEN, "here is your AK47:.     -500000$");
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
 			}
@@ -29267,9 +29326,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
-			  new id = Inventory_Add(playerid, "Shotgun", 349);
-			  if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+			  if(PlayerHasWeapon(playerid, 25)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToPlayer(playerid, 25, 19999);
 			  SCM(playerid, COLOR_GREEN, "here is your Shotgun:.    -50000");
               GivePlayerDirtyCash(playerid, -50000);
 			  //PI[playerid][pDirtyCash] -=50000;
@@ -29281,9 +29339,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
-			  new id = Inventory_Add(playerid, "MP5", 353);
-			  if (id == -1)
-		       		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+			  if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToPlayer(playerid, 29, 19999);
 			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -500000");
               GivePlayerDirtyCash(playerid, -50000);
 			  //PI[playerid][pDirtyCash] -=50000;
@@ -33243,6 +33300,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					AdminResetMenu(playerid);
 					
 				}
+				case 11:
+				{
+					if(PI[playerid][pAdmin] < 8)
+					{
+					    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+					}
+					AdminRobResetMenu(playerid);
+				}
 			}
 		}
 	} 
@@ -33470,7 +33535,28 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				NotifyPlayer(playerid, 5, "~g~Allow one weapon feature disabled.");
 			}
 		}
+	}//carrob
+	if(dialogid == DIALOG_ROBBERY_RESET){
+		if (response)
+		{
+			// new string[528];
+			switch(listitem)
+			{
+				case 0:{
+					 if(g_carrobery == 0)
+					 { 
+						g_carrobery = 1;
+						NotifyPlayer(playerid, 5, "~r~ Car rob enabled");
+					 } else {
+						g_carrobery = 0;
+						NotifyPlayer(playerid, 5, "~r~ Car rob disabled");
+
+					 }
+				}
+			}
+		}
 	}
+	
 	if(dialogid == DIALOG_ADMINPANEL_RESET){
 		if (response)
 		{
@@ -34565,6 +34651,104 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT id FROM vehicles WHERE factiontype = %i LIMIT %i, 1", PI[playerid][pFaction], listitem);
 		            mysql_tquery(connectionID, queryBuffer, "OnPlayerUseFactionCarStorage", "i", playerid);
 		        }
+			}
+		}//tab
+		case DIALOG_PCP:
+		{
+			if(response)
+			{
+				new params[158], string[200];
+				
+				if(listitem == 0)
+				{
+					format(string,sizeof(string),"Please enter the reason why you wish to kick this player:");
+					ShowPlayerDialog(playerid, DIALOG_PCP_KICK, DIALOG_STYLE_INPUT, "{00FF5C}Player Control Panel :: Kicking", string, "Kick", "Cancel");
+				}
+				if(listitem == 1)
+				{
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::spec(playerid, params);
+				}
+				if(listitem == 2)
+				{
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::gethere(playerid, params);
+				}
+				if(listitem == 3)
+				{
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::goto(playerid, params);
+				}
+				if(listitem == 4)
+				{
+
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::freeze(playerid, params);
+				}
+				if(listitem == 5)
+				{
+
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::unfreeze(playerid, params);
+				}
+				if(listitem == 6)
+				{
+
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::slap(playerid, params);
+				}
+				if(listitem == 7)
+				{
+				if(PI[playerid][pAdmin] < 6)
+				{
+					return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+				}
+				format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+				DeletePVar(playerid, "pClickedID");
+				return callcmd::z(playerid, params);
+				}
+				if(listitem == 8)
+				{
+				if (PI[playerid][pAdmin] >= 6){
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::checkinv(playerid, params);
+				}
+				}
+				if(listitem == 9)
+				{
+
+					format(params, sizeof(params), "%i", GetPVarInt(playerid, "pClickedID"));
+					DeletePVar(playerid, "pClickedID");
+					return callcmd::check(playerid, params);
+				}
+				
+			}
+			else
+			{
+				DeletePVar(playerid, "pClickedID");
+				return 1;
+			}
+		}
+		case DIALOG_PCP_KICK:
+		{
+			if(response)
+			{
+				new params[158];
+				format(params, sizeof(params), "%i %s", GetPVarInt(playerid, "pClickedID"), inputtext);
+				DeletePVar(playerid, "pClickedID");
+				return callcmd::kick(playerid, params);
+			}
+			else
+			{
+				DeletePVar(playerid, "pClickedID");
+				return 1;
 			}
 		}
 		case DIALOG_JOBCARSTORAGE:
@@ -36732,16 +36916,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(response)
 		    {
 		        StopAudioStreamForPlayerEx(playerid);
+
 		        if(PI[playerid][pToggleMusic])
 		        {
 		            return SCM(playerid, COLOR_SYNTAX, "You are toggled global playback; you can turn off by '/toggle streams'.");
 	            }
-				if(isStrValid(inputtext)){
-					new url[128];
-					format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
-		        	PlayAudioStreamForPlayer(playerid, url);
-	            	SM(playerid, COLOR_WHITE, "> Now the song %s is playing.", inputtext);
+				if(strfind(inputtext, " ", true) != -1) {
+					strdel(inputtext, 0, 1);
 				}
+				new url[128];
+				format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
+				PlayAudioStreamForPlayer(playerid, url);
+				SM(playerid, COLOR_WHITE, "> Now the song %s is playing.", inputtext);
 		    }
 		}
 		case DIALOG_GSONGS:
@@ -36749,11 +36935,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(response)
 		    {
 		        SMA(SERVER_COLOR, "AdminCmd: "GREEN"A Admin is started the global music playback.");
+				if(strfind(inputtext, " ", true) != -1) {
+					strdel(inputtext, 0, 1);
+				}
 		        foreach(new i : Player)
 		        {
-		            if(!PI[i][pToggleMusic] && isStrValid(inputtext))
+		            if(!PI[i][pToggleMusic])
 		            {
 		                new url[128];
+						
 						format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
 		        		PlayAudioStreamForPlayer(i, url);
 		             	SM(i, SERVER_COLOR, "> Now the song %s is playing.", inputtext);
@@ -37985,9 +38175,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             if (PlayerHasWeapon(playerid, 22))
 			                    return SCM(playerid,COLOR_RED,  "You have this weapon already.");
 	
-						    new id = Inventory_Add(playerid, "Colt 45", 346);
-						    if (id == -1)
-    					 		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+						    GiveWeaponToPlayer(playerid, 22, 19999);
 	                        GivePlayerCash(playerid, -price);
 
 							BusinessInfo[businessid][bCash] += price;
@@ -38007,13 +38195,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                        {
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
-                            if (Inventory_HasItem(playerid, "Shotgun"))
-			                    return SCM(playerid,COLOR_RED,  "You have this weapon already.");
-	
+                            if (PlayerHasWeapon(playerid, 25))
+			                    return SCM(playerid,COLOR_RED,  "You have this item already.");
 
-						    new id = Inventory_Add(playerid, "Shotgun", 349);
-						    if (id == -1)
-		       					return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+						    GiveWeaponToPlayer(playerid, 25, 19999);
 	                        GivePlayerCash(playerid, -price);
 	                   
 							BusinessInfo[businessid][bCash] += price;
@@ -38033,15 +38218,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                        {
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
-	                     
+	                        if(PlayerHasWeapon(playerid, 5))
+	                        {
+	                            return SCM(playerid, COLOR_SYNTAX, "You have this weapon already.");
+							}
 
 	                        GivePlayerCash(playerid, -price);
-	                        if (Inventory_HasItem(playerid, "BaseBall Bat"))
-			                    return SCM(playerid,COLOR_RED,  "You have this item already.");
-
-						    new id = Inventory_Add(playerid, "BaseBall Bat", 336);
-                            if (id == -1)
-		       					return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
+	                        GiveWeaponToPlayer(playerid, 5, 0);
 							BusinessInfo[businessid][bCash] += price;
 	                        BusinessInfo[businessid][bProducts]--;
 
@@ -44869,7 +45052,43 @@ FUNCTION:LastAlertPayCheck(playerid)
 }
 FUNCTION:PlayerSpawn(playerid, username[])
 {
-	ShowPlayerDialog(playerid, DIALOG_SPAWN, DIALOG_STYLE_LIST, "Spawn to NCRP at", "LS Train\nLV Stadium\nSF Stadium", "Spawn", "Back");
+	if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+					{
+						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
+						{
+							InsideTut[playerid] = 0;
+							PI[playerid][pTutorial] = 0;
+							PI[playerid][pSetup] = 0;
+
+							SetPlayerSkin(playerid, PI[playerid][pSkin]);
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							SetPlayerPos(playerid, 1559.242065, 1451.002929, 17.779771);
+							SetPlayerFacingAngle(playerid,  273.21);
+							SetPlayerVirtualWorld(playerid, 0);
+							SetPlayerInterior(playerid, 0);
+
+							SetCameraBehindPlayer(playerid);
+							StopAudioStreamForPlayerEx(playerid);
+							TogglePlayerControllable(playerid, 1);
+							GivePlayerCash(playerid, 70000);
+							PI[playerid][pWeaponRestricted] = 1;
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
+                            mysql_tquery(connectionID, queryBuffer);
+
+                            new Float:x, Float:y, Float:z, Float:a;
+                            GetPlayerPos(playerid, x, y, z);
+			                GetPlayerFacingAngle(playerid, a);
+							
+							
+							// Refund
+							SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our website for news and updates.");
+							SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
+							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
+						}
+					}
 }
 FUNCTION:DestroyCheck(playerid)
 {
@@ -46467,75 +46686,93 @@ public OnPlayerCommandText(playerid, cmdtext[])
 	}
 	else if (strcmp("/menu", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu(/menu).\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
 	}
+	}
 	else if (strcmp("/whon", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu(/whon).\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
+		}
 	}
 	else if (strcmp("/speedhack", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu(/speedhack).\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
+		}
 	}
 	else if (strcmp("/chx", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu(/chx).\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
+		}
 	}
     else if (strcmp("/modm", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu(/modm).\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
+		}
 	}
 	else if (strcmp("/enablecjrun", cmdtext, true, 12) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu.(/enablecjrun)\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
 	}
+	}
 	else if (strcmp("/playerhax", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu.(/playerhax)\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
 	}
+	}
 	else if (strcmp("/jetpackhax", cmdtext, true, 11) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu.(/jetpackhax)\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
 	}
+	}
     else if (strcmp("/weather1", cmdtext, true, 10) == 0 || strcmp("/weather2", cmdtext, true, 10) == 0 || strcmp("/weather3", cmdtext, true, 10) == 0 || strcmp("/weather4", cmdtext, true, 10) == 0 || strcmp("/weather5", cmdtext, true, 10) == 0 || strcmp("/weather6", cmdtext, true, 10) == 0 || strcmp("/weather7", cmdtext, true, 10) == 0 || strcmp("/weather8", cmdtext, true, 10) == 0 || strcmp("/weather9", cmdtext, true, 10) == 0)
 	{
+		if(PI[playerid][pAdmin] < 9){
 	    KickPlayer(playerid);
 	    new string[128];
 	    format(string, sizeof(string), " ```\nAdmWarning: %s[%i] is possibly using chen menu.(/weather)\n```", PI[playerid][pUsername], playerid);
         SendMessageToDiscord(Dcc_CheatLog, string);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] is possibly using chen menu.", GetRPName(playerid), playerid);
+	}
 	}
 	return 0;
 }
@@ -48066,7 +48303,7 @@ CMD:repairkit(playerid, params[])
 	GetVehicleHealth(vehicleid, health);
 
 	if(health >= 900.0){
-		return SCM(playerid, COLOR_SYNTAX, "This vehicle doesn't need to be repaired.");
+		return 1;
 	}
 	else
 	{
@@ -50059,6 +50296,7 @@ CMD:meatchop(playerid, params[])
 			meatskin[playerid] = GetPlayerSkin(playerid);
 			SetPlayerSkin(playerid, 168);
 			SetPlayerAttachedObject(playerid, 3, 19583, 6, 0.078222, 0.000000, 0.110844, 298.897308, 264.126861, 193.350555, 1.000000, 1.000000, 1.000000);
+			PI[playerid][pCP] = CHECKPOINT_MEATCHOP;
 			SendClientMessage(playerid, -1, "You are now hired as a meat chopper. {00FF00}Chop off those meat at chopping site.");
 			SendClientMessage(playerid, -1, "When you are finished with your shift; come back to this place and clock out.");
 			SM(playerid, COLOR_GREEN, "There have %d kg meat for chop and the current rate is $%d", g_Meats, RateChop);
@@ -51317,6 +51555,59 @@ CMD:settitle(playerid, params[])
 	}
 	return 1;
 }
+CMD:setjob(playerid, params[])
+{
+    new targetid, jobname[10];
+    new rankid;
+
+    // Only admins with pAdmin >= 2 can use this command when disabled
+    if(!enabledGlobal && PI[playerid][pAdmin] < 2)
+    {
+        return SCM(playerid, COLOR_SYNTAX, "This channel is disabled at the moment.");
+    }
+    if(sscanf(params, "us[10]I(-1)", targetid, jobname, rankid))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Usage: /setjob [playerid] [jobname (ncbc/ncms)] [rank (optional)]");
+    }
+
+    // Check if target is connected
+    if(!IsPlayerConnected(targetid))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "The player specified is disconnected.");
+    }
+    if(!PI[targetid][pLogged])
+    {
+        return SCM(playerid, COLOR_SYNTAX, "That player hasn't logged in yet.");
+    }
+    if(strcmp(jobname, "nc_cafe", true) != 0 && strcmp(jobname, "ncms", true) != 0)
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Invalid job name. Allowed: ncbc, ncms.");
+    }
+
+    // Restrict rank to 3 only
+    if(!(-1 <= rankid <= 6))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Invalid rank. Only rank 3 is allowed.");
+    }
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET jobName = '%s', jobRank = %i WHERE uid = %i", jobname, rankid, PI[targetid][pID]);
+    mysql_tquery(connectionID, queryBuffer);
+    
+
+    
+    new msg[80];
+    format(msg, sizeof(msg), "You have successfully assigned %s as %s with rank %d.", 
+    GetPlayerNameEx(targetid), jobname, rankid);
+    SCM(playerid, COLOR_GREEN, msg);
+
+    
+    format(msg, sizeof(msg), "Your job has been updated to %s with rank %d.", jobname, rankid);
+    SCM(targetid, COLOR_GREEN, msg);
+
+    return 1;
+}
+
+
 
 CMD:setcallsign(playerid, params[])
 {
@@ -53025,108 +53316,6 @@ CMD:setgodmode(playerid, params[])
 	return 1; 
 }
 
-CMD:usemag(playerid, params[])
-{
-	new weaponid = PI[playerid][pHoldWeapon];
-
-	if (!weaponid)
-	    return SCM(playerid,COLOR_RED,"You are not holding any empty weapon.");
-
-	if (!Inventory_HasItem(playerid, "Magazine"))
-	    return SCM(playerid,COLOR_RED,"You don't have any weapon magazines.");
-
-	if (PI[playerid][pUsedMagazine])
-	    return SCM(playerid,COLOR_RED,"You have already used a magazine on this weapon.");
-
-	switch (weaponid)
-	{
-	    case 22:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-			PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 24:
-	    {
-
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 25:
-	    {
-
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 27:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 28:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 29:
-	    {
-
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 31:
-	    {
-
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 32:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 30:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		case 33:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-        case 34:
-	    {
-			PI[playerid][pUsedMagazine] = 1;
-            PlayReloadAnimation(playerid, 24);
-	        Inventory_Remove(playerid, "Magazine");
-            MagUse(playerid);
-		}
-		default:
-		    return SCM(playerid,COLOR_RED,"You can't attach a magazine to this weapon.");
-	}
-	return 1;
-}
-
 CMD:apanel(playerid, params[])
 {
     if(PI[playerid][pAdmin] < 9)
@@ -53192,6 +53381,8 @@ stock AdminStarterMenu(playerid)
 	strcat(string, "\nGLOBAL SAFEZONE\t{F7A763}Toggle global safezone feature{FFFFFF}");
 	strcat(string, "\nGLOBAL SAFEZONE\t{F7A763}Toggle global safezone feature{FFFFFF}");
 	strcat(string, "\nRESET\t{F7A763}Reset all thing{FFFFFF}");
+	strcat(string, "\nROBBERY\t{F7A763}Stop Robbery{FFFFFF}");
+
 	ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_HOME, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
 }
 stock AdminResetMenu(playerid)
@@ -53199,6 +53390,12 @@ stock AdminResetMenu(playerid)
 	new string[1536] = "Admin Menu\tDiscription";
     strcat(string, "\nRESET PB\t{F7A763}Reset Pb Points{FFFFFF}");
 	ShowPlayerDialog(playerid, DIALOG_ADMINPANEL_RESET, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
+}//carrob
+stock AdminRobResetMenu(playerid)
+{
+	new string[1536] = "Admin Menu\tDiscription";
+    strcat(string, "\nCar robbery\t{F7A763}Desable car robbery{FFFFFF}");
+	ShowPlayerDialog(playerid, DIALOG_ROBBERY_RESET, DIALOG_STYLE_TABLIST_HEADERS, "NCRP ADMIN MENU", string, "SELECT", "EXIT");
 }
 stock RconMenu(playerid)
 {
@@ -53432,6 +53629,43 @@ CMD:prisoninfo(playerid, params[])
 
 	SM(playerid, COLOR_WHITE, "%s was prisoned by %s, reason: %s (%i seconds left.) > ", GetRPName(targetid), PI[targetid][pPrisonedBy], PI[targetid][pPrisonReason], PI[targetid][pJailTime]);
 	return 1;
+}
+
+//npc
+
+CMD:restartnpc(playerid, params[])
+{
+    if(PI[playerid][pAdmin] < 8) 
+    {
+        SendClientMessage(playerid, -1, "You are not authorized to use this command.");
+        return 1;
+    }
+
+    new npcName[32];
+    if(sscanf(params, "s[32]", npcName))
+    {
+        SendClientMessage(playerid, -1, "USAGE: /restartnpc [npcname](sasi / vale)");
+        return 1;
+    }
+
+    if(strcmp(npcName, "vale", true) == 0)
+    {
+        FCNPC_Destroy(Vale_Id);
+        SetTimer("RespawnVale", 1000, false);
+        SendClientMessage(playerid, -1, "Vale_Service NPC has been restarted.");
+    }
+    else if(strcmp(npcName, "sasi", true) == 0)
+    {
+        FCNPC_Destroy(Doc_Id);
+        SetTimer("RespawnDoc", 1000, false);
+        SendClientMessage(playerid, -1, "Dr_Sasi NPC has been restarted.");
+    }
+    else
+    {
+        SendClientMessage(playerid, -1, "NPC not found!");
+    }
+
+    return 1;
 }
 
 CMD:relog(playerid, params[])
@@ -55864,7 +56098,7 @@ CMD:tab(playerid)
         }
     }
     format(title, sizeof(title), " NC:RP |  Players Online: %d", count);
-    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_TABLIST_HEADERS, title, string, "Closed", "");
+    ShowPlayerDialog(playerid, 6895, DIALOG_STYLE_TABLIST_HEADERS, title, string, "Closed", "");
     return 1;
 }
 CMD:undercover(playerid, params[])
@@ -56678,6 +56912,25 @@ CMD:broadcast(playerid, params[])
 	GameTextForAll(text, 6000, style);
 	return 1;
 }
+
+CMD:neos(playerid, params[])
+{
+	
+	if(PI[playerid][pAdmin] < 7)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	if(isnull(params))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /neos  [text]");
+	}
+	new szString[128];
+	format(szString, sizeof(szString), "NEOS: %s", params);
+
+	GameTextForAll(szString, 6000, 4);
+	return 1;
+}
+
 
 CMD:fixpveh(playerid, params[])
 {
@@ -59833,6 +60086,11 @@ CMD:nearest(playerid, params[])
 	{
 		SM(playerid, COLOR_GREY2, "You are in range of atm ID %i", id);
 	}
+	
+	if((id = GetNearbySelfrepair(playerid)) >= 0)
+	{
+		SM(playerid, COLOR_GREY2, "You are in range of selftepair ID %i", id);
+	}
 	if((id = Gate_Nearest(playerid)) >= 0)
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of gate ID %i.", id);
@@ -59879,7 +60137,7 @@ CMD:nv(playerid, params[])
 	#pragma unused params
 	new id = GetNearbyVehicle(playerid);
 
-	if(!IsLawEnforcement(playerid) && PI[playerid][pAdmin] <6)
+	if(!IsLawEnforcement(playerid) && PI[playerid][pAdmin] <2)
 	{
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
 	}
@@ -64195,6 +64453,67 @@ CMD:removejg(playerid, params[])
 	SM(playerid, COLOR_WHITE, "You have removed job garage %i.", loc);
 	return 1;
 }
+CMD:createsr(playerid, params[])
+{
+    new Float:x, Float:y, Float:z, Float:a;
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_RED, "Error:"WHITE" You are not authorized to use this command.");
+	}
+    if(sscanf(params, "s[32]", "confirm"))
+	{
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createsr confirm");
+		SendClientMessage(playerid, COLOR_WHITE, " NOTE: The Selfrepair will be created at the coordinates you are standing on.");
+		return 1;
+	}
+	if(GetPlayerInterior(playerid) != 0 || GetPlayerVirtualWorld(playerid) != 0)
+	{
+	    return SCM(playerid, COLOR_RED, "Your virtual world & interior must be 0!");
+	}
+	GetPlayerPos(playerid, x, y, z);
+	GetPlayerFacingAngle(playerid, a);
+	for(new i = 0; i < MAX_SELF_REPAIR; i ++)
+	{
+		if(!srInfo[i][srExists]) 
+		{
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO selfrepair (srID, srPosx, srPosy, srPosz, srPosa) VALUES('%d','%f', '%f', '%f', '%f')", i, x, y, z, a);
+		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateSelfrepairpoint", "iiffff",playerid, i, x, y, z, a);
+		    return 1;
+		}
+	}
+
+	SCM(playerid, COLOR_RED, "Selfrepair points are full. Ask developers to increase the internal limit.");
+	return 1;
+}
+CMD:gotosr(playerid, params[])
+{
+	new srid;
+
+	if(PI[playerid][pAdmin] < 5)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	if(!PI[playerid][pAdminDuty] && PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
+	}
+	if(sscanf(params, "i", srid))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gotosr [selfrepair id]");
+	}
+	if(!(0 <= srid < MAX_SELF_REPAIR) || !srInfo[srid][srExists])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid Selfrepair ID.");
+	}
+
+	NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+
+	SetPlayerPos(playerid, srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ]+0.3);
+	SetPlayerFacingAngle(playerid, srInfo[srid][srPosA]);
+	SetCameraBehindPlayer(playerid);
+	return 1;
+}
+
 CMD:createatm(playerid, params[])
 {
     new Float:x, Float:y, Float:z, Float:a;
@@ -65083,27 +65402,6 @@ CMD:buy(playerid, params[])
 	}
 	return 1;
 }
-
-// cmd:buyammo(playerid, params[])
-// {
-// 	new businessid = GetInsideBusiness(playerid);
-// 	if(BusinessInfo[businessid][bType] != BUSINESS_GUNSHOP)
-// 	{
-// 		return SCM(playerid, COLOR_SYNTAX, "You must be in a gunshop to use this command");
-// 	}
-// 	if(PI[playerid][pWeaponLicense] == 0)
-// 	{
-// 		return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
-// 	}
-// 	if(Inventory_Count(playerid, "white money") <= 5000) return SM(playerid, COLOR_RED, "Sorry i cant give magazine for free");
-// 	if(Inventory_Count(playerid, "Magazine") >= 10) return SM(playerid, COLOR_RED, "You cant hold more than 10 Ammo.");
-//     new id = Inventory_Add(playerid, "Magazine", 2039);
-// 	if (id == -1)
-// 		return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-// 	GivePlayerCash(playerid,-5000);
-// 	SM(playerid, COLOR_GREY, "You have bought a set of magazine");
-// 	return 1;
-// }
 
 // CMD:buyammo(playerid, params[])
 // {
@@ -66557,7 +66855,7 @@ CMD:selfrepair(playerid, params[])
 	{
 		return SCM(playerid, COLOR_SYNTAX, "This vehicle doesn't need to be repaired.");
 	}
-    if(IsPlayerInRangeOfPoint(playerid, 5, 1017.836791, -917.820556, 42.179687)||IsPlayerInRangeOfPoint(playerid, 5, 370.893463, -1880.214111, 2.069421)||IsPlayerInRangeOfPoint(playerid, 5, 1800.239135, -1931.992675, 12.956347)||IsPlayerInRangeOfPoint(playerid, 5, 1641.049194, 1314.370971, 10.358293)||IsPlayerInRangeOfPoint(playerid, 5, 1640.396118, 1292.645385, 10.367129)||IsPlayerInRangeOfPoint(playerid, 5, -2026.346069, 123.672348, 28.704027))
+    if(GetNearbySelfrepair(playerid)  >= 0)
 	{
 	    PI[playerid][pLastRepair] = gettime();
         GameTextForPlayer(playerid, "Fixing Vehicle", 5000, 3);
@@ -66568,14 +66866,10 @@ CMD:selfrepair(playerid, params[])
          	VehicleInfo[vehicleid][vEngineStatus] = 0;
 	    }
         SetTimerEx("selfrepair", 5000, false, "ii", playerid, vehicleid);
-       
+    	return 1;
 	}
-	else
-	{
-         return SCM(playerid, COLOR_SYNTAX,"out of range");
-    }
-    
-	return 1;
+	SCM(playerid, COLOR_SYNTAX, "You are not in range of any Selfrepair points.");
+    return 1;
 }
 
 
@@ -68017,11 +68311,11 @@ CMD:setquantity(playerid, params[])
 }
 CMD:blackmarket(playerid, params[])
 {
-    if(PI[playerid][pGang] == -1 || PI[playerid][pGangRank] < 3)
-	{
-	     return SCM(playerid, COLOR_SYNTAX, "You are not rank 5+ in any gang at the moment.");
-	}
-	if(IsPlayerInRangeOfPoint(playerid, 2, 2160.63, -1165, -16.075))
+    // if(PI[playerid][pGang] == -1 || PI[playerid][pGangRank] < 3)
+	// {
+	//      return SCM(playerid, COLOR_SYNTAX, "You are not rank 5+ in any gang at the moment.");
+	// }
+	if(IsPlayerInRangeOfPoint(playerid, 2, 266.1835, 2930.3342, 3.5430))
     {
        ApplyActorAnimation(BlackMarketActor, "MISC", "Seat_talk_01", 4.1, 0, 1, 1, 1, 1);
        SCM(playerid, COLOR_DISPATCH, "BLACK MARKET:hey tell me the secret code otherwise you will be in trouble");
@@ -68399,7 +68693,7 @@ CMD:anticheat(playerid, params[])
 	return 1;
 }
 
-CMD:stopani(playerid, params[])
+CMD:san(playerid, params[])
 {
 	return callcmd::stopanim(playerid, params);
 }
@@ -71905,10 +72199,10 @@ CMD:pradio(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have a Portable Radio.");
 	}
-	if(GetPVarInt(playerid,"walkietd") != 1) 
-	{
-	     ShowWalkieTD(playerid, true);
-	}
+	// if(GetPVarInt(playerid,"walkietd") != 1) 
+	// {
+	//      ShowWalkieTD(playerid, true);
+	// }
 	return 1;
 }
 
@@ -81473,19 +81767,21 @@ public SV_VOID:OnPlayerActivationKeyPress(SV_UINT:playerid, SV_UINT:keyid)
     // Attach player to local stream as speaker if 'Z' key is pressed
     if(PI[playerid][pCallStage] == 2)
     {
-    	if (keyid == 0x5A && callstream[playerid]) SvAttachSpeakerToStream(callstream[playerid], playerid);
+    	if (keyid == 0x42 && callstream[playerid]) SvAttachSpeakerToStream(callstream[playerid], playerid);
     }
     if(PI[playerid][pVoiceRadio] == 1)
 	{
-	    if(keyid == 0x5A && IDStream[playerid] >= 1) SvAttachSpeakerToStream(StreamFreq[IDStream[playerid]], playerid);
+	    if(keyid == 0x42 && IDStream[playerid] >= 1) SvAttachSpeakerToStream(StreamFreq[IDStream[playerid]], playerid);
 	}
-	if (keyid == 0x5A && lstream[playerid]) SvAttachSpeakerToStream(lstream[playerid], playerid);
+	if (keyid == 0x42 && lstream[playerid]) SvAttachSpeakerToStream(lstream[playerid], playerid);
+	if (PI[playerid][pAdmin] < 9) 
+	{
+		if (keyid == 0x7B) SobeitUser(playerid); 
+		if (keyid == 0x2D) AimBotUser(playerid); 
+		if (keyid == 0x79) AimBotUser(playerid); 
+		if (keyid == 0x7A) AimBotUser(playerid);
+	}
 
-	//keybind check
-	if(keyid == 0x7B) SobeitUser(playerid); //f12
-	if(keyid == 0x2D) AimBotUser(playerid); //insert
-	if(keyid == 0x79) AimBotUser(playerid); //f10 
-	if(keyid == 0x7A) AimBotUser(playerid); //f11 not working
 }
 
 public SV_VOID:OnPlayerActivationKeyRelease(SV_UINT:playerid, SV_UINT:keyid)
@@ -81493,17 +81789,19 @@ public SV_VOID:OnPlayerActivationKeyRelease(SV_UINT:playerid, SV_UINT:keyid)
     // Detach the player from the local stream if the 'Z' key is released
     if(PI[playerid][pCallStage] == 2)
     {
-    	if (keyid == 0x5A && callstream[playerid]) SvDetachSpeakerFromStream(callstream[playerid], playerid);
+    	if (keyid == 0x42 && callstream[playerid]) SvDetachSpeakerFromStream(callstream[playerid], playerid);
     }
     if(PI[playerid][pVoiceRadio] == 1)
 	{
-         if(keyid == 0x5A && IDStream[playerid] >= 1) SvDetachSpeakerFromStream(StreamFreq[IDStream[playerid]], playerid);
+         if(keyid == 0x42 && IDStream[playerid] >= 1) SvDetachSpeakerFromStream(StreamFreq[IDStream[playerid]], playerid);
 	}
-	if (keyid == 0x5A && lstream[playerid]) SvDetachSpeakerFromStream(lstream[playerid], playerid);
-
+	if (keyid == 0x42 && lstream[playerid]) SvDetachSpeakerFromStream(lstream[playerid], playerid);
+    if(PI[playerid][pAdmin] < 9) 
+	{
 	//keybind check
-	if(keyid == 0x7B) SobeitUser(playerid); //f12
-	if(keyid == 0x79) AimBotUser(playerid); //f10
+		if(keyid == 0x7B) SobeitUser(playerid); //f12
+		if(keyid == 0x79) AimBotUser(playerid); //f10
+	}
 }
 
 stock ishex(str[])
@@ -83155,229 +83453,207 @@ CMD:craftgun(playerid, params[])
 	if(sscanf(params, "s[14]S()[32]", option, param))
 	{
 		SCM(playerid, COLOR_SYNTAX, "Usage: /craftgun [weapon]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [4500], Tec9 [5000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [6000] , AK47[7000], 9mm[3000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [8000], Sniper [15000]");
-		SCM(playerid, COLOR_YELLOW, "Gun: Katana [5500], Knife [3500]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Shotgun [45000], Tec9 [50000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: MP5 [60000] , AK47[70000], 9mm[30000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: M4A1 [80000], Sniper [95000]");
+		SCM(playerid, COLOR_YELLOW, "Gun: Katana [15000], Knife [15000]");
 		return 1;
 	}
 	if(!strcmp(option, "bat", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 50)
+		if(Inventory_Count(playerid, "Materials") < 1000)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
-		if(Inventory_HasItem(playerid, "BaseBall Bat"))
+		if(PlayerHasWeapon(playerid, 5))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "BaseBall Bat", 336);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -50);
+   			GiveWeaponToPlayer(playerid, 5, 0);
+   			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Bat.");
 		}
 	}
 	if(!strcmp(option, "shovel", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 50)
+		if(Inventory_Count(playerid, "Materials") < 1000)
 	    {
 	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.");
 		}
-		if(Inventory_HasItem(playerid, "Shovel"))
+		if(PlayerHasWeapon(playerid, 6))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "Shovel", 337);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -50);
+   			GiveWeaponToPlayer(playerid, 6, 0);
+   			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Shovel.");
 		}
 	}
 	if(!strcmp(option, "katana", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 500)
+		if(Inventory_Count(playerid, "Materials") < 15000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Katana"))
+		if(PlayerHasWeapon(playerid, 8))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-  		  	new id = Inventory_Add(playerid, "Katana", 339);
-  		  	if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -500);
+  		  	GiveWeaponToPlayer(playerid, 8, 0);
+   			GivePlayerMaterials(playerid, -15000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Katana.");
 		}
 	}
 	if(!strcmp(option, "knife", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 3500)
+		if(Inventory_Count(playerid, "Materials") < 17000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 17000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Knife"))
+		if(PlayerHasWeapon(playerid, 4))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "Knife", 335);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -3500);
+   			GiveWeaponToPlayer(playerid, 4, 0);
+   			GivePlayerMaterials(playerid, -17000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Knife.");
 		}
 	}
 	if(!strcmp(option, "9mm", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 3000)
+		if(Inventory_Count(playerid, "Materials") < 30000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 3000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 30000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Colt 45"))
+		if(PlayerHasWeapon(playerid, 22))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   		    new id = Inventory_Add(playerid, "Colt 45", 346);
-   		    if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   		    GivePlayerMaterials(playerid, -3000);
+   		    GiveWeaponToPlayer(playerid, 22, 19999);
+   		    GivePlayerMaterials(playerid, -30000);
    		    SM(playerid, COLOR_YELLOW, "You have crafted your self a 9mm Pistol");
 		}
 	}
 	if(!strcmp(option, "shotgun", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 4500)
+		if(Inventory_Count(playerid, "Materials") < 45000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 4500 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 45000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Shotgun"))
+		if(PlayerHasWeapon(playerid, 25))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "Shotgun", 349);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -4500);
+   			GiveWeaponToPlayer(playerid, 25, 19999);
+   			GivePlayerMaterials(playerid, -45000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Shotgun");
 		}
 	}
 	if(!strcmp(option, "mp5", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 6000)
+		if(Inventory_Count(playerid, "Materials") < 60000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 6000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 60000 materials");
 		}
-		if(Inventory_HasItem(playerid, "MP5"))
+		if(PlayerHasWeapon(playerid, 29))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "MP5", 353);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -6000);
+   			GiveWeaponToPlayer(playerid, 29, 19999);
+   			GivePlayerMaterials(playerid, -60000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a mp5.");
 		}
 	}
 	if(!strcmp(option, "tec9", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 5000)
+		if(Inventory_Count(playerid, "Materials") < 50000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 5000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 50000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Tec-9"))
+		if(PlayerHasWeapon(playerid, 32))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "Tec-9", 372);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -5000);
+   			GiveWeaponToPlayer(playerid, 32, 19999);
+   			GivePlayerMaterials(playerid, -50000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Tec9.");
 		}
 	}
 	if(!strcmp(option, "m4a1", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 8000)
+		if(Inventory_Count(playerid, "Materials") < 80000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 8000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 80000 materials");
 		}
-		if(Inventory_HasItem(playerid, "M4"))
+		if(PlayerHasWeapon(playerid, 31))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "M4",356);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -8000);
+   			GiveWeaponToPlayer(playerid, 31, 19999);
+   			GivePlayerMaterials(playerid, -80000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a M4A1");
 		}
 	}
 	if(!strcmp(option, "ak47", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 7000)
+		if(Inventory_Count(playerid, "Materials") < 70000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 7000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon.needs 70000 materials");
 		}
-		if(Inventory_HasItem(playerid, "AK-47"))
+		if(PlayerHasWeapon(playerid, 30))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "AK-47", 355);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -7000);
+   			GiveWeaponToPlayer(playerid, 30, 19999);
+   			GivePlayerMaterials(playerid, -70000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a AK47");
 		}
 	}
 	if(!strcmp(option, "sniper", true))
 	{
-		if(Inventory_Count(playerid, "Materials") < 15000)
+		if(Inventory_Count(playerid, "Materials") < 95000)
 	    {
-	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 15000 materials");
+	        return SCM(playerid, COLOR_SYNTAX, "You don't have enough materials to craft this weapon. needs 95000 materials");
 		}
-		if(Inventory_HasItem(playerid, "Sniper"))
+		if(PlayerHasWeapon(playerid, 34))
 		{
 		    return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 		}
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			new id = Inventory_Add(playerid, "Sniper", 358);
-   			if (id == -1)
-		       return SCM(playerid, COLOR_RED, "You don't have any inventory slots left.");
-   			GivePlayerMaterials(playerid, -15000);
+   			GiveWeaponToPlayer(playerid, 34, 19999);
+   			GivePlayerMaterials(playerid, -95000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Sniper");
 		}
 	}
@@ -90008,11 +90284,14 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 		}
 		if(playertextid == PhoneSettingsTDPage3[playerid][42]) //location toggle
 		{
+			if(PlayerRobberyData[playerid][robstarted] == 1)  return ShowNCRPPhoneNotification(playerid, "You can't turn on location now");
+
 			if(!PhoneInfo[playerid][PhLocation]){
 				PhoneInfo[playerid][PhLocation] = 1;
 				ShowNCRPPhoneNotification(playerid, "Mobile location enabled");
 				PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][43], "Off");
 			}else{
+				
 				PhoneInfo[playerid][PhLocation] = 0;
 				ShowNCRPPhoneNotification(playerid, "Mobile location disabled");
 				PlayerTextDrawSetString(playerid, PhoneSettingsTDPage3[playerid][43], "On");
@@ -91011,6 +91290,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][47]) //share location enter id
 		{
+			if(PlayerRobberyData[playerid][robstarted] == 1) return ShowNCRPPhoneNotification(playerid, "You cant share location");
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			ShowPlayerDialog(playerid, DIALOG_PHONE_LOCSHAREID, DIALOG_STYLE_INPUT, "GPS - Share Location", "Enter the id of the player to share location:", "Proceed", "Cancel");
@@ -91020,7 +91300,12 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
+			
 			new targetid = PhoneInfo[playerid][GPS_ShareId], string[80]; 
+			if(!PhoneInfo[targetid][PhLocation] )
+				{
+					return SCM(playerid, COLOR_RED, "He/she not reachable.");
+				}
 			if(!IsPlayerConnected(targetid)){
 				PlayerTextDrawSetString(playerid, PhoneGPSScreenTD[playerid][50], "Player not found.");
 				return 1;
@@ -91552,43 +91837,23 @@ stock ShowHackingScreenTD(playerid, bool:show)
 }
 WalkieTTD(playerid)
 {
-    WalkieTD[playerid][0] = CreatePlayerTextDraw(playerid, 421.000000, 290.000000, "Preview_Model");
-	PlayerTextDrawFont(playerid, WalkieTD[playerid][0], 5);
-	PlayerTextDrawLetterSize(playerid, WalkieTD[playerid][0], 0.600000, 2.000000);
-	PlayerTextDrawTextSize(playerid, WalkieTD[playerid][0], 157.000000, 157.500000);
-	PlayerTextDrawSetOutline(playerid, WalkieTD[playerid][0], 0);
-	PlayerTextDrawSetShadow(playerid, WalkieTD[playerid][0], 0);
-	PlayerTextDrawAlignment(playerid, WalkieTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, WalkieTD[playerid][0], -1);
-	PlayerTextDrawBackgroundColor(playerid, WalkieTD[playerid][0], 0);
-	PlayerTextDrawBoxColor(playerid, WalkieTD[playerid][0], 255);
-	PlayerTextDrawUseBox(playerid, WalkieTD[playerid][0], 0);
-	PlayerTextDrawSetProportional(playerid, WalkieTD[playerid][0], 1);
-	PlayerTextDrawSetSelectable(playerid, WalkieTD[playerid][0], 0);
-	PlayerTextDrawSetPreviewModel(playerid, WalkieTD[playerid][0], 2967);
-	PlayerTextDrawSetPreviewRot(playerid, WalkieTD[playerid][0], -98.000000, 360.000000, 181.000000, 0.419999);
-	PlayerTextDrawSetPreviewVehCol(playerid, WalkieTD[playerid][0], 32, 1);
+   #include "module/TextDraw/Radio/home.inc"
 
-	WalkieTD[playerid][1] = CreatePlayerTextDraw(playerid, 521.000000, 346.000000, "CHID");
-	PlayerTextDrawFont(playerid, WalkieTD[playerid][1], 1);
-	PlayerTextDrawLetterSize(playerid, WalkieTD[playerid][1], 0.283333, 0.850000);
-	PlayerTextDrawTextSize(playerid, WalkieTD[playerid][1], 560.000000, 17.000000);
-	PlayerTextDrawSetOutline(playerid, WalkieTD[playerid][1], 0);
-	PlayerTextDrawSetShadow(playerid, WalkieTD[playerid][1], 0);
-	PlayerTextDrawAlignment(playerid, WalkieTD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, WalkieTD[playerid][1], 255);
-	PlayerTextDrawBackgroundColor(playerid, WalkieTD[playerid][1], 255);
-	PlayerTextDrawBoxColor(playerid, WalkieTD[playerid][1], 50);
-	PlayerTextDrawUseBox(playerid, WalkieTD[playerid][1], 0);
-	PlayerTextDrawSetProportional(playerid, WalkieTD[playerid][1], 1);
-	PlayerTextDrawSetSelectable(playerid, WalkieTD[playerid][1], 1);
+}
+WalkieTTDchannel(playerid)
+{
+   #include "module/TextDraw/Radio/channel.inc"
 
+}
+WalkieTDconnect(playerid)
+{
+	#include "module/TextDraw/Radio/connect.inc"
 }
 FUNCTION:ShowWalkieTDEx(playerid)
 {
-	for( new i = 0; i < 2; i ++)
+	for( new i = 0; i < 79; i ++)
 	{
-		PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
+		PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -91600,9 +91865,9 @@ stock ShowWalkieTD(playerid, bool:show)
 	{
         WalkieTTD(playerid);
         SetPVarInt(playerid, "walkietd", 1);
-		for( new i = 0; i < 2; i ++)
+		for( new i = 0; i < 79; i ++)
 		{
-			PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
+			PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 		
@@ -91610,11 +91875,61 @@ stock ShowWalkieTD(playerid, bool:show)
 	else if(show == false)
 	{
 	    DeletePVar(playerid, "walkietd");
-		for( new i = 0; i < 2; i ++)
+		for( new i = 0; i < 79; i ++)
 		{
-			PlayerTextDrawHide(playerid, WalkieTD[playerid][i]);
-			PlayerTextDrawDestroy(playerid, WalkieTD[playerid][i]);
-			WalkieTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			PlayerTextDrawHide(playerid, Radio_Home[playerid][i]);
+			PlayerTextDrawDestroy(playerid, Radio_Home[playerid][i]);
+			Radio_Home[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			CancelSelectTextDraw(playerid);
+		}
+	}
+}
+stock ShowWalkieTDchannel(playerid, bool:show)
+{
+	if(show == true)
+	{
+        WalkieTTDchannel(playerid);
+        SetPVarInt(playerid, "walkietdchannel", 1);
+		for( new i = 0; i < 83; i ++)
+		{
+			PlayerTextDrawShowEx(playerid, Radio_Channel[playerid][i]);
+		}
+		SelectTextDraw(playerid, 0x33AA33AA);
+		
+	}
+	else if(show == false)
+	{
+	    DeletePVar(playerid, "walkietdchannel");
+		for( new i = 0; i < 83; i ++)
+		{
+			PlayerTextDrawHide(playerid, Radio_Channel[playerid][i]);
+			PlayerTextDrawDestroy(playerid, Radio_Channel[playerid][i]);
+			Radio_Channel[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			CancelSelectTextDraw(playerid);
+		}
+	}
+}
+stock ShowWalkieTDconnect(playerid, bool:show)
+{
+	if(show == true)
+	{
+        WalkieTDconnect(playerid);
+        SetPVarInt(playerid, "walkietdconnect", 1);
+		for( new i = 0; i < 79; i ++)
+		{
+			PlayerTextDrawShowEx(playerid, Radio_Connect[playerid][i]);
+		}
+		SelectTextDraw(playerid, 0x33AA33AA);
+		
+	}
+	else if(show == false)
+	{
+	    DeletePVar(playerid, "walkietdconnect");
+		for( new i = 0; i < 79; i ++)
+		{
+			PlayerTextDrawHide(playerid, Radio_Connect[playerid][i]);
+			PlayerTextDrawDestroy(playerid, Radio_Connect[playerid][i]);
+			Radio_Connect[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 			CancelSelectTextDraw(playerid);
 		}
 	}
@@ -91691,6 +92006,14 @@ stock InitBottomBar(playerid)
 		}
 	}
 }
+// stock InfBar(playerid)
+// {
+// 	if(!PI[playerid][pToggleTextdraws]){
+// 		for(new i = 0; i < 11; i++){
+// 			TextDrawShowForPlayer(playerid, infbar[i]);
+// 		}
+// 	}
+// }
 stock HideNameTagTD(playerid)
 {
 	for(new i = 0; i < 3; i++){
@@ -92218,11 +92541,11 @@ Player_OnPlayerConnect(playerid)
 	    chattingWith[playerid]{i} = false;
 	}
 
-	// for (new i = 0; i < 13; i ++) {
-	// 	PI[playerid][pGuns][i] = 0;
-    //   	PI[playerid][pAmmo][i] = 0;
-	//     PI[playerid][pTempWeapons][i] = 0;
-    // }
+	for (new i = 0; i < 13; i ++) {
+		PI[playerid][pGuns][i] = 0;
+      	PI[playerid][pAmmo][i] = 0;
+	    PI[playerid][pTempWeapons][i] = 0;
+    }
 
 	for(new i = 0; i < 3; i ++)
 	{
@@ -92311,8 +92634,8 @@ SampVoice(playerid)
     }
    	else if((lstream[playerid] = SvCreateDLStreamAtPlayer(12.0, SV_INFINITY, playerid, 0xFFFF00FF, "L")))
     {
-        SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'Z'");
-        SvAddKey(playerid, 0x5A);
+        SendClientMessage(playerid, COLOR_GREEN, "Your Voice Plugin is Started. You can activate it by "RED"pressing 'B'");
+        SvAddKey(playerid, 0x42);
     }
 	SvAddKey(playerid, 0x7B);
     SvAddKey(playerid, 0x79);
@@ -93170,17 +93493,28 @@ CMD:claimbiz(playerid, params[])
 stock RemoveSpace(arg[])
 {
 	new pos, result[2024];
-    strcpy(result, arg); // Copy the input string to the result
+    strcpy(result, arg);
+    while (strfind(result, " ", true) != -1) {
+        pos = strfind(result, " ", true);
+        strdel(result, pos, pos + 1);
+        strins(result, "+", pos, 240); 
+    }
+
+    return result; 
+}
+
+stock RemoveSpaceMp3(arg[])
+{
+    new pos, result[2024];
+    strcpy(result, arg); 
 
     while (strfind(result, " ", true) != -1) {
         pos = strfind(result, " ", true);
-        strdel(result, pos, pos + 1); // Remove the space
-        strins(result, "+", pos, 240); // Insert a plus sign
+        strdel(result, pos, pos + 1);
     }
 
-    return result; // Return the modified string
+    return result; 
 }
-
 FUNCTION:ResetChatBotVar(playerid)
 {
     CB_PEnabledChatBot[playerid] = 0;
@@ -93266,14 +93600,18 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/mech.inc"
 #include "module/Map/RemoveBuilding/muthuk.inc"
 #include "module/Map/RemoveBuilding/truck.inc"
+#include "module/Map/RemoveBuilding/atmmaps.inc"
 #include "module/Map/RemoveBuilding/yootools.inc"
-#include "module/Map/RemoveBuilding/xmasncrp.inc"
+// #include "module/Map/RemoveBuilding/xmasncrp.inc"
 #include "module/Map/RemoveBuilding/foodcourt.inc"
 #include "module/Map/RemoveBuilding/24nrds.inc"
 #include "module/Map/RemoveBuilding/glassbridge.inc"
 #include "module/Map/RemoveBuilding/couplecourner.inc"
 #include "module/Map/RemoveBuilding/247.inc"
 #include "module/Map/RemoveBuilding/dressshop.inc"
+#include "module/Map/RemoveBuilding/ammunation.inc"
+#include "module/Map/RemoveBuilding/airport.inc"
+// #include "module/Map/RemoveBuilding/harvest.inc"
 }
 InstagramTextDraw(playerid)
 {
