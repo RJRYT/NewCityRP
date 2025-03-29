@@ -176,3 +176,4 @@
 - Music Database updated
 - Removed inventory from ALT. use("/inv")
 - Paycheck tax & interest logic updated
+- Meatchop job updated to fix major bug
