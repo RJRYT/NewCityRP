@@ -144,3 +144,35 @@
 - Inventory/Trunk/Public Locker Log added
 - New option added to inventory item click. Ability to view item details such as weight, limit, description
 - Fuel job rate bug fixed
+
+### ---------------------V6.05.6--------------------------
+
+- Car robbery added
+- Added more atm mappings in all city
+- removed christmas mappings
+
+### ---------------------V6.05.7--------------------------
+
+- Portable radio removed(for update radio)
+
+### ---------------------V6.05.8--------------------------
+
+- Updated meatchop cash from white to black
+- update(VC) voice pushtalk button "Z" to "B"
+
+### ---------------------V6.05.9--------------------------
+
+- Added dynamic repair points
+- Added new mappings
+
+### ---------------------V6.06.0--------------------------
+
+- Updated newbie spawnpoint to LV
+- Mappings optimized
+
+### ---------------------V6.06.1--------------------------
+
+- Updated intro songs
+- Music Database updated
+- Removed inventory from ALT. use("/inv")
+- Paycheck tax & interest logic updated
