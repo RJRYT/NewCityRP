@@ -5272,120 +5272,131 @@ FUNCTION:SavePlayerVariables(playerid)
 
 SendPaycheck(playerid)
 {
+    // Variables
     new paycheck = PI[playerid][pPaycheck];
-    new interest, rate;
+    new factionPay = 0;
+    new interest;
+    new Float:apr;
+    new tax;
+    new rent = 0, renting = -1;
+    new netIncome;
 
-	switch(PI[playerid][pVIPPackage])
-	{
-	    case 0: rate = 0;
-	    case 1: rate = 1;
-	    case 2: rate = 1;
-	    case 3: rate = 1;
-	    case 4: rate = 2;
-	}
+    // Step 1: Assign APR based on VIP level
+    switch(PI[playerid][pVIPPackage])
+    {
+        case 0: apr = 2.0;   // No VIP: 2% APR
+        case 1: apr = 5.0;   // VIP 1: 5% APR
+        case 2: apr = 7.0;   // VIP 2: 7% APR
+        case 3: apr = 9.0;   // VIP 3: 9% APR
+        case 4: apr = 12.0;  // VIP 4: 12% APR
+    }
 
-	interest = (PI[playerid][pBank] / 1300) * rate;
-	if(rate == 0) interest = 100;
-	new rent = 0, renting = -1;
-    new total = paycheck + interest;
+    // Step 2: Calculate interest (hour = 1 "game day")
+    interest = floatround(PI[playerid][pBank] * (apr / 100.0) / 365.0);
 
- 	if(PI[playerid][pRentingHouse])
-	{
-		for(new i = 0; i < MAX_HOUSES; i ++)
-		{
-		    if(HouseInfo[i][hExists] && HouseInfo[i][hID] == PI[playerid][pRentingHouse] && HouseInfo[i][hRentPrice] > 0)
-		    {
-		        rent = HouseInfo[i][hRentPrice];
-		        renting = i;
-			}
-		}
-	}
-	SCM(playerid, SERVER_COLOR, "_______________| PAYDAY |________________");
-	SM(playerid, COLOR_GREY2, ""BLUE"Job Pay: "WHITE"+$%i", paycheck);
+    // Step 3: Get faction pay if applicable
+    if(PI[playerid][pFaction] >= 0 && FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]] > 0)
+    {
+        factionPay = FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]];
+    }
 
-	if(PI[playerid][pFaction] >= 0 && FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]] > 0)
-	{
-	    SM(playerid, COLOR_GREY2, "Faction Pay: {33CC33}+$%i", FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]]);
-	    total += FactionInfo[PI[playerid][pFaction]][fPaycheck][PI[playerid][pFactionRank]];
-	}
-    new tax = (total / 300) * gTax;
-    total -= tax;
-	SM(playerid, COLOR_GREY2, ""BLUE"Interest: "WHITE"+$%i "RED"(Rate:"WHITE" %.1f)", interest, floatdiv(float(rate), 10));
-	SM(playerid, COLOR_GREY2, ""BLUE"Income Tax: "WHITE"-$%i "RED"("WHITE"%i "RED"Percent)", tax, gTax);
-    
-	if(renting != -1)
-	{
-		if(total >= rent || PI[playerid][pBank] >= rent)
-		{
-		    if(total >= rent)
-	    	{
-	        	total -= rent;
-			}
-			else
-			{
-		    	PI[playerid][pBank] -= rent;
-			}
+    // Step 4: Calculate total income before tax
+    new totalIncome = paycheck + factionPay + interest;
 
-			SM(playerid, COLOR_GREY2, "Rent Paid: "SVRCLR"-$%i", rent);
-			HouseInfo[renting][hCash] += rent;
+    // Step 5: Calculate tax (gTaxRate is a global variable, e.g., 10 for 10%)
+    tax = floatround(totalIncome * (gTax / 100.0));
 
-			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE houses SET cash = %i WHERE id = %i", HouseInfo[renting][hCash], HouseInfo[renting][hID]);
-			mysql_tquery(connectionID, queryBuffer);
-		}
-		else
-		{
-		    rent = -1;
-		}
-	}
+    // Step 6: Calculate income after tax
+    netIncome = totalIncome - tax;
 
-	SM(playerid, COLOR_GREY2, ""BLUE"Old Balance: "WHITE"$%i", PI[playerid][pBank]);
-	SCM(playerid, SERVER_COLOR, "________________________________________");
-	if((gDoubleXP) || PI[playerid][pDoubleXP] > 0) {
-		SM(playerid, COLOR_GREY2, ""BLUE"New Balance: "WHITE"$%i", (PI[playerid][pBank] + total) * 2);
-	} else {
-		SM(playerid, COLOR_GREY2, ""BLUE"New Balance: "WHITE"$%i", PI[playerid][pBank] + total);
-	}
-	if(rent == -1)
-	{
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET rentinghouse = 0 WHERE uid = %i", PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
+    // Step 7: Handle rent
+    if(PI[playerid][pRentingHouse])
+    {
+        for(new i = 0; i < MAX_HOUSES; i++)
+        {
+            if(HouseInfo[i][hExists] && HouseInfo[i][hID] == PI[playerid][pRentingHouse] && HouseInfo[i][hRentPrice] > 0)
+            {
+                rent = HouseInfo[i][hRentPrice];
+                renting = i;
+                break;
+            }
+        }
+    }
 
-		PI[playerid][pRentingHouse] = 0;
-	    SCM(playerid, COLOR_RED, "You couldn't afford to pay rent and were evicted as a result.");
-	}
+    if(renting != -1)
+    {
+        if(netIncome >= rent)
+        {
+            netIncome -= rent;
+            HouseInfo[renting][hCash] += rent;
+            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE houses SET cash = %i WHERE id = %i", HouseInfo[renting][hCash], HouseInfo[renting][hID]);
+            mysql_tquery(connectionID, queryBuffer);
+        }
+        else if(PI[playerid][pBank] >= rent)
+        {
+            PI[playerid][pBank] -= rent;
+            HouseInfo[renting][hCash] += rent;
+            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE houses SET cash = %i WHERE id = %i", HouseInfo[renting][hCash], HouseInfo[renting][hID]);
+            mysql_tquery(connectionID, queryBuffer);
+        }
+        else
+        {
+            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET rentinghouse = 0 WHERE uid = %i", PI[playerid][pID]);
+            mysql_tquery(connectionID, queryBuffer);
+            PI[playerid][pRentingHouse] = 0;
+            rent = -1; // Flag for eviction
+        }
+    }
 
-	AddToTaxVault(tax);
+    // Step 8: Update bank balance
+    new oldBalance = PI[playerid][pBank];
+    PI[playerid][pBank] += netIncome;
 
-	if((gDoubleXP) || PI[playerid][pDoubleXP] > 0) {
-		PI[playerid][pEXP] += 2;
-		PI[playerid][pBank] += total * 2;
-	} else {
-	    PI[playerid][pEXP]++;
-	    PI[playerid][pBank] += total;
-	}
-	if(PI[playerid][pGang] >= 0)
-	{
-	    GiveGangPoints(PI[playerid][pGang], 1);
-	}
+    // Step 9: Handle double XP
+    new expGain = 1;
+    if(gDoubleXP || PI[playerid][pDoubleXP] > 0)
+    {
+        expGain = 2;
+        PI[playerid][pBank] += netIncome; // Double the deposit
+    }
+    PI[playerid][pEXP] += expGain;
 
+    // Step 10: Update player stats
     PI[playerid][pHours]++;
     PI[playerid][pMinutes] = 0;
     PI[playerid][pPaycheck] = 0;
-
-	if(PI[playerid][pWeaponRestricted] > 0)
+    if(PI[playerid][pGang] >= 0)
 	{
-		PI[playerid][pWeaponRestricted]--;
+	    GiveGangPoints(PI[playerid][pGang], 1);
 	}
-	if((!gDoubleXP) && PI[playerid][pDoubleXP] > 0)
-	{
-	    PI[playerid][pDoubleXP]--;
+    if(PI[playerid][pWeaponRestricted] > 0) PI[playerid][pWeaponRestricted]--;
+    if(!gDoubleXP && PI[playerid][pDoubleXP] > 0)
+    {
+        PI[playerid][pDoubleXP]--;
+        if(PI[playerid][pDoubleXP] > 0)
+            SM(playerid, COLOR_YELLOW, "Double XP token expires in %i hours.", PI[playerid][pDoubleXP]);
+        else
+            SCM(playerid, COLOR_YELLOW, "Your double XP token has expired.");
+    }
+    AddToTaxVault(tax);
 
-	    if(PI[playerid][pDoubleXP] > 0)
-	        SM(playerid, COLOR_YELLOW, "Your double XP token expires in %i more hours.", PI[playerid][pDoubleXP]);
-		else
-		    SCM(playerid, COLOR_YELLOW, "Your double XP token has expired.");
-	}
+    // Step 11: Provide clear feedback
+	SCM(playerid, SERVER_COLOR, "_______________| PAYDAY |________________");
+	if(paycheck > 0) SM(playerid, COLOR_GREY2, ""BLUE"Job Pay: {33CC33}+$%i", paycheck);
+	if(factionPay > 0) SM(playerid, COLOR_GREY2, ""BLUE"Faction Pay: {33CC33}+$%i", factionPay);
+	SM(playerid, COLOR_GREY2, ""BLUE"Bank Interest: {33CC33}+$%i "WHITE"("RED"APR:"WHITE" %.1f%)", interest, apr);
+	SM(playerid, COLOR_GREY2, ""BLUE"Total Earnings: {33CC33}+$%i", totalIncome);
 
+	if(rent > 0 && rent != -1) SM(playerid, COLOR_GREY2, "Rent Paid: "SVRCLR"-$%i", rent);
+	else if(rent == -1) SM(playerid, COLOR_RED, "You couldn't afford to pay rent and were evicted as a result.");
+	SM(playerid, COLOR_GREY2, ""BLUE"Income Tax: "WHITE"-$%i "RED"("WHITE"%i Percent"RED")", tax, gTax);
+	SM(playerid, COLOR_GREY2, ""BLUE"Net Income: "WHITE"$%i", netIncome);
+
+	if(expGain == 2) SM(playerid, COLOR_YELLOW, "Double XP Bonus: "WHITE"+$%i", netIncome);
+	SM(playerid, COLOR_GREY2, ""BLUE"Previous Balance: "WHITE"$%i | "BLUE"New Balance: "WHITE"$%i", oldBalance, PI[playerid][pBank]);
+	SCM(playerid, SERVER_COLOR, "________________________________________");
+
+    // Step 12: Save to database
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 1, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
     mysql_tquery(connectionID, queryBuffer);
 }
