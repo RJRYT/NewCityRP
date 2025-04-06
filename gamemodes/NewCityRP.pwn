@@ -42576,9 +42576,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a 9mm from the gang stash.", GetRPName(playerid));
-							new logString[600];
-							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a 9mm from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
-							SendFormatedLog(Dcc_wep_Logs, logString);
+							1152.649536, 167.548156, 27.943857
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a 9mm from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
                         case GANGWEAPON_SDPISTOL:
