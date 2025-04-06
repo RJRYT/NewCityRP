@@ -605,7 +605,7 @@ DCMD:setupverify(author, channel, params[])
     if(sscanf(params, "is[36]", choice, channelid))
 	{
 	    DCC_SendChannelMessage(channel, "> Usage: !setupverify [choice] [Id]");
-	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. Guild Id\n2. Whitelist Role\n3. WhiteList Channel\n4. Command channel\n5. Tab channel\n6. Announcement channel\n7. Staff role");
+	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. Guild Id\n2. Whitelist Role\n3. WhiteList Channel\n4. Command channel\n5. Tab channel\n6. Announcement channel\n7. Staff role\n8. Admin chat");
 	    return 1;
 	}
 	switch(choice)
@@ -775,6 +775,30 @@ DCMD:setupverify(author, channel, params[])
     		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
     		return DCC_SendChannelEmbedMessage(channel, embed);
 	    }
+		case 8: {
+	        new DCC_Channel:ch;
+	    	ch = DCC_FindChannelById(channelid);
+	    	if(ch == DCC_INVALID_CHANNEL) {
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
+	    		return 1;
+	    	}
+	    	DCC_GetChannelName(ch, name);
+
+	    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE server_info SET DccAdmin = '%e' WHERE id = 1", channelid);
+			mysql_tquery(connectionID, queryBuffer);
+			Dcc_Achat = channelid;
+			main();
+			DCC_SendCheckMessage(channelid, "From Now ingame admin announcement can only done from here.");
+
+	        format(footer, sizeof(footer), "New City Roleplay | Done by %s | %s", username, GetDate());
+			format(title, sizeof(title), "NCRP Discord Verification Setup");
+			format(str, sizeof(str), "```\nThe ingame admin announcement channel id for Discord verification is added sucessfully for NCRP.\nChannel Name: %s\nChannel Id: %s\n```", name, channelid);
+			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
+    		DCC_SetEmbedColor(embed, 0x0000FFFF);
+    		DCC_SetEmbedFooter(embed, footer);
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
+    		return DCC_SendChannelEmbedMessage(channel, embed);
+	    }
 	    default: {
 	    	DCC_SendChannelMessage(channel, "`Please provide a valid choice to continue.`");
 	    	return 1;
@@ -795,7 +819,7 @@ DCMD:setuplogger(author, channel, params[])
     if(sscanf(params, "is[36]", choice, channelid))
 	{
 	    DCC_SendChannelMessage(channel, "> Usage: !setuplogger [choice] [Id]");
-	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. cheats logging\n2. Discord report logging\n3. cash transfer logging\n4. admin logging\n5. faction logging\n6. gang logging\n7. command logger\n8. global chat logger\n9. db error logger\n10. Other logger\n11. kill logger");
+	    DCC_SendChannelMessage(channel, "Avilable Choice: \n1. cheats logging\n2. Discord report logging\n3. cash transfer logging\n4. admin logging\n5. faction logging\n6. gang logging\n7. command logger\n8. global chat logger\n9. db error logger\n10. Other logger\n11. kill logger\n12. wepon logger");
 	    return 1;
 	}
 	switch(choice)
@@ -1058,6 +1082,30 @@ DCMD:setuplogger(author, channel, params[])
 	        format(footer, sizeof(footer), "New City Roleplay | Done by %s | %s", username, GetDate());
 			format(title, sizeof(title), "NCRP Discord Logger");
 			format(str, sizeof(str), "```\nThe kill logger channel id for Discord logging is added sucessfully for NCRP.\nChannel Name: %s\nChannel Id: %s\n```", name, channelid);
+			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
+    		DCC_SetEmbedColor(embed, 0x0000FFFF);
+    		DCC_SetEmbedFooter(embed, footer);
+    		DCC_SetEmbedImage(embed, "https://rjryt.github.io/images/ncrpbanner.gif");
+    		return DCC_SendChannelEmbedMessage(channel, embed);
+	    }
+		case 12: {
+	        new DCC_Channel:ch;
+	    	ch = DCC_FindChannelById(channelid);
+	    	if(ch == DCC_INVALID_CHANNEL) {
+	    		DCC_SendChannelMessage(channel, "> Please provide a valid channel id");
+	    		return 1;
+	    	}
+	    	DCC_GetChannelName(ch, name);
+
+	    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE server_info SET weplog = '%e' WHERE id = 1", channelid);
+			mysql_tquery(connectionID, queryBuffer);
+			Dcc_wep_Logs = channelid;
+			main();
+			DCC_SendCheckMessage(channelid, "From Now Wepon give logs with post here.");
+
+	        format(footer, sizeof(footer), "New City Roleplay | Done by %s | %s", username, GetDate());
+			format(title, sizeof(title), "NCRP Discord Wepon Logger");
+			format(str, sizeof(str), "```\nThe logger channel id for Discord wepon logging is added sucessfully for NCRP.\nChannel Name: %s\nChannel Id: %s\n```", name, channelid);
 			new DCC_Embed:embed = DCC_CreateEmbed(title, str);
     		DCC_SetEmbedColor(embed, 0x0000FFFF);
     		DCC_SetEmbedFooter(embed, footer);
@@ -1402,6 +1450,7 @@ DCMD:rjryt(author, channel, params[])
     SendMessageToDiscord(Dcc_GChat, "`Test...g chat` <@"Dcc_RJRYT">");
     SendMessageToDiscord(Dcc_SqlError, "`Test...sql` <@"Dcc_RJRYT">");
     SendMessageToDiscord(Dcc_Logs, "`Test...other logs` <@"Dcc_RJRYT">");
+    SendMessageToDiscord(Dcc_wep_Logs, "`Test...wep logs` <@"Dcc_RJRYT">");\
     SendMessageToDiscord(Dcc_Whitelist, "`Test...mod log & cmds` <@"Dcc_RJRYT">");
     SendMessageToDiscord(Dcc_Whitelist, "`Test...whitelist` <@"Dcc_RJRYT">");
     SendMessageToDiscord(Dcc_KillLog, "`Test...kill log` <@"Dcc_RJRYT">");

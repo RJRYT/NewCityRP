@@ -1791,6 +1791,7 @@ stock GetWeaponModel(weaponid)
 new DCC_Channel:mysqlerror;
 //new DCC_Channel:gchatlog;
 new DCC_Channel:DcAnn;
+new DCC_Channel:DcAdc;
 //new DCC_Channel:cmdlogs;
 //new DCC_Channel:modlog;
 new DCC_Channel:Whchannel;
@@ -1807,6 +1808,7 @@ main()
     mysqlerror = DCC_FindChannelById(Dcc_SqlError);
     //gchatlog = DCC_FindChannelById(Dcc_GChat);
     DcAnn = DCC_FindChannelById(Dcc_Announce);
+	DcAdc = DCC_FindChannelById(Dcc_Achat);
     //cmdlogs = DCC_FindChannelById(Dcc_CmdLog);
     //modlog = DCC_FindChannelById(Dcc_ModLog);
     Whchannel = DCC_FindChannelById(Dcc_Whitelist);
@@ -17845,7 +17847,9 @@ FUNCTION:OnQueryFinished(threadid, extraid)
                  cache_get_field_content(0, "DccGChat", Dcc_GChat, connectionID, 36);
                  cache_get_field_content(0, "DccSqlError", Dcc_SqlError, connectionID, 36);
                  cache_get_field_content(0, "DccLogs", Dcc_Logs, connectionID, 36);
+                 cache_get_field_content(0, "weplog", Dcc_wep_Logs, connectionID, 36);//weplog
                  cache_get_field_content(0, "DccAnnounce", Dcc_Announce, connectionID, 36);
+                 cache_get_field_content(0, "DccAdmin", Dcc_Achat, connectionID, 36);
                  cache_get_field_content(0, "DccStaffRole", Dcc_StaffRole, connectionID, 36);
                  if(!gDiamondRate) gDiamondRate = 1000;
                  if(!gGoldRate) gGoldRate = 600;
@@ -19089,8 +19093,9 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		        PointInfo[pointid][pProfits] = cache_get_field_content_int(i, "profits");
 		        PointInfo[pointid][pTime] = cache_get_field_content_int(i, "time");
 		        PointInfo[pointid][pPointX] = cache_get_field_content_float(i, "point_x");
-		        PointInfo[pointid][pPointY] = cache_get_field_content_float(i, "point_y");
+				PointInfo[pointid][pPointY] = cache_get_field_content_float(i, "point_y");
 		        PointInfo[pointid][pPointZ] = cache_get_field_content_float(i, "point_z");
+		        PointInfo[pointid][pRadius] = cache_get_field_content_float(i, "radius");
 		        PointInfo[pointid][pPointInterior] = cache_get_field_content_int(i, "pointinterior");
 		        PointInfo[pointid][pPointWorld] = cache_get_field_content_int(i, "pointworld");
 		        PointInfo[pointid][pCaptureTime] = 0;
@@ -20785,7 +20790,7 @@ public OnGameModeInit()
 	#include "module/Map/register.inc"
 	#include "module/Map/tggh_ext.inc"
 	#include "module/Map/tggh_int.inc"
-	// #include "module/Map/xmasncrp.inc"
+	// #include "module/Map/turfv2.inc"
 	#include "module/Map/foodcourt.inc"
 	#include "module/Map/24nrds.inc"
 	#include "module/Map/glassbridge.inc"
@@ -20866,6 +20871,7 @@ public OnGameModeExit()
 public OnPlayerConnect(playerid)
 {
 	if(IsPlayerNPC(playerid)) return true;
+	TeleportToPoint[playerid] = -1;
 	performBotCheck(playerid);
 	CreatePlayerTextDraws(playerid);
 	SampVoice(playerid);
@@ -20882,6 +20888,7 @@ public OnPlayerConnect(playerid)
 	noclipdata[playerid][accelmul]   	= 0.0;
 
 	PI[playerid][pSafezoneEnter] = 0;
+	
 
 	gConnections++;
 	gOnline += 1;
@@ -21091,8 +21098,8 @@ public FCNPC_OnReachDestination(npcid)
 }
 FUNCTION:TeleportTurfKnockPlayer(playerid)
 {
-	SetPlayerPos(playerid, 343.0, -1801.4, 4.7);
-	SetFreezePos(playerid, 343.0, -1801.4, 4.7);
+	SetPlayerPos(playerid, 358.3, -1764.9, 5.7); 
+	SetFreezePos(playerid, 358.3, -1764.9, 5.7);
 	PI[playerid][pInjured] = 0;
 	SetScriptHealth(playerid, 50.0);
 	ClearAnimations(playerid, 1);
@@ -21112,6 +21119,15 @@ public OnPlayerSpawn(playerid)
 	ShowNameTagTD(playerid);
     
     TextDrawShowForPlayer(playerid, Textdraw3);
+	if(TeleportToPoint[playerid] != -1)
+    {
+        new i = TeleportToPoint[playerid];
+        SetPlayerPos(playerid, PointInfo[i][pPointX], PointInfo[i][pPointY], PointInfo[i][pPointZ]);
+        SetPlayerInterior(playerid, PointInfo[i][pPointInterior]);
+        SetPlayerVirtualWorld(playerid, PointInfo[i][pPointWorld]);
+        TeleportToPoint[playerid] = -1;
+        SendClientMessage(playerid, -1, "You died in a point war and have been teleported to another point.");
+    }
 	if(PI[playerid][pSetup])
 	{
 	    if(PI[playerid][pTutorial])
@@ -21157,6 +21173,7 @@ public OnPlayerSpawn(playerid)
 			TeleportTurfKnockPlayer(playerid);
 		}
 	}
+	
 	else
 	{
 	    PI[playerid][pJoinedEvent] = 0;
@@ -21183,6 +21200,7 @@ public OnPlayerSpawn(playerid)
 			PI[playerid][pDeathCooldown] = 10;
 			PI[playerid][pDeathCool] = 30;
 	    }
+		
 	    else if(PI[playerid][pHospital])
 	    {
 	        if(PI[playerid][pInsurance] == 0)
@@ -21210,7 +21228,40 @@ public OnPlayerSpawn(playerid)
 	 		SetPlayerVirtualWorld(playerid, PI[playerid][pWorld]);
 			SetWeapons(playerid);
 		}
-	}
+		}
+		//pointwar
+		if (PointStarted == 1) 
+		{
+			for (new pointid = 0; pointid < MAX_POINTS; pointid++)
+			{
+				printf("[DEBUG] Checking point %d: X=%.2f, Y=%.2f, Z=%.2f, Radius=%.2f", 
+					pointid, PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], 
+					PointInfo[pointid][pPointZ], PointInfo[pointid][pRadius]);
+
+				
+					if (IsPlayerInRangeOfPoint(playerid, PointInfo[pointid][pRadius], PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], PointInfo[pointid][pPointZ]))
+					{
+						printf("[DEBUG] Player %d is in range of point %d with radius 100", playerid, pointid);
+						SCM(playerid, COLOR_DOCTOR, "You are in a point with radius 100.");
+						
+						if (PI[playerid][pInjured])
+						{
+							printf("[DEBUG] Player %d is injured, teleporting", playerid);
+							TeleportTurfKnockPlayer(playerid);
+						}
+						break; 
+					}
+					else
+					{
+						printf("[DEBUG] Player %d is NOT in range of point %d (radius 100)", playerid, pointid);
+					}
+			}
+		}
+		else
+		{
+			printf("[DEBUG] PointStarted is %d, skipping check for player %d", PointStarted, playerid);
+		}
+
 	return 1;
 }
 
@@ -21350,6 +21401,8 @@ public OnPlayerDeath(playerid, killerid, reason)
 	        PI[playerid][pWorld] = GetPlayerVirtualWorld(playerid);
 		}
 	}
+	
+
 
 	if(PI[playerid][pCallLine] != INVALID_PLAYER_ID)
 	{
@@ -24627,6 +24680,16 @@ public DCC_OnMessageCreate(DCC_Message:message)
     	new string[528];
     	format(string, sizeof(string), "```Mesage sent : %s```",msg);
     	SendEmbedMsg(DcAnn, "New City Roleplay", string);
+    }
+	if (strcmp(channel_id, Dcc_Achat) == 0)
+    {
+	
+    	format(msg,sizeof(msg), "{33FFF0}[Admin Chat] : {FFFFFF}%s: %s",user_name,msg);
+    	SAM(-1,msg);
+    	new string[528];
+    	format(string, sizeof(string), "```Mesage sent : %s```",msg);
+    	SendEmbedMsg(DcAdc, "New City Roleplay", string);
+		
     }
     return 1;
 }
@@ -42513,6 +42576,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a 9mm from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a 9mm from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a 9mm from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
                         case GANGWEAPON_SDPISTOL:
@@ -42537,6 +42603,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a silenced pistol from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a silenced wpistol from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            //Log_Write("log_gang", "%s (uid: %i) withdraws a silenced pistol from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_DEAGLE:
@@ -42561,6 +42630,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a Desert Eagle from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a Desert Eagle from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a Desert Eagle from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_SHOTGUN:
@@ -42585,6 +42657,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a shotgun from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a Shortgun from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a shotgun from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_UZI:
@@ -42609,6 +42684,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a Micro Uzi from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a Uzi from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a Micro Uzi from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_MP5:
@@ -42633,6 +42711,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws an MP5 from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a Mp5 from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws an MP5 from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_AK47:
@@ -42657,6 +42738,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws an AK-47 from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a Ak-47 from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws an AK-47 from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_M4:
@@ -42681,6 +42765,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws an M4 from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a M4 from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws an M4 from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_RIFLE:
@@ -42705,6 +42792,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a rifle from the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a rifle from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a rifle from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 					}
@@ -42727,6 +42817,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a 9mm in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a 9mm in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
+
 				            Log_Write("log_gang", "%s (uid: %i) deposits a 9mm in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
                         case GANGWEAPON_SDPISTOL:
@@ -42743,6 +42837,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a silenced pistol in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a pistol in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a silenced pistol in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_DEAGLE:
@@ -42759,6 +42856,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a Desert Eagle in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a Desert Eagle in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a Desert Eagle in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_SHOTGUN:
@@ -42775,6 +42875,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a shotgun in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a shotgun in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a shotgun in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_SPAS12:
@@ -42791,6 +42894,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a SPAS-12 in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a SPAS-12 in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a SPAS-12 in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_SAWNOFF:
@@ -42807,6 +42913,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a sawnoff shotgun in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a sawnoff shotgun in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a sawnoff shotgun in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
                         case GANGWEAPON_TEC9:
@@ -42823,6 +42932,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a Tec-9 in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a Tec-9 in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a Tec-9 in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_UZI:
@@ -42839,6 +42951,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a Micro Uzi in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a Uzi in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a Micro Uzi in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_MP5:
@@ -42855,6 +42970,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits an MP5 in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a Mp5 in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits an MP5 in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_AK47:
@@ -42871,6 +42989,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits an AK-47 in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a AK-47 in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits an AK-47 in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_M4:
@@ -42887,6 +43008,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits an M4 in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a M4 in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits an M4 in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_RIFLE:
@@ -42903,6 +43027,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a rifle in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a rifle in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a rifle in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_SNIPER:
@@ -42919,6 +43046,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a sniper rifle in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a 9mm in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a sniper rifle in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 						case GANGWEAPON_MOLOTOV:
@@ -42935,6 +43065,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s deposits a molotov in the gang stash.", GetRPName(playerid));
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON DEPOSIT]: %s (uid: %i) deposits a 9mm in the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) deposits a molotov in the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
 					}
@@ -49912,8 +50045,11 @@ CMD:give(playerid, params[])
 
 	    SM(targetid, COLOR_WHITE, "%s has given you their %s.", GetRPName(playerid), GetWeaponNameEx(weaponid));
 	    SM(playerid, COLOR_WHITE, "You have given %s your %s.", GetRPName(targetid), GetWeaponNameEx(weaponid));
+		new logString[600];
+		format(logString, sizeof(logString), "[WEAPON GIVE] %s has given  %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
+		SendFormatedLog(Dcc_wep_Logs, logString);
 
-	    SendProximityMessage(playerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s passes over their %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
+	    SendProximityMessage(playerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s passes over their", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
 	   
 	}
 	return 1;
@@ -51529,13 +51665,18 @@ CMD:a(playerid, params[])
 	        {
 	        	SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %.*s... > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), MAX_SPLIT_LENGTH, params);
 	            SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": ...%s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params[MAX_SPLIT_LENGTH]);
+				
 			}
 			else
 			{
 				SM(i, 0xD1E0BAFF, ""RED"%s{D1E0BA} %s {F9B64A}%s"WHITE": %s > ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
+				
 			}
 		}
 	}
+	new logString[1024];
+	format(logString, sizeof(logString), "[ADMIN] %s %s %s: %s ", GetAdminDivision(playerid),GetAdminRank(playerid), GetRPName(playerid), params);
+	SendFormatedLog(Dcc_Achat, logString);
 
 	return 1;
 }
@@ -61222,6 +61363,9 @@ CMD:gp(playerid, params[])
 	SM(playerid, COLOR_AQUA, "Weapon %s give to %s ammo: %d.", GetWeaponNameEx(wep), GetRPName(targetid), amm);
 	return 1;
 }
+
+
+		
 CMD:sk(playerid, params[])
 {
 	if(!isDeveloper(playerid))
@@ -79268,6 +79412,42 @@ CMD:gsellcar(playerid, params[])
 	DespawnVehicle(vehicleid, false);
 	return 1;
 }
+CMD:startpointwar(playerid, params[])
+{
+    new pointid;
+    printf("[DEBUG] Params for /startpointwar: '%s'", params); // Log the input
+    if(sscanf(params, "i", pointid))
+    {
+        printf("[DEBUG] sscanf failed for player %d", playerid); // Log failure
+        return SendClientMessage(playerid, -1, "Usage: /startpointwar [pointid]");
+    }
+    
+    if(pointid < 0 || pointid >= MAX_POINTS || !PointInfo[pointid][pExists])
+        return SendClientMessage(playerid, -1, "Invalid point ID.");
+    
+    if(PointStarted == 1)
+        return SendClientMessage(playerid, -1, "Point war is already started for this point.");
+    
+    PointStarted = 1;
+    SendClientMessage(playerid, -1, "Point war has been started. This point can now be captured.");
+    return 1;
+}
+CMD:endpointwar(playerid, params[])
+{
+    new pointid;
+    if(sscanf(params, "i", pointid))
+        return SendClientMessage(playerid, -1, "Usage: /endpointwar [pointid]");
+    
+    if(pointid < 0 || pointid >= MAX_POINTS || !PointInfo[pointid][pExists])
+        return SendClientMessage(playerid, -1, "Invalid point ID.");
+    
+    if(PointStarted == 0)
+        return SendClientMessage(playerid, -1, "Point war is not started for this point.");
+    
+    PointStarted = 0;
+    SendClientMessage(playerid, -1, "Point war has been stopped. This point can no longer be captured.");
+    return 1;
+}
 CMD:createpoint(playerid, params[])
 {
     new type, name[32];
@@ -79300,6 +79480,7 @@ CMD:createpoint(playerid, params[])
 	        PointInfo[i][pExists] = 1;
 	        PointInfo[i][pType] = type;
 	        PointInfo[i][pProfits] = 0;
+			PointInfo[i][pRadius] = 100.0;
 	        PointInfo[i][pCapturedGang] = -1;
 	        PointInfo[i][pTime] = 24;
 	        PointInfo[i][pPointInterior] = GetPlayerInterior(playerid);
@@ -79308,9 +79489,10 @@ CMD:createpoint(playerid, params[])
         	PointInfo[i][pCapturer] = INVALID_PLAYER_ID;
 	        PointInfo[i][pText] = Text3D:INVALID_3DTEXT_ID;
 	        PointInfo[i][pPickup] = -1;
+			PointStarted = 0;
 
-	        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO points (id, name, type, point_x, point_y, point_z, pointinterior, pointworld) VALUES(%i, '%e', %i, '%f', '%f', '%f', %i, %i)", i, name, type, PointInfo[i][pPointX], PointInfo[i][pPointY], PointInfo[i][pPointZ], PointInfo[i][pPointInterior], PointInfo[i][pPointWorld]);
-	        mysql_tquery(connectionID, queryBuffer);
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO points (id, name, type, point_x, point_y, point_z, pointinterior, pointworld, radius) VALUES(%i, '%e', %i, '%f', '%f', '%f', %i, %i, %f)", i, name, type, PointInfo[i][pPointX], PointInfo[i][pPointY], PointInfo[i][pPointZ], PointInfo[i][pPointInterior], PointInfo[i][pPointWorld], PointInfo[i][pRadius]);
+        	mysql_tquery(connectionID, queryBuffer);
 
 	        ReloadPoint(i);
 
@@ -79621,6 +79803,10 @@ CMD:capture(playerid, params[])
 		    if(PointInfo[i][pCapturer] != INVALID_PLAYER_ID && PI[PointInfo[i][pCapturer]][pGang] == PI[playerid][pGang])
 		    {
 		        return SCM(playerid, COLOR_SYNTAX, "This point is already being captured by your gang.");
+			}
+			if(PointStarted == 0)
+			{
+		        return SCM(playerid, COLOR_SYNTAX, "Point war is not started tell pw-staff to start");
 			}
 
 		    foreach(new x : Player)

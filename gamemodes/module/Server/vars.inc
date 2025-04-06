@@ -24,6 +24,7 @@ new PlayerText:ChatBotTD[MAX_PLAYERS][4];
 //Turf Influence
 new PlayerText:TurfInfluence[MAX_PLAYERS][5];
 new WarTeam1, WarTeam2, WarTurf, WarTimeStart, WarReadyToStart, TurfStarted;
+new PointStarted;
 
 //_____[BANK RENY]______
 new elevDoor[2];//Elevator Doors
@@ -69,6 +70,9 @@ new ReconnectIP[MAX_PLAYERS][32];
 new bool: Reconnecting[MAX_PLAYERS];
 
 new gScriptObject[MAX_OBJECTS char];
+
+new TeleportToPoint[MAX_PLAYERS];
+
 
 new PreviousSkin[MAX_PLAYERS];
 new
@@ -348,7 +352,7 @@ new gConnections, gTotalRegistered, gTotalKills, gTotalDeaths, gTotalHours;
 new gGoldRate, gDiamondRate;
 new Vale_Id = -1, Doc_Id = -1, Doc_Veh = -1;
 new g_Meats = 850, g_Crops = 850, g_Fish = 1000;
-new Dcc_Announce[36], Dcc_Logs[36], Dcc_SqlError[36], Dcc_GChat[36], Dcc_CmdLog[36], Dcc_ModLog[36], Dcc_Whitelist[36], Dcc_KillLog[36], Dcc_GangChat[36], Dcc_FactionLog[36], Dcc_AdminLog[36], Dcc_CashLog[36], Dcc_Report[36], Dcc_CheatLog[36], Dcc_WhRole[36], Dcc_Guild[36], Dcc_TabChannel[36], Dcc_StaffRole[36];
+new Dcc_Announce[36], Dcc_Logs[36], Dcc_SqlError[36], Dcc_GChat[36], Dcc_CmdLog[36], Dcc_ModLog[36], Dcc_Whitelist[36], Dcc_KillLog[36], Dcc_GangChat[36], Dcc_FactionLog[36], Dcc_AdminLog[36], Dcc_CashLog[36], Dcc_Report[36], Dcc_CheatLog[36], Dcc_WhRole[36], Dcc_Guild[36], Dcc_TabChannel[36], Dcc_StaffRole[36], Dcc_wep_Logs[36], Dcc_Achat[36];
 new gDoubleXP;
 new gGMX;
 new gLastSave;
