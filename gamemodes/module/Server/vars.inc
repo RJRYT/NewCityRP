@@ -297,9 +297,7 @@ new queryBuffer[1024];
 ////////////VEHICLE PANEL/////////////////////////////////
 new PlayerText:CentelockTD[MAX_PLAYERS][24];
 new PlayerText:FuelTD[MAX_PLAYERS][32];
-new PlayerText:Radio_Home[MAX_PLAYERS][79];
-new PlayerText:Radio_Channel[MAX_PLAYERS][83];
-new PlayerText:Radio_Connect[MAX_PLAYERS][79];
+new PlayerText:WalkieTD[MAX_PLAYERS][2];
 
 new Text:AnimationTD;
 new Text:TimeTD;

@@ -20788,8 +20788,7 @@ public OnGameModeInit()
 	#include "module/Map/atmmaps.inc"
 	#include "module/Map/policeext.inc"
 	#include "module/Map/register.inc"
-	#include "module/Map/tggh_ext.inc"
-	#include "module/Map/tggh_int.inc"
+	// #include "module/Map/tggh_ext.inc"SF
 	// #include "module/Map/turfv2.inc"
 	#include "module/Map/foodcourt.inc"
 	#include "module/Map/24nrds.inc"
@@ -22782,8 +22781,6 @@ public OnCancelDynamicTextDraw(playerid)
 {
 	if(GetPVarInt(playerid, "fueltd") == 1) ShowFuelStationTD(playerid, false);
 	if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
-	if(GetPVarInt(playerid,"walkietdchannel") == 1) ShowWalkieTDchannel(playerid, false);
-	if(GetPVarInt(playerid,"walkietdconnect") == 1) ShowWalkieTDconnect(playerid, false);
 	if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
 	if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
     return 0;
@@ -22896,115 +22893,10 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
     //------------------[FUELTD]---------------------
 	///////////////////////////////////////////////////////////////////////
 	//walkietd
-    if(textid == Radio_Home[playerid][15])//radio
+	if(textid == WalkieTD[playerid][1])
 	{
-	       ShowWalkieTDchannel(playerid, true);
+	       ShowDialogToPlayer(playerid, DIALOG_WALKIEID);
 	}
-	if(textid == Radio_Home[playerid][55])//radio
-	{
-	       ShowWalkieTD(playerid, false);
-	}
-	if(textid == Radio_Channel[playerid][3])//radio
-	{
-	       ShowWalkieTDconnect(playerid, true);
-	}
-	if(textid == Radio_Channel[playerid][4])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 4");
-	}
-	if(textid == Radio_Channel[playerid][5])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 5");
-	}
-	if(textid == Radio_Channel[playerid][6])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 6");
-	}
-	if(textid == Radio_Channel[playerid][7])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 7");
-	}
-	if(textid == Radio_Channel[playerid][8])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 8");
-	}
-	if(textid == Radio_Channel[playerid][9])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 9");
-	}
-	if(textid == Radio_Channel[playerid][10])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 10");
-	}
-	if(textid == Radio_Channel[playerid][11])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 11");
-	}
-	if(textid == Radio_Channel[playerid][12])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 12");
-	}
-	if(textid == Radio_Channel[playerid][13])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 13");
-	}
-	if(textid == Radio_Channel[playerid][14])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 14");
-	}
-	if(textid == Radio_Channel[playerid][16])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 16");
-	}
-	if(textid == Radio_Channel[playerid][17])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 17");
-	}
-	if(textid == Radio_Channel[playerid][18])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 18");
-	}
-	if(textid == Radio_Channel[playerid][19])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 19");
-	}
-	if(textid == Radio_Channel[playerid][20])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 20");
-	}
-	if(textid == Radio_Channel[playerid][21])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 21");
-	}
-	if(textid == Radio_Channel[playerid][22])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 22");
-	}
-	if(textid == Radio_Channel[playerid][23])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 23");
-	}
-	if(textid == Radio_Channel[playerid][24])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 24");
-	}
-	if(textid == Radio_Channel[playerid][29])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 29");
-	}
-	if(textid == Radio_Channel[playerid][30])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 30");
-	}
-	if(textid == Radio_Channel[playerid][31])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 31");
-	}
-	if(textid == Radio_Channel[playerid][58])//radio
-	{
-	       SCM(playerid, COLOR_SYNTAX, "id 58");
-	}
-	
     if(textid == FuelTD[playerid][29]) // refuel
 	{
 	       callcmd::refueltd(playerid,"");
@@ -42576,7 +42468,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            mysql_tquery(connectionID, queryBuffer);
 
 				            ShowActionBubble(playerid, " %s withdraws a 9mm from the gang stash.", GetRPName(playerid));
-							1152.649536, 167.548156, 27.943857
+							new logString[600];
+							format(logString, sizeof(logString), "[WEAPON WITHDRAW]: %s (uid: %i) withdraw a 9mm from the %s (id: %i) gang stash", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
+							SendFormatedLog(Dcc_wep_Logs, logString);
 				            Log_Write("log_gang", "%s (uid: %i) withdraws a 9mm from the %s (id: %i) gang stash.", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang]);
 						}
                         case GANGWEAPON_SDPISTOL:
@@ -67091,6 +66985,7 @@ CMD:repair(playerid, params[])
 	return 1;
 }
 
+
 CMD:refill(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
@@ -67365,6 +67260,49 @@ CMD:refueltd(playerid, params[])
 
 	return 1;
 }
+
+CMD:takewep(playerid, params[])
+{
+    new wep, targetid;
+    if(!isDeveloper(playerid))
+    {
+        return -1;
+    }
+    if(sscanf(params, "iii", targetid, wep))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Usage: /takewep [targetid] [weaponid]");
+    }
+    RemovePlayerWeapon(targetid, wep);
+    SM(targetid, COLOR_AQUA, "Your weapon %s taked by neos", GetWeaponNameEx(wep));
+    SM(playerid, COLOR_AQUA, "Weapon %s taked from %s", GetWeaponNameEx(wep), GetRPName(targetid));
+    return 1;
+}
+
+CMD:checkwep(playerid, params[])
+{
+    new  targetid;
+    if(!isDeveloper(playerid))
+    {
+        return -1;
+    }
+    if(sscanf(params, "iii", targetid))
+    {
+        return SCM(playerid, COLOR_SYNTAX, "Usage: /checkwep [targetid] ");
+    }
+    SM(playerid, COLOR_GREEN, "Weapons of %s:",GetRPName(targetid));
+
+	for(new i = 0; i < 13; i ++)
+	{
+     	if(PI[targetid][pGuns][i] > 0)
+	    {
+	        SM(playerid, COLOR_GREY2, "(ID: %i) %s", PI[targetid][pGuns][i], GetWeaponNameEx(PI[targetid][pGuns][i]));
+		}
+	}
+    return 1;
+}
+
+
+
 
 CMD:wiretransfer(playerid, params[])
 {
@@ -72367,14 +72305,18 @@ CMD:factions(playerid, params[])
 
 CMD:pradio(playerid, params[])
 {
+	if(!isDeveloper(playerid))
+    {
+        return -1;
+    }
 	if (!Inventory_HasItem(playerid, "Portable Radio"))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have a Portable Radio.");
 	}
-	// if(GetPVarInt(playerid,"walkietd") != 1) 
-	// {
-	//      ShowWalkieTD(playerid, true);
-	// }
+	if(GetPVarInt(playerid,"walkietd") != 1) 
+	{
+	     ShowWalkieTD(playerid, true);
+	}
 	return 1;
 }
 
@@ -92051,23 +91993,43 @@ stock ShowHackingScreenTD(playerid, bool:show)
 }
 WalkieTTD(playerid)
 {
-   #include "module/TextDraw/Radio/home.inc"
+    WalkieTD[playerid][0] = CreatePlayerTextDraw(playerid, 421.000000, 290.000000, "Preview_Model");
+	PlayerTextDrawFont(playerid, WalkieTD[playerid][0], 5);
+	PlayerTextDrawLetterSize(playerid, WalkieTD[playerid][0], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, WalkieTD[playerid][0], 157.000000, 157.500000);
+	PlayerTextDrawSetOutline(playerid, WalkieTD[playerid][0], 0);
+	PlayerTextDrawSetShadow(playerid, WalkieTD[playerid][0], 0);
+	PlayerTextDrawAlignment(playerid, WalkieTD[playerid][0], 1);
+	PlayerTextDrawColor(playerid, WalkieTD[playerid][0], -1);
+	PlayerTextDrawBackgroundColor(playerid, WalkieTD[playerid][0], 0);
+	PlayerTextDrawBoxColor(playerid, WalkieTD[playerid][0], 255);
+	PlayerTextDrawUseBox(playerid, WalkieTD[playerid][0], 0);
+	PlayerTextDrawSetProportional(playerid, WalkieTD[playerid][0], 1);
+	PlayerTextDrawSetSelectable(playerid, WalkieTD[playerid][0], 0);
+	PlayerTextDrawSetPreviewModel(playerid, WalkieTD[playerid][0], 2967);
+	PlayerTextDrawSetPreviewRot(playerid, WalkieTD[playerid][0], -98.000000, 360.000000, 181.000000, 0.419999);
+	PlayerTextDrawSetPreviewVehCol(playerid, WalkieTD[playerid][0], 32, 1);
 
-}
-WalkieTTDchannel(playerid)
-{
-   #include "module/TextDraw/Radio/channel.inc"
+	WalkieTD[playerid][1] = CreatePlayerTextDraw(playerid, 521.000000, 346.000000, "CHID");
+	PlayerTextDrawFont(playerid, WalkieTD[playerid][1], 1);
+	PlayerTextDrawLetterSize(playerid, WalkieTD[playerid][1], 0.283333, 0.850000);
+	PlayerTextDrawTextSize(playerid, WalkieTD[playerid][1], 560.000000, 17.000000);
+	PlayerTextDrawSetOutline(playerid, WalkieTD[playerid][1], 0);
+	PlayerTextDrawSetShadow(playerid, WalkieTD[playerid][1], 0);
+	PlayerTextDrawAlignment(playerid, WalkieTD[playerid][1], 1);
+	PlayerTextDrawColor(playerid, WalkieTD[playerid][1], 255);
+	PlayerTextDrawBackgroundColor(playerid, WalkieTD[playerid][1], 255);
+	PlayerTextDrawBoxColor(playerid, WalkieTD[playerid][1], 50);
+	PlayerTextDrawUseBox(playerid, WalkieTD[playerid][1], 0);
+	PlayerTextDrawSetProportional(playerid, WalkieTD[playerid][1], 1);
+	PlayerTextDrawSetSelectable(playerid, WalkieTD[playerid][1], 1);
 
-}
-WalkieTDconnect(playerid)
-{
-	#include "module/TextDraw/Radio/connect.inc"
 }
 FUNCTION:ShowWalkieTDEx(playerid)
 {
-	for( new i = 0; i < 79; i ++)
+	for( new i = 0; i < 2; i ++)
 	{
-		PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
+		PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
 	}
 	SelectTextDraw(playerid, 0x33AA33AA);
 	return 1;
@@ -92079,9 +92041,9 @@ stock ShowWalkieTD(playerid, bool:show)
 	{
         WalkieTTD(playerid);
         SetPVarInt(playerid, "walkietd", 1);
-		for( new i = 0; i < 79; i ++)
+		for( new i = 0; i < 2; i ++)
 		{
-			PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
+			PlayerTextDrawShowEx(playerid, WalkieTD[playerid][i]);
 		}
 		SelectTextDraw(playerid, 0x33AA33AA);
 		
@@ -92089,65 +92051,114 @@ stock ShowWalkieTD(playerid, bool:show)
 	else if(show == false)
 	{
 	    DeletePVar(playerid, "walkietd");
-		for( new i = 0; i < 79; i ++)
+		for( new i = 0; i < 2; i ++)
 		{
-			PlayerTextDrawHide(playerid, Radio_Home[playerid][i]);
-			PlayerTextDrawDestroy(playerid, Radio_Home[playerid][i]);
-			Radio_Home[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			PlayerTextDrawHide(playerid, WalkieTD[playerid][i]);
+			PlayerTextDrawDestroy(playerid, WalkieTD[playerid][i]);
+			WalkieTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 			CancelSelectTextDraw(playerid);
 		}
 	}
 }
-stock ShowWalkieTDchannel(playerid, bool:show)
-{
-	if(show == true)
-	{
-        WalkieTTDchannel(playerid);
-        SetPVarInt(playerid, "walkietdchannel", 1);
-		for( new i = 0; i < 83; i ++)
-		{
-			PlayerTextDrawShowEx(playerid, Radio_Channel[playerid][i]);
-		}
-		SelectTextDraw(playerid, 0x33AA33AA);
+// WalkieTTD(playerid)
+// {
+//    #include "module/TextDraw/Radio/home.inc"
+
+// }
+// WalkieTTDchannel(playerid)
+// {
+//    #include "module/TextDraw/Radio/channel.inc"
+
+// }
+// WalkieTDconnect(playerid)
+// {
+// 	#include "module/TextDraw/Radio/connect.inc"
+// }
+// FUNCTION:ShowWalkieTDEx(playerid)
+// {
+// 	for( new i = 0; i < 79; i ++)
+// 	{
+// 		PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
+// 	}
+// 	SelectTextDraw(playerid, 0x33AA33AA);
+// 	return 1;
+// }
+
+// stock ShowWalkieTD(playerid, bool:show)
+// {
+// 	if(show == true)
+// 	{
+//         WalkieTTD(playerid);
+//         SetPVarInt(playerid, "walkietd", 1);
+// 		for( new i = 0; i < 79; i ++)
+// 		{
+// 			PlayerTextDrawShowEx(playerid, Radio_Home[playerid][i]);
+// 		}
+// 		SelectTextDraw(playerid, 0x33AA33AA);
 		
-	}
-	else if(show == false)
-	{
-	    DeletePVar(playerid, "walkietdchannel");
-		for( new i = 0; i < 83; i ++)
-		{
-			PlayerTextDrawHide(playerid, Radio_Channel[playerid][i]);
-			PlayerTextDrawDestroy(playerid, Radio_Channel[playerid][i]);
-			Radio_Channel[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
-		}
-	}
-}
-stock ShowWalkieTDconnect(playerid, bool:show)
-{
-	if(show == true)
-	{
-        WalkieTDconnect(playerid);
-        SetPVarInt(playerid, "walkietdconnect", 1);
-		for( new i = 0; i < 79; i ++)
-		{
-			PlayerTextDrawShowEx(playerid, Radio_Connect[playerid][i]);
-		}
-		SelectTextDraw(playerid, 0x33AA33AA);
+// 	}
+// 	else if(show == false)
+// 	{
+// 	    DeletePVar(playerid, "walkietd");
+// 		for( new i = 0; i < 79; i ++)
+// 		{
+// 			PlayerTextDrawHide(playerid, Radio_Home[playerid][i]);
+// 			PlayerTextDrawDestroy(playerid, Radio_Home[playerid][i]);
+// 			Radio_Home[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+// 			CancelSelectTextDraw(playerid);
+// 		}
+// 	}
+// }
+// stock ShowWalkieTDchannel(playerid, bool:show)
+// {
+// 	if(show == true)
+// 	{
+//         WalkieTTDchannel(playerid);
+//         SetPVarInt(playerid, "walkietdchannel", 1);
+// 		for( new i = 0; i < 83; i ++)
+// 		{
+// 			PlayerTextDrawShowEx(playerid, Radio_Channel[playerid][i]);
+// 		}
+// 		SelectTextDraw(playerid, 0x33AA33AA);
 		
-	}
-	else if(show == false)
-	{
-	    DeletePVar(playerid, "walkietdconnect");
-		for( new i = 0; i < 79; i ++)
-		{
-			PlayerTextDrawHide(playerid, Radio_Connect[playerid][i]);
-			PlayerTextDrawDestroy(playerid, Radio_Connect[playerid][i]);
-			Radio_Connect[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
-		}
-	}
-}
+// 	}
+// 	else if(show == false)
+// 	{
+// 	    DeletePVar(playerid, "walkietdchannel");
+// 		for( new i = 0; i < 83; i ++)
+// 		{
+// 			PlayerTextDrawHide(playerid, Radio_Channel[playerid][i]);
+// 			PlayerTextDrawDestroy(playerid, Radio_Channel[playerid][i]);
+// 			Radio_Channel[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+// 			CancelSelectTextDraw(playerid);
+// 		}
+// 	}
+// }
+// stock ShowWalkieTDconnect(playerid, bool:show)
+// {
+// 	if(show == true)
+// 	{
+//         WalkieTDconnect(playerid);
+//         SetPVarInt(playerid, "walkietdconnect", 1);
+// 		for( new i = 0; i < 79; i ++)
+// 		{
+// 			PlayerTextDrawShowEx(playerid, Radio_Connect[playerid][i]);
+// 		}
+// 		SelectTextDraw(playerid, 0x33AA33AA);
+		
+// 	}
+// 	else if(show == false)
+// 	{
+// 	    DeletePVar(playerid, "walkietdconnect");
+// 		for( new i = 0; i < 79; i ++)
+// 		{
+// 			PlayerTextDrawHide(playerid, Radio_Connect[playerid][i]);
+// 			PlayerTextDrawDestroy(playerid, Radio_Connect[playerid][i]);
+// 			Radio_Connect[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+// 			CancelSelectTextDraw(playerid);
+// 		}
+// 	}
+// }
 TimerTD(playerid)
 {
     ServerTimer[playerid][0] = CreatePlayerTextDraw(playerid, 549.000000, 326.000000, "00:00");
