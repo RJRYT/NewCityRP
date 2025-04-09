@@ -177,7 +177,6 @@ PlayerTextDrawSetOutline(playerid, Radio_Connect[playerid][17], 0);
 PlayerTextDrawBackgroundColor(playerid, Radio_Connect[playerid][17], 255);
 PlayerTextDrawFont(playerid, Radio_Connect[playerid][17], 4);
 PlayerTextDrawSetProportional(playerid, Radio_Connect[playerid][17], 1);
-PlayerTextDrawSetSelectable(playerid, Radio_Connect[playerid][17], 1);
 
 Radio_Connect[playerid][18] = CreatePlayerTextDraw(playerid, 559.000, 360.000, "LD_SPAC:white");
 PlayerTextDrawTextSize(playerid, Radio_Connect[playerid][18], 1.000, 5.000);
@@ -319,7 +318,6 @@ PlayerTextDrawSetOutline(playerid, Radio_Connect[playerid][31], 1);
 PlayerTextDrawBackgroundColor(playerid, Radio_Connect[playerid][31], 150);
 PlayerTextDrawFont(playerid, Radio_Connect[playerid][31], 1);
 PlayerTextDrawSetProportional(playerid, Radio_Connect[playerid][31], 1);
-PlayerTextDrawSetSelectable(playerid, Radio_Connect[playerid][31], 1);
 
 Radio_Connect[playerid][32] = CreatePlayerTextDraw(playerid, 523.000, 263.000, "LD_SPAC:white");
 PlayerTextDrawTextSize(playerid, Radio_Connect[playerid][32], -5.000, 163.000);

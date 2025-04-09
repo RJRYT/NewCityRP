@@ -3,6 +3,8 @@
 #define VERSION          "V6.06.1"
 #define REVISION         "NCRP V6"
 #define SERVER_NAME      "NEW CITY ROLEPLAY"
+#define SERVER_SHORT_A   "NC"
+#define SERVER_SHORT_B   "RP"
 #define SERVER_UPDATE    "V6"
 #define SERVER_DIALOG    "{EC7063}"SERVER_NAME" "WHITE""VERSION""
 #define SERVER_URL       "ncrp.gitbook.io"

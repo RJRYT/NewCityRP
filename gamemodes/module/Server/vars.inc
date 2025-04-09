@@ -92,7 +92,7 @@ new skladmeatall;
 new BlackMarketActor;
 
 // Speedo meter by RJRYT
-new PlayerText:Speeddraw[MAX_PLAYERS][8];
+new PlayerText:Speeddraw[MAX_PLAYERS][12];
 new PlayerBar:fuel_bar[MAX_PLAYERS];
 new PlayerBar:dmg_bar[MAX_PLAYERS];
 
@@ -297,14 +297,12 @@ new queryBuffer[1024];
 ////////////VEHICLE PANEL/////////////////////////////////
 new PlayerText:CentelockTD[MAX_PLAYERS][24];
 new PlayerText:FuelTD[MAX_PLAYERS][32];
-new PlayerText:Radio_Home[MAX_PLAYERS][79];
-new PlayerText:Radio_Channel[MAX_PLAYERS][83];
-new PlayerText:Radio_Connect[MAX_PLAYERS][79];
+new PlayerText:WalkieTD[MAX_PLAYERS][2];
 
 new Text:AnimationTD;
 new Text:TimeTD;
 new Text:NCRPAnnounceTD[7];
-new Text:NCRPNameTag[3];
+new Text:NCRPNameTag[24];
 
 // GTA V inspired
 new Text:BannedTD[5];

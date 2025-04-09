@@ -11,13 +11,13 @@ new const CommandAccessList[][] =
 
 new const AutoMessages[][] =
 {
-	"~p~NCRP BOT ~r~~h~Abusing newbie channel will result in mutes, frequent abuse will be punished with a ban.",
-	"~p~NCRP BOT  ~r~~h~It's not nice to DM, it can also lead you to punishment or ban.",
-	"~p~NCRP BOT  ~g~AUTOSAVE~r~~h~ Don't worry your account automatically save from database.",
-	"~p~NCRP BOT ~r~~h~need help or guide you at here! use ~p~ /guide",
-	"~p~NCRP BOT ~r~~h~need Know about us and updates?  Visit "SERVER_URL"",
-	"~p~NCRP BOT ~r~~h~are you bored?  Chat with bot ~p~/chatbot",
-	"~p~NCRP BOT ~r~~h~Mod vehicles with selfmod~p~ /selftune~r~~h~ if no mechanic is online"
+	"~r~NC~w~RP ~p~BOT ~r~~h~Abusing newbie channel will result in mutes, frequent abuse will be punished with a ban.",
+	"~r~NC~w~RP ~p~BOT  ~r~~h~It's not nice to DM, it can also lead you to punishment or ban.",
+	"~r~NC~w~RP ~p~BOT  ~g~AUTOSAVE~r~~h~ Don't worry your account automatically save from database.",
+	"~r~NC~w~RP ~p~BOT ~r~~h~need help or guide you at here! use ~p~ /guide",
+	"~r~NC~w~RP ~p~BOT ~r~~h~need Know about us and updates?  Visit "SERVER_URL"",
+	"~r~NC~w~RP ~p~BOT ~r~~h~are you bored?  Chat with bot ~p~/chatbot",
+	"~r~NC~w~RP ~p~BOT ~r~~h~Mod vehicles with selfmod~p~ /selftune~r~~h~ if no mechanic is online"
 };
 
 
