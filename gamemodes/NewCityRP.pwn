@@ -12637,30 +12637,7 @@ FUNCTION:ShowMainMenuCamera(playerid)
     InterpolateCameraPos(playerid, 281.193115, -874.239746, 468.853118, 1441.877929, -893.084533, 99.154869, 5000);
 	InterpolateCameraLookAt(playerid, 284.856597, -873.483947, 465.535339, 1439.958984, -888.602478, 98.046501, 5000);
 
-	TextDrawHideForPlayer(playerid, IntroTD[0]);
-	TextDrawHideForPlayer(playerid, IntroTD[1]);
-	TextDrawHideForPlayer(playerid, IntroTD[2]);
-	TextDrawHideForPlayer(playerid, IntroTD[3]);
-	TextDrawHideForPlayer(playerid, IntroTD[4]);
-	TextDrawHideForPlayer(playerid, IntroTD[5]);
-	TextDrawHideForPlayer(playerid, IntroTD[6]);
-	TextDrawHideForPlayer(playerid, IntroTD[7]);
-	TextDrawHideForPlayer(playerid, IntroTD[8]);
-	TextDrawHideForPlayer(playerid, IntroTD[9]);
-	TextDrawHideForPlayer(playerid, IntroTD[10]);
-	TextDrawHideForPlayer(playerid, IntroTD[11]);
-	TextDrawHideForPlayer(playerid, IntroTD[12]);
-	TextDrawHideForPlayer(playerid, IntroTD[13]);
-	TextDrawHideForPlayer(playerid, IntroTD[14]);
-	TextDrawHideForPlayer(playerid, IntroTD[15]);
-	TextDrawHideForPlayer(playerid, IntroTD[16]);
-	TextDrawHideForPlayer(playerid, IntroTD[17]);
-	TextDrawHideForPlayer(playerid, IntroTD[18]);
-	TextDrawHideForPlayer(playerid, IntroTD[19]);
-	TextDrawHideForPlayer(playerid, IntroTD[20]);
-	TextDrawHideForPlayer(playerid, IntroTD[21]);
-	HidePlayerProgressBar(playerid, IntroBar[playerid][0]);
-	DestroyPlayerProgressBar(playerid, IntroBar[playerid][0]);
+	HidePlayerIntroTextdraw(playerid);
 }
 FUNCTION:UnfreezeNewbie(playerid)
 {
@@ -12980,22 +12957,22 @@ FUNCTION:SecondTimer()
 				    if(VehicleHasEngine(vehicleid))
 				    {
 					    format(string, sizeof(string), "%.0f", GetVehicleSpeedKMH(vehicleid));
-					    PlayerTextDrawSetString(i, Speeddraw[i][1], string);
+					    PlayerTextDrawSetString(i, Speeddraw[i][9], string);
 
 					    format(string, sizeof(string), "%i%", vehicleFuel[vehicleid]);
-					    PlayerTextDrawSetString(i, Speeddraw[i][6], string);
+					    PlayerTextDrawSetString(i, Speeddraw[i][3], string);
 					
 					    format(string, sizeof(string), "%.0f%", dmg);
-					    PlayerTextDrawSetString(i, Speeddraw[i][7], string);
+					    PlayerTextDrawSetString(i, Speeddraw[i][6], string);
 
-					    format(string, sizeof(string), "%s", (GetVehicleParams(vehicleid, VEHICLE_DOORS)) ? ("~g~l") : ("~r~l"));
-					    PlayerTextDrawSetString(i, Speeddraw[i][4], string);
+					    // format(string, sizeof(string), "%s", (GetVehicleParams(vehicleid, VEHICLE_DOORS)) ? ("~g~l") : ("~r~l"));
+					    // PlayerTextDrawSetString(i, Speeddraw[i][4], string);
 
-					    format(string, sizeof(string), "%s", (ExBJck[i]) ? ("~g~sb") : ("~r~sb"));
-					    PlayerTextDrawSetString(i, Speeddraw[i][5], string);
+					    // format(string, sizeof(string), "%s", (ExBJck[i]) ? ("~g~sb") : ("~r~sb"));
+					    // PlayerTextDrawSetString(i, Speeddraw[i][5], string);
 					    
-					    SetPlayerProgressBarValue(i, dmg_bar[i], health);
-					    SetPlayerProgressBarValue(i, fuel_bar[i], vehicleFuel[vehicleid]);
+					    // SetPlayerProgressBarValue(i, dmg_bar[i], health);
+					    // SetPlayerProgressBarValue(i, fuel_bar[i], vehicleFuel[vehicleid]);
 				    }
 				    for(new x = 0; x < MAX_DEPLOYABLES; x++)
 				   {
@@ -17596,100 +17573,137 @@ FUNCTION:AtmApply(playerid)
 }
 FUNCTION:Showintro1(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[4]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 12.000000);
+	for(new i = 0; i < 10; i++) {
+		if(i != 2) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~N");
 	SetTimerEx("Showintro2", 300, false, "i", playerid);
 }
 FUNCTION:Showintro2(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading.");
-    TextDrawShowForPlayer(playerid, IntroTD[5]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 18.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 3) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NE");
 	SetTimerEx("Showintro3", 300, false, "i", playerid);
 }
 FUNCTION:Showintro3(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[6]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 24.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 4) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW");
 	SetTimerEx("Showintro4", 300, false, "i", playerid);
 }
 FUNCTION:Showintro4(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading..");
-    TextDrawShowForPlayer(playerid, IntroTD[7]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 30.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 5) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW C");
 	SetTimerEx("Showintro5", 300, false, "i", playerid);
 }
 FUNCTION:Showintro5(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[8]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 31.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 6) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CI");
 	SetTimerEx("Showintro6", 300, false, "i", playerid);
 }
 FUNCTION:Showintro6(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading...");
-    TextDrawShowForPlayer(playerid, IntroTD[9]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 42.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 7) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CIT");
 	SetTimerEx("Showintro7", 300, false, "i", playerid);
 }
 FUNCTION:Showintro7(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[10]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 48.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 8) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CITY");
 	SetTimerEx("Showintro8", 300, false, "i", playerid);
 }
 FUNCTION:Showintro8(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading");
-    TextDrawShowForPlayer(playerid, IntroTD[11]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 54.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 9) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "N~w~EW CITY R");
 	SetTimerEx("Showintro9", 300, false, "i", playerid);
 }
 FUNCTION:Showintro9(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[12]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 60.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 0) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NE~w~W CITY RO");
 	SetTimerEx("Showintro10", 300, false, "i", playerid);
 }
 FUNCTION:Showintro10(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading.");
-    TextDrawShowForPlayer(playerid, IntroTD[13]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 66.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 1) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW~w~ CITY ROL");
 	SetTimerEx("Showintro11", 300, false, "i", playerid);
 }
 FUNCTION:Showintro11(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[14]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 72.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 2) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW C~w~ITY ROLE");
 	SetTimerEx("Showintro12", 300, false, "i", playerid);
 }
 FUNCTION:Showintro12(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading..");
-    TextDrawShowForPlayer(playerid, IntroTD[15]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 75.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 3) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CI~w~TY ROLEP");
 	SetTimerEx("Showintro13", 300, false, "i", playerid);
 }
 FUNCTION:Showintro13(playerid)
 {
-    TextDrawShowForPlayer(playerid, IntroTD[16]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 88.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 4) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CIT~w~Y ROLEPL");
 	SetTimerEx("Showintro14", 300, false, "i", playerid);
 }
 FUNCTION:Showintro14(playerid)
 {
-    TextDrawSetString(IntroTD[21], "loading...");
-    TextDrawShowForPlayer(playerid, IntroTD[17]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 90.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 5) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CITY ~w~ROLEPLA");
 	SetTimerEx("Showintro15", 300, false, "i", playerid);
 }
 FUNCTION:Showintro15(playerid)
 {
-    TextDrawSetString(IntroTD[21], "connected");
-    TextDrawShowForPlayer(playerid, IntroTD[18]);
-    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 99.000000);
+    for(new i = 0; i < 10; i++) {
+		if(i != 6) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CITY ~w~ROLEPLAY");
 	SetTimerEx("ShowMainMenuCamera", 300, false, "i", playerid);
 }
 FUNCTION:OnQueryFinished(threadid, extraid)
@@ -20936,8 +20950,6 @@ public OnPlayerDisconnect(playerid, reason)
 		PI[playerid][pNavY] = 0.0;
 		PI[playerid][pNavZ] = 0.0;
 	}
-	DestroyPlayerProgressBar(playerid, fuel_bar[playerid]);
-	DestroyPlayerProgressBar(playerid, dmg_bar[playerid]);
 	if(lstream[playerid])
     {
         SvDeleteStream(lstream[playerid]);
@@ -20969,6 +20981,53 @@ public OnPlayerDisconnect(playerid, reason)
 	return true;
 }
 
+stock CreatePlayerIntroTextdraw(playerid) {
+	IntroTDPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 440.000, 382.000, "NEW CITY ~w~ROLEPLAY");
+	PlayerTextDrawLetterSize(playerid, IntroTDPlayer[playerid][0], 0.589, 3.499);
+	PlayerTextDrawAlignment(playerid, IntroTDPlayer[playerid][0], 1);
+	PlayerTextDrawColor(playerid, IntroTDPlayer[playerid][0], -16776961);
+	PlayerTextDrawSetShadow(playerid, IntroTDPlayer[playerid][0], 0);
+	PlayerTextDrawSetOutline(playerid, IntroTDPlayer[playerid][0], 0);
+	PlayerTextDrawBackgroundColor(playerid, IntroTDPlayer[playerid][0], 150);
+	PlayerTextDrawFont(playerid, IntroTDPlayer[playerid][0], 1);
+	PlayerTextDrawSetProportional(playerid, IntroTDPlayer[playerid][0], 1);
+
+	IntroTDPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 538.000, 410.000, "V7.09.09");
+	PlayerTextDrawLetterSize(playerid, IntroTDPlayer[playerid][1], 0.180, 1.299);
+	PlayerTextDrawAlignment(playerid, IntroTDPlayer[playerid][1], 2);
+	PlayerTextDrawColor(playerid, IntroTDPlayer[playerid][1], -16776961);
+	PlayerTextDrawSetShadow(playerid, IntroTDPlayer[playerid][1], 0);
+	PlayerTextDrawSetOutline(playerid, IntroTDPlayer[playerid][1], 0);
+	PlayerTextDrawBackgroundColor(playerid, IntroTDPlayer[playerid][1], 150);
+	PlayerTextDrawFont(playerid, IntroTDPlayer[playerid][1], 1);
+	PlayerTextDrawSetProportional(playerid, IntroTDPlayer[playerid][1], 1);
+}
+
+stock ShowPlayerIntroTextdraw(playerid) {
+	CreatePlayerIntroTextdraw(playerid);
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "");
+	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][1], VERSION);
+	PlayerTextDrawShowEx(playerid, IntroTDPlayer[playerid][0]);
+	PlayerTextDrawShowEx(playerid, IntroTDPlayer[playerid][1]);
+	TextDrawShowForPlayer(playerid, IntroTD[10]);
+	TextDrawShowForPlayer(playerid, IntroTD[11]);
+	TextDrawShowForPlayer(playerid, IntroTD[12]);
+	for(new i = 0; i < 10; i++) {
+		if(i != 1) TextDrawShowForPlayer(playerid, IntroTD[i]);
+		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+}
+
+stock HidePlayerIntroTextdraw(playerid) {
+	PlayerTextDrawHideEx(playerid, IntroTDPlayer[playerid][0]);
+	PlayerTextDrawHideEx(playerid, IntroTDPlayer[playerid][1]);
+	PlayerTextDrawDestroy(playerid, IntroTDPlayer[playerid][0]);
+	PlayerTextDrawDestroy(playerid, IntroTDPlayer[playerid][1]);
+	for(new i = 0; i < 13; i++) {
+		TextDrawHideForPlayer(playerid, IntroTD[i]);
+	}
+}
+
 public OnPlayerRequestClass(playerid, classid)
 {
     if(PI[playerid][pKicked]) return 0;
@@ -20986,23 +21045,11 @@ public OnPlayerRequestClass(playerid, classid)
 		TogglePlayerSpectating(playerid, 1);
 		SetPlayerColor(playerid, 0xFFFFFF00);
 
-		PI[playerid][pOnLoginPage] = 0;
-        IntroBar[playerid][0] = CreatePlayerProgressBar(playerid, 216.000000, 229.000000, 187.000000, 2.000000, 16777215, 100.000000, 0);
-	    SetPlayerProgressBarValue(playerid, IntroBar[playerid][0], 6.000000);
-
-        TextDrawShowForPlayer(playerid, IntroTD[0]);
-		TextDrawShowForPlayer(playerid, IntroTD[1]);
-		TextDrawShowForPlayer(playerid, IntroTD[2]);
-		TextDrawShowForPlayer(playerid, IntroTD[3]);
-		TextDrawShowForPlayer(playerid, IntroTD[19]);
-		TextDrawShowForPlayer(playerid, IntroTD[20]);
-		TextDrawShowForPlayer(playerid, IntroTD[21]);
-		TextDrawSetString(IntroTD[21], "");
-		ShowPlayerProgressBar(playerid, IntroBar[playerid][0]);
+		ShowPlayerIntroTextdraw(playerid);
 		SetTimerEx("Showintro1", 300, false, "i", playerid);
 		//interpolate camera login
-        // InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
-	    // InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
+        InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
+	    InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
 
 	}
 	return 1;
@@ -91917,12 +91964,10 @@ SpeedoMeterTTD(playerid)
 }
 FUNCTION:SpeedometerTDEx(playerid)
 {
-	for( new i = 0; i < 8; i ++)
+	for( new i = 0; i < 10; i ++)
 	{
 		PlayerTextDrawShowEx(playerid, Speeddraw[playerid][i]);
 	}
-	ShowPlayerProgressBar(playerid, fuel_bar[playerid]);
-	ShowPlayerProgressBar(playerid, dmg_bar[playerid]);
 }
 stock ShowSpeedoTD(playerid, bool:show)
 {
@@ -91932,26 +91977,20 @@ stock ShowSpeedoTD(playerid, bool:show)
 		SetTimerEx("SpeedometerTDEx", 200, false, "d", playerid);
         SetPVarInt(playerid, "speedoTD", 1);
         
-		for( new i = 0; i < 8; i ++)
+		for( new i = 0; i < 10; i ++)
 		{
 			PlayerTextDrawShowEx(playerid, Speeddraw[playerid][i]);
 		}
-		ShowPlayerProgressBar(playerid, fuel_bar[playerid]);
-	    ShowPlayerProgressBar(playerid, dmg_bar[playerid]);
 	}
 	else if(show == false)
 	{
 	    DeletePVar(playerid, "speedoTD");
-		for( new i = 0; i < 8; i ++) if(IsValidDynamicPlayerTextDraw(playerid, Speeddraw[playerid][i]))
+		for( new i = 0; i < 10; i ++) if(IsValidDynamicPlayerTextDraw(playerid, Speeddraw[playerid][i]))
 		{
 			PlayerTextDrawHide(playerid, Speeddraw[playerid][i]);
 			PlayerTextDrawDestroy(playerid, Speeddraw[playerid][i]);
 			Speeddraw[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 		}
-		HidePlayerProgressBar(playerid, dmg_bar[playerid]);
-	    HidePlayerProgressBar(playerid, fuel_bar[playerid]);
-	    DestroyPlayerProgressBar(playerid, fuel_bar[playerid]);
-	    DestroyPlayerProgressBar(playerid, dmg_bar[playerid]);
 	}
 }
 

@@ -97,7 +97,7 @@
 	PlayerTextDrawFont(playerid, Speeddraw[playerid][8], 1);
 	PlayerTextDrawSetProportional(playerid, Speeddraw[playerid][8], 1);
 
-	Speeddraw[playerid][9] = CreatePlayerTextDraw(playerid, 305.000, 379.000, "0");
+	Speeddraw[playerid][9] = CreatePlayerTextDraw(playerid, 324.000, 379.000, "0");
 	PlayerTextDrawLetterSize(playerid, Speeddraw[playerid][9], 0.779, 4.799);
 	PlayerTextDrawTextSize(playerid, Speeddraw[playerid][9], -16.000, -6.000);
 	PlayerTextDrawAlignment(playerid, Speeddraw[playerid][9], 2);
@@ -107,29 +107,3 @@
 	PlayerTextDrawBackgroundColor(playerid, Speeddraw[playerid][9], 150);
 	PlayerTextDrawFont(playerid, Speeddraw[playerid][9], 1);
 	PlayerTextDrawSetProportional(playerid, Speeddraw[playerid][9], 1);
-
-	Speeddraw[playerid][10] = CreatePlayerTextDraw(playerid, 324.000, 379.000, "0");
-	PlayerTextDrawLetterSize(playerid, Speeddraw[playerid][10], 0.779, 4.799);
-	PlayerTextDrawTextSize(playerid, Speeddraw[playerid][10], -16.000, -6.000);
-	PlayerTextDrawAlignment(playerid, Speeddraw[playerid][10], 2);
-	PlayerTextDrawColor(playerid, Speeddraw[playerid][10], -16776961);
-	PlayerTextDrawSetShadow(playerid, Speeddraw[playerid][10], 0);
-	PlayerTextDrawSetOutline(playerid, Speeddraw[playerid][10], 0);
-	PlayerTextDrawBackgroundColor(playerid, Speeddraw[playerid][10], 150);
-	PlayerTextDrawFont(playerid, Speeddraw[playerid][10], 1);
-	PlayerTextDrawSetProportional(playerid, Speeddraw[playerid][10], 1);
-
-	Speeddraw[playerid][11] = CreatePlayerTextDraw(playerid, 343.000, 379.000, "0");
-	PlayerTextDrawLetterSize(playerid, Speeddraw[playerid][11], 0.779, 4.799);
-	PlayerTextDrawTextSize(playerid, Speeddraw[playerid][11], -16.000, -6.000);
-	PlayerTextDrawAlignment(playerid, Speeddraw[playerid][11], 2);
-	PlayerTextDrawColor(playerid, Speeddraw[playerid][11], -16776961);
-	PlayerTextDrawSetShadow(playerid, Speeddraw[playerid][11], 0);
-	PlayerTextDrawSetOutline(playerid, Speeddraw[playerid][11], 0);
-	PlayerTextDrawBackgroundColor(playerid, Speeddraw[playerid][11], 150);
-	PlayerTextDrawFont(playerid, Speeddraw[playerid][11], 1);
-	PlayerTextDrawSetProportional(playerid, Speeddraw[playerid][11], 1);
-
-	
-	fuel_bar[playerid] = CreatePlayerProgressBar(playerid, 193.000000, 387.000000, 78.500000, 3.000000, -1, 100.000000, 0);
-	dmg_bar[playerid] = CreatePlayerProgressBar(playerid, 193.000000, 397.000000, 78.500000, 2.500000, 1097458175, 1000.000000, 0);

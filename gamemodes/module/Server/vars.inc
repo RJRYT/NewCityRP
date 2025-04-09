@@ -92,9 +92,7 @@ new skladmeatall;
 new BlackMarketActor;
 
 // Speedo meter by RJRYT
-new PlayerText:Speeddraw[MAX_PLAYERS][12];
-new PlayerBar:fuel_bar[MAX_PLAYERS];
-new PlayerBar:dmg_bar[MAX_PLAYERS];
+new PlayerText:Speeddraw[MAX_PLAYERS][10];
 
 // notification system
 new PlayerText:Notification[MAX_PLAYERS][29];
@@ -126,8 +124,8 @@ new SmokeTime[MAX_PLAYERS];
 new InsideTut[MAX_PLAYERS];
 
 // Login Textdraws by RJRYT
-new Text:IntroTD[22];
-new PlayerBar:IntroBar[MAX_PLAYERS][1];
+new Text:IntroTD[13];
+new PlayerText:IntroTDPlayer[MAX_PLAYERS][2];
 
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
