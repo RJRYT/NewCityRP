@@ -4,12 +4,15 @@ Nickk888 is the author of the NTD script
 */
 
 #include <a_samp>
-//#include <SKY>
+#include <SKY>
 
-new PlayerText:INTROV8[MAX_PLAYERS][5];
+new PlayerText:INTROV8[MAX_PLAYERS][6];
 
 public OnFilterScriptInit()
 {
+	print("\n--------------------------------------");
+	print(" V8 Intro by RJRYT Loaded");
+	print("--------------------------------------\n");
 	return 1;
 }
 
@@ -90,6 +93,20 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][4], 1);
 	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][4], 0);
 
+	INTROV8[playerid][5] = CreatePlayerTextDraw(playerid, 295.000000, 330.000000, "_");
+	PlayerTextDrawFont(playerid, INTROV8[playerid][5], 1);
+	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][5], 0.600000, 10.300003);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][5], 298.500000, 75.000000);
+	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][5], 1);
+	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][5], 0);
+	PlayerTextDrawAlignment(playerid, INTROV8[playerid][5], 2);
+	PlayerTextDrawColor(playerid, INTROV8[playerid][5], -1);
+	PlayerTextDrawBackgroundColor(playerid, INTROV8[playerid][5], 255);
+	PlayerTextDrawBoxColor(playerid, INTROV8[playerid][5], 135);
+	PlayerTextDrawUseBox(playerid, INTROV8[playerid][5], 1);
+	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][5], 1);
+	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][5], 0);
+
 	return 1;
 }
 
@@ -100,34 +117,49 @@ public OnPlayerDisconnect(playerid, reason)
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][2]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][3]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][4]);
+	PlayerTextDrawDestroy(playerid, INTROV8[playerid][5]);
 	return 1;
 }
-
+new introTimer;
 public OnPlayerCommandText(playerid, cmdtext[])
 {
-	if(!strcmp(cmdtext, "/tt", true))
+	if(!strcmp(cmdtext, "/is", true))
 	{
+		PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],320.0,204.0);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][0]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][1]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][2]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][3]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][4]);
+		PlayerTextDrawShow(playerid, INTROV8[playerid][5]);
 		return 1;
 	}
-	// if(!strcmp(cmdtext, "/mv", true))
-	// {
-	// 	SetTimerEx("OneSecondTimer", 500, true, "i", playerid);
-	// 	return 1;
-	// }
+	if(!strcmp(cmdtext, "/im", true))
+	{
+		introTimer = SetTimerEx("TickTimerIntro", 50, true, "i", playerid);
+		return 1;
+	}
+	if(!strcmp(cmdtext, "/ih", true))
+	{
+		KillTimer(introTimer);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][0]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][1]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][2]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][3]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][4]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][5]);
+		return 1;
+	}
 	return 0;
 }
 
-// new Float:x = 320.0, Float:y = 204.0;
-// forward OneSecondTimer(playerid);
-// public OneSecondTimer(playerid)
-// {
-// 	new Float:z = x+2.0;
-// 	PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],z,y);
-// 	x=z;
-// 	if(x > 560) x = 320.0;
-// }
+new Float:x = 320.0, Float:y = 204.0;
+forward TickTimerIntro(playerid);
+public TickTimerIntro(playerid)
+{
+	new Float:z = x+1.0;
+	PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],z,y);
+	PlayerTextDrawShow(playerid, INTROV8[playerid][4]);
+	x=z;
+	if(x > 560) x = 320.0;
+}
