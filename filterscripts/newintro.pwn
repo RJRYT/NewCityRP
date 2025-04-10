@@ -6,7 +6,7 @@ Nickk888 is the author of the NTD script
 #include <a_samp>
 #include <SKY>
 
-new PlayerText:INTROV8[MAX_PLAYERS][6];
+new PlayerText:INTROV8[MAX_PLAYERS][7];
 
 public OnFilterScriptInit()
 {
@@ -23,7 +23,7 @@ public OnFilterScriptExit()
 
 public OnPlayerConnect(playerid)
 {
-	INTROV8[playerid][0] = CreatePlayerTextDraw(playerid, -17.000000, -9.000000, "ld_drv:blkdot");
+	INTROV8[playerid][0] = CreatePlayerTextDraw(playerid, -17.000000, -26.000000, "ld_drv:blkdot");
 	PlayerTextDrawFont(playerid, INTROV8[playerid][0], 4);
 	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][0], 0.600000, 2.000000);
 	PlayerTextDrawTextSize(playerid, INTROV8[playerid][0], 659.000000, 490.000000);
@@ -37,10 +37,11 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][0], 1);
 	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][0], 0);
 
-	INTROV8[playerid][1] = CreatePlayerTextDraw(playerid, 320.000000, 194.000000, "NEW CITY ROLEPLAY");
+	
+	INTROV8[playerid][1] = CreatePlayerTextDraw(playerid, 316.000000, 194.000000, "NEW CITY ROLEPLAY");
 	PlayerTextDrawFont(playerid, INTROV8[playerid][1], 2);
 	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][1], 0.529165, 4.649999);
-	PlayerTextDrawTextSize(playerid, INTROV8[playerid][1], 408.000000, 621.500000);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][1], 402.500000, 264.500000);
 	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][1], 1);
 	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][1], 0);
 	PlayerTextDrawAlignment(playerid, INTROV8[playerid][1], 2);
@@ -51,13 +52,13 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][1], 1);
 	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][1], 0);
 
-	INTROV8[playerid][2] = CreatePlayerTextDraw(playerid, 404.000000, 234.000000, "V7.0.0");
-	PlayerTextDrawFont(playerid, INTROV8[playerid][2], 3);
-	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][2], 0.237498, 1.149999);
-	PlayerTextDrawTextSize(playerid, INTROV8[playerid][2], 475.000000, 17.500000);
+	INTROV8[playerid][2] = CreatePlayerTextDraw(playerid, 425.000000, 234.000000, "V7.0.0");
+	PlayerTextDrawFont(playerid, INTROV8[playerid][2], 2);
+	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][2], 0.266663, 1.299996);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][2], 471.500000, 60.500000);
 	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][2], 0);
 	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][2], 0);
-	PlayerTextDrawAlignment(playerid, INTROV8[playerid][2], 1);
+	PlayerTextDrawAlignment(playerid, INTROV8[playerid][2], 3);
 	PlayerTextDrawColor(playerid, INTROV8[playerid][2], -1);
 	PlayerTextDrawBackgroundColor(playerid, INTROV8[playerid][2], -1);
 	PlayerTextDrawBoxColor(playerid, INTROV8[playerid][2], 50);
@@ -81,8 +82,8 @@ public OnPlayerConnect(playerid)
 
 	INTROV8[playerid][4] = CreatePlayerTextDraw(playerid, 320.000000, 204.000000, "_");
 	PlayerTextDrawFont(playerid, INTROV8[playerid][4], 1);
-	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][4], 0.662499, 4.699999);
-	PlayerTextDrawTextSize(playerid, INTROV8[playerid][4], 367.000000, 238.000000);
+	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][4], 0.662499, 3.099997);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][4], 367.000000, 237.500000);
 	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][4], 1);
 	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][4], 0);
 	PlayerTextDrawAlignment(playerid, INTROV8[playerid][4], 2);
@@ -93,19 +94,33 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][4], 1);
 	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][4], 0);
 
-	INTROV8[playerid][5] = CreatePlayerTextDraw(playerid, 295.000000, 330.000000, "_");
+	INTROV8[playerid][5] = CreatePlayerTextDraw(playerid, 410.000000, 237.000000, "_");
 	PlayerTextDrawFont(playerid, INTROV8[playerid][5], 1);
-	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][5], 0.600000, 10.300003);
-	PlayerTextDrawTextSize(playerid, INTROV8[playerid][5], 298.500000, 75.000000);
+	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][5], 0.670831, 0.799996);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][5], 367.000000, 37.000000);
 	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][5], 1);
 	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][5], 0);
 	PlayerTextDrawAlignment(playerid, INTROV8[playerid][5], 2);
 	PlayerTextDrawColor(playerid, INTROV8[playerid][5], -1);
-	PlayerTextDrawBackgroundColor(playerid, INTROV8[playerid][5], 255);
-	PlayerTextDrawBoxColor(playerid, INTROV8[playerid][5], 135);
+	PlayerTextDrawBackgroundColor(playerid, INTROV8[playerid][5], -16776961);
+	PlayerTextDrawBoxColor(playerid, INTROV8[playerid][5], 255);
 	PlayerTextDrawUseBox(playerid, INTROV8[playerid][5], 1);
 	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][5], 1);
 	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][5], 0);
+
+	INTROV8[playerid][6] = CreatePlayerTextDraw(playerid, 319.000000, 429.000000, "Powered By Team Codroid");
+	PlayerTextDrawFont(playerid, INTROV8[playerid][6], 2);
+	PlayerTextDrawLetterSize(playerid, INTROV8[playerid][6], 0.166664, 0.899998);
+	PlayerTextDrawTextSize(playerid, INTROV8[playerid][6], 475.000000, 562.000000);
+	PlayerTextDrawSetOutline(playerid, INTROV8[playerid][6], 0);
+	PlayerTextDrawSetShadow(playerid, INTROV8[playerid][6], 0);
+	PlayerTextDrawAlignment(playerid, INTROV8[playerid][6], 2);
+	PlayerTextDrawColor(playerid, INTROV8[playerid][6], -1);
+	PlayerTextDrawBackgroundColor(playerid, INTROV8[playerid][6], -1);
+	PlayerTextDrawBoxColor(playerid, INTROV8[playerid][6], -16777166);
+	PlayerTextDrawUseBox(playerid, INTROV8[playerid][6], 0);
+	PlayerTextDrawSetProportional(playerid, INTROV8[playerid][6], 1);
+	PlayerTextDrawSetSelectable(playerid, INTROV8[playerid][6], 0);
 
 	return 1;
 }
@@ -118,6 +133,7 @@ public OnPlayerDisconnect(playerid, reason)
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][3]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][4]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][5]);
+	PlayerTextDrawDestroy(playerid, INTROV8[playerid][6]);
 	KillTimer(introTimer);
 	return 1;
 }
@@ -133,6 +149,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
 		PlayerTextDrawShow(playerid, INTROV8[playerid][3]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][4]);
 		PlayerTextDrawShow(playerid, INTROV8[playerid][5]);
+		PlayerTextDrawShow(playerid, INTROV8[playerid][6]);
 		return 1;
 	}
 	if(!strcmp(cmdtext, "/im", true))
@@ -149,18 +166,39 @@ public OnPlayerCommandText(playerid, cmdtext[])
 		PlayerTextDrawHide(playerid, INTROV8[playerid][3]);
 		PlayerTextDrawHide(playerid, INTROV8[playerid][4]);
 		PlayerTextDrawHide(playerid, INTROV8[playerid][5]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][6]);
 		return 1;
 	}
 	return 0;
 }
 
 new Float:x = 320.0, Float:y = 204.0;
+new Float:x2 = 410.0, Float:y2 = 237.0;
 forward TickTimerIntro(playerid);
 public TickTimerIntro(playerid)
 {
-	new Float:z = x+1.0;
-	PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],z,y);
-	PlayerTextDrawShow(playerid, INTROV8[playerid][4]);
-	x=z;
-	if(x > 560) x = 320.0;
+	if(x <= 560) {
+		new Float:z = x+1.0;
+		PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],z,y);
+		PlayerTextDrawShow(playerid, INTROV8[playerid][4]);
+		x=z;
+	} else if(x2 <= 470) {
+		new Float:z = x2+1.0;
+		PlayerTextDrawSetPosition(playerid, INTROV8[playerid][5],z,y2);
+		PlayerTextDrawShow(playerid, INTROV8[playerid][5]);
+		x2=z;
+	} else {
+		x = 320.0;
+		x2 = 410.0;
+		PlayerTextDrawSetPosition(playerid, INTROV8[playerid][4],x,y);
+		PlayerTextDrawSetPosition(playerid, INTROV8[playerid][5],x2,y2);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][0]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][1]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][2]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][3]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][4]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][5]);
+		PlayerTextDrawHide(playerid, INTROV8[playerid][6]);
+		KillTimer(introTimer);
+	}
 }
