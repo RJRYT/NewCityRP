@@ -109,7 +109,7 @@ public OnPlayerConnect(playerid)
 
 	return 1;
 }
-
+new introTimer;
 public OnPlayerDisconnect(playerid, reason)
 {
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][0]);
@@ -118,9 +118,10 @@ public OnPlayerDisconnect(playerid, reason)
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][3]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][4]);
 	PlayerTextDrawDestroy(playerid, INTROV8[playerid][5]);
+	KillTimer(introTimer);
 	return 1;
 }
-new introTimer;
+
 public OnPlayerCommandText(playerid, cmdtext[])
 {
 	if(!strcmp(cmdtext, "/is", true))
