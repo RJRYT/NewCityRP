@@ -28,20 +28,6 @@
 	PlayerTextDrawSetOutline(playerid, PI[playerid][pText][5], 1);
 	PlayerTextDrawSetProportional(playerid, PI[playerid][pText][5], 1);
 	
-	Textdraw3 = TextDrawCreate(631.000000, 405.000000, "_");
-	TextDrawFont(Textdraw3, 2);
-	TextDrawLetterSize(Textdraw3, 0.187500, 0.950000);
-	TextDrawTextSize(Textdraw3, 400.000000, -211.000000);
-	TextDrawSetOutline(Textdraw3, 1);
-	TextDrawSetShadow(Textdraw3, 0);
-	TextDrawAlignment(Textdraw3, 3);
-	TextDrawColor(Textdraw3, -1);
-	TextDrawBackgroundColor(Textdraw3, 255);
-	TextDrawBoxColor(Textdraw3, 50);
-	TextDrawUseBox(Textdraw3, 0);
-	TextDrawSetProportional(Textdraw3, 1);
-	TextDrawSetSelectable(Textdraw3, 0);
-
 	//custom damage td
 	DamageTD[playerid][0] = CreatePlayerTextDraw(playerid, 411.000000, 409.000000, "+ 5 HP");
 	PlayerTextDrawFont(playerid, DamageTD[playerid][0], 1);

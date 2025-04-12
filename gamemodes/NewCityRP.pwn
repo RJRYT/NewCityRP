@@ -4486,8 +4486,8 @@ ShowDialogToPlayer(playerid, dialogid)
 		}
 		case DIALOG_LOGIN:
 		{
-			format(string, sizeof(string), ""WHITE"Our system is detected that account is already "ORANGE"registred"WHITE", please login below.\n\nUsername: %s\nPassword:  \n\nDont share your account password with others. \n If you forgot password contact server management in discord.", GetPlayerNameEx(playerid));
-			ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, ""WHITE"",string,"Login", "Exit");
+			// format(string, sizeof(string), ""WHITE"Our system is detected that account is already "ORANGE"registred"WHITE", please login below.\n\nUsername: %s\nPassword:  \n\nDont share your account password with others. \n If you forgot password contact server management in discord.", GetPlayerNameEx(playerid));
+			ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "Login","Enter the password: ","Continue", "Close");
 		}
 		case DIALOG_GENDER:
 		{
@@ -12636,8 +12636,6 @@ FUNCTION:ShowMainMenuCamera(playerid)
 	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LOOKUP_BANS, playerid);
     InterpolateCameraPos(playerid, 281.193115, -874.239746, 468.853118, 1441.877929, -893.084533, 99.154869, 5000);
 	InterpolateCameraLookAt(playerid, 284.856597, -873.483947, 465.535339, 1439.958984, -888.602478, 98.046501, 5000);
-
-	HidePlayerIntroTextdraw(playerid);
 }
 FUNCTION:UnfreezeNewbie(playerid)
 {
@@ -17571,141 +17569,53 @@ FUNCTION:AtmApply(playerid)
     
     SM(playerid, COLOR_YELLOW, "[BANK] "CYAN"Your New ATM Card number is %i, "ORANGE"You can now acess Google pay.", PI[playerid][pAtm]);
 }
-FUNCTION:Showintro1(playerid)
+
+FUNCTION:TickTimerIntro(playerid)
 {
-	for(new i = 0; i < 10; i++) {
-		if(i != 2) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	if(introNameX <= 560) {
+		new Float:temp = introNameX+1.0;
+		PlayerTextDrawHideEx(playerid, IntroTD[playerid][4]);
+		PlayerTextDrawDestroy(playerid, IntroTD[playerid][4]);
+		IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, temp, introNameY, "_");
+		PlayerTextDrawFont(playerid, IntroTD[playerid][4], 1);
+		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][4], 0.662499, 3.099997);
+		PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], 367.000000, 237.500000);
+		PlayerTextDrawSetOutline(playerid, IntroTD[playerid][4], 1);
+		PlayerTextDrawSetShadow(playerid, IntroTD[playerid][4], 0);
+		PlayerTextDrawAlignment(playerid, IntroTD[playerid][4], 2);
+		PlayerTextDrawColor(playerid, IntroTD[playerid][4], -1);
+		PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][4], -16776961);
+		PlayerTextDrawBoxColor(playerid, IntroTD[playerid][4], 233);
+		PlayerTextDrawUseBox(playerid, IntroTD[playerid][4], 1);
+		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][4], 1);
+		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][4], 0);
+		PlayerTextDrawShow(playerid, IntroTD[playerid][4]);
+		introNameX=temp;
+	} else if(introVersionX <= 470) {
+		new Float:temp = introVersionX+1.0;
+		PlayerTextDrawHideEx(playerid, IntroTD[playerid][5]);
+		PlayerTextDrawDestroy(playerid, IntroTD[playerid][5]);
+		IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, temp, introVersionY, "_");
+		PlayerTextDrawFont(playerid, IntroTD[playerid][5], 1);
+		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][5], 0.670831, 0.799996);
+		PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], 369.000000, 53.500000);
+		PlayerTextDrawSetOutline(playerid, IntroTD[playerid][5], 1);
+		PlayerTextDrawSetShadow(playerid, IntroTD[playerid][5], 0);
+		PlayerTextDrawAlignment(playerid, IntroTD[playerid][5], 2);
+		PlayerTextDrawColor(playerid, IntroTD[playerid][5], -1);
+		PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][5], -16776961);
+		PlayerTextDrawBoxColor(playerid, IntroTD[playerid][5], 255);
+		PlayerTextDrawUseBox(playerid, IntroTD[playerid][5], 1);
+		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][5], 1);
+		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][5], 0);
+		PlayerTextDrawShow(playerid, IntroTD[playerid][5]);
+		introVersionX=temp;
+	} else {
+		HidePlayerIntroTextdraw(playerid);
+		SetTimerEx("ShowMainMenuCamera", 300, false, "i", playerid);
 	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~N");
-	SetTimerEx("Showintro2", 300, false, "i", playerid);
 }
-FUNCTION:Showintro2(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 3) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NE");
-	SetTimerEx("Showintro3", 300, false, "i", playerid);
-}
-FUNCTION:Showintro3(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 4) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW");
-	SetTimerEx("Showintro4", 300, false, "i", playerid);
-}
-FUNCTION:Showintro4(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 5) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW C");
-	SetTimerEx("Showintro5", 300, false, "i", playerid);
-}
-FUNCTION:Showintro5(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 6) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CI");
-	SetTimerEx("Showintro6", 300, false, "i", playerid);
-}
-FUNCTION:Showintro6(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 7) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CIT");
-	SetTimerEx("Showintro7", 300, false, "i", playerid);
-}
-FUNCTION:Showintro7(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 8) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "~w~NEW CITY");
-	SetTimerEx("Showintro8", 300, false, "i", playerid);
-}
-FUNCTION:Showintro8(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 9) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "N~w~EW CITY R");
-	SetTimerEx("Showintro9", 300, false, "i", playerid);
-}
-FUNCTION:Showintro9(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 0) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NE~w~W CITY RO");
-	SetTimerEx("Showintro10", 300, false, "i", playerid);
-}
-FUNCTION:Showintro10(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 1) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW~w~ CITY ROL");
-	SetTimerEx("Showintro11", 300, false, "i", playerid);
-}
-FUNCTION:Showintro11(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 2) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW C~w~ITY ROLE");
-	SetTimerEx("Showintro12", 300, false, "i", playerid);
-}
-FUNCTION:Showintro12(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 3) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CI~w~TY ROLEP");
-	SetTimerEx("Showintro13", 300, false, "i", playerid);
-}
-FUNCTION:Showintro13(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 4) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CIT~w~Y ROLEPL");
-	SetTimerEx("Showintro14", 300, false, "i", playerid);
-}
-FUNCTION:Showintro14(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 5) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CITY ~w~ROLEPLA");
-	SetTimerEx("Showintro15", 300, false, "i", playerid);
-}
-FUNCTION:Showintro15(playerid)
-{
-    for(new i = 0; i < 10; i++) {
-		if(i != 6) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
-	}
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "NEW CITY ~w~ROLEPLAY");
-	SetTimerEx("ShowMainMenuCamera", 300, false, "i", playerid);
-}
+
 FUNCTION:OnQueryFinished(threadid, extraid)
 {
 	new rows = cache_get_row_count(connectionID);
@@ -17890,11 +17800,14 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 
 				if(PI[extraid][pLoginTries] < 3)
 				{
-					ShowDialogToPlayer(extraid, DIALOG_LOGIN);
+					//ShowDialogToPlayer(extraid, DIALOG_LOGIN);
 					SM(extraid, COLOR_LIGHTRED, "Incorrect password. You have %i more attempts before you are kicked.", 3 - PI[extraid][pLoginTries]);
+					strcpy(PlayerTempPassword[extraid], "");
+					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
 				}
 				else
 				{
+					ShowLoginScreen(extraid, false);
 					Kick(extraid);
 				}
 
@@ -20268,67 +20181,8 @@ public OnGameModeInit()
 	Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, 1000);
 	gDoubleXP = false;
 
-	// Textdraws
-
-    Wasted[0] = TextDrawCreate(295.000000, -3.000000, "_");
-	TextDrawFont(Wasted[0], 1);
-	TextDrawLetterSize(Wasted[0], 0.600000, 55.600006);
-	TextDrawTextSize(Wasted[0], 298.500000, 698.000000);
-	TextDrawSetOutline(Wasted[0], 1);
-	TextDrawSetShadow(Wasted[0], 0);
-	TextDrawAlignment(Wasted[0], 2);
-	TextDrawColor(Wasted[0], -1);
-	TextDrawBackgroundColor(Wasted[0], 255);
-	TextDrawBoxColor(Wasted[0], 139);
-	TextDrawUseBox(Wasted[0], 1);
-	TextDrawSetProportional(Wasted[0], 1);
-	TextDrawSetSelectable(Wasted[0], 0);
-
-	Wasted[1] = TextDrawCreate(489.000000, 374.000000, "WA");
-	TextDrawFont(Wasted[1], 3);
-	TextDrawLetterSize(Wasted[1], 0.862497, 2.949999);
-	TextDrawTextSize(Wasted[1], 400.000000, 17.000000);
-	TextDrawSetOutline(Wasted[1], 1);
-	TextDrawSetShadow(Wasted[1], 0);
-	TextDrawAlignment(Wasted[1], 1);
-	TextDrawColor(Wasted[1], -1);
-	TextDrawBackgroundColor(Wasted[1], 255);
-	TextDrawBoxColor(Wasted[1], 50);
-	TextDrawUseBox(Wasted[1], 0);
-	TextDrawSetProportional(Wasted[1], 1);
-	TextDrawSetSelectable(Wasted[1], 0);
-
-	Wasted[2] = TextDrawCreate(536.000000, 374.000000, "ST");
-	TextDrawFont(Wasted[2], 3);
-	TextDrawLetterSize(Wasted[2], 0.862497, 2.949999);
-	TextDrawTextSize(Wasted[2], 400.000000, 17.000000);
-	TextDrawSetOutline(Wasted[2], 1);
-	TextDrawSetShadow(Wasted[2], 0);
-	TextDrawAlignment(Wasted[2], 1);
-	TextDrawColor(Wasted[2], -16776961);
-	TextDrawBackgroundColor(Wasted[2], 255);
-	TextDrawBoxColor(Wasted[2], 50);
-	TextDrawUseBox(Wasted[2], 0);
-	TextDrawSetProportional(Wasted[2], 1);
-	TextDrawSetSelectable(Wasted[2], 0);
-
-	Wasted[3] = TextDrawCreate(572.000000, 374.000000, "ED");
-	TextDrawFont(Wasted[3], 3);
-	TextDrawLetterSize(Wasted[3], 0.862497, 2.949999);
-	TextDrawTextSize(Wasted[3], 400.000000, 17.000000);
-	TextDrawSetOutline(Wasted[3], 1);
-	TextDrawSetShadow(Wasted[3], 0);
-	TextDrawAlignment(Wasted[3], 1);
-	TextDrawColor(Wasted[3], -1);
-	TextDrawBackgroundColor(Wasted[3], 255);
-	TextDrawBoxColor(Wasted[3], 50);
-	TextDrawUseBox(Wasted[3], 0);
-	TextDrawSetProportional(Wasted[3], 1);
-	TextDrawSetSelectable(Wasted[3], 0);
-
     CreateDynamic3DTextLabel("robbery\n{FFFFFF}/robyatch", COLOR_YELLOW,266.851715, -2145.660156, 2.272335, 10.0);
 	CreateDynamic3DTextLabel("robbery\n{FFFFFF}/robsDIAMOND", COLOR_YELLOW,703.2977, -1183.9165,15.9806, 10.0);
-
 
 	//-------------impound---------------//
 	CreateDynamic3DTextLabel("LSPD VEHICLE MANAGEMENT\n{FFFFFF}To release your vehicle press Y", COLOR_YELLOW,1591.15, -1608.98, 12.95, 10.0);
@@ -20443,7 +20297,7 @@ public OnGameModeInit()
 	ApplyActorAnimation(ESE, "SMOKING", "M_smklean_loop", 4.0, 1, 1, 1, 1, 1);
 	SetActorInvulnerable(ESE, true);
 
-//spawn
+	//spawn
 	ESE = CreateActor(11,  1572.178710, 1451.403076, 17.779771, 86.34);
 	ApplyActorAnimation(ESE, "DEALER", "DEALER_IDLE_01", 4.0, 1, 0, 0, 0, 0);
 	SetActorInvulnerable(ESE, true);
@@ -20452,11 +20306,8 @@ public OnGameModeInit()
 	// newbie welcome
 	Create3DTextLabel("New City Roleplay\n"GREEN"claim your newbie package by using "YELLOW"/ilovencrp.", COLOR_WHITE, 822.92, -1361.76, 0, 10.0, 0, 0);
 
-
     //blackmarket
 	Create3DTextLabel(""RED"/blackmarket\n"YELLOW"to grab guns", COLOR_WHITE, 266.183593, 2930.334228, 3.543010, 10.0, 0, 0);
-
-
 
     new CRB;
 
@@ -20497,8 +20348,7 @@ public OnGameModeInit()
     Create3DTextLabel("FUEL CONTAINER\n"GREEN"Press 'N' to spawn Fuel container", COLOR_WHITE, 256.859588, 1452.257080, 10.585937, 30,0, 0);
     Create3DTextLabel("FUEL TAKE\n"GREEN"Use /takefuel to Load fuel to container", COLOR_WHITE, 258.932800, 1380.480834, 10.341966, 30,0, 0);
 
-   //> > > > > > > > > > > yootools> > > > > > > > > > > > > */
-  
+   	//> > > > > > > > > > > yootools> > > > > > > > > > > > > */
     ActorJob[0] = CreateActor(72, 691.002197, -1608.778564, 14.595740, 359.59);
     ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
    
@@ -20593,8 +20443,6 @@ public OnGameModeInit()
 
 	//---------_____--------[BANK RENY]----------_________--------
     Create3DTextLabel("[NCRP BANK]\n"RED"/robbank1", COLOR_WHITE, -2693.856201, 810.869934, 1500.968750, 20.0,0, 0);
-    
-    
 
 	ActorJob[8] = CreateActor(15, 1748.1373, -1863.0981, 13.5755, 357.0072);// TaxiActor
 	ApplyActorAnimation(ActorJob[8], "PED", "IDLE_CHAT", 4.1, 1, 1, 1, 1, 1);
@@ -20650,9 +20498,12 @@ public OnGameModeInit()
     Create3DTextLabel("[/convertwash]", -1,2551.075683, -1287.217529, 1044.125000, 10.0, 0);
 	//====================================================================================================================
 
+	//public textdraws
+    #include "module/TextDraw/public.inc"
+    #include "module/TextDraw/nametag.inc"
     #include "module/TextDraw/blood.inc"
-	#include "module/TextDraw/intro.inc"
 	#include "module/TextDraw/bottombarglobal.inc"
+	#include "module/TextDraw/announce.inc"
 	
 	for(new i = 0; i < sizeof(allsaintsPositions); i ++)
 	{
@@ -20789,9 +20640,6 @@ public OnGameModeInit()
     #include "module/Map/mechanicbank.inc"
     //#include "module/Map/glassbridge.inc"
 
-    
-    
-
 	#include "module/Map/blackmarket.inc"
 	#include "module/Map/atmmaps.inc"
 	#include "module/Map/whitehouse.inc"
@@ -20815,8 +20663,6 @@ public OnGameModeInit()
 	#include "module/Map/blackmarcket_new.inc"
 	#include "module/Map/airport.inc"
 	// #include "module/Map/Harvest.inc"
-
-
 	//#include "module/Map/tvagh.inc"
 
 	#include library\MAP\bank
@@ -20926,6 +20772,7 @@ public OnPlayerDisconnect(playerid, reason)
     format(string, sizeof(string), "> %s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
 	RemovePlayerBottomBar(playerid);
+	HidePlayerIntroTextdraw(playerid);
 	PI[playerid][pConstructionWork] = 0;
 	PI[playerid][pGodMod] = 0;
 	Usingphone[playerid] = 0;
@@ -20982,50 +20829,28 @@ public OnPlayerDisconnect(playerid, reason)
 }
 
 stock CreatePlayerIntroTextdraw(playerid) {
-	IntroTDPlayer[playerid][0] = CreatePlayerTextDraw(playerid, 440.000, 382.000, "NEW CITY ~w~ROLEPLAY");
-	PlayerTextDrawLetterSize(playerid, IntroTDPlayer[playerid][0], 0.589, 3.499);
-	PlayerTextDrawAlignment(playerid, IntroTDPlayer[playerid][0], 1);
-	PlayerTextDrawColor(playerid, IntroTDPlayer[playerid][0], -16776961);
-	PlayerTextDrawSetShadow(playerid, IntroTDPlayer[playerid][0], 0);
-	PlayerTextDrawSetOutline(playerid, IntroTDPlayer[playerid][0], 0);
-	PlayerTextDrawBackgroundColor(playerid, IntroTDPlayer[playerid][0], 150);
-	PlayerTextDrawFont(playerid, IntroTDPlayer[playerid][0], 1);
-	PlayerTextDrawSetProportional(playerid, IntroTDPlayer[playerid][0], 1);
-
-	IntroTDPlayer[playerid][1] = CreatePlayerTextDraw(playerid, 538.000, 410.000, "V7.09.09");
-	PlayerTextDrawLetterSize(playerid, IntroTDPlayer[playerid][1], 0.180, 1.299);
-	PlayerTextDrawAlignment(playerid, IntroTDPlayer[playerid][1], 2);
-	PlayerTextDrawColor(playerid, IntroTDPlayer[playerid][1], -16776961);
-	PlayerTextDrawSetShadow(playerid, IntroTDPlayer[playerid][1], 0);
-	PlayerTextDrawSetOutline(playerid, IntroTDPlayer[playerid][1], 0);
-	PlayerTextDrawBackgroundColor(playerid, IntroTDPlayer[playerid][1], 150);
-	PlayerTextDrawFont(playerid, IntroTDPlayer[playerid][1], 1);
-	PlayerTextDrawSetProportional(playerid, IntroTDPlayer[playerid][1], 1);
+	#include "module/TextDraw/intro.inc"
 }
 
 stock ShowPlayerIntroTextdraw(playerid) {
 	CreatePlayerIntroTextdraw(playerid);
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][0], "");
-	PlayerTextDrawSetString(playerid, IntroTDPlayer[playerid][1], VERSION);
-	PlayerTextDrawShowEx(playerid, IntroTDPlayer[playerid][0]);
-	PlayerTextDrawShowEx(playerid, IntroTDPlayer[playerid][1]);
-	TextDrawShowForPlayer(playerid, IntroTD[10]);
-	TextDrawShowForPlayer(playerid, IntroTD[11]);
-	TextDrawShowForPlayer(playerid, IntroTD[12]);
-	for(new i = 0; i < 10; i++) {
-		if(i != 1) TextDrawShowForPlayer(playerid, IntroTD[i]);
-		else TextDrawHideForPlayer(playerid, IntroTD[i]);
+	PlayerTextDrawSetString(playerid, IntroTD[playerid][1], SERVER_NAME);
+	PlayerTextDrawSetString(playerid, IntroTD[playerid][2], VERSION);
+	for(new i = 0; i < 7; i++) {
+		PlayerTextDrawShowEx(playerid, IntroTD[playerid][i]);
 	}
+	introTimer[playerid] = SetTimerEx("TickTimerIntro", 50, true, "i", playerid);
 }
 
 stock HidePlayerIntroTextdraw(playerid) {
-	PlayerTextDrawHideEx(playerid, IntroTDPlayer[playerid][0]);
-	PlayerTextDrawHideEx(playerid, IntroTDPlayer[playerid][1]);
-	PlayerTextDrawDestroy(playerid, IntroTDPlayer[playerid][0]);
-	PlayerTextDrawDestroy(playerid, IntroTDPlayer[playerid][1]);
-	for(new i = 0; i < 13; i++) {
-		TextDrawHideForPlayer(playerid, IntroTD[i]);
+	KillTimer(introTimer[playerid]);
+	for(new i = 0; i < 7; i++) {
+		PlayerTextDrawHideEx(playerid, IntroTD[playerid][i]);
+		PlayerTextDrawDestroy(playerid, IntroTD[playerid][i]);
+		IntroTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 	}
+	introNameX = 320.0;
+	introVersionX = 410.0;
 }
 
 public OnPlayerRequestClass(playerid, classid)
@@ -21046,10 +20871,9 @@ public OnPlayerRequestClass(playerid, classid)
 		SetPlayerColor(playerid, 0xFFFFFF00);
 
 		ShowPlayerIntroTextdraw(playerid);
-		SetTimerEx("Showintro1", 300, false, "i", playerid);
 		//interpolate camera login
-        InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
-	    InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
+        //InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
+	    //InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
 
 	}
 	return 1;
@@ -21164,7 +20988,6 @@ public OnPlayerSpawn(playerid)
 	InitBottomBar(playerid);
 	ShowNameTagTD(playerid);
     
-    TextDrawShowForPlayer(playerid, Textdraw3);
 	if(TeleportToPoint[playerid] != -1)
     {
         new i = TeleportToPoint[playerid];
@@ -21274,39 +21097,38 @@ public OnPlayerSpawn(playerid)
 	 		SetPlayerVirtualWorld(playerid, PI[playerid][pWorld]);
 			SetWeapons(playerid);
 		}
-		}
-		//pointwar
-		if (PointStarted == 1) 
+	}
+	//pointwar
+	if (PointStarted == 1) 
+	{
+		for (new pointid = 0; pointid < MAX_POINTS; pointid++)
 		{
-			for (new pointid = 0; pointid < MAX_POINTS; pointid++)
-			{
-				printf("[DEBUG] Checking point %d: X=%.2f, Y=%.2f, Z=%.2f, Radius=%.2f", 
-					pointid, PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], 
-					PointInfo[pointid][pPointZ], PointInfo[pointid][pRadius]);
+			printf("[DEBUG] Checking point %d: X=%.2f, Y=%.2f, Z=%.2f, Radius=%.2f", 
+				pointid, PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], 
+				PointInfo[pointid][pPointZ], PointInfo[pointid][pRadius]);
 
+			if (IsPlayerInRangeOfPoint(playerid, PointInfo[pointid][pRadius], PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], PointInfo[pointid][pPointZ]))
+			{
+				printf("[DEBUG] Player %d is in range of point %d with radius 100", playerid, pointid);
+				SCM(playerid, COLOR_DOCTOR, "You are in a point with radius 100.");
 				
-					if (IsPlayerInRangeOfPoint(playerid, PointInfo[pointid][pRadius], PointInfo[pointid][pPointX], PointInfo[pointid][pPointY], PointInfo[pointid][pPointZ]))
-					{
-						printf("[DEBUG] Player %d is in range of point %d with radius 100", playerid, pointid);
-						SCM(playerid, COLOR_DOCTOR, "You are in a point with radius 100.");
-						
-						if (PI[playerid][pInjured])
-						{
-							printf("[DEBUG] Player %d is injured, teleporting", playerid);
-							TeleportTurfKnockPlayer(playerid);
-						}
-						break; 
-					}
-					else
-					{
-						printf("[DEBUG] Player %d is NOT in range of point %d (radius 100)", playerid, pointid);
-					}
+				if (PI[playerid][pInjured])
+				{
+					printf("[DEBUG] Player %d is injured, teleporting", playerid);
+					TeleportTurfKnockPlayer(playerid);
+				}
+				break; 
+			}
+			else
+			{
+				printf("[DEBUG] Player %d is NOT in range of point %d (radius 100)", playerid, pointid);
 			}
 		}
-		else
-		{
-			printf("[DEBUG] PointStarted is %d, skipping check for player %d", PointStarted, playerid);
-		}
+	}
+	else
+	{
+		printf("[DEBUG] PointStarted is %d, skipping check for player %d", PointStarted, playerid);
+	}
 
 	return 1;
 }
@@ -22834,10 +22656,28 @@ public OnCancelDynamicTextDraw(playerid)
 }
 public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 {
-    if(textid == LoginScreen[playerid][16]) // login system
+	// login system
+    if(textid == LoginScreen[playerid][21]) 
     {
         ShowDialogToPlayer(playerid, DIALOG_LOGIN);
     }
+	if(textid == LoginScreen[playerid][22]) 
+    {
+		new
+			specifiers[] = "%D of %M, %Y @ %k:%i",
+			password[129];
+
+		if(isnull(PlayerTempPassword[playerid]))
+		{
+			SM(playerid, COLOR_LIGHTRED, "Password is required.");
+			return 1;
+		}
+
+		WP_Hash(password, sizeof(password), PlayerTempPassword[playerid]);
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT *, DATE_FORMAT(lastlogin, '%s') AS login_date FROM users WHERE username = '%s' AND password = '%s'", specifiers, GetPlayerNameEx(playerid), password);
+		mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, playerid);
+	}
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
     if(textid == CentelockTD[playerid][11]) //lock
@@ -37280,34 +37120,23 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	    {
 	        if(response)
 	        {
-	            new
-	                specifiers[] = "%D of %M, %Y @ %k:%i",
-	                password[129];
-
 				if(isnull(inputtext))
 				{
-				    ShowDialogToPlayer(playerid, DIALOG_LOGIN);
 				    return 1;
 				}
-
-				WP_Hash(password, sizeof(password), inputtext);
-
-				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT *, DATE_FORMAT(lastlogin, '%s') AS login_date FROM users WHERE username = '%s' AND password = '%s'", specifiers, GetPlayerNameEx(playerid), password);
-	        	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, playerid);
+				strcpy(PlayerTempPassword[playerid], inputtext);
+				PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "--------");
 	        }
-	        else
-	        {
-				KickPlayer(playerid);
-			}
+	        // else
+	        // {
+			// 	KickPlayer(playerid);
+			// }
 	    }
 	    case DIALOG_GENDER:
 	    {
 			ClearChat(playerid);
 	        if(response)
 	        {
-				/*for(new i = 0; i < 3; i++) {
-				   TextDrawHideForPlayer(playerid, LoginTD[i]);
-			    }*/
 	            if(listitem == 0)
 	            {
 	                PI[playerid][pGender] = 1;
@@ -60237,7 +60066,6 @@ CMD:nearest(playerid, params[])
 	{
 	    SM(playerid, COLOR_GREY2, "You are in range of Safezone ID %i.", id);
 	}
-	
 
 	return 1;
 }
@@ -84115,26 +83943,26 @@ stock ShowLoginScreen(playerid, bool:show)
 		{
 		    gPlayerRecord = 100;
 		}
-		format(string, sizeof(string), "%s", GetRPName(playerid));
-		PlayerTextDrawSetString(playerid, LoginScreen[playerid][2], string );
-		format(string, sizeof(string), "%d",Iter_Count(Player));
-        PlayerTextDrawSetString(playerid, LoginScreen[playerid][7], string);
-        format(string, sizeof(string), "%d",playerid);
-        PlayerTextDrawSetString(playerid, LoginScreen[playerid][8], string);
-        format(string, sizeof(string), "%d",gTotalRegistered);
-        PlayerTextDrawSetString(playerid, LoginScreen[playerid][9], string);
-        format(string, sizeof(string), "%d",gPlayerRecord);
-        PlayerTextDrawSetString(playerid, LoginScreen[playerid][10], string);
+		format(string, sizeof(string), "%s", GetPlayerNameEx(playerid));
+		PlayerTextDrawSetString(playerid, LoginScreen[playerid][16], string );
+		// format(string, sizeof(string), "%d",Iter_Count(Player));
+        // PlayerTextDrawSetString(playerid, LoginScreen[playerid][7], string);
+        // format(string, sizeof(string), "%d",playerid);
+        // PlayerTextDrawSetString(playerid, LoginScreen[playerid][8], string);
+        // format(string, sizeof(string), "%d",gTotalRegistered);
+        // PlayerTextDrawSetString(playerid, LoginScreen[playerid][9], string);
+        // format(string, sizeof(string), "%d",gPlayerRecord);
+        // PlayerTextDrawSetString(playerid, LoginScreen[playerid][10], string);
 
-		for( new i = 0; i < 18; i ++)
+		for( new i = 0; i < 24; i ++)
 		{
 			PlayerTextDrawShowEx(playerid, LoginScreen[playerid][i]);
 		}
-		SelectTextDraw(playerid, 0x33AA33AA);
+		SelectTextDraw(playerid, COLOR_WHITE);
 	}
 	else if(show == false)
 	{
-		for( new i = 0; i < 18; i ++)
+		for( new i = 0; i < 24; i ++)
 		{
 			PlayerTextDrawHide(playerid, LoginScreen[playerid][i]);
 			PlayerTextDrawDestroy(playerid, LoginScreen[playerid][i]);

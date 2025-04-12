@@ -124,8 +124,10 @@ new SmokeTime[MAX_PLAYERS];
 new InsideTut[MAX_PLAYERS];
 
 // Login Textdraws by RJRYT
-new Text:IntroTD[13];
-new PlayerText:IntroTDPlayer[MAX_PLAYERS][2];
+new PlayerText:IntroTD[MAX_PLAYERS][7];
+new introTimer[MAX_PLAYERS];
+new Float:introNameX = 320.0, Float:introNameY = 204.0;
+new Float:introVersionX = 410.0, Float:introVersionY = 237.0;
 
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
@@ -241,9 +243,9 @@ new PlayerText:ServerTimer[MAX_PLAYERS][1];
 new PlayerText:ATMTextdraw[MAX_PLAYERS][35];
 
 new bool:HidingOrNot[MAX_PLAYERS] = {false, ...};
-new PlayerText:LoginScreen[MAX_PLAYERS][18];
+new PlayerText:LoginScreen[MAX_PLAYERS][24];
+new PlayerTempPassword[MAX_PLAYERS][24];
 
-new Text:Textdraw3;
 // Driving Textdraw
 new PlayerText:DrivingPassed[MAX_PLAYERS][7];
 new PlayerText:DrivingQuestion1[MAX_PLAYERS][8];
