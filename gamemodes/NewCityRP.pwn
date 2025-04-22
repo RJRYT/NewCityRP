@@ -20663,7 +20663,8 @@ public OnGameModeInit()
 	#include "module/Map/blackmarcket_new.inc"
 	#include "module/Map/airport.inc"
 	// #include "module/Map/Harvest.inc"
-	//#include "module/Map/tvagh.inc"
+	// #include "module/Map/tvagh.inc"
+	#include "module/Map/miningNew.inc"
 
 	#include library\MAP\bank
 	#include library\MAP\bankparking
@@ -93704,6 +93705,7 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/ammunation.inc"
 #include "module/Map/RemoveBuilding/airport.inc"
 // #include "module/Map/RemoveBuilding/harvest.inc"
+#include "module/Map/RemoveBuilding/miningNew.inc"
 }
 InstagramTextDraw(playerid)
 {
