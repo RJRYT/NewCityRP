@@ -533,24 +533,41 @@ getWeaponAmmoType(weaponid)
 }
 getWeaponAmmoName(type)
 {
+	new name[24];
 	switch(type)
 	{
-		case AMMO_TYPE_9MM: "9mm Ammo";
-		case AMMO_TYPE_SHOTGUN: "Shotgun Ammo";
-		case AMMO_TYPE_SMG: "SMG Ammo";
-		case AMMO_TYPE_ASSAULT: "Rifle Ammo";
-		case AMMO_TYPE_SNIPER: "Sniper Ammo";
-		case AMMO_TYPE_ROCKET: "Rocket Ammo";
-		default: "";
+		case AMMO_TYPE_9MM: {
+			name = "9mm Ammo";
+		}
+		case AMMO_TYPE_SHOTGUN: {
+			name = "Shotgun Ammo";
+		}
+		case AMMO_TYPE_SMG: {
+			name = "SMG Ammo";
+		}
+		case AMMO_TYPE_ASSAULT: {
+			name = "Rifle Ammo";
+		}
+		case AMMO_TYPE_SNIPER: {
+			name = "Sniper Ammo";
+		}
+		case AMMO_TYPE_ROCKET: {
+			name = "Rocket Ammo";
+		}
+		default: {
+			name = "";
+		}
 	}
+	return name;
 }
 getWeaponAmmoModel(type)
 {
 	switch(type)
 	{
-		case AMMO_TYPE_ROCKET: 345;
-		default: 2358;
+		case AMMO_TYPE_ROCKET: return 345;
+		default: return 2358;
 	}
+	return -1;
 }
 giveWeaponToInventory(playerid, weaponid, ammo)
 {
@@ -564,7 +581,7 @@ giveWeaponToInventory(playerid, weaponid, ammo)
 	new id = Inventory_Add(playerid, GetWeaponNameEx(weaponid), GetWeaponModel(weaponid), 1);
 	if(id == -1) return id;
 	new ammoType = getWeaponAmmoType(weaponid);
-	if(ammoType !== AMMO_TYPE_NONE)
+	if(ammoType != AMMO_TYPE_NONE)
 	{
 		new ammoId = Inventory_Add(playerid, getWeaponAmmoName(ammoType), getWeaponAmmoModel(ammoType), ammo);
 		if(ammoId == -1) return ammoId;
@@ -5256,23 +5273,23 @@ SetPlayerToFacePlayer(playerid, targetid)
 	SetPlayerFacingAngle(playerid, 180.0 - atan2(px - tx, py - ty));
 }
 
-SavePlayerWeapons(playerid)
-{
-	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
-	{
-		// Saving weapons.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
-	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
+// SavePlayerWeapons(playerid)
+// {
+// 	if(PI[playerid][pLogged] && !PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID)
+// 	{
+// 		// Saving weapons.
+// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Gun1 = %i, Gun2 = %i, Gun3 = %i, Gun4 = %i, Gun5 = %i, Gun6 = %i, Gun7 = %i, Gun8 = %i, Gun9 = %i, Gun10 = %i, Gun11 = %i, Gun12 = %i, Gun13 = %i WHERE uid = %i",
+// 	        PI[playerid][pGuns][0], PI[playerid][pGuns][1], PI[playerid][pGuns][2], PI[playerid][pGuns][3], PI[playerid][pGuns][4], PI[playerid][pGuns][5], PI[playerid][pGuns][6], PI[playerid][pGuns][7], PI[playerid][pGuns][8], PI[playerid][pGuns][9], PI[playerid][pGuns][10], PI[playerid][pGuns][11], PI[playerid][pGuns][12], PI[playerid][pID]);
+// 		mysql_tquery(connectionID, queryBuffer);
 
-		// Saving ammo.
-	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
-	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
-		mysql_tquery(connectionID, queryBuffer);
+// 		// Saving ammo.
+// 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET Ammo1 = %i, Ammo2 = %i, Ammo3 = %i, Ammo4 = %i, Ammo5 = %i, Ammo6 = %i, Ammo7 = %i, Ammo8 = %i, Ammo9 = %i, Ammo10 = %i, Ammo11 = %i, Ammo12 = %i, Ammo13 = %i WHERE uid = %i",
+// 	        PI[playerid][pAmmo][0], PI[playerid][pAmmo][1], PI[playerid][pAmmo][2], PI[playerid][pAmmo][3], PI[playerid][pAmmo][4], PI[playerid][pAmmo][5], PI[playerid][pAmmo][6], PI[playerid][pAmmo][7], PI[playerid][pAmmo][8], PI[playerid][pAmmo][9], PI[playerid][pAmmo][10], PI[playerid][pAmmo][11], PI[playerid][pAmmo][12], PI[playerid][pID]);
+// 		mysql_tquery(connectionID, queryBuffer);
 
-		//UpdateWeapons(playerid);
-	}
-}
+// 		//UpdateWeapons(playerid);
+// 	}
+// }
 
 ResetBackpack(playerid)
 {
@@ -24102,7 +24119,7 @@ public OnPlayerUpdate(playerid)
     {
         switch(WeaponID)
         {
-            case 22...36:
+            case 22..36:
             {
 		        if(GetPlayerAmmo(playerid) != Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))))
 				{
@@ -49826,7 +49843,7 @@ CMD:give(playerid, params[])
 	}
 	if(!strcmp(option, "weapon", true))
 	{
-	    new weaponid = GetScriptWeapon(playerid), ammo = GetPlayerAmmo(playerid);
+	    new weaponid = GetScriptWeapon(playerid);
 
 	    if(!weaponid)
 	    {

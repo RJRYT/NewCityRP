@@ -1322,7 +1322,7 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Sprunk",          1546,   100,        30,      "A refreshing carbonated beverage, perfect for quenching thirst."},
     {"Wine",            1517,   50,         50,      "A fermented alcoholic drink made from grapes, enjoyed worldwide."},
     {"Beer",            1544,   80,         40,      "A popular alcoholic beverage brewed from grains and hops."},
-    {"Whiskey",         1512,   50,         50,      "A distilled alcoholic drink known for its purity and high alcohol content."}
+    {"Whiskey",         1512,   50,         50,      "A distilled alcoholic drink known for its purity and high alcohol content."},
     //elements
     {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
     {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},
