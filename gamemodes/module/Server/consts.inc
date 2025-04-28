@@ -216,7 +216,7 @@ new const weaponSlotIDs[] = {
 	0, 0, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 4, 6, 6, 7, 7, 7, 7, 8, 12,
 	9, 9, 9, 11, 11, 11
 };
-
+ 
 new const clothesShopSkins[] = {
 	1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
 	20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
@@ -1285,47 +1285,24 @@ new const g_aUnRemovableItems[][e_UnRemovableItems] = {
 	{"Portable Radio", 18868}
 };
 
-
-
 new const g_aInventoryItems[][e_InventoryItems] = {
     //Name              model   capacity    Weight(actual weight is weight/100)          Description 
+    //Drugs
     {"Pachila",         1578,   50,         10,      "Pachila is a highly addictive drug harvested from the Pachila plant."},
     {"meth",            3027,   50,         10,      "Meth is a powerful and illegal stimulant known for its energizing effects."},
-    {"rope",            19469,  20,         50,      "A sturdy rope useful for various activities, from climbing to crafting."},
-    {"white money",     1212,   0,          0,       "White money represents legitimate cash used in legal transactions."},
     {"Pachila Seeds",   2328,   20,         5,       "Seeds used to cultivate the Pachila plant, known for its potent effects."},
-    {"Black Money",     1550,   0,          0,       "Black money is unaccounted cash often associated with illicit activities."},
-    {"BaseBall Bat",    336,    1,          300,     "A solid baseball bat commonly used in sports and for self-defense."},
-    {"Katana",          339,    1,          200,     "A sharp and elegant Japanese sword, known for its precision and cutting power."},
-    {"Knife",           335,    1,          500,     "A versatile blade useful for cutting, carving, or as a weapon."},
-    {"Shovel",          337,    1,          100,     "A tool designed for digging, useful for gardening or treasure hunting."},
-    {"Colt 45",         346,    1,          500,     "A classic handgun renowned for its reliability and stopping power."},
-    {"banana",          19578,  40,         20,     "A nutritious and energy-packed fruit, perfect for a quick snack."},
-    {"Desert Eagle",    348,    1,          600,     "A powerful and iconic handgun favored by enthusiasts and professionals."},
-    {"Micro SMG",       352,    1,          800,     "A compact submachine gun suitable for close-quarters combat."},
-    {"Tec-9",           372,    1,          800,     "A lightweight submachine gun favored for its rapid-fire capability."},
-    {"MP5",             353,    1,          1000,    "A reliable and widely-used submachine gun, excellent for tactical use."},
-    {"NiteStick",       334,    1,          80,      "A lightweight baton often used for personal safety or law enforcement."},
-    {"M4",              356,    1,          1100,    "A versatile and powerful rifle suitable for a range of combat scenarios."},
-    {"Shotgun",         349,    1,          1150,    "A devastating firearm ideal for close-quarters engagements."},
-    {"AK-47",           355,    1,          1200,    "A legendary assault rifle known for its durability and firepower."},
-    {"Rifle",           357,    1,          1400,    "A precision firearm designed for long-range engagements."},
-    {"Sniper",          358,    1,          1600,    "A high-precision rifle optimized for long-distance targeting."},
-    {"Magazine",        2039,   5000,       80,      "A container of ammunition used to reload firearms."},
-    {"Burger",          2703,   100,        30,      "A hearty sandwich consisting of a meat patty between two buns."},
-    {"Pizza",           2702,   100,        30,      "A delicious baked dish topped with cheese, sauce, and various toppings."},
-    {"Driving License", 1581,   1,          10,      "An official document authorizing the holder to operate a motor vehicle."},
-    {"Spray Can",       365,    30,         40,      "A can of paint used for artistic purposes or quick graffiti."},
-    {"Water",           2958,   80,         20,      "Essential for hydration, water is vital for survival."},
-    {"milk",            19569,  50,         30,      "A nutritious liquid rich in calcium, essential for strong bones."},
     {"Opium",           19896,  50,         10,      "A narcotic derived from the poppy plant, known for its sedative effects."},
     {"Ephedrine",       19897,  50,         10,      "A stimulant used in medicine or as an ingredient in illicit drugs."},
     {"Cigars",          19897,  20,         10,      "A tightly-rolled bundle of tobacco leaves, smoked for relaxation."},
     {"Crack",           2891,   50,         10,      "A potent and illegal form of cocaine, highly addictive."},
-    {"Camera",          367,    1,          100,     "A device used to capture photographs or record videos."},
-    {"Grenade",         342,    10,         50,      "An explosive weapon designed for area damage."},
     {"muriatic acid",   1644,   20,         20,      "A highly corrosive acid used in various industrial applications."},
     {"baking soda",     19573,  25,         20,      "A versatile powder used in cooking, cleaning, and chemistry."},
+    {"PainKillers",     1241,   30,         20,      "Medication used to relieve pain and discomfort."},
+    //utils
+    {"rope",            19469,  20,         50,      "A sturdy rope useful for various activities, from climbing to crafting."},
+    {"white money",     1212,   0,          0,       "White money represents legitimate cash used in legal transactions."},
+    {"Black Money",     1550,   0,          0,       "Black money is unaccounted cash often associated with illicit activities."},
+    {"Driving License", 1581,   1,          10,      "An official document authorizing the holder to operate a motor vehicle."},
     {"Fuel Can",        1650,   200,        100,     "A container for storing and transporting fuel for vehicles or equipment."},
     {"Music Player",    2103,   1,          200,     "A portable device for listening to music on the go."},
     {"Boombox",         2226,   1,          200,     "A portable stereo system for playing music loudly."},
@@ -1334,16 +1311,74 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Mask",            11704,  1,          10,      "A covering for the face, often used for disguise or protection."},
     {"Bandage",         11747,  20,         10,      "A strip of fabric used to dress wounds and promote healing."},
     {"Repair Kit",      920,    55,         100,     "A set of tools for fixing damaged equipment or vehicles."},
-    {"PainKillers",     1241,   30,         20,      "Medication used to relieve pain and discomfort."},
-    {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
-    {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},
     {"Portable Radio",  18868,  1,          100,     "A compact device for listening to radio broadcasts anywhere."},
+    {"Phone",           18867,  1,          100,     "A handheld device used for communication, entertainment, and more."},
+    //food
+    {"banana",          19578,  40,         20,      "A nutritious and energy-packed fruit, perfect for a quick snack."},
+    {"Burger",          2703,   100,        30,      "A hearty sandwich consisting of a meat patty between two buns."},
+    {"Pizza",           2702,   100,        30,      "A delicious baked dish topped with cheese, sauce, and various toppings."},
+    {"Water",           2958,   80,         20,      "Essential for hydration, water is vital for survival."},
+    {"milk",            19569,  50,         30,      "A nutritious liquid rich in calcium, essential for strong bones."},
     {"Sprunk",          1546,   100,        30,      "A refreshing carbonated beverage, perfect for quenching thirst."},
     {"Wine",            1517,   50,         50,      "A fermented alcoholic drink made from grapes, enjoyed worldwide."},
     {"Beer",            1544,   80,         40,      "A popular alcoholic beverage brewed from grains and hops."},
     {"Whiskey",         1512,   50,         50,      "A distilled alcoholic drink known for its purity and high alcohol content."}
+    //elements
+    {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
+    {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},
+    //weapons
+    {"Brass knuckles",  331,    1,          50,      "A small weapon worn over the knuckles to enhance punching power."},
+    {"Golf club",       333,    1,          150,     "A sports club used in golf, can be repurposed as a weapon."},
+    {"Nightstick",      334,    1,          80,      "A lightweight baton often used for personal safety or law enforcement."},
+    {"Knife",           335,    1,          500,     "A versatile blade useful for cutting, carving, or as a weapon."},
+    {"Bat",             336,    1,          300,     "A solid baseball bat commonly used in sports and for self-defense."},
+    {"Shovel",          337,    1,          100,     "A tool designed for digging, useful for gardening or treasure hunting."},
+    {"Pool cue",        338,    1,          120,     "A slender stick used in billiards, repurposed as a weapon if needed."},
+    {"Katana",          339,    1,          200,     "A sharp and elegant Japanese sword, known for its precision and cutting power."},
+    {"Chainsaw",        341,    1,          800,     "A powerful mechanical saw used for cutting or combat."},
+    {"Purple dildo",    321,    1,          50,      "A novelty melee weapon, often used humorously."},
+    {"Dildo",           322,    1,          50,      "A handheld melee item, primarily used for comedic purposes."},
+    {"Vibrator",        324,    1,          50,      "A small vibrating device, used humorously as a weapon."},
+    {"Vibrator",        323,    1,          50,      "A compact melee weapon, repurposed from a common object."},
+    {"Flowers",         325,    1,          20,      "A bouquet of flowers, often symbolic, sometimes wielded jokingly."},
+    {"Cane",            326,    1,          80,      "A walking stick that can also serve as a defensive weapon."},
+    {"Grenade",         342,    10,         50,      "An explosive weapon designed for area damage."},
+    {"Tear gas",        343,    10,         30,      "A chemical weapon used to incapacitate enemies temporarily."},
+    {"Molotov Cocktail",344,    10,         40,      "An improvised incendiary weapon made from a bottle and flammable liquid."},
+    {"Colt 45",         346,    1,          500,     "A classic handgun renowned for its reliability and stopping power."},
+    {"Silenced pistol", 347,    1,          500,     "A handgun equipped with a suppressor for stealth operations."},
+    {"Deagle",          348,    1,          600,     "A powerful and iconic handgun favored by enthusiasts and professionals."},
+    {"Shotgun",         349,    1,          1150,    "A devastating firearm ideal for close-quarters engagements."},
+    {"Sawn-off shotgun",350,    1,          1000,    "A compact, dual-barrel shotgun ideal for short-range combat."},
+    {"Combat shotgun",  351,    1,          1200,    "An automatic shotgun offering rapid-fire capability."},
+    {"Mac-10",          352,    1,          800,     "A compact submachine gun suitable for close-quarters combat."},
+    {"MP5",             353,    1,          1000,    "A reliable and widely-used submachine gun, excellent for tactical use."},
+    {"AK-47",           355,    1,          1200,    "A legendary assault rifle known for its durability and firepower."},
+    {"M4",              356,    1,          1100,    "A versatile and powerful rifle suitable for a range of combat scenarios."},
+    {"Tec-9",           372,    1,          800,     "A lightweight submachine gun favored for its rapid-fire capability."},
+    {"Cuntgun",         357,    1,          1400,    "A precision firearm designed for long-range engagements."},
+    {"Sniper",          358,    1,          1600,    "A high-precision rifle optimized for long-distance targeting."},
+    {"Rocket launcher", 359,    1,          2000,    "A heavy weapon designed to fire explosive rockets."},
+    {"Heat seeking RPG",360,    1,          2200,    "A rocket launcher that automatically locks onto and tracks targets."},
+    {"Flamethrower",    361,    1,          1800,    "A device that projects a stream of flammable liquid and ignites it."},
+    {"Minigun",         362,    1,          3000,    "A multi-barrel machine gun capable of extremely high rates of fire."},
+    {"Satchel",         363,    5,          50,      "A remote-detonated explosive device for strategic demolition."},
+    {"Detonator",       364,    1,          10,      "A remote control used to detonate satchel charges."},
+    {"Spraycan",        365,    30,         40,      "A can of paint used for artistic purposes or quick graffiti."},
+    {"Fire extinguisher",366,   30,         50,      "A safety device used to extinguish fires in emergencies."},
+    {"Camera",          367,    1,          100,     "A device used to capture photographs or record videos."},
+    {"Nightvision Goggles",368, 1,          150,     "A device allowing vision in low-light or darkness."},
+    {"Infrared Goggles",369,    1,          150,     "A device enabling the detection of heat signatures."},
+    {"Parachute",       369,    1,          100,     "A device used to slow descent during a fall from height."},
+    {"Dynamite",        1654,   10,         300,     "A powerful explosive used for demolition or mining."},
+    {"Armor",           1242,   1,          500,     "Protective gear worn to absorb or deflect attacks."},
+    {"9mm Ammo",        2358,   100,        10,      "Ammunition compatible with 9mm caliber firearms."},
+    {"Shotgun Ammo",    2358,   50,         20,      "Shells designed for use with shotguns."},
+    {"SMG Ammo",        2358,   200,        15,      "Ammunition designed for submachine guns."},
+    {"Rifle Ammo",      2358,   100,        20,      "Ammunition intended for rifles."},
+    {"Sniper Ammo",     2358,   50,         30,      "Precision rounds for sniper rifles."},
+    {"Rocket Ammo",     345,    10,         200,     "Explosive rockets designed for launchers."}
 };
-
 
 new const NCRPV6PhoneAppList[][appDetails] = 
 {
@@ -2613,3 +2648,53 @@ new const randLastname[] =
 	"Cromwell", "Prime", "Connor", "ONeil", "Rose", "Ginger", "Dodge", "McKing", "Guerreo", "Jackson", "Cartel", "Devil", "Rolex", "Street", "Molintino",
 	"Martin", "Stone", "Henderson", "Brady", "Wilkinson"
 }; // keep adding names if u want
+
+new const WeaponAmmoTypeIDs[] = {
+    0, // Fist
+    0, // Brass Knuckles
+    0, // Golf Club
+    0, // Nightstick
+    0, // Knife
+    0, // Baseball Bat
+    0, // Shovel
+    0, // Pool Cue
+    0, // Katana
+    0, // Chainsaw
+    0, // Purple Dildo
+    0, // Dildo
+    0, // Vibrator
+    0, // Silver Vibrator
+    0, // Flowers
+    0, // Cane
+    0, // Grenade (throwable)
+    0, // Tear Gas (throwable)
+    0, // Molotov Cocktail (throwable)
+    0, // Vehicle Gun
+    0, // Vehicle Gun
+    0, // Vehicle Gun
+    1, // 9mm
+    1, // Silenced 9mm
+    1, // Desert Eagle
+    2, // Shotgun
+    2, // Sawnoff Shotgun
+    2, // Combat Shotgun
+    3, // Micro SMG/Uzi
+    3, // MP5
+    4, // AK-47
+    4, // M4
+    3, // Tec-9
+    5, // Country Rifle
+    5, // Sniper Rifle
+    6, // RPG
+    6, // HS Rocket
+    0, // Flamethrower
+    0, // Minigun (machinegun)
+    0, // Satchel Charge (throwable)
+    0, // Detonator
+    0, // Spraycan (nonlethal)
+    0, // Fire Extinguisher (nonlethal)
+    0, // Camera
+    0, // Night Vision Goggles
+    0, // Thermal Goggles
+    0  // Parachute
+};
