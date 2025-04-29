@@ -80039,11 +80039,12 @@ CMD:guninv(playerid, params[])
 		new id = Inventory_Add(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]), GetWeaponModel(PI[playerid][pGuns][slotId]));
 		if(id < 0){
 			DropItemEx(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]));
-			PI[playerid][pGuns][slotId] = 0;
+			RemovePlayerWeapon(playerid, PI[playerid][pGuns][slotId]);
 			return 1;
 		}
-		PI[playerid][pGuns][slotId] = 0;
-		return SM(playerid, COLOR_ERROR, "%s Added to inventory", GetWeaponNameEx(PI[playerid][pGuns][slotId]));
+		SM(playerid, COLOR_ERROR, "%s Added to inventory", GetWeaponNameEx(PI[playerid][pGuns][slotId]));
+		RemovePlayerWeapon(playerid, PI[playerid][pGuns][slotId]);
+		return 1;
 	}
 	SCM(playerid, COLOR_GREEN, "My Weapons:");
 
