@@ -1372,10 +1372,10 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Parachute",       369,    1,          100,     "A device used to slow descent during a fall from height."},
     {"Dynamite",        1654,   10,         300,     "A powerful explosive used for demolition or mining."},
     {"Armor",           1242,   1,          500,     "Protective gear worn to absorb or deflect attacks."},
-    {"9mm Ammo",        2358,   100,        10,      "Ammunition compatible with 9mm caliber firearms."},
-    {"Shotgun Ammo",    2358,   50,         20,      "Shells designed for use with shotguns."},
-    {"SMG Ammo",        2358,   200,        15,      "Ammunition designed for submachine guns."},
-    {"Rifle Ammo",      2358,   100,        20,      "Ammunition intended for rifles."},
+    {"9mm Ammo",        2358,   1000,        10,      "Ammunition compatible with 9mm caliber firearms."},
+    {"Shotgun Ammo",    2358,   200,         20,      "Shells designed for use with shotguns."},
+    {"SMG Ammo",        2358,   1000,        15,      "Ammunition designed for submachine guns."},
+    {"Rifle Ammo",      2358,   1000,        20,      "Ammunition intended for rifles."},
     {"Sniper Ammo",     2358,   50,         30,      "Precision rounds for sniper rifles."},
     {"Rocket Ammo",     345,    10,         200,     "Explosive rockets designed for launchers."}
 };
