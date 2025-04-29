@@ -595,7 +595,7 @@ GiveWeaponToPlayer(playerid, weaponid, ammo)
 		return 0;
 	new weaponNew, ammoNew;
     GetPlayerWeaponData(playerid, weaponSlotIDs[weaponid], weaponNew, ammoNew);
-	if(weaponNew && ammoNew)
+	if(weaponNew && ammoNew && weaponNew != weaponid)
 	{
 		SM(playerid, COLOR_CYAN, "[Weapon]: %s[slot:%i] has moved to inventory",GetWeaponNameEx(weaponNew), weaponSlotIDs[weaponid]);
 		Inventory_Add(playerid, GetWeaponNameEx(weaponNew), GetWeaponModel(weaponNew));
