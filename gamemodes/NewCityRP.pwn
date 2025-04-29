@@ -80038,7 +80038,7 @@ CMD:guninv(playerid, params[])
 	    if(!PI[playerid][pGuns][slotId]) return SCM(playerid, COLOR_SYNTAX, "Their is no weapon in this slot.");
 		new id = Inventory_Add(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]), GetWeaponModel(PI[playerid][pGuns][slotId]));
 		if(id < 0){
-			DropItemEx(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]));
+			DropItemEx(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]), 1, false);
 			RemovePlayerWeapon(playerid, PI[playerid][pGuns][slotId]);
 			return 1;
 		}
