@@ -334,6 +334,10 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
     }
 	new weaponId = GetWeaponId(name);
 	if(weaponId != -1){
+		if(!Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(weaponId))) && (22 <= weaponId <= 36))
+		{
+			return SM(playerid, COLOR_RED, "You need %s to use this weapon", getWeaponAmmoName(getWeaponAmmoType(weaponId)));
+		}
 		GiveWeaponToPlayer(playerid, weaponId, 1);
 		Inventory_Remove(playerid, name);
 	}
@@ -569,19 +573,16 @@ getWeaponAmmoModel(type)
 	}
 	return -1;
 }
-giveWeaponToInventory(playerid, weaponid, ammo)
+GiveWeaponToInventory(playerid, weaponid, ammo = 0)
 {
 	if (weaponid < 0 || weaponid > 46)
 		return 0;
-	if(InventoryHasWeapon(playerid, weaponid))
-		return 0;
 	if(PlayerHasWeapon(playerid, weaponid))
 		return 0;
-	
 	new id = Inventory_Add(playerid, GetWeaponNameEx(weaponid), GetWeaponModel(weaponid), 1);
 	if(id == -1) return id;
 	new ammoType = getWeaponAmmoType(weaponid);
-	if(ammoType != AMMO_TYPE_NONE)
+	if(ammoType != AMMO_TYPE_NONE && ammo)
 	{
 		new ammoId = Inventory_Add(playerid, getWeaponAmmoName(ammoType), getWeaponAmmoModel(ammoType), ammo);
 		if(ammoId == -1) return ammoId;
@@ -592,7 +593,13 @@ GiveWeaponToPlayer(playerid, weaponid, ammo)
 {
 	if (weaponid < 0 || weaponid > 46)
 		return 0;
-
+	new weaponNew, ammoNew;
+    GetPlayerWeaponData(playerid, weaponSlotIDs[weaponid], weaponNew, ammoNew);
+	if(weaponNew && ammoNew)
+	{
+		SM(playerid, COLOR_CYAN, "[Weapon]: %s[slot:%i] has moved to inventory",GetWeaponNameEx(weaponNew), weaponSlotIDs[weaponid]);
+		Inventory_Add(playerid, GetWeaponNameEx(weaponNew), GetWeaponModel(weaponNew));
+	}
 	PI[playerid][pGuns][weaponSlotIDs[weaponid]] = weaponid;
 	PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = ammo;
 
@@ -1135,7 +1142,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
 			new logString[600];
 			format(logString, sizeof(logString), "[Inventory] %s(%d) stored %s(%i) to Inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
 			SendFormatedLog(Dcc_Logs, logString);
-			
+
 	        return itemid;
 		}
 		SCM(playerid, COLOR_ERROR, "[Inventory]: Their is no slot left to add this item");
@@ -1189,9 +1196,12 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `inventory` SET `invQuantity` = `invQuantity` - %d WHERE `ID` = '%d' AND `invID` = '%d'", quantity, PI[playerid][pID], InventoryData[playerid][itemid][invID]);
             mysql_tquery(connectionID, queryBuffer);
 
-			new logString[600];
-			format(logString, sizeof(logString), "[Inventory] %s(%d) taken %s(%i) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
-			SendFormatedLog(Dcc_Logs, logString);
+			if(strfind(item, "Ammo") == -1 && quantity != 1)
+			{
+				new logString[600];
+				format(logString, sizeof(logString), "[Inventory] %s(%d) taken %s(%i) from inventory", GetRPName(playerid), PI[playerid][pID], item, quantity);
+				SendFormatedLog(Dcc_Logs, logString);
+			}
 		}
 		return 1;
 	}else printf("[RunTime Error]: The item %s cant remove from player %s", item, GetRPName(playerid));
@@ -1222,7 +1232,7 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 	return 1;
 }
 
-DropItemEx(playerid, item[], quantity = 1)
+DropItemEx(playerid, item[], quantity = 1, removeFromInv = true)
 {
 	new itemid = Inventory_GetDefinedItemID(item);
 	new Float:x, Float:y, Float:z, Float:angle;
@@ -1231,7 +1241,7 @@ DropItemEx(playerid, item[], quantity = 1)
 	GetPlayerFacingAngle(playerid, angle);
 
 	DropItem(item, GetRPName(playerid), Inventory_GetDefinedItemModel(itemid), quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
-    Inventory_Remove(playerid, item, quantity);
+    if(removeFromInv) Inventory_Remove(playerid, item, quantity);
 
 	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
     ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", item);
@@ -6263,7 +6273,7 @@ ApplyAnimationEx(playerid, animlib[], animname[], Float:fDelta, loop, lockx, loc
 
 		if(!PI[playerid][pToggleTextdraws] && !PI[playerid][pHospital])
 		{
-			TextDrawShowForPlayer(playerid, AnimationTD);
+			if(IsValidDynamicTextDraw(AnimationTD)) TextDrawShowForPlayer(playerid, AnimationTD);
 		}
 	}
 }
@@ -6273,7 +6283,7 @@ FUNCTION:ShowPlayerAnimTextdraw(playerid)
 
 		if(!PI[playerid][pToggleTextdraws])
 		{
-			TextDrawShowForPlayer(playerid, AnimationTD);
+			if(IsValidDynamicTextDraw(AnimationTD)) TextDrawShowForPlayer(playerid, AnimationTD);
 		}
 }
 PlayerUseAnims(playerid)
@@ -6503,6 +6513,7 @@ PlayerHasWeapon(playerid, weaponid, bool:temp = false)
 	{
 	    return 1;
 	}
+	if(InventoryHasWeapon(playerid, weaponid)) return 1;
 	else if(PI[playerid][pGuns][weaponSlotIDs[weaponid]] == weaponid) return 1;
 	else return 0;
 }
@@ -13066,11 +13077,11 @@ FUNCTION:SecondTimer()
 	    	}
 			if(PI[i][pLoopAnim] && !PI[i][pToggleTextdraws])
 			{
-				TextDrawShowForPlayer(i, AnimationTD);
+				if(IsValidDynamicTextDraw(AnimationTD)) TextDrawShowForPlayer(i, AnimationTD);
 		    }
 			else
 			{
-		        TextDrawHideForPlayer(i, AnimationTD);
+		        if(IsValidDynamicTextDraw(AnimationTD)) TextDrawHideForPlayer(i, AnimationTD);
 		    }
 		   	if(++PI[i][pHungerTimer] >= 170 && PI[i][pHunger] > 0) // 2 minutes
 			{
@@ -20841,7 +20852,7 @@ public OnPlayerDisconnect(playerid, reason)
 	{
      	if(PI[playerid][pGuns][i] > 0)
 	    {
-	        giveWeaponToInventory(playerid, PI[playerid][pGuns][i], 0);
+			Inventory_Add(playerid, GetWeaponNameEx(PI[playerid][pGuns][i]), GetWeaponModel(PI[playerid][pGuns][i]));
 		}
 	}
     //SavePlayerWeapons(playerid);
@@ -23614,7 +23625,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		{
 		    RemovePlayerWeapon(playerid, weaponid);
 		    PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = 0;
-			giveWeaponToInventory(playerid, weaponid, 0);
+			GiveWeaponToInventory(playerid, weaponid, 0);
 		    new str[300];
 		    format(str, sizeof(str), "~w~The weapon ~p~%s~w~ is out of ammo~n~~w~So~g~ weapon~w~ moved to inventory", GetWeaponNameEx(weaponid));
 		    NotifyPlayer(playerid, 6, str);
@@ -24124,6 +24135,7 @@ public OnPlayerUpdate(playerid)
 		        if(GetPlayerAmmo(playerid) != Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))))
 				{
 					SetPlayerAmmo(playerid, WeaponID, Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))));
+					PI[playerid][pAmmo][weaponSlotIDs[WeaponID]] = Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID)));
 				}
 			}
 		}
@@ -25027,7 +25039,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		        {
 				    if (DroppedItems[id][droppedWeapon] != 0)
 					{
-		    	       giveWeaponToInventory(playerid, DroppedItems[id][droppedWeapon], DroppedItems[id][droppedAmmo]);
+		    	       GiveWeaponToInventory(playerid, DroppedItems[id][droppedWeapon], DroppedItems[id][droppedAmmo]);
 		               ShowActionBubble(playerid, "* %s has picked up a %s", GetRPName(playerid),GetWeaponNameEx(DroppedItems[id][droppedWeapon]));
 					   Item_Delete(id);
 					}
@@ -25571,7 +25583,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	        PI[playerid][pLoopAnim] = 0;
 
 		    ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
-		    TextDrawHideForPlayer(playerid, AnimationTD);
+		    if(IsValidDynamicTextDraw(AnimationTD)) TextDrawHideForPlayer(playerid, AnimationTD);
 		}
 	}
 	if(newkeys & KEY_YES && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
@@ -26845,7 +26857,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 			    if (DroppedItems[id][droppedWeapon] != 0)
 				{
-				    giveWeaponToInventory(playerid, DroppedItems[id][droppedWeapon], DroppedItems[id][droppedAmmo]);
+				    GiveWeaponToInventory(playerid, DroppedItems[id][droppedWeapon], DroppedItems[id][droppedAmmo]);
 	
 					Item_Delete(id);
 					SCM(playerid,COLOR_GREEN,"PICKED");
@@ -29228,7 +29240,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			   }
 			  if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  giveWeaponToInventory(playerid, 31, 50);
+			  GiveWeaponToInventory(playerid, 31, 50);
 			  //PI[playerid][pDirtyCash] -=600000;
 			  GivePlayerDirtyCash(playerid, -600000);
 			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -300000$");
@@ -29241,7 +29253,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
 			  if(PlayerHasWeapon(playerid, 30)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  giveWeaponToInventory(playerid, 30, 30);
+			  GiveWeaponToInventory(playerid, 30, 30);
               GivePlayerDirtyCash(playerid, -500000);
 			  //PI[playerid][pDirtyCash] -=500000;
 			  SCM(playerid, COLOR_GREEN, "here is your AK47:.     -500000$");
@@ -29254,7 +29266,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
 			  if(PlayerHasWeapon(playerid, 25)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  giveWeaponToInventory(playerid, 25, 1);
+			  GiveWeaponToInventory(playerid, 25, 1);
 			  SCM(playerid, COLOR_GREEN, "here is your Shotgun:.    -50000");
               GivePlayerDirtyCash(playerid, -50000);
 			  //PI[playerid][pDirtyCash] -=50000;
@@ -29267,7 +29279,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
 			  if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-			  giveWeaponToInventory(playerid, 29, 30);
+			  GiveWeaponToInventory(playerid, 29, 30);
 			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -500000");
               GivePlayerDirtyCash(playerid, -50000);
 			  //PI[playerid][pDirtyCash] -=50000;
@@ -36203,7 +36215,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if(Inventory_Count(playerid, "white money") >= 5000)
 						{
 							if(PlayerHasWeapon(playerid, 22)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-							giveWeaponToInventory(playerid, 22, 34);
+							GiveWeaponToInventory(playerid, 22, 34);
 							GivePlayerCash(playerid, -5000);
 							NotifyPlayer(playerid, 5, "You have bought a 9mm for $5,000.");
 						}
@@ -36214,7 +36226,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if(Inventory_Count(playerid, "white money") >= 5000)
 						{
 							if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-							giveWeaponToInventory(playerid, 29, 30);
+							GiveWeaponToInventory(playerid, 29, 30);
 							GivePlayerCash(playerid, -5000);
 							NotifyPlayer(playerid, 5, "You have bought a mp5 for $5,000.");
 						}
@@ -36225,7 +36237,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						if(Inventory_Count(playerid, "white money") >= 15000)
 						{
 							if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-							giveWeaponToInventory(playerid, 31, 50);
+							GiveWeaponToInventory(playerid, 31, 50);
 							GivePlayerCash(playerid, -15000);
 							NotifyPlayer(playerid, 5, "You have bought a M4 for $15,000.");
 						}
@@ -37784,7 +37796,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						    if (PlayerHasWeapon(playerid, 43))
 			                return SCM(playerid,COLOR_RED,  "You have this item already.");
 
-						    giveWeaponToInventory(playerid, 43, 1);
+						    GiveWeaponToInventory(playerid, 43, 1);
 
 	                        GivePlayerCash(playerid, -price);
 
@@ -38091,7 +38103,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             if (PlayerHasWeapon(playerid, 22))
 			                    return SCM(playerid,COLOR_RED,  "You have this weapon already.");
 	
-						    giveWeaponToInventory(playerid, 22, 34);
+						    GiveWeaponToInventory(playerid, 22, 34);
 	                        GivePlayerCash(playerid, -price);
 
 							BusinessInfo[businessid][bCash] += price;
@@ -38114,7 +38126,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             if (PlayerHasWeapon(playerid, 25))
 			                    return SCM(playerid,COLOR_RED,  "You have this item already.");
 
-						    giveWeaponToInventory(playerid, 25, 2);
+						    GiveWeaponToInventory(playerid, 25, 2);
 	                        GivePlayerCash(playerid, -price);
 	                   
 							BusinessInfo[businessid][bCash] += price;
@@ -38140,7 +38152,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 	                        GivePlayerCash(playerid, -price);
-	                        giveWeaponToInventory(playerid, 5, 0);
+	                        GiveWeaponToInventory(playerid, 5, 0);
 							BusinessInfo[businessid][bCash] += price;
 	                        BusinessInfo[businessid][bProducts]--;
 
@@ -40272,25 +40284,25 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        case 1:
 					        {
 					            if(PlayerHasWeapon(playerid, 25)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 25, 1);
+								GiveWeaponToInventory(playerid, 25, 1);
 								return 1;
 					        }
 					        case 2:
 					        {
                                 if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 29, 30);
+								GiveWeaponToInventory(playerid, 29, 30);
 								return 1;
 					        }
 					        case 3:
 					        {
                                 if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 31, 50);
+								GiveWeaponToInventory(playerid, 31, 50);
 								return 1;
 					        }
 					        case 4:
 					        {
 					            if(PlayerHasWeapon(playerid, 3)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 3, 0);
+								GiveWeaponToInventory(playerid, 3, 0);
 								return 1;
 					        }
 						}
@@ -40352,7 +40364,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        case 2:
 					        {
 					            ShowActionBubble(playerid, " %s grabs a shotgun from the locker.", GetRPName(playerid));
-					            giveWeaponToInventory(playerid, 25, 20);
+					            GiveWeaponToInventory(playerid, 25, 20);
 					        }
 					        case 3:
 					        {
@@ -40387,25 +40399,25 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        }
 					        case 2:
 					        {
-					            giveWeaponToInventory(playerid, 24, 14);
+					            GiveWeaponToInventory(playerid, 24, 14);
 					            ShowActionBubble(playerid, " %s grabs a Desert Eagle from the locker.", GetRPName(playerid));
 					        }
 					        case 3:
 					        {
                                 if(PlayerHasWeapon(playerid, 25)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 25, 2);
+								GiveWeaponToInventory(playerid, 25, 2);
 					            ShowActionBubble(playerid, " %s grabs a Shotgun from the locker.", GetRPName(playerid));
 					        }
 					        case 4:
 					        {
                                 if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 29, 60);
+								GiveWeaponToInventory(playerid, 29, 60);
 					            ShowActionBubble(playerid, " %s grabs an MP5 from the locker.", GetRPName(playerid));
 					        }
 					        case 5:
 					        {
 					            if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								giveWeaponToInventory(playerid, 31, 100);
+								GiveWeaponToInventory(playerid, 31, 100);
 					            ShowActionBubble(playerid, " %s grabs an M4 from the locker.", GetRPName(playerid));
 					        }
 					    }
@@ -40426,7 +40438,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        }
 					        case 2:
 					        {
-					            giveWeaponToInventory(playerid, 43, 1);
+					            GiveWeaponToInventory(playerid, 43, 1);
 					            ShowActionBubble(playerid, " %s grabs a digital camera from the locker.", GetRPName(playerid));
 					        }
 					    }
@@ -40455,7 +40467,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-					            giveWeaponToInventory(playerid, 4, 1);
+					            GiveWeaponToInventory(playerid, 4, 1);
 					            GivePlayerCash(playerid, -150);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a knife for $150.");
@@ -40468,7 +40480,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 23, 17);
+								GiveWeaponToInventory(playerid, 23, 17);
 					            GivePlayerCash(playerid, -100);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a silenced pistol for $100.");
@@ -40481,7 +40493,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 25, 1);
+								GiveWeaponToInventory(playerid, 25, 1);
 					            GivePlayerCash(playerid, -150);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a shotgun for $150.");
@@ -40494,7 +40506,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 24,  7);
+								GiveWeaponToInventory(playerid, 24,  7);
 					            GivePlayerCash(playerid, -200);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a Desert Eagle for $200.");
@@ -40507,7 +40519,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 29, 30);
+								GiveWeaponToInventory(playerid, 29, 30);
 					            GivePlayerCash(playerid, -250);
 
 					            SM(playerid, COLOR_AQUA, "You ordered an MP5 for $250.");
@@ -40520,7 +40532,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 33, 3);
+								GiveWeaponToInventory(playerid, 33, 3);
 					            GivePlayerCash(playerid, -400);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a country rifle for $400.");
@@ -40533,7 +40545,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 30, 30);
+								GiveWeaponToInventory(playerid, 30, 30);
 					            GivePlayerCash(playerid, -600);
 
 					            SM(playerid, COLOR_AQUA, "You ordered an AK-47 for $600.");
@@ -40546,7 +40558,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 31, 100);
+								GiveWeaponToInventory(playerid, 31, 100);
 					            GivePlayerCash(playerid, -800);
 
 					            SM(playerid, COLOR_AQUA, "You ordered an M4 for $800.");
@@ -40559,7 +40571,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							        return SCM(playerid, COLOR_SYNTAX, "You can't afford this weapon.");
 					            }
 
-								giveWeaponToInventory(playerid, 34, 10);
+								GiveWeaponToInventory(playerid, 34, 10);
 					            GivePlayerCash(playerid, -900);
 
 					            SM(playerid, COLOR_AQUA, "You ordered a sniper rifle for $900.");
@@ -42393,7 +42405,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_9MM]--;
-                            giveWeaponToInventory(playerid, 22, 0);
+                            GiveWeaponToInventory(playerid, 22, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_9mm = weapon_9mm - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42420,7 +42432,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_SDPISTOL]--;
-				            giveWeaponToInventory(playerid, 23, 0);
+				            GiveWeaponToInventory(playerid, 23, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_sdpistol = weapon_sdpistol - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42447,7 +42459,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_DEAGLE]--;
-                            giveWeaponToInventory(playerid, 24, 0);
+                            GiveWeaponToInventory(playerid, 24, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_deagle = weapon_deagle - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42474,7 +42486,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_SHOTGUN]--;
-                            giveWeaponToInventory(playerid, 25, 0);
+                            GiveWeaponToInventory(playerid, 25, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_shotgun = weapon_shotgun - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42501,7 +42513,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_UZI]--;
-                            giveWeaponToInventory(playerid, 28, 0);
+                            GiveWeaponToInventory(playerid, 28, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_uzi = weapon_uzi - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42528,7 +42540,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_MP5]--;
-                            giveWeaponToInventory(playerid, 29, 0);
+                            GiveWeaponToInventory(playerid, 29, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_mp5 = weapon_mp5 - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42555,7 +42567,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_AK47]--;
-                            giveWeaponToInventory(playerid, 30, 0);
+                            GiveWeaponToInventory(playerid, 30, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_ak47 = weapon_ak47 - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42582,7 +42594,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_M4]--;
-                			giveWeaponToInventory(playerid, 31, 0);
+                			GiveWeaponToInventory(playerid, 31, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_m4 = weapon_m4 - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -42609,7 +42621,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							}
 
 				            GangInfo[PI[playerid][pGang]][gWeapons][GANGWEAPON_RIFLE]--;
-                            giveWeaponToInventory(playerid, 33, 0);
+                            GiveWeaponToInventory(playerid, 33, 0);
 
 				            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE gangs SET weapon_rifle = weapon_rifle - 1 WHERE id = %i", PI[playerid][pGang]);
 				            mysql_tquery(connectionID, queryBuffer);
@@ -44109,7 +44121,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 28, 100);
+			            GiveWeaponToInventory(playerid, 28, 100);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a micro uzi.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"micro uzi{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44132,7 +44144,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 32, 100);
+			            GiveWeaponToInventory(playerid, 32, 100);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a Tec-9.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"Tec-9{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44155,7 +44167,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 29, 60);
+			            GiveWeaponToInventory(playerid, 29, 60);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received an MP5.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased an "SVRCLR"MP5{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44178,7 +44190,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 24, 14);
+			            GiveWeaponToInventory(playerid, 24, 14);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a Desert Eagle.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"Desert Eagle{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44201,7 +44213,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 18, 5);
+			            GiveWeaponToInventory(playerid, 18, 5);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a molotov.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"molotov{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44224,7 +44236,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 30, 60);
+			            GiveWeaponToInventory(playerid, 30, 60);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received an AK-47.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased an "SVRCLR"AK-47{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44247,7 +44259,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 31, 100);
+			            GiveWeaponToInventory(playerid, 31, 100);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received an M4.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased an "SVRCLR"M4{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44270,7 +44282,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 34, 10);
+			            GiveWeaponToInventory(playerid, 34, 10);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a sniper.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"sniper{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -44293,7 +44305,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			            mysql_tquery(connectionID, queryBuffer);
 
 			            GivePlayerCash(playerid, -GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
-			            giveWeaponToInventory(playerid, 26, 6);
+			            GiveWeaponToInventory(playerid, 26, 6);
 
 			            ShowActionBubble(playerid, " %s paid $%i to the arms dealer and received a sawnoff shotgun.", GetRPName(playerid), GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
 			            SM(playerid, COLOR_AQUA, "You have purchased a "SVRCLR"sawnoff shotgun{CCFFFF} for $%i.", GangInfo[PI[playerid][pDealerGang]][gArmsPrices][listitem]);
@@ -49285,8 +49297,8 @@ CMD:fwsall(playerid, params[])
 		    if(!PI[i][pLogged])
 		        continue;
 		    
-			giveWeaponToInventory(i, 24, 500);
-			giveWeaponToInventory(i, 31, 600);
+			GiveWeaponToInventory(i, 24, 500);
+			GiveWeaponToInventory(i, 31, 600);
 			SM(i, COLOR_AQUA, "You have received a full weapon set from %s.", GetRPName(playerid));
 		}
 		SMA(COLOR_LIGHTRED, "AdmCmd: %s has given a full weapon set to everyone.", GetRPName(playerid));
@@ -49316,8 +49328,8 @@ CMD:fws(playerid, params[])
 			return 1;
 		}
 		
-		giveWeaponToInventory(playerid, 31, 500);
-        giveWeaponToInventory(playerid, 32, 500);
+		GiveWeaponToInventory(playerid, 31, 500);
+        GiveWeaponToInventory(playerid, 32, 500);
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has given a full weapon set to %s.", GetRPName(playerid), GetRPName(targetid));
 		SM(targetid, COLOR_AQUA, "You have received a full weapon set from %s.", GetRPName(playerid));
 	}
@@ -49863,7 +49875,7 @@ CMD:give(playerid, params[])
 	        return SCM(playerid, COLOR_SYNTAX, "You can only give away weapons to your own faction members.");
 	    }
 
-	    giveWeaponToInventory(targetid, weaponid, 0);
+	    GiveWeaponToInventory(targetid, weaponid, 0);
 	    RemovePlayerWeapon(playerid, weaponid);
 
 	    SM(targetid, COLOR_WHITE, "%s has given you their %s.", GetRPName(playerid), GetWeaponNameEx(weaponid));
@@ -58053,6 +58065,82 @@ CMD:settime(playerid, params[])
 	return 1;
 }
 
+CMD:givegun(playerid, params[])
+{
+	new targetid, weaponid,ammo;
+
+    if(PI[playerid][pAdmin] < 8)
+	{
+	    return SCM(playerid, COLOR_RED, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "uii", targetid, weaponid, ammo))
+	{
+	    return SCM(playerid, COLOR_RED, "Usage: /givegun [playerid] [weaponid] [ammo]");
+	}
+	if(!IsPlayerConnected(targetid))
+	{
+	    return SCM(playerid, COLOR_RED, "The player specified is disconnected.");
+	}
+	if(PI[targetid][pWeaponRestricted] > 0)
+    {
+        return SCM(playerid, COLOR_RED, "That player is either weapon restricted or played less than two playing hours.");
+    }
+	if(!(1 <= weaponid <= 46))
+	{
+	    return SCM(playerid, COLOR_RED, "Invalid weapon.");
+	}
+	if(ammo > 1000)
+	{
+		return SCM(playerid, COLOR_RED, "Maximum ammo allowed is 1000");
+	}
+
+	GiveWeaponToInventory(targetid, weaponid, ammo);
+
+	SM(targetid, COLOR_AQUA, "You have received a "SVRCLR"%s{CCFFFF} from %s.", GetWeaponNameEx(weaponid), GetRPName(playerid));
+	SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has given a %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
+
+	Log_Write("log_admin", "%s (uid: %i) gives a %s to %s (uid: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetWeaponNameEx(weaponid), GetPlayerNameEx(targetid), PI[targetid][pID]);
+	return 1;
+}
+
+CMD:givegun2(playerid, params[])
+{
+	new targetid, weaponid,ammo;
+
+    if(PI[playerid][pAdmin] < 8)
+	{
+	    return SCM(playerid, COLOR_RED, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "uii", targetid, weaponid, ammo))
+	{
+	    return SCM(playerid, COLOR_RED, "Usage: /givegun2 [playerid] [weaponid] [ammo]");
+	}
+	if(!IsPlayerConnected(targetid))
+	{
+	    return SCM(playerid, COLOR_RED, "The player specified is disconnected.");
+	}
+	if(PI[targetid][pWeaponRestricted] > 0)
+    {
+        return SCM(playerid, COLOR_RED, "That player is either weapon restricted or played less than two playing hours.");
+    }
+	if(!(1 <= weaponid <= 46))
+	{
+	    return SCM(playerid, COLOR_RED, "Invalid weapon.");
+	}
+	if(ammo > 1000)
+	{
+		return SCM(playerid, COLOR_RED, "Maximum ammo allowed is 1000");
+	}
+
+	GiveWeaponToPlayer(targetid, weaponid, ammo);
+
+	SM(targetid, COLOR_AQUA, "You have received a "SVRCLR"%s{CCFFFF} from %s.", GetWeaponNameEx(weaponid), GetRPName(playerid));
+	SAM(COLOR_TEAL, "AdmCmd:"WHITE" %s has given a %s to %s.", GetRPName(playerid), GetWeaponNameEx(weaponid), GetRPName(targetid));
+
+	Log_Write("log_admin", "%s (uid: %i) gives a %s to %s (uid: %i)", GetPlayerNameEx(playerid), PI[playerid][pID], GetWeaponNameEx(weaponid), GetPlayerNameEx(targetid), PI[targetid][pID]);
+	return 1;
+}
+
 CMD:refundstats(playerid, params[])
 {
 	new targetid, option[24], param[32];
@@ -60891,7 +60979,7 @@ CMD:stash(playerid, params[])
    			        return SCM(playerid, COLOR_SYNTAX, "The slot specified contains no weapon which you can take.");
 				}
 
-				giveWeaponToInventory(playerid, HouseInfo[houseid][hWeapons][value-1], HouseInfo[houseid][hAmmo][value-1]);
+				GiveWeaponToInventory(playerid, HouseInfo[houseid][hWeapons][value-1], HouseInfo[houseid][hAmmo][value-1]);
 				SM(playerid, COLOR_AQUA, "You have taken a %s from slot %i of your house stash.", GetWeaponNameEx(HouseInfo[houseid][hWeapons][value-1]), value);
 
 				HouseInfo[houseid][hWeapons][value-1] = 0;
@@ -65399,30 +65487,43 @@ CMD:buy(playerid, params[])
 	return 1;
 }
 
-// CMD:buyammo(playerid, params[])
-// {
-// 	new ammo = GetPlayerAmmo(playerid), weaponid = GetScriptWeapon(playerid),  businessid = GetInsideBusiness(playerid);
-// 	if(sscanf(params, "i", ammo))
-// 	{
-// 	    return SCM(playerid, COLOR_SYNTAX, "Usage: /buyammo [ammount]");
-// 	}
-// 	if(BusinessInfo[businessid][bType] != BUSINESS_GUNSHOP)
-// 	{
-// 		return SCM(playerid, COLOR_SYNTAX, "You must be in a gunshop to use this command");
-// 	}
-// 	if(PI[playerid][pWeaponLicense] == 0)
-// 	{
-// 		return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
-// 	}
-// 	if(!weaponid)
-// 	{
-// 		return SCM(playerid, COLOR_SYNTAX, "You must be holding the wewapon that you want to buy some ammo.");
-// 	}
-// 	giveWeaponToInventory(playerid, weaponid, ammo + PI[playerid][pAmmo][weaponSlotIDs[weaponid]]);
-// 	GivePlayerCash(playerid, -ammo * 30);
-// 	SM(playerid, COLOR_GREY, "You have bought an %i ammo", ammo);
-// 	return 1;
-// }
+CMD:buyammo(playerid, params[])
+{
+	new businessid = GetInsideBusiness(playerid);
+	new ammo, type;
+	if(sscanf(params, "ii", type, ammo))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /buyammo [type] [amount]");
+	    return SCM(playerid, COLOR_SYNTAX, "Avaliable types: 9MM(1) | SHOTGUN(2) | SMG(3) | ASSAULT(4) | SNIPER(5)");
+	}
+	if(BusinessInfo[businessid][bType] != BUSINESS_GUNSHOP)
+	{
+		return SCM(playerid, COLOR_SYNTAX, "You must be in a gunshop to use this command");
+	}
+	if(PI[playerid][pWeaponLicense] == 0)
+	{
+		return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
+	}
+	if(ammo > 500)
+	{
+		return SCM(playerid, COLOR_GREY2, "You can't buy more than 500 ammo");
+	}
+	if((ammo * 30) > GetPlayerCash(playerid))
+	{
+		return SCM(playerid, COLOR_GREY2, "You don't have enough cash to buy");
+	}
+	if(strfind(getWeaponAmmoName(type), "Ammo") == -1)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Enter a valid ammo type");
+	}
+	if(Inventory_Add(playerid, getWeaponAmmoName(type), getWeaponAmmoModel(type), ammo) >= 0)
+	{
+		GivePlayerCash(playerid, -(ammo * 30));
+		BusinessInfo[businessid][bCash] += ammo * 30;
+		return SM(playerid, COLOR_GREY, "You have bought %i %s for $%d", ammo, getWeaponAmmoName(type), ammo * 30);
+	}
+	return 1;
+}
 
 stock SaveDealershipSpawn(businessid)
 {
@@ -66520,12 +66621,12 @@ CMD:deliver(playerid, params[])
 	    	case 6:
 			{
 				SCM(playerid, COLOR_RED, "SPECIAL REWARD: 9mm");
-    			giveWeaponToInventory(playerid, 22, 100);
+    			GiveWeaponToInventory(playerid, 22, 100);
 			}
 	    	case 2:
 			{
 				SCM(playerid, COLOR_RED, "SPECIAL REWARD: tec-9");
-    			giveWeaponToInventory(playerid, 32, 500);
+    			GiveWeaponToInventory(playerid, 32, 500);
 			}
 		}
 	}
@@ -68748,7 +68849,7 @@ CMD:stopanim(playerid, params[])
     PI[playerid][pLoopAnim] = 0;
 
    	ClearAnimations(playerid, 1);
-	TextDrawHideForPlayer(playerid, AnimationTD);
+	if(IsValidDynamicTextDraw(AnimationTD)) TextDrawHideForPlayer(playerid, AnimationTD);
 
 	ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
     SCM(playerid, COLOR_SYNTAX, "Animations cleared.");
@@ -70549,7 +70650,7 @@ CMD:backpack(playerid, params[])
 	   			        return SCM(playerid, COLOR_SYNTAX, "The slot specified contains no weapon which you can take.");
 					}
 
-					giveWeaponToInventory(playerid, PI[playerid][bpWeapons][value-1], 0);
+					GiveWeaponToInventory(playerid, PI[playerid][bpWeapons][value-1], 0);
 					SM(playerid, COLOR_AQUA, "You have taken a %s from slot %i of your backpack.", GetWeaponNameEx(PI[playerid][bpWeapons][value-1]), value);
 
 					PI[playerid][bpWeapons][value-1] = 0;
@@ -71060,8 +71161,8 @@ CMD:vweapons(playerid, params[])
 	{
         return SendClientMessage(playerid, 0xAFAFAFAA, "You are not in the {D909D9}VIP{Afafaf} Lounge.");
 	}
-    giveWeaponToInventory(playerid, 31, 150);
-    giveWeaponToInventory(playerid, 29, 90);
+    GiveWeaponToInventory(playerid, 31, 150);
+    GiveWeaponToInventory(playerid, 29, 90);
 	SCM(playerid, COLOR_AQUA, "You have received a {00AA00}full weapon set{33CCFF} from your vip weapons.");
  	return 1;
 }
@@ -79930,13 +80031,28 @@ CMD:endalliance(playerid, params[])
 
 CMD:guninv(playerid, params[])
 {
+	new slotId;
+	if(!sscanf(params, "d", slotId))
+	{
+		if(slotId > 12) return SCM(playerid, COLOR_SYNTAX, "Invalid weapon slot id.");
+	    if(!PI[playerid][pGuns][slotId]) return SCM(playerid, COLOR_SYNTAX, "Their is no weapon in this slot.");
+		new id = Inventory_Add(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]), GetWeaponModel(PI[playerid][pGuns][slotId]));
+		if(id < 0){
+			DropItemEx(playerid, GetWeaponNameEx(PI[playerid][pGuns][slotId]));
+			PI[playerid][pGuns][slotId] = 0;
+			return 1;
+		}
+		PI[playerid][pGuns][slotId] = 0;
+		return SM(playerid, COLOR_ERROR, "%s Added to inventory", GetWeaponNameEx(PI[playerid][pGuns][slotId]));
+	}
 	SCM(playerid, COLOR_GREEN, "My Weapons:");
 
 	for(new i = 0; i < 13; i ++)
 	{
      	if(PI[playerid][pGuns][i] > 0)
 	    {
-	        SM(playerid, COLOR_GREY2, "(ID: %i) %s", PI[playerid][pGuns][i], GetWeaponNameEx(PI[playerid][pGuns][i]));
+	        SM(playerid, COLOR_GREY2, "(ID: %i) %s | Ammo: %i", PI[playerid][pGuns][i], GetWeaponNameEx(PI[playerid][pGuns][i]), PI[playerid][pAmmo][i]);
+			if(!PI[playerid][pAmmo][i]) SM(playerid, COLOR_ERROR, "%s doesn't have any ammo. use /guninv %d to move it to inventory", GetWeaponNameEx(PI[playerid][pGuns][i]), i);
 		}
 	}
 
@@ -82013,7 +82129,7 @@ new gPlayerUsingLoopingAnim[MAX_PLAYERS];
 FUNCTION:ClearAnims(playerid)
 {
 	ClearAnimationsEx(playerid);
-	TextDrawHideForPlayer(playerid, AnimationTD);
+	if(IsValidDynamicTextDraw(AnimationTD)) TextDrawHideForPlayer(playerid, AnimationTD);
 }
 
 PlayAnim(playerid, animlib[], animname[], Float:fDelta, loop, lockx, locky, freeze, time, forcesync)
@@ -82035,7 +82151,7 @@ PlayAnimEx(playerid, animlib[], animname[], Float:fDelta, loop, lockx, locky, fr
 
 		if(!PI[playerid][pToggleTextdraws] && !PI[playerid][pHospital])
 		{
-			TextDrawShowForPlayer(playerid, AnimationTD);
+			if(IsValidDynamicTextDraw(AnimationTD)) TextDrawShowForPlayer(playerid, AnimationTD);
 		}
 	}
 	return 1;
@@ -83558,7 +83674,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 5, 0);
+   			GiveWeaponToInventory(playerid, 5, 0);
    			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Bat.");
 		}
@@ -83576,7 +83692,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 6, 0);
+   			GiveWeaponToInventory(playerid, 6, 0);
    			GivePlayerMaterials(playerid, -1000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Shovel.");
 		}
@@ -83594,7 +83710,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-  		  	giveWeaponToInventory(playerid, 8, 0);
+  		  	GiveWeaponToInventory(playerid, 8, 0);
    			GivePlayerMaterials(playerid, -15000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Katana.");
 		}
@@ -83612,7 +83728,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 4, 0);
+   			GiveWeaponToInventory(playerid, 4, 0);
    			GivePlayerMaterials(playerid, -17000);
    			SCM(playerid, COLOR_YELLOW, "You have crafted your self a Knife.");
 		}
@@ -83630,7 +83746,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   		    giveWeaponToInventory(playerid, 22, 0);
+   		    GiveWeaponToInventory(playerid, 22, 0);
    		    GivePlayerMaterials(playerid, -30000);
    		    SM(playerid, COLOR_YELLOW, "You have crafted your self a 9mm Pistol");
 		}
@@ -83648,7 +83764,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 25, 0);
+   			GiveWeaponToInventory(playerid, 25, 0);
    			GivePlayerMaterials(playerid, -45000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Shotgun");
 		}
@@ -83666,7 +83782,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 29, 0);
+   			GiveWeaponToInventory(playerid, 29, 0);
    			GivePlayerMaterials(playerid, -60000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a mp5.");
 		}
@@ -83684,7 +83800,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 32, 0);
+   			GiveWeaponToInventory(playerid, 32, 0);
    			GivePlayerMaterials(playerid, -50000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Tec9.");
 		}
@@ -83702,7 +83818,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 31, 0);
+   			GiveWeaponToInventory(playerid, 31, 0);
    			GivePlayerMaterials(playerid, -80000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a M4A1");
 		}
@@ -83720,7 +83836,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 30, 0);
+   			GiveWeaponToInventory(playerid, 30, 0);
    			GivePlayerMaterials(playerid, -70000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a AK47");
 		}
@@ -83738,7 +83854,7 @@ CMD:craftgun(playerid, params[])
 		else
 		{
 		    PI[playerid][pLastSell] = gettime();
-   			giveWeaponToInventory(playerid, 34, 0);
+   			GiveWeaponToInventory(playerid, 34, 0);
    			GivePlayerMaterials(playerid, -95000);
    			SM(playerid, COLOR_YELLOW, "You have crafted your self a Sniper");
 		}
