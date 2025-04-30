@@ -338,6 +338,10 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		{
 			return SM(playerid, COLOR_RED, "You need %s to use this weapon", getWeaponAmmoName(getWeaponAmmoType(weaponId)));
 		}
+		if((PI[playerid][pGuns][weaponSlotIDs[weaponId]] && PI[playerid][pGuns][weaponSlotIDs[weaponId]] == weaponId) || (PI[playerid][pTempWeapons][weaponSlotIDs[weaponId]] && PI[playerid][pTempWeapons][weaponSlotIDs[weaponId]] == weaponId))
+		{
+			return SM(playerid, COLOR_RED, "You already have %s", GetWeaponNameEx(weaponId));
+		}
 		GiveWeaponToPlayer(playerid, weaponId, 1);
 		Inventory_Remove(playerid, name);
 	}
@@ -6452,6 +6456,7 @@ GiveTempWeapon(playerid, weaponid, bool:temp = false)
 	    if(temp)
 		{
 			PI[playerid][pTempWeapons][weaponSlotIDs[weaponid]] = weaponid;
+			PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = 19999;
 			GivePlayerWeapon(playerid, weaponid, 19999);
 	    }
 		if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -23621,7 +23626,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 	if(!PI[playerid][pJoinedEvent] && PI[playerid][pPaintball] == 0 && PI[playerid][pDueling] == INVALID_PLAYER_ID && !PI[playerid][pAdminDuty] && 	!PI[playerid][pTazer])
 	{
 		PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = GetPlayerAmmo(playerid);
-		if(PI[playerid][pAmmo][weaponSlotIDs[weaponid]] <= 1)
+		if(PI[playerid][pAmmo][weaponSlotIDs[weaponid]] <= 1 && PI[playerid][pGuns][weaponSlotIDs[weaponid]])
 		{
 		    RemovePlayerWeapon(playerid, weaponid);
 		    PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = 0;
@@ -23632,7 +23637,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		}
 	}
 
-	if(22 <= weaponid <= 36 && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if(22 <= weaponid <= 36 && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && PI[playerid][pGuns][weaponSlotIDs[weaponid]])
 	{
 		Inventory_Remove(playerid, getWeaponAmmoName(getWeaponAmmoType(weaponid)),1);
 	}
@@ -24132,7 +24137,7 @@ public OnPlayerUpdate(playerid)
         {
             case 22..36:
             {
-		        if(GetPlayerAmmo(playerid) != Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))))
+		        if(GetPlayerAmmo(playerid) != Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))) && PI[playerid][pGuns][weaponSlotIDs[WeaponID]])
 				{
 					SetPlayerAmmo(playerid, WeaponID, Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID))));
 					PI[playerid][pAmmo][weaponSlotIDs[WeaponID]] = Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(WeaponID)));
@@ -51705,7 +51710,7 @@ CMD:adminhelp(playerid, params[])
 		if(isDeveloper(playerid))
 		{
 			strcat(str, "\n\n"WHITE"[Developer]"SVRCLR" /upgradespeed, /flip, /nearplayer, /rescar, /upbrake, /setpassword, /deleteaccount.");
-			strcat(str, "\n"WHITE"[Developer]"SVRCLR" /setgodmode, /god, /godmode, /cveh, /reloaddata, /reloadinfo, /rjr, /upvehicle.");
+			strcat(str, "\n"WHITE"[Developer]"SVRCLR" /setgodmode, /god, /godmode, /cveh, /reloaddata, /reloadinfo, /rjr, /upvehicle, /checkwep, /takewep.");
 			strcat(str, "\n"WHITE"[Developer]"SVRCLR" /uptune, /givepayday, /givedoublexp, /bage, /wep, /gp, /sk, /fws, /settitle, /setstaff.");
 		}
 		ShowPlayerDialog(playerid, DIALOG_ADMINHELP, DIALOG_STYLE_MSGBOX, ""GREY"ADMINISTRATOR HELP", str, "Okay", "Cancel");
@@ -55261,9 +55266,9 @@ CMD:listguns(playerid, params[])
 	    if(weapon)
 	    {
 	        if((!PlayerHasWeapon(targetid, weapon) && !PlayerHasWeapon(targetid, weapon, true))) {
-		        SM(playerid, COLOR_GREY2, "-> %s {FFD700}(Desynced){C8C8C8}", GetWeaponNameEx(weapon));
+		        SM(playerid, COLOR_GREY2, "-> %s(%d ammo) {FFD700}(Desynced)", GetWeaponNameEx(weapon), ammo);
 	    	} else {
-            	SM(playerid, COLOR_GREY2, "-> %s", GetWeaponNameEx(weapon));
+            	SM(playerid, COLOR_GREY2, "-> %s(%d ammo)", GetWeaponNameEx(weapon), ammo);
 			}
 		}
 	}
@@ -61248,34 +61253,32 @@ CMD:wep(playerid, params[])
 	{
 	    return -1;
 	}
-	new wep, amm;
-	if(sscanf(params, "ii", wep, amm))
+	new wep;
+	if(sscanf(params, "ii", wep))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /wep [weaponid] [ammo]");
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /wep [weaponid]");
 	}
 	GiveTempWeapon(playerid, wep, true);
-	SM(playerid, COLOR_AQUA, "Weapon you got: %s ammo: %d.", GetWeaponNameEx(wep), amm);
+	SM(playerid, COLOR_AQUA, "Weapon you got: %s.", GetWeaponNameEx(wep));
 	return 1;
 }
 CMD:gp(playerid, params[])
 {
-	new wep, amm, targetid;
+	new wep, targetid;
 	if(!isDeveloper(playerid))
 	{
 	    return -1;
 	}
-	if(sscanf(params, "iii", targetid, wep, amm))
+	if(sscanf(params, "iii", targetid, wep))
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gp [targetid] [weaponid] [ammo]");
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gp [targetid] [weaponid]");
 	}
 	GiveTempWeapon(targetid, wep, true);
-	SM(targetid, COLOR_AQUA, "Weapon you got: %s ammo: %d.", GetWeaponNameEx(wep), amm);
-	SM(playerid, COLOR_AQUA, "Weapon %s give to %s ammo: %d.", GetWeaponNameEx(wep), GetRPName(targetid), amm);
+	SM(targetid, COLOR_AQUA, "Weapon you got: %s.", GetWeaponNameEx(wep));
+	SM(playerid, COLOR_AQUA, "Weapon %s give to %s.", GetWeaponNameEx(wep), GetRPName(targetid));
 	return 1;
 }
 
-
-		
 CMD:sk(playerid, params[])
 {
 	if(!isDeveloper(playerid))
@@ -67328,12 +67331,13 @@ CMD:checkwep(playerid, params[])
 	    {
 	        SM(playerid, COLOR_GREY2, "(ID: %i) %s", PI[targetid][pGuns][i], GetWeaponNameEx(PI[targetid][pGuns][i]));
 		}
+		if(PI[targetid][pTempWeapons][i] > 0)
+	    {
+	        SM(playerid, COLOR_GREY2, "Temp: (ID: %i) %s", PI[targetid][pTempWeapons][i], GetWeaponNameEx(PI[targetid][pTempWeapons][i]));
+		}
 	}
     return 1;
 }
-
-
-
 
 CMD:wiretransfer(playerid, params[])
 {
@@ -73587,6 +73591,7 @@ CMD:tazer(playerid, params[])
 
 		if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 		{
+			RemovePlayerWeapon(playerid, 23);
 			SetPlayerArmedWeapon(playerid, 0);
 			SetWeapons(playerid);
 		}
@@ -80055,8 +80060,11 @@ CMD:guninv(playerid, params[])
 	        SM(playerid, COLOR_GREY2, "(ID: %i) %s | Ammo: %i", PI[playerid][pGuns][i], GetWeaponNameEx(PI[playerid][pGuns][i]), PI[playerid][pAmmo][i]);
 			if(!PI[playerid][pAmmo][i]) SM(playerid, COLOR_ERROR, "%s doesn't have any ammo. use /guninv %d to move it to inventory", GetWeaponNameEx(PI[playerid][pGuns][i]), i);
 		}
+     	if(PI[playerid][pTempWeapons][i] > 0)
+	    {
+	        SM(playerid, COLOR_GREY2, "Temp: (ID: %i) %s", PI[playerid][pTempWeapons][i], GetWeaponNameEx(PI[playerid][pTempWeapons][i]));
+		}
 	}
-
 	return 1;
 }
 
