@@ -20678,6 +20678,7 @@ public OnGameModeInit()
     #include "module/Map/prison.inc"
     //added map
     #include "module/Map/muthuk.inc"
+    #include "module/Map/toll.inc"
     #include "module/Map/mechanicbank.inc"
     //#include "module/Map/glassbridge.inc"
 
@@ -50756,8 +50757,6 @@ CMD:accept(playerid, params[])
 	    SM(offeredby, COLOR_AQUA, "%s accepted your faction offer and is now apart of your faction.", GetRPName(playerid));
 
 		Log_Write("log_faction", "%s (uid: %i) has invited %s (uid: %i) to %s (id: %i).", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], FactionInfo[factionid][fName], factionid);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has invited %s (uid: %i) to %s (id: %i).", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], FactionInfo[factionid][fName], factionid);
 	    PI[playerid][pFactionOffer] = INVALID_PLAYER_ID;
 	}
 	else if(!strcmp(params, "gang", true))
@@ -50784,8 +50783,6 @@ CMD:accept(playerid, params[])
 	    SM(playerid, COLOR_AQUA, "You have accepted %s's gang offer to join "SVRCLR"%s{CCFFFF}.", GetRPName(offeredby), GangInfo[gangid][gName]);
 	    SM(offeredby, COLOR_AQUA, "%s accepted your gang offer and is now apart of your gang.", GetRPName(playerid));
 
-	    new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has invited %s (uid: %i) to %s (id: %i).", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[gangid][gName], gangid);
 		Log_Write("log_gang", "%s (uid: %i) has invited %s (uid: %i) to %s (id: %i).", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[gangid][gName], gangid);
 	    PI[playerid][pGangOffer] = INVALID_PLAYER_ID;
 	}
@@ -50813,8 +50810,6 @@ CMD:accept(playerid, params[])
 	    SM(playerid, COLOR_AQUA, "You have paid the $%i ticket written by %s.", price, GetRPName(offeredby));
 	    SM(offeredby, COLOR_AQUA, "%s has paid the $%i ticket which was written to them.", GetRPName(playerid), price);
         Log_Write("log_faction", "%s (uid: %i) has given %s (uid: %i) a ticket for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], price);
-        new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has given %s (uid: %i) a ticket for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID], price);
 	    PI[playerid][pTicketOffer] = INVALID_PLAYER_ID;
 	}
 	else if(!strcmp(params, "live", true))
@@ -50837,8 +50832,6 @@ CMD:accept(playerid, params[])
 	    SM(playerid, COLOR_AQUA, "You have accepted %s's live interview offer. Speak in IC chat to begin the interview!", GetRPName(offeredby));
 	    SM(offeredby, COLOR_AQUA, "%s has accepted your live interview offer. Speak in IC chat to begin the interview!", GetRPName(playerid));
         Log_Write("log_faction", "%s (uid: %i) has started a live interview with %s (uid: %i)", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID]);
-        new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has started a live interview with %s (uid: %i)", GetPlayerNameEx(offeredby), PI[offeredby][pID], GetPlayerNameEx(playerid), PI[playerid][pID]);
 		PI[playerid][pLiveBroadcast] = offeredby;
 		PI[offeredby][pLiveBroadcast] = playerid;
   		PI[playerid][pLiveOffer] = INVALID_PLAYER_ID;
@@ -50944,8 +50937,6 @@ CMD:accept(playerid, params[])
 			    SM(playerid, COLOR_AQUA, "You have purchased %i materials from %s for $%i.", amount, GetRPName(offeredby), price);
 			    SM(offeredby, COLOR_AQUA, "%s has purchased your %i materials for $%i.", GetRPName(playerid), amount, price);
 			    Log_Write("log_give", "%s (uid: %i) has sold their %i materials to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
-			    new szString[128];
-				format(szString, sizeof(szString), "%s (uid: %i) has sold their %i materials to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
                 TurfTaxCheck(offeredby, price);
 
 			    PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
@@ -50987,8 +50978,6 @@ CMD:accept(playerid, params[])
 			    SM(playerid, COLOR_AQUA, "You have purchased a %s backpack from %s for $%i.", size, GetRPName(offeredby), price);
 			    SM(offeredby, COLOR_AQUA, "%s has purchased your %s backpack for $%i.", GetRPName(playerid), size, price);
 			    Log_Write("log_give", "%s (uid: %i) has sold their %i backpack to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], size, GetPlayerNameEx(playerid), PI[playerid][pID], price);
-			    new szString[128];
-				format(szString, sizeof(szString), "%s (uid: %i) has sold their %i backpack to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], size, GetPlayerNameEx(playerid), PI[playerid][pID], price);
                 TurfTaxCheck(offeredby, price);
 
 			    PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
@@ -51163,8 +51152,6 @@ CMD:accept(playerid, params[])
 					SM(playerid, COLOR_AQUA, "You have purchased %i grams of ephedrine from %s for $%i.", amount, GetRPName(offeredby), price);
 					SM(offeredby, COLOR_AQUA, "%s has purchased your %i grams of ephedrine for $%i.", GetRPName(playerid), amount, price);
 					Log_Write("log_give", "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
-					new szString[128];
-					format(szString, sizeof(szString), "%s (uid: %i) has sold their %i grams of ephedrine to %s (uid: %i) for $%i.", GetPlayerNameEx(offeredby), PI[offeredby][pID], amount, GetPlayerNameEx(playerid), PI[playerid][pID], price);
 					TurfTaxCheck(offeredby, price);
 
 					PI[playerid][pSellOffer] = INVALID_PLAYER_ID;
@@ -52147,8 +52134,6 @@ CMD:skick(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified has a higher admin level than you. They cannot be kicked.");
 	}
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) silently kicked %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
     Log_Write("log_punishments", "%s (uid: %i) silently kicked %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has silently kicked %s, reason: %s", GetRPName(playerid), GetRPName(targetid), reason);
 	KickPlayer(targetid);
@@ -52187,8 +52172,6 @@ CMD:sban(playerid, params[])
 	}
 
 	Log_Write("log_punishments", "%s (uid: %i) silently banned %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) silently banned %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s was silently banned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
 	BanPlayer(targetid, "Secret Admin", reason, true);
 	return 1;
@@ -52234,8 +52217,6 @@ CMD:sjail(playerid, params[])
 	ResetPlayer(targetid);
 	SetPlayerInJail(targetid);
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) silently jailed %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
 	Log_Write("log_punishments", "%s (uid: %i) silently jailed %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     SMA(COLOR_LIGHTRED, "AdmCmd: %s was jailed for %i minutes by an Admin, reason: %s", GetRPName(targetid), minutes, reason);
     SM(targetid, COLOR_AQUA, "You have been jailed for %i minutes by an admin.", minutes);
@@ -52614,8 +52595,6 @@ CMD:kick(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "The player specified has a higher admin level than you. They cannot be kicked.");
 	}
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) kicked %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
     Log_Write("log_punishments", "%s (uid: %i) kicked %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	SMA(COLOR_LIGHTRED, "AdmCmd: %s was kicked by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
 	KickPlayer(targetid);
@@ -52693,8 +52672,6 @@ CMD:warn(playerid, params[])
 
 	PI[targetid][pWarnings]++;
 	Log_Write("log_punishments", "%s (uid: %i) warned %s (uid: %i), reason: %s (%i/3)", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason, PI[targetid][pWarnings]);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) warned %s (uid: %i), reason: %s (%i/3)", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason, PI[targetid][pWarnings]);
 	if(PI[targetid][pWarnings] < 3)
 	{
 	    SAM(COLOR_LIGHTRED, "AdmCmd: %s was warned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
@@ -53167,15 +53144,11 @@ CMD:dm(playerid, params[])
 		GameTextForPlayer(targetid, "~w~Welcome to~n~~r~admin jail", 5000, 3);
 		SM(targetid, COLOR_WHITE, "You have been admin prisoned for %i minutes, reason: DM.", minutes);
 		SM(targetid, COLOR_WHITE, "Your punishment is %i hours of weapon restriction and %i/5 DM warning.", PI[targetid][pWeaponRestricted], PI[targetid][pDMWarnings]);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: DM [/dm]", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes);
 		Log_Write("log_punishments", "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: DM [/dm]", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes);
 	}
 	else
 	{
         Log_Write("log_punishments", "%s (uid: %i) banned %s (uid: %i) for DM (5/5 warnings)", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-        new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) banned %s (uid: %i) for DM (5/5 warnings)", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
 		if(PI[playerid][pAdmin] == 1)
 		{
 		    BanPlayer(targetid, "Secret Admin", "DM (5/5 warnings)");
@@ -54896,8 +54869,6 @@ CMD:prisonic(playerid, params[])
 	ResetPlayer(targetid);
 	SetPlayerInJail(targetid);
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) jailed %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     Log_Write("log_punishments", "%s (uid: %i) jailed %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     SMA(COLOR_LIGHTRED, "AdmCmd: %s was jailed for %i minutes by %s, reason: %s", GetRPName(targetid), minutes, GetRPName(playerid), reason);
     SM(targetid, COLOR_AQUA, "You have been admin jailed for %i minutes by %s.", minutes, GetRPName(playerid));
@@ -55367,8 +55338,6 @@ CMD:jail(playerid, params[])
 	GetPlayerName(playerid, PI[targetid][pPrisonedBy], MAX_PLAYER_NAME);
 	strcpy(PI[targetid][pPrisonReason], reason);
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
 	Log_Write("log_punishments", "%s (uid: %i) prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     SMA(COLOR_LIGHTRED, "AdmCmd: %s was prisoned for %i minutes by %s, reason: %s", GetRPName(targetid), minutes, GetRPName(playerid), reason);
     SM(targetid, COLOR_AQUA, "You have been admin prisoned for %i minutes by %s.", minutes, GetRPName(playerid));
@@ -55464,8 +55433,6 @@ CMD:fine(playerid, params[])
 
 	SMA(COLOR_LIGHTRED, "AdmCmd: %s was fined $%i by %s, reason: %s", GetRPName(targetid), amount, GetRPName(playerid), reason);
 	Log_Write("log_admin", "%s (uid: %i) fined %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) fined %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
 	return 1;
 }
 CMD:invoice(playerid, params[])
@@ -55512,8 +55479,6 @@ CMD:invoice(playerid, params[])
 
 	SMA(COLOR_LIGHTRED, "NCRP POLICE : %s was fined $%i by %s, reason: %s", GetRPName(targetid), amount, GetRPName(playerid), reason);
 	Log_Write("log_admin", "%s (uid: %i) fined %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) fined %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
 	return 1;
 }
 
@@ -55552,8 +55517,6 @@ CMD:pfine(playerid, params[])
 
 	SMA(COLOR_LIGHTRED, "AdmCmd: %s was fined $%i by %s, reason: %s", GetRPName(targetid), amount, GetRPName(playerid), reason);
 	Log_Write("log_admin", "%s (uid: %i) fined %s (uid: %i) for $%i (%i percent), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, percent, reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) fined %s (uid: %i) for $%i (%i percent), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, percent, reason);
 	return 1;
 }
 
@@ -56634,8 +56597,6 @@ CMD:removedm(playerid, params[])
 	SM(targetid, COLOR_AQUA, "Your DM punishment has been reversed by %s.", GetRPName(playerid));
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has reversed %s's DM punishment.", GetRPName(playerid), GetRPName(targetid));
 	Log_Write("log_admin", "%s (uid: %i) reversed %s's (uid: %i) DM punishment.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) reversed %s's (uid: %i) DM punishment.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
 
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET jailtype = 0, jailtime = 0, dmwarnings = %i, weaponrestricted = 0 WHERE uid = %i", PI[targetid][pDMWarnings], PI[targetid][pID]);
 	mysql_tquery(connectionID, queryBuffer);
@@ -56937,11 +56898,9 @@ CMD:neos(playerid, params[])
 	}
 	new szString[128];
 	format(szString, sizeof(szString), "NEOS: %s", params);
-
 	GameTextForAll(szString, 6000, 4);
 	return 1;
 }
-
 
 CMD:fixpveh(playerid, params[])
 {
@@ -57757,8 +57716,6 @@ CMD:permaban(playerid, params[])
 	}
 
     Log_Write("log_punishments", "%s (uid: %i) permabanned %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
-    new szString[128];
-	format(szString, sizeof(szString), "AdmCmd: %s was permanently banned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
 	SMA(COLOR_LIGHTRED, "AdmCmd: %s was permanently banned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
 	BanPlayer(targetid, GetPlayerNameEx(playerid), reason, true);
 	return 1;
@@ -57938,8 +57895,6 @@ CMD:sprison(playerid, params[])
     ResetPlayer(targetid);
     SetPlayerInJail(targetid);
 
-    new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) silently prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     Log_Write("log_punishments", "%s (uid: %i) silently prisoned %s (uid: %i) for %i minutes, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], minutes, reason);
     SMA(COLOR_LIGHTRED, "AdmCmd: %s was prisoned for %i minutes by an Admin, reason: %s", GetRPName(targetid), minutes, reason);
     SM(targetid, COLOR_AQUA, "You have been admin prisoned for %i minutes by an admin.", minutes);
@@ -58196,8 +58151,6 @@ CMD:refundstats(playerid, params[])
 	}
 
 	Log_Write("log_admin", "%s (uid: %i) set %s's (uid: %i) %s to %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], option, param);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) set %s's (uid: %i) %s to %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], option, param);
 	return 1;
 }
 
@@ -59096,8 +59049,6 @@ CMD:setstat(playerid, params[])
 	    return 1;
 	}
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) set %s's (uid: %i) %s to %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], option, param);
 	Log_Write("log_admin", "%s (uid: %i) set %s's (uid: %i) %s to %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], option, param);
 	return 1;
 }
@@ -59185,8 +59136,6 @@ CMD:givemoney(playerid, params[])
 
 	GivePlayerCash(targetid, amount);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has given $%i to %s.", GetRPName(playerid), amount, GetRPName(targetid));
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has used /givemoney to give $%i to %s (uid: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], amount, GetPlayerNameEx(targetid), PI[targetid][pID]);
 	Log_Write("log_admin", "%s (uid: %i) has used /givemoney to give $%i to %s (uid: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], amount, GetPlayerNameEx(targetid), PI[targetid][pID]);
 	return 1;
 }
@@ -59219,8 +59168,6 @@ CMD:givedirtymoney(playerid, params[])
 
 	GivePlayerDirtyCash(targetid, amount);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has given $%i dirtycash to %s.", GetRPName(playerid), amount, GetRPName(targetid));
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has used /givedirtymoney to give $%i to %s (uid: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], amount, GetPlayerNameEx(targetid), PI[targetid][pID]);
 	Log_Write("log_admin", "%s (uid: %i) has used /givemoney to give $%i to %s (uid: %i).", GetPlayerNameEx(playerid), PI[playerid][pID], amount, GetPlayerNameEx(targetid), PI[targetid][pID]);
 	return 1;
 }
@@ -59444,8 +59391,6 @@ CMD:refundvip(playerid, params[])
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has given a {C2A2DA}%s{FF6347} Donator package to %s for %i days.", GetRPName(playerid), GetDonatorRank(rank), GetRPName(targetid), days);
 		SM(targetid, COLOR_AQUA, "%s has given you a {C2A2DA}%s{CCFFFF} Donator package for %i days.", GetRPName(playerid), GetDonatorRank(rank), days);
 	}
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has given %s (uid: %i) a %s Donator package for %i days.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], GetDonatorRank(rank), days);
 	Log_Write("log_vip", "%s (uid: %i) has given %s (uid: %i) a %s Donator package for %i days.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], GetDonatorRank(rank), days);
 	return 1;
 }
@@ -59476,8 +59421,6 @@ CMD:removedonator(playerid, params[])
 	}
 
 	Log_Write("log_vip", "%s (uid: %i) has removed %s's (uid: %i) %s donator package.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], GetDonatorRank(PI[targetid][pVIPPackage]));
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has removed %s's (uid: %i) %s donator package.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], GetDonatorRank(PI[targetid][pVIPPackage]));
 	PI[targetid][pVIPPackage] = 0;
 	PI[targetid][pVIPTime] = 0;
 	PI[targetid][pVIPColor] = 0;
@@ -59517,8 +59460,6 @@ CMD:rangeban(playerid, params[])
  		return 1;
 	}
 
-	new szString[128];
-	format(szString, sizeof(szString), "AdmCmd: %s was rangebanned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
     Log_Write("log_punishments", "%s (uid: %i) rangebanned %s (uid: %i), reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	SMA(COLOR_LIGHTRED, "AdmCmd: %s was rangebanned by %s, reason: %s", GetRPName(targetid), GetRPName(playerid), reason);
 	Rangeban(targetid, GetPlayerNameEx(playerid), reason);
@@ -61452,8 +61393,6 @@ CMD:makehelper(playerid, params[])
 	SM(playerid, COLOR_AQUA, "You have made %s a "SVRCLR"%s{CCFFFF} (%i).", GetRPName(targetid), GetHelperRank(targetid), level);
 	SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"%s{CCFFFF} (%i).", GetRPName(playerid), GetHelperRank(targetid), level);
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) set %s's (uid: %i) helper level to %i", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], level);
 	Log_Write("log_admin", "%s (uid: %i) set %s's (uid: %i) helper level to %i", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], level);
 	return 1;
 }
@@ -61730,7 +61669,6 @@ CMD:motd(playerid, params[])
 CMD:setstaff(playerid, params[])
 {
 	new targetid, option[16], status;
-	new szString[128];
     if(!isDeveloper(playerid))
 	{
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
@@ -61761,7 +61699,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a faction moderator.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has made %s (uid: %i) a faction moderator.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-		    format(szString, sizeof(szString), "AdmCmd: %s has made %s a faction moderator.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have made %s a "SVRCLR"faction moderator{CCFFFF}.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"faction moderator{CCFFFF}.", GetRPName(playerid));
 		}
@@ -61769,7 +61706,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has removed %s's faction moderator status.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has removed %s's (uid: %i) faction moderator status.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-		    format(szString, sizeof(szString), "AdmCmd: %s has removed %s's faction moderator status.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have removed %s's "SVRCLR"faction moderator{CCFFFF} status.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has removed your "SVRCLR"faction moderator{CCFFFF} status.", GetRPName(playerid));
 		}
@@ -61785,7 +61721,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a gang moderator.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has made %s (uid: %i) a gang moderator.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	        format(szString, sizeof(szString), "AdmCmd: %s has made %s a gang moderator.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have made %s a "SVRCLR"gang moderator{CCFFFF}.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"gang moderator{CCFFFF}.", GetRPName(playerid));
 		}
@@ -61793,7 +61728,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has removed %s's gang moderator status.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has removed %s's (uid: %i) gang moderator status.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	        format(szString, sizeof(szString), "AdmCmd: %s has removed %s's gang moderator status.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have removed %s's "SVRCLR"gang moderator{CCFFFF} status.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has removed your "SVRCLR"gang moderator{CCFFFF} status.", GetRPName(playerid));
 		}
@@ -61809,7 +61743,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a ban appealer.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has made %s (uid: %i) a ban appealer.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	        format(szString, sizeof(szString), "AdmCmd: %s has made %s a ban appealer.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have made %s a "SVRCLR"ban appealer{CCFFFF}.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"ban appealer{CCFFFF}.", GetRPName(playerid));
 		}
@@ -61817,7 +61750,6 @@ CMD:setstaff(playerid, params[])
 	    {
 	        SAM(COLOR_LIGHTRED, "AdmCmd: %s has removed %s's ban appealer status.", GetRPName(playerid), GetRPName(targetid));
 	        Log_Write("log_admin", "%s (uid: %i) has removed %s's (uid: %i) ban appealer status.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	        format(szString, sizeof(szString), "AdmCmd: %s has removed %s's ban appealer status.", GetRPName(playerid), GetRPName(targetid));
 	        SM(playerid, COLOR_AQUA, "You have removed %s's "SVRCLR"ban appealer{CCFFFF} status.", GetRPName(targetid));
 		    SM(targetid, COLOR_AQUA, "%s has removed your "SVRCLR"ban appealer{CCFFFF} status.", GetRPName(playerid));
 		}
@@ -67382,8 +67314,6 @@ CMD:wiretransfer(playerid, params[])
 	SM(playerid, COLOR_AQUA, "You have transferred $%i to %s. Your new balance is $%i.", amount, GetRPName(targetid), PI[playerid][pBank]);
 	SM(targetid, COLOR_AQUA, "%s has transferred $%i to your bank account.", GetRPName(playerid), amount);
 	Log_Write("log_give", "%s (uid: %i) (IP: %s) transferred $%i to %s (uid: %i) (IP: %s)", GetRPName(playerid), PI[playerid][pID], GetPlayerIP(playerid), amount, GetRPName(targetid), PI[targetid][pID], GetPlayerIP(targetid));
-	new szString[128];
-	format(szString, sizeof(szString),  "%s (uid: %i) (IP: %s) transferred $%i to %s (uid: %i) (IP: %s)", GetRPName(playerid), PI[playerid][pID], GetPlayerIP(playerid), amount, GetRPName(targetid), PI[targetid][pID], GetPlayerIP(targetid));
     if(!strcmp(GetPlayerIP(playerid), GetPlayerIP(targetid)))
 	{
 	    SAM(COLOR_YELLOW, "AdmWarning: %s (IP: %s) has transferred $%i to %s (IP: %s).", GetRPName(playerid), GetPlayerIP(playerid), amount, GetRPName(targetid), GetPlayerIP(targetid));
@@ -71254,8 +71184,6 @@ CMD:vipinvite(playerid, params[])
 	SM(targetid, COLOR_AQUA, "%s has given you a temporary one hour donator package.", GetRPName(playerid));
 	SM(playerid, COLOR_AQUA, "You have given %s a temporary one hour donator package.", GetRPName(targetid));
 
-	new szString[128];
-	format(szString, sizeof(szString), "%s Donator %s (uid: %i) has given %s (uid: %i) a temporary one hour package.", GetDonatorRank(PI[playerid][pVIPPackage]), GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
 	Log_Write("log_vip", "%s Donator %s (uid: %i) has given %s (uid: %i) a temporary one hour package.", GetDonatorRank(PI[playerid][pVIPPackage]), GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
 	return 1;
 }
@@ -72844,8 +72772,7 @@ CMD:faction(playerid, params[])
 		}
 
 		Log_Write("log_faction", "%s (uid: %i) kicked %s (uid: %i) from %s (id: %i) as rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[targetid][pFaction]][PI[targetid][pFactionRank]], PI[targetid][pFactionRank]);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) kicked %s (uid: %i) from %s (id: %i) as rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[targetid][pFaction]][PI[targetid][pFactionRank]], PI[targetid][pFactionRank]);
+
 		ResetPlayerWeaponsEx(targetid);
         SetScriptSkin(targetid, 230);
 
@@ -72898,8 +72825,6 @@ CMD:faction(playerid, params[])
 		SM(targetid, COLOR_AQUA, "%s has set your rank to "SVRCLR"%s{CCFFFF} (%i).", GetRPName(playerid), FactionRanks[PI[playerid][pFaction]][rankid], rankid);
 		SM(playerid, COLOR_AQUA, "You have set %s's rank to "SVRCLR"%s{CCFFFF} (%i).", GetRPName(targetid), FactionRanks[PI[playerid][pFaction]][rankid], rankid);
 		Log_Write("log_faction", "%s (uid: %i) has set %s's (uid: %i) rank in %s (id: %i) to %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[playerid][pFaction]][rankid], rankid);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has set %s's (uid: %i) rank in %s (id: %i) to %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[playerid][pFaction]][rankid], rankid);
 	}
 	else if(!strcmp(option, "roster", true))
 	{
@@ -72920,8 +72845,6 @@ CMD:faction(playerid, params[])
 	    SM(playerid, COLOR_AQUA, "You have quit %s as a "SVRCLR"%s{CCFFFF} (%i).", FactionInfo[PI[playerid][pFaction]][fName], FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], PI[playerid][pFactionRank]);
 	    SAM(COLOR_YELLOW, "AdmWarning: %s[%i] has left the faction.", GetRPName(playerid), playerid);
 		Log_Write("log_faction", "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], PI[playerid][pFactionRank]);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], FactionInfo[PI[playerid][pFaction]][fName], PI[playerid][pFaction], FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], PI[playerid][pFactionRank]);
 	    ResetPlayerWeaponsEx(playerid);
         SetScriptSkin(playerid, 230);
 
@@ -73867,8 +73790,6 @@ CMD:charge(playerid, params[])
 	SendFactionMessage(PI[playerid][pFaction], COLOR_ROYALBLUE, "HQ: %s %s has charged %s with "SVRCLR"%s{9999FF}. > ", FactionRanks[PI[playerid][pFaction]][PI[playerid][pFactionRank]], GetRPName(playerid), GetRPName(targetid), reason);
 	SM(targetid, COLOR_LIGHTRED, "Officer %s has charged you with %s.", GetRPName(playerid), reason);
 	Log_Write("log_faction", "%s (uid: %i) has charged %s (uid: %i) with %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has charged %s (uid: %i) with %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], reason);
 	return 1;
 }
 
@@ -75286,8 +75207,6 @@ CMD:settax(playerid, params[])
 	SAM(COLOR_YELLOW, "AdmWarning: %s has adjusted the income tax rate to %i percent.", GetRPName(playerid), amount);
 	SM(playerid, COLOR_AQUA, "You have set the income tax rate to %i percent.", amount);
 	Log_Write("log_faction", "%s (uid: %i) set the income tax rate to %i percent.", GetPlayerNameEx(playerid), PI[playerid][pID], amount);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) set the income tax rate to %i percent.", GetPlayerNameEx(playerid), PI[playerid][pID], amount);
 	return 1;
 }
 
@@ -75371,8 +75290,6 @@ CMD:taxwithdraw(playerid, params[])
 	SM(playerid, COLOR_AQUA, "You have withdrawn $%i from the tax vault. The new balance is $%i.", amount, gVault);
 	SAM(COLOR_YELLOW, "AdmWarning: %s has withdrawn $%i from the tax vault, reason: %s", GetRPName(playerid), amount, reason);
 	Log_Write("log_faction", "%s (uid: %i) has withdrawn $%i from the tax vault, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], amount, reason);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has withdrawn $%i from the tax vault, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], amount, reason);
 	return 1;
 }
 
@@ -75414,8 +75331,6 @@ CMD:taxdeposit(playerid, params[])
 	SM(playerid, COLOR_AQUA, "You have deposited $%i in the tax vault. The new balance is $%i.", amount, gVault);
 	SAM(COLOR_YELLOW, "AdmWarning: %s has deposited $%i in the tax vault.", GetRPName(playerid), amount);
 	Log_Write("log_faction", "%s (uid: %i) has deposited $%i in the tax vault.", GetPlayerNameEx(playerid), PI[playerid][pID], amount);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has deposited $%i in the tax vault.", GetPlayerNameEx(playerid), PI[playerid][pID], amount);
 	return 1;
 }
 
@@ -75479,8 +75394,6 @@ CMD:contract(playerid, params[])
 	SM(playerid, COLOR_AQUA, "You have placed a contract on %s for $%i, reason: %s", GetRPName(targetid), amount, reason);
 	SAM(COLOR_YELLOW, "AdmWarning: %s placed a contract on %s for $%i, reason: %s", GetRPName(playerid), GetRPName(targetid), amount, reason);
  	Log_Write("log_contracts", "%s (uid: %i) placed a contract on %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
- 	new szString[128];
-	format(szString, sizeof(szString),    "%s (uid: %i) placed a contract on %s (uid: %i) for $%i, reason: %s", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], amount, reason);
  	return 1;
 }
 
@@ -76090,8 +76003,6 @@ CMD:refundcar(playerid, params[])
     SendMessageToDiscord(Dcc_AdminLog, string);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has given %s their own %s.", GetRPName(playerid), GetRPName(targetid), vehicleNames[modelid - 400]);
 	Log_Write("log_admin", "%s (uid: %i) has given %s (uid: %i) their own %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], vehicleNames[modelid - 400]);
-	new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) has given %s (uid: %i) their own %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], vehicleNames[modelid - 400]);
 	return 1;
 }
 
@@ -76821,17 +76732,12 @@ CMD:acceptname(playerid, params[])
 
 			SetPlayerSkin(targetid, PI[targetid][pSkin]);
 			Log_Write("log_faction", "%s (uid: %i) used the /passport command to change their name to %s, level to %i and skin to %i.", GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], PI[targetid][pLevel], PI[targetid][pSkin]);
-			new szString[128];
-			format(szString, sizeof(szString), "%s (uid: %i) used the /passport command to change their name to %s, level to %i and skin to %i.", GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], PI[targetid][pLevel], PI[targetid][pSkin]);
 			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET level = %i, skin = %i, phone = %i, passport = 1, passportname = '%s', passportlevel = %i, passportskin = %i, passportphone = %i WHERE uid = %i", PI[targetid][pLevel], PI[targetid][pSkin], PI[targetid][pPhone], PI[targetid][pPassportName], PI[targetid][pPassportLevel], PI[targetid][pPassportSkin], PI[targetid][pPassportPhone], PI[targetid][pID]);
 			mysql_tquery(connectionID, queryBuffer);
 	    }
 
 		Log_Write("log_admin", "%s (uid: %i) accepted %s's (uid: %i) free namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
 		Log_Write("log_namechanges", "%s (uid: %i) accepted %s's (uid: %i) free namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) accepted %s's (uid: %i) free namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
-		format(szString, sizeof(szString), "%s (uid: %i) accepted %s's (uid: %i) free namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has accepted %s's free namechange to %s.", GetRPName(playerid), GetRPName(targetid), PI[targetid][pNameChange]);
 		SM(targetid, COLOR_YELLOW, "Your namechange request to %s was approved for free.", PI[targetid][pNameChange]);
 		if(!PI[playerid][pLogged])
@@ -76847,12 +76753,8 @@ CMD:acceptname(playerid, params[])
 	{
 	    Log_Write("log_admin", "%s (uid: %i) accepted %s's (uid: %i) namechange to %s for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], cost);
 		Log_Write("log_namechanges", "%s (uid: %i) accepted %s's (uid: %i) namechange to %s for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], cost);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) accepted %s's (uid: %i) namechange to %s for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], cost);
-		format(szString, sizeof(szString),  "%s (uid: %i) accepted %s's (uid: %i) namechange to %s for $%i.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange], cost);
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has accepted %s's namechange to %s for %s.", GetRPName(playerid), GetRPName(targetid), PI[targetid][pNameChange], FormatNumber(cost));
 		SM(targetid, COLOR_YELLOW, "Your namechange request to %s was approved for %s.", PI[targetid][pNameChange], FormatNumber(cost));
-
         GivePlayerCash(targetid, -cost);
 	}
 	Namechange(targetid, GetPlayerNameEx(targetid), PI[targetid][pNameChange]);
@@ -76893,8 +76795,6 @@ CMD:denyname(playerid, params[])
 	}
 
     Log_Write("log_admin", "%s (uid: %i) denied %s's (uid: %i) namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
-    new szString[128];
-    format(szString, sizeof(szString), "%s (uid: %i) denied %s's (uid: %i) namechange to %s.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID], PI[targetid][pNameChange]);
 	SAM(COLOR_LIGHTRED, "AdmCmd: %s has denied %s's namechange to %s.", GetRPName(playerid), GetRPName(targetid), PI[targetid][pNameChange]);
 	SM(targetid, COLOR_LIGHTRED, "Your namechange request to %s was denied.", PI[targetid][pNameChange]);
 
@@ -78925,8 +78825,6 @@ CMD:gang(playerid, params[])
 
 	    SM(playerid, COLOR_AQUA, "You have quit %s as a "SVRCLR"%s{CCFFFF} (%i)", GangInfo[PI[playerid][pGang]][gName], GangRanks[PI[playerid][pGang]][PI[playerid][pGangRank]], PI[playerid][pGangRank]);
 		Log_Write("log_gang", "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang], GangRanks[PI[playerid][pGang]][PI[playerid][pGangRank]], PI[playerid][pGangRank]);
-		new szString[128];
-		format(szString, sizeof(szString), "%s (uid: %i) has quit %s (id: %i) has rank %s (%i).", GetPlayerNameEx(playerid), PI[playerid][pID], GangInfo[PI[playerid][pGang]][gName], PI[playerid][pGang], GangRanks[PI[playerid][pGang]][PI[playerid][pGangRank]], PI[playerid][pGangRank]);
 	    PI[playerid][pGang] = -1;
 	    SetScriptSkin(playerid, 230);
 		PI[playerid][pGangRank] = 0;
@@ -79380,8 +79278,6 @@ CMD:gsellcar(playerid, params[])
 
 	SM(playerid, COLOR_YELLOW, "You have sold your %s to the dealership and received $%i back.", GetVehicleName(vehicleid), percent(VehicleInfo[vehicleid][vPrice], 75));
     Log_Write("log_gang", "%s (uid: %i) sold their gang owned %s (id: %i) to the dealership for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID], percent(VehicleInfo[vehicleid][vPrice], 75));
-    new szString[128];
-	format(szString, sizeof(szString), "%s (uid: %i) sold their gang owned %s (id: %i) to the dealership for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID], percent(VehicleInfo[vehicleid][vPrice], 75));
 	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM vehicles WHERE id = %i", VehicleInfo[vehicleid][vID]);
 	mysql_tquery(connectionID, queryBuffer);
 
@@ -79801,8 +79697,6 @@ CMD:capture(playerid, params[])
 			format(msg, sizeof(msg), "```%s is attempting to capture %s.```", GetRPName(playerid), PointInfo[i][pName]);
 			SendMessageToDiscord(Dcc_Logs, msg);
 			SendProximityMessage(playerid, 20.0, COLOR_YELLOW, "(( %s is attempting to capture %s. ))", GetRPName(playerid), PointInfo[i][pName]);
-		    new szString[128];
-			format(szString, sizeof(szString),  "%s is attempting to capture %s.", GetRPName(playerid), PointInfo[i][pName]);
 		    return 1;
 		}
 	}
@@ -81395,7 +81289,6 @@ CMD:turfs(playerid, params[])
 CMD:setformeradmin(playerid, params[])
 {
 	new targetid, status;
-	new szString[128];
 	if(PI[playerid][pAdmin] < 7)
 	{
 	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
@@ -81414,7 +81307,6 @@ CMD:setformeradmin(playerid, params[])
 		}
         SAM(COLOR_LIGHTRED, "AdmCmd: %s has made %s a Former Admin.", GetRPName(playerid), GetRPName(targetid));
         Log_Write("log_admin", "%s (uid: %i) has made %s (uid: %i) a Former Admin.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-	    format(szString, sizeof(szString),  "%s (uid: %i) has made %s (uid: %i) a Former Admin.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
         SM(playerid, COLOR_AQUA, "You have made %s a "SVRCLR"Former Admin{CCFFFF}.", GetRPName(targetid));
 	    SM(targetid, COLOR_AQUA, "%s has made you a "SVRCLR"Former Admin{CCFFFF}.", GetRPName(playerid));
 	}
@@ -81422,7 +81314,6 @@ CMD:setformeradmin(playerid, params[])
     {
         SAM(COLOR_LIGHTRED, "AdmCmd: %s has removed %s's Former Admin status.", GetRPName(playerid), GetRPName(targetid));
         Log_Write("log_admin", "%s (uid: %i) has removed %s's (uid: %i) Former Admin status.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
-        format(szString, sizeof(szString),  "%s (uid: %i) has removed %s's (uid: %i) Former Admin status.", GetPlayerNameEx(playerid), PI[playerid][pID], GetPlayerNameEx(targetid), PI[targetid][pID]);
         SM(playerid, COLOR_AQUA, "You have removed %s's "SVRCLR"Former Admin{CCFFFF} status.", GetRPName(targetid));
 	    SM(targetid, COLOR_AQUA, "%s has removed your "SVRCLR"Former Admin{CCFFFF} status.", GetRPName(playerid));
 	}
@@ -83618,8 +83509,6 @@ CMD:rdr(playerid, params[])
 
 	if(ReportInfo[reportid][rReporter] == playerid)
 	{
-		new szString[128];
-		format(szString, sizeof(szString), "Player %s (ID %i): %s > ", GetRPName(playerid), playerid, params);
 	    SM(playerid, COLOR_YELLOW, "Reply to Discord Report Handler: %s > ", params);
 	}
 	return 1;
@@ -84133,6 +84022,33 @@ stock ShowLoginScreen(playerid, bool:show)
         // PlayerTextDrawSetString(playerid, LoginScreen[playerid][9], string);
         // format(string, sizeof(string), "%d",gPlayerRecord);
         // PlayerTextDrawSetString(playerid, LoginScreen[playerid][10], string);
+
+		for( new i = 0; i < 24; i ++)
+		{
+			PlayerTextDrawShowEx(playerid, LoginScreen[playerid][i]);
+		}
+		SelectTextDraw(playerid, COLOR_WHITE);
+	}
+	else if(show == false)
+	{
+		for( new i = 0; i < 24; i ++)
+		{
+			PlayerTextDrawHide(playerid, LoginScreen[playerid][i]);
+			PlayerTextDrawDestroy(playerid, LoginScreen[playerid][i]);
+			LoginScreen[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			CancelSelectTextDraw(playerid);
+		}
+	}
+}
+stock ShowRegisterScreen(playerid, bool:show)
+{
+	if(show == true)
+	{
+		new string[128];
+		format(string, sizeof(string), "%s", GetPlayerNameEx(playerid));
+		PlayerTextDrawSetString(playerid, LoginScreen[playerid][16], string);
+		PlayerTextDrawSetString(playerid, LoginScreen[playerid][22], "REGISTER");
+		PlayerTextDrawColor(playerid, LoginScreen[playerid][7], -12254977);
 
 		for( new i = 0; i < 24; i ++)
 		{
@@ -93871,6 +93787,7 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/mall.inc"
 #include "module/Map/RemoveBuilding/mech.inc"
 #include "module/Map/RemoveBuilding/muthuk.inc"
+#include "module/Map/RemoveBuilding/toll.inc"
 #include "module/Map/RemoveBuilding/truck.inc"
 #include "module/Map/RemoveBuilding/atmmaps.inc"
 #include "module/Map/RemoveBuilding/yootools.inc"
