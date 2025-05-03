@@ -126,15 +126,12 @@ new InsideTut[MAX_PLAYERS];
 // Login Textdraws by RJRYT
 new PlayerText:IntroTD[MAX_PLAYERS][7];
 new introTimer[MAX_PLAYERS];
-new Float:introNameX = 320.0, Float:introNameY = 204.0;
-new Float:introVersionX = 410.0, Float:introVersionY = 237.0;
+new Float:introNameX[MAX_PLAYERS] = {320.0,...}, Float:introNameY[MAX_PLAYERS] = {204.0,...};
+new Float:introVersionX[MAX_PLAYERS] = {410.0,...}, Float:introVersionY[MAX_PLAYERS] = {237.0,...};
 
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
 new PlayerText:PBottomBarPlayer[MAX_PLAYERS][13];
-
-//flymode
-new noclipdata[MAX_PLAYERS][noclipenum];
 
 new PlayerText:PullDraw[MAX_PLAYERS][12];
 
@@ -245,6 +242,7 @@ new PlayerText:ATMTextdraw[MAX_PLAYERS][35];
 new bool:HidingOrNot[MAX_PLAYERS] = {false, ...};
 new PlayerText:LoginScreen[MAX_PLAYERS][24];
 new PlayerTempPassword[MAX_PLAYERS][24];
+new bool:IsOnRegister[MAX_PLAYERS] = {false, ...};
 
 // Driving Textdraw
 new PlayerText:DrivingPassed[MAX_PLAYERS][7];

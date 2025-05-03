@@ -2297,17 +2297,6 @@ enum vendorData
 	Text3D: vendorTextId
 };
 
-//flymode
-enum noclipenum
-{
-	cameramode,
-	flyobject,
-	mode,
-	lrold,
-	udold,
-	lastmove,
-	Float:accelmul
-}
 enum speedData {
 	speedID,
 	speedExists,

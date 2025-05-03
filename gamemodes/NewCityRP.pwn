@@ -360,130 +360,6 @@ FUNCTION:RemoveAttachedObject(playerid, slot)
 	return 1;
 }
 
-//flymode
-stock GetMoveDirectionFromKeys(ud, lr)
-{
-	new direction = 0;
-
-    if(lr < 0)
-	{
-		if(ud < 0) 		direction = MOVE_FORWARD_LEFT; 	// Up & Left key pressed
-		else if(ud > 0) direction = MOVE_BACK_LEFT; 	// Back & Left key pressed
-		else            direction = MOVE_LEFT;          // Left key pressed
-	}
-	else if(lr > 0) 	// Right pressed
-	{
-		if(ud < 0)      direction = MOVE_FORWARD_RIGHT;  // Up & Right key pressed
-		else if(ud > 0) direction = MOVE_BACK_RIGHT;     // Back & Right key pressed
-		else			direction = MOVE_RIGHT;          // Right key pressed
-	}
-	else if(ud < 0) 	direction = MOVE_FORWARD; 	// Up key pressed
-	else if(ud > 0) 	direction = MOVE_BACK;		// Down key pressed
-
-	return direction;
-}
-
-stock CancelFlyMode(playerid)
-{
-	DeletePVar(playerid, "FlyMode");
-	CancelEdit(playerid);
-	TogglePlayerSpectating(playerid, false);
-
-	DestroyPlayerObject(playerid, noclipdata[playerid][flyobject]);
-	noclipdata[playerid][cameramode] = CAMERA_MODE_NONE;
-	return 1;
-}
-
-stock MoveCamera(playerid)
-{
-	new Float:FV[3], Float:CP[3];
-	GetPlayerCameraPos(playerid, CP[0], CP[1], CP[2]);          // 	Cameras position in space
-    GetPlayerCameraFrontVector(playerid, FV[0], FV[1], FV[2]);  //  Where the camera is looking at
-
-	if(noclipdata[playerid][accelmul] <= 1) noclipdata[playerid][accelmul] += ACCEL_RATE;
-
-	new Float:speed = MOVE_SPEED * noclipdata[playerid][accelmul];
-
-	new Float:X, Float:Y, Float:Z;
-	GetNextCameraPosition(noclipdata[playerid][mode], CP, FV, X, Y, Z);
-	MovePlayerObject(playerid, noclipdata[playerid][flyobject], X, Y, Z, speed);
-
-	noclipdata[playerid][lastmove] = GetTickCount();
-	return 1;
-}
-
-stock GetNextCameraPosition(move_mode, Float:CP[3], Float:FV[3], &Float:X, &Float:Y, &Float:Z)
-{
-    #define OFFSET_X (FV[0]*6000.0)
-	#define OFFSET_Y (FV[1]*6000.0)
-	#define OFFSET_Z (FV[2]*6000.0)
-	switch(move_mode)
-	{
-		case MOVE_FORWARD:
-		{
-			X = CP[0]+OFFSET_X;
-			Y = CP[1]+OFFSET_Y;
-			Z = CP[2]+OFFSET_Z;
-		}
-		case MOVE_BACK:
-		{
-			X = CP[0]-OFFSET_X;
-			Y = CP[1]-OFFSET_Y;
-			Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_LEFT:
-		{
-			X = CP[0]-OFFSET_Y;
-			Y = CP[1]+OFFSET_X;
-			Z = CP[2];
-		}
-		case MOVE_RIGHT:
-		{
-			X = CP[0]+OFFSET_Y;
-			Y = CP[1]-OFFSET_X;
-			Z = CP[2];
-		}
-		case MOVE_BACK_LEFT:
-		{
-			X = CP[0]+(-OFFSET_X - OFFSET_Y);
- 			Y = CP[1]+(-OFFSET_Y + OFFSET_X);
-		 	Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_BACK_RIGHT:
-		{
-			X = CP[0]+(-OFFSET_X + OFFSET_Y);
- 			Y = CP[1]+(-OFFSET_Y - OFFSET_X);
-		 	Z = CP[2]-OFFSET_Z;
-		}
-		case MOVE_FORWARD_LEFT:
-		{
-			X = CP[0]+(OFFSET_X  - OFFSET_Y);
-			Y = CP[1]+(OFFSET_Y  + OFFSET_X);
-			Z = CP[2]+OFFSET_Z;
-		}
-		case MOVE_FORWARD_RIGHT:
-		{
-			X = CP[0]+(OFFSET_X  + OFFSET_Y);
-			Y = CP[1]+(OFFSET_Y  - OFFSET_X);
-			Z = CP[2]+OFFSET_Z;
-		}
-	}
-}
-
-stock FlyMode(playerid)
-{
-	new Float:X, Float:Y, Float:Z;
-	GetPlayerPos(playerid, X, Y, Z);
-	noclipdata[playerid][flyobject] = CreatePlayerObject(playerid, 19300, X, Y, Z, 0.0, 0.0, 0.0);
-
-	TogglePlayerSpectating(playerid, true);
-	AttachCameraToPlayerObject(playerid, noclipdata[playerid][flyobject]);
-
-	SetPVarInt(playerid, "FlyMode", 1);
-	noclipdata[playerid][cameramode] = CAMERA_MODE_FLY;
-	return 1;
-}
-
 stock GetVehicleHood(vehicleid, &Float:x, &Float:y, &Float:z)
 {
     if (!GetVehicleModel(vehicleid) || vehicleid == INVALID_VEHICLE_ID)
@@ -4605,7 +4481,11 @@ ShowDialogToPlayer(playerid, dialogid)
 		case DIALOG_REGISTER:
 		{
 			format(string, sizeof(string), ""WHITE"You can register an account by your "ORANGE"desired"WHITE", password.\n\nUsername: %s\nPassword:", GetPlayerNameEx(playerid));
-			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, ""WHITE"",string,"Register", "");
+			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Registration",string,"Continue", "");
+		}
+		case DIALOG_CONFIRMPASS:
+		{
+			ShowPlayerDialog(playerid, DIALOG_CONFIRMPASS, DIALOG_STYLE_PASSWORD, "Registration", "{FFFFFF}Please repeat your account password for verification:", "Submit", "");
 		}
 		case DIALOG_LOGIN:
 		{
@@ -12675,8 +12555,8 @@ FUNCTION:ShowMainMenuCamera(playerid)
 {
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM bans WHERE username = '%s' OR ip = '%s' OR ip LIKE '%s'", GetPlayerNameEx(playerid), GetPlayerIP(playerid), GetPlayerIPRange(playerid));
 	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LOOKUP_BANS, playerid);
-    InterpolateCameraPos(playerid, 281.193115, -874.239746, 468.853118, 1441.877929, -893.084533, 99.154869, 5000);
-	InterpolateCameraLookAt(playerid, 284.856597, -873.483947, 465.535339, 1439.958984, -888.602478, 98.046501, 5000);
+	InterpolateCameraPos(playerid, 1986.045898, -1489.802978, 326.294250, 1438.597412, -875.895812, 98.500991, 5000);
+	InterpolateCameraLookAt(playerid, 1983.017456, -1486.058227, 324.950805, 1437.280639, -871.074218, 98.365852, 5000);
 }
 FUNCTION:UnfreezeNewbie(playerid)
 {
@@ -17613,11 +17493,11 @@ FUNCTION:AtmApply(playerid)
 
 FUNCTION:TickTimerIntro(playerid)
 {
-	if(introNameX <= 560) {
-		new Float:temp = introNameX+1.0;
+	if(introNameX[playerid] <= 560) {
+		new Float:temp = introNameX[playerid]+1.0;
 		PlayerTextDrawHideEx(playerid, IntroTD[playerid][4]);
 		PlayerTextDrawDestroy(playerid, IntroTD[playerid][4]);
-		IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, temp, introNameY, "_");
+		IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, temp, introNameY[playerid], "_");
 		PlayerTextDrawFont(playerid, IntroTD[playerid][4], 1);
 		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][4], 0.662499, 3.099997);
 		PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], 367.000000, 237.500000);
@@ -17631,12 +17511,12 @@ FUNCTION:TickTimerIntro(playerid)
 		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][4], 1);
 		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][4], 0);
 		PlayerTextDrawShow(playerid, IntroTD[playerid][4]);
-		introNameX=temp;
-	} else if(introVersionX <= 470) {
-		new Float:temp = introVersionX+1.0;
+		introNameX[playerid]=temp;
+	} else if(introVersionX[playerid] <= 470) {
+		new Float:temp = introVersionX[playerid]+1.0;
 		PlayerTextDrawHideEx(playerid, IntroTD[playerid][5]);
 		PlayerTextDrawDestroy(playerid, IntroTD[playerid][5]);
-		IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, temp, introVersionY, "_");
+		IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, temp, introVersionY[playerid], "_");
 		PlayerTextDrawFont(playerid, IntroTD[playerid][5], 1);
 		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][5], 0.670831, 0.799996);
 		PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], 369.000000, 53.500000);
@@ -17650,7 +17530,7 @@ FUNCTION:TickTimerIntro(playerid)
 		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][5], 1);
 		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][5], 0);
 		PlayerTextDrawShow(playerid, IntroTD[playerid][5]);
-		introVersionX=temp;
+		introVersionX[playerid]=temp;
 	} else {
 		HidePlayerIntroTextdraw(playerid);
 		SetTimerEx("ShowMainMenuCamera", 300, false, "i", playerid);
@@ -17710,7 +17590,9 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 			    }
 			    else
 			    {
-    				ShowDialogToPlayer(extraid, DIALOG_REGISTER);
+					ShowRegisterScreen(extraid, true);
+					InterpolateCameraPos(extraid, 956.613830, -1648.000000, 110.043128, 963.301757, -1371.351196, 14.459982, 5000);
+					InterpolateCameraLookAt(extraid, 956.550170, -1643.430908, 108.013610, 963.614685, -1366.361083, 14.475614, 5000);
 				}
 			}
 	    }
@@ -17721,6 +17603,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 
 			if(id)
 	        {
+				ShowRegisterScreen(extraid, false);
 	        	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT * FROM users WHERE uid = %i", id);
 	        	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, extraid);
 	        }
@@ -18175,9 +18058,9 @@ FUNCTION:OnQueryFinished(threadid, extraid)
             		SM(extraid, COLOR_GREEN, "Gang News:"WHITE" %s", GangInfo[PI[extraid][pGang]][gMOTD]);
             	}
             	if(PI[extraid][pAdmin] && !PI[extraid][pAdminHide])
-					    {
-					        SendAdminMessage(COLOR_WHITE, "SERVER: %s has logged in as a %s.", GetRPName(extraid), GetAdminRank(extraid));
-					    }
+				{
+					SendAdminMessage(COLOR_WHITE, "SERVER: %s has logged in as a %s.", GetRPName(extraid), GetAdminRank(extraid));
+				}
 
 				if(cache_get_field_content_int(extraid, "refercount") > 0)
 				{
@@ -20146,12 +20029,6 @@ public OnGameModeInit()
 	{
 	    ResetVehicle(i);
 	}
-	//flymode
-	// If any players are still in edit mode, boot them out before the filterscript unloads
-	for(new x; x<MAX_PLAYERS; x++)
-	{
-		if(noclipdata[x][cameramode] == CAMERA_MODE_FLY) CancelFlyMode(x);
-	}
 	mysql_tquery(connectionID, "TRUNCATE TABLE shots");
 	mysql_tquery(connectionID, "SELECT * FROM houses", "OnQueryFinished", "ii", THREAD_LOAD_HOUSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM furniture", "OnQueryFinished", "ii", THREAD_LOAD_FURNITURE, 0);
@@ -20781,14 +20658,6 @@ public OnPlayerConnect(playerid)
 	ServerTextdraws(playerid);
 	RemoveBuildings(playerid);
 
-	//flymode
-	noclipdata[playerid][cameramode] 	= CAMERA_MODE_NONE;
-	noclipdata[playerid][lrold]	   	 	= 0;
-	noclipdata[playerid][udold]   		= 0;
-	noclipdata[playerid][mode]   		= 0;
-	noclipdata[playerid][lastmove]   	= 0;
-	noclipdata[playerid][accelmul]   	= 0.0;
-
 	PI[playerid][pSafezoneEnter] = 0;
 	
 
@@ -20899,8 +20768,8 @@ stock HidePlayerIntroTextdraw(playerid) {
 		PlayerTextDrawDestroy(playerid, IntroTD[playerid][i]);
 		IntroTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 	}
-	introNameX = 320.0;
-	introVersionX = 410.0;
+	introNameX[playerid] = 320.0;
+	introVersionX[playerid] = 410.0;
 }
 
 public OnPlayerRequestClass(playerid, classid)
@@ -21055,9 +20924,9 @@ public OnPlayerSpawn(playerid)
 	    	PI[playerid][pTutorial] = 0;
 		}
 
-		SetPlayerPos(playerid, 1456.410888, -1721.856567, -24.590217);
-		InterpolateCameraPos(playerid, 1621.371704, -1804.283935, 173.873199, 1143.053588, -2037.354003, 73.983329, 10000);
-        InterpolateCameraLookAt(playerid, 1616.915771, -1806.525024, 173.523223, 1138.057373, -2037.317993, 73.793533, 1000);
+		SetPlayerPos(playerid, 949.008117, -1364.005249, 13.693737);
+		InterpolateCameraPos(playerid, 963.301757, -1371.352172, 14.460327, 950.765441, -1368.445678, 14.270993, 5000);
+		InterpolateCameraLookAt(playerid, 963.385192, -1366.352905, 14.440014, 949.522216, -1363.602783, 14.250680, 5000);
 		TogglePlayerControllable(playerid, false);
 
 		ShowDialogToPlayer(playerid, DIALOG_GENDER);
@@ -22706,10 +22575,11 @@ public OnCancelDynamicTextDraw(playerid)
 }
 public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 {
-	// login system
+	// login/Register system
     if(textid == LoginScreen[playerid][21]) 
     {
-        ShowDialogToPlayer(playerid, DIALOG_LOGIN);
+		if(IsOnRegister[playerid]) ShowDialogToPlayer(playerid, DIALOG_REGISTER);
+        else ShowDialogToPlayer(playerid, DIALOG_LOGIN);
     }
 	if(textid == LoginScreen[playerid][22]) 
     {
@@ -22724,9 +22594,19 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 		}
 
 		WP_Hash(password, sizeof(password), PlayerTempPassword[playerid]);
+		if(IsOnRegister[playerid]) 
+		{
+			gTotalRegistered++; 
+			SaveServerInfo();
 
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT *, DATE_FORMAT(lastlogin, '%s') AS login_date FROM users WHERE username = '%s' AND password = '%s'", specifiers, GetPlayerNameEx(playerid), password);
-		mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, playerid);
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO users (username, password, regdate, lastlogin, ip) VALUES('%e', '%s', NOW(), NOW(), '%s')", GetPlayerNameEx(playerid), password, GetPlayerIP(playerid));
+			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_ACCOUNT_REGISTER, playerid);
+		}
+		else 
+		{
+			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "SELECT *, DATE_FORMAT(lastlogin, '%s') AS login_date FROM users WHERE username = '%s' AND password = '%s'", specifiers, GetPlayerNameEx(playerid), password);
+			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, playerid);
+		}
 	}
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
@@ -23866,40 +23746,6 @@ public OnPlayerUpdate(playerid)
 {
     if(PI[playerid][pKicked]) return 0;
 	if(!PI[playerid][pLogged]) return 1;
-	//flymode
-    if(noclipdata[playerid][cameramode] == CAMERA_MODE_FLY)
-	{
-		new keys,ud,lr;
-		GetPlayerKeys(playerid,keys,ud,lr);
-
-		if(noclipdata[playerid][mode] && (GetTickCount() - noclipdata[playerid][lastmove] > 100))
-		{
-		    // If the last move was > 100ms ago, process moving the object the players camera is attached to
-		    MoveCamera(playerid);
-		}
-
-		// Is the players current key state different than their last keystate?
-		if(noclipdata[playerid][udold] != ud || noclipdata[playerid][lrold] != lr)
-		{
-			if((noclipdata[playerid][udold] != 0 || noclipdata[playerid][lrold] != 0) && ud == 0 && lr == 0)
-			{   // All keys have been released, stop the object the camera is attached to and reset the acceleration multiplier
-				StopPlayerObject(playerid, noclipdata[playerid][flyobject]);
-				noclipdata[playerid][mode]      = 0;
-				noclipdata[playerid][accelmul]  = 0.0;
-			}
-			else
-			{   // Indicates a new key has been pressed
-
-			    // Get the direction the player wants to move as indicated by the keys
-				noclipdata[playerid][mode] = GetMoveDirectionFromKeys(ud, lr);
-
-				// Process moving the object the players camera is attached to
-				MoveCamera(playerid);
-			}
-		}
-		noclipdata[playerid][udold] = ud; noclipdata[playerid][lrold] = lr; // Store current keys pressed for comparison next update
-	    return 0;
-	}
 	static id;
 	new vehicled = GetPlayerVehicleID(playerid);
 	new index = GetPlayerAnimationIndex(playerid);
@@ -37140,54 +36986,53 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        {
 	            if(isnull(inputtext))
 	            {
-	                ShowDialogToPlayer(playerid, DIALOG_REGISTER);
+					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
 	                return 1;
 				}
 	            if(strlen(inputtext) < 4)
 	            {
-					new string[200];
-					format(string, sizeof(string), ""WHITE"please choose a password containing at least 4 characters", GetPlayerNameEx(playerid));
-					ShowPlayerDialog(playerid,DIALOG_REGISTER,DIALOG_STYLE_PASSWORD, ""WHITE"",string,"register", "");
+					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					SCM(playerid, COLOR_RED, "please choose a password containing at least 4 characters");
 	                return 1;
 	            }
 
-	            WP_Hash(PI[playerid][pPassword], 129, inputtext);
-	            ShowPlayerDialog(playerid, DIALOG_CONFIRMPASS, DIALOG_STYLE_PASSWORD, "\n\n\n\n", ""WHITE"Please repeat your account password for verification:", "Submit", "Back");
+	            //WP_Hash(PI[playerid][pPassword], 129, inputtext);
+				strcpy(PlayerTempPassword[playerid], inputtext);
+				ShowDialogToPlayer(playerid, DIALOG_CONFIRMPASS);
 			}
 		}
 		case DIALOG_CONFIRMPASS:
 		{
 		    if(response)
 		    {
-		        new
-					password[129];
+		        //new password[129];
 
 		        if(isnull(inputtext))
 		        {
-		            return ShowPlayerDialog(playerid, DIALOG_CONFIRMPASS, DIALOG_STYLE_PASSWORD, "{FFFFFF}Registration | Neutral Roleplay", "{FFFFFF}Please repeat your account password for verification:", "Submit", "Back");
+					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					return 1;
 				}
-				WP_Hash(password, sizeof(password), inputtext);
+				//WP_Hash(password, sizeof(password), inputtext);
 
-				if(!strcmp(PI[playerid][pPassword], password))
+				if(!strcmp(PlayerTempPassword[playerid], inputtext))
 				{
-				    gTotalRegistered++; 
-				    SaveServerInfo();
+					PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "--------");
+				    // gTotalRegistered++; 
+				    // SaveServerInfo();
 
-		            mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO users (username, password, regdate, lastlogin, ip) VALUES('%e', '%s', NOW(), NOW(), '%s')", GetPlayerNameEx(playerid), password, GetPlayerIP(playerid));
-		            mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_ACCOUNT_REGISTER, playerid);
+		            // mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO users (username, password, regdate, lastlogin, ip) VALUES('%e', '%s', NOW(), NOW(), '%s')", GetPlayerNameEx(playerid), password, GetPlayerIP(playerid));
+		            // mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_ACCOUNT_REGISTER, playerid);
 				}
 				else
 				{
-					new string[200];
-					format(string, sizeof(string), ""WHITE"You can register an account by entering your "ORANGE"desired"WHITE", password.\n\nUsername: %s\nPassword:", GetPlayerNameEx(playerid));
+					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
 					SCM(playerid, COLOR_RED, "Your repeated password does not match your chosen password. Please try again.");
-					ShowPlayerDialog(playerid,DIALOG_REGISTER,DIALOG_STYLE_PASSWORD, ""WHITE"",string,"Register", "");
 				}
 		    }
-	        else
-	        {
-	            ShowDialogToPlayer(playerid, DIALOG_REGISTER);
-	        }
+	        // else
+	        // {
+	        //     ShowDialogToPlayer(playerid, DIALOG_REGISTER);
+	        // }
 	    }
 	    case DIALOG_LOGIN:
 	    {
@@ -56925,27 +56770,6 @@ CMD:fixpveh(playerid, params[])
     RepairVehicle(GetPlayerVehicleID(targetid));
     GameTextForPlayer(playerid, "~r~Vehicle ~g~fixed.", 5000, 1);
     return 1;
-}
-
-//flymode
-CMD:flymode(playerid, params[])
-{
-    if(PI[playerid][pAdmin] < 6)
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
-	}
-	if(IsPlayerInAnyVehicle(playerid))
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "Exit from vehicle and use again that command ");
-	}
-	// if(!IsPlayerSpawned(playerid))
-	// {
-	//     return SCM(playerid, COLOR_SYNTAX, "you can't use in specating mode");
-	// }
-    // Place the player in and out of edit mode
-	if(GetPVarType(playerid, "FlyMode")) CancelFlyMode(playerid);
-	else FlyMode(playerid);
-	return 1;
 }
 
 CMD:fixveh(playerid, params[])
@@ -76742,7 +76566,7 @@ CMD:acceptname(playerid, params[])
 		SM(targetid, COLOR_YELLOW, "Your namechange request to %s was approved for free.", PI[targetid][pNameChange]);
 		if(!PI[playerid][pLogged])
 		{
-  			ShowDialogToPlayer(targetid, DIALOG_REGISTER);
+			ShowRegisterScreen(targetid, true);
 		}
 		if(PI[targetid][pFreeNamechange] == 2)
 		{
@@ -84005,6 +83829,8 @@ stock GetVehicleCargoSize(modelid)
 
 stock ShowLoginScreen(playerid, bool:show)
 {
+	strcpy(PlayerTempPassword[playerid], "");
+	IsOnRegister[playerid] = false;
 	if(show == true)
 	{
 		new string[128];
@@ -84042,9 +83868,11 @@ stock ShowLoginScreen(playerid, bool:show)
 }
 stock ShowRegisterScreen(playerid, bool:show)
 {
+	strcpy(PlayerTempPassword[playerid], "");
 	if(show == true)
 	{
 		new string[128];
+		IsOnRegister[playerid] = true;
 		format(string, sizeof(string), "%s", GetPlayerNameEx(playerid));
 		PlayerTextDrawSetString(playerid, LoginScreen[playerid][16], string);
 		PlayerTextDrawSetString(playerid, LoginScreen[playerid][22], "REGISTER");
@@ -84058,6 +83886,7 @@ stock ShowRegisterScreen(playerid, bool:show)
 	}
 	else if(show == false)
 	{
+		IsOnRegister[playerid] = false;
 		for( new i = 0; i < 24; i ++)
 		{
 			PlayerTextDrawHide(playerid, LoginScreen[playerid][i]);
