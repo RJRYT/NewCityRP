@@ -123,11 +123,15 @@ new SmokeTime[MAX_PLAYERS];
 // Tutorial
 new InsideTut[MAX_PLAYERS];
 
-// Login Textdraws by RJRYT
+// Login/Register Textdraws by RJRYT
 new PlayerText:IntroTD[MAX_PLAYERS][7];
 new introTimer[MAX_PLAYERS];
 new Float:introNameX[MAX_PLAYERS] = {320.0,...}, Float:introNameY[MAX_PLAYERS] = {204.0,...};
 new Float:introVersionX[MAX_PLAYERS] = {410.0,...}, Float:introVersionY[MAX_PLAYERS] = {237.0,...};
+
+//PostRegister Textdraw
+new PlayerText: PostRegister[MAX_PLAYERS][28];
+new PR_SelectedSkin[MAX_PLAYERS] = {1, ...};
 
 //Bottom Bar
 new Text:PBottomBarGlobal[13];

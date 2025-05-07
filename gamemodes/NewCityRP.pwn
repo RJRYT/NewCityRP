@@ -20925,11 +20925,12 @@ public OnPlayerSpawn(playerid)
 		}
 
 		SetPlayerPos(playerid, 949.008117, -1364.005249, 13.693737);
+		SetPlayerFacingAngle(playerid, 178.21);
 		InterpolateCameraPos(playerid, 963.301757, -1371.352172, 14.460327, 950.765441, -1368.445678, 14.270993, 5000);
 		InterpolateCameraLookAt(playerid, 963.385192, -1366.352905, 14.440014, 949.522216, -1363.602783, 14.250680, 5000);
 		TogglePlayerControllable(playerid, false);
 
-		ShowDialogToPlayer(playerid, DIALOG_GENDER);
+		ShowPostRegScreen(playerid, true);
 
 		InsideTut[playerid] = 0;
 		SetPlayerVirtualWorld(playerid, 0);
@@ -22608,6 +22609,159 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 			mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_PROCESS_LOGIN, playerid);
 		}
 	}
+	// Post Register Section
+	if(textid == PostRegister[playerid][3] || textid == PostRegister[playerid][5]) //gender left & right
+    {
+		new skinStr[10];
+		PR_SelectedSkin[playerid] = 0;
+		if(PI[playerid][pGender] == 1)
+		{
+			PI[playerid][pGender] = 2;
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][4], "FEMALE");
+			SetPlayerSkin(playerid, FemaleSkins[PR_SelectedSkin[playerid]]);
+			format(skinStr, sizeof(skinStr), "%d", FemaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		else 
+		{
+			PI[playerid][pGender] = 1;
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][4], "MALE");
+			SetPlayerSkin(playerid, MaleSkins[PR_SelectedSkin[playerid]]);
+			format(skinStr, sizeof(skinStr), "%d", MaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][12], skinStr);
+	}
+	if(textid == PostRegister[playerid][7]) //age left
+    {
+		new ageStr[10];
+		if(PI[playerid][pAge] > 13) 
+		{
+			PI[playerid][pAge] -= 1;
+		}
+		format(ageStr, sizeof(ageStr), "%d", PI[playerid][pAge]);
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][8], ageStr);
+	}
+	if(textid == PostRegister[playerid][9]) //age right
+    {
+		new ageStr[10];
+		if(PI[playerid][pAge] < 99) 
+		{
+			PI[playerid][pAge] += 1;
+		}
+		format(ageStr, sizeof(ageStr), "%d", PI[playerid][pAge]);
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][8], ageStr);
+	}
+	if(textid == PostRegister[playerid][11]) //skin left
+    {
+		new skinStr[10];
+		if(PR_SelectedSkin[playerid] != 0) 
+		{
+			PR_SelectedSkin[playerid] -= 1;
+		}
+		if(PI[playerid][pGender] == 2)
+		{
+			SetPlayerSkin(playerid, FemaleSkins[PR_SelectedSkin[playerid]]);
+			PI[playerid][pSkin] = FemaleSkins[PR_SelectedSkin[playerid]];
+			format(skinStr, sizeof(skinStr), "%d", FemaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		else 
+		{
+			SetPlayerSkin(playerid, MaleSkins[PR_SelectedSkin[playerid]]);
+			PI[playerid][pSkin] = MaleSkins[PR_SelectedSkin[playerid]];
+			format(skinStr, sizeof(skinStr), "%d", MaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][12], skinStr);
+	}
+	if(textid == PostRegister[playerid][13]) //skin right
+    {
+		new skinStr[10], skinSize;
+		if(PI[playerid][pGender] == 1) skinSize = sizeof(MaleSkins);
+		else skinSize = sizeof(FemaleSkins);
+		if(PR_SelectedSkin[playerid] < skinSize) 
+		{
+			PR_SelectedSkin[playerid] += 1;
+		}
+		if(PI[playerid][pGender] == 2)
+		{
+			SetPlayerSkin(playerid, FemaleSkins[PR_SelectedSkin[playerid]]);
+			PI[playerid][pSkin] = FemaleSkins[PR_SelectedSkin[playerid]];
+			format(skinStr, sizeof(skinStr), "%d", FemaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		else 
+		{
+			SetPlayerSkin(playerid, MaleSkins[PR_SelectedSkin[playerid]]);
+			PI[playerid][pSkin] = MaleSkins[PR_SelectedSkin[playerid]];
+			format(skinStr, sizeof(skinStr), "%d", MaleSkins[PR_SelectedSkin[playerid]]);
+		}
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][12], skinStr);
+	}
+	if(textid == PostRegister[playerid][15]) //birth day left
+    {
+		new birthStr[10];
+		if(PI[playerid][pBirthDay] > 1)
+		{
+			PI[playerid][pBirthDay] -= 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthDay]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][16], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][17]) //birth day right
+    {
+		new birthStr[10];
+		if(PI[playerid][pBirthDay] < 30)
+		{
+			PI[playerid][pBirthDay] += 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthDay]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][16], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][19]) //birth month left
+    {
+		new birthStr[10];
+		if(PI[playerid][pBirthMonth] > 1)
+		{
+			PI[playerid][pBirthMonth] -= 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthMonth]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][20], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][21]) //birth month right
+    {
+		new birthStr[10];
+		if(PI[playerid][pBirthMonth] < 12)
+		{
+			PI[playerid][pBirthMonth] += 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthMonth]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][20], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][23]) //birth year left
+    {
+		new birthStr[10], date[3];
+		getdate(date[0], date[1], date[2]);
+		if(PI[playerid][pBirthYear] > (date[0] - 99))
+		{
+			PI[playerid][pBirthYear] -= 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthYear]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][24], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][25]) //birth year right
+    {
+		new birthStr[10], date[3];
+		getdate(date[0], date[1], date[2]);
+		if(PI[playerid][pBirthYear] < (date[0] - 13))
+		{
+			PI[playerid][pBirthYear] += 1;
+			format(birthStr, sizeof(birthStr), "%d", PI[playerid][pBirthYear]);
+			PlayerTextDrawSetString(playerid, PostRegister[playerid][24], birthStr);
+		}
+	}
+	if(textid == PostRegister[playerid][27]) //submit
+	{
+		PI[playerid][pTutorial] = 1;
+		PI[playerid][pTutorialTimer] = SetTimerEx("PlayerSpawn", 2000, false, "ii", playerid);
+		ShowPostRegScreen(playerid, false);
+	}
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
     if(textid == CentelockTD[playerid][11]) //lock
@@ -23513,7 +23667,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		    PI[playerid][pAmmo][weaponSlotIDs[weaponid]] = 0;
 			GiveWeaponToInventory(playerid, weaponid, 0);
 		    new str[300];
-		    format(str, sizeof(str), "~w~The weapon ~p~%s~w~ is out of ammo~n~~w~So~g~ weapon~w~ moved to inventory", GetWeaponNameEx(weaponid));
+		    format(str, sizeof(str), "~w~The ~p~%s~w~ is out of ammo~n~~w~So it moved to inventory", GetWeaponNameEx(weaponid));
 		    NotifyPlayer(playerid, 6, str);
 		}
 	}
@@ -36986,12 +37140,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        {
 	            if(isnull(inputtext))
 	            {
-					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "PASSWORD");
 	                return 1;
 				}
 	            if(strlen(inputtext) < 4)
 	            {
-					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "PASSWORD");
 					SCM(playerid, COLOR_RED, "please choose a password containing at least 4 characters");
 	                return 1;
 	            }
@@ -37009,7 +37163,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 		        if(isnull(inputtext))
 		        {
-					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "PASSWORD");
 					return 1;
 				}
 				//WP_Hash(password, sizeof(password), inputtext);
@@ -37025,7 +37179,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				else
 				{
-					PlayerTextDrawSetString(extraid, LoginScreen[extraid][21], "PASSWORD");
+					PlayerTextDrawSetString(playerid, LoginScreen[playerid][21], "PASSWORD");
 					SCM(playerid, COLOR_RED, "Your repeated password does not match your chosen password. Please try again.");
 				}
 		    }
@@ -44885,7 +45039,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 		}
 	}
-
 	return 1;
 }
 
@@ -44902,42 +45055,38 @@ FUNCTION:LastAlertPayCheck(playerid)
 FUNCTION:PlayerSpawn(playerid, username[])
 {
 	if(PI[playerid][pLogged] && PI[playerid][pTutorial])
-					{
-						if(PI[playerid][pLogged] && PI[playerid][pTutorial])
-						{
-							InsideTut[playerid] = 0;
-							PI[playerid][pTutorial] = 0;
-							PI[playerid][pSetup] = 0;
+	{
+		InsideTut[playerid] = 0;
+		PI[playerid][pTutorial] = 0;
+		PI[playerid][pSetup] = 0;
 
-							SetPlayerSkin(playerid, PI[playerid][pSkin]);
+		SetPlayerSkin(playerid, PI[playerid][pSkin]);
 
-							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pID]);
-							mysql_tquery(connectionID, queryBuffer);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET setup = 0, gender = %i, age = %i, skin = %i, BirthDay = %i, BirthMonth = %i, BirthYear = %i WHERE uid = %i", PI[playerid][pGender], PI[playerid][pAge], PI[playerid][pSkin], PI[playerid][pBirthDay], PI[playerid][pBirthMonth], PI[playerid][pBirthYear], PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
 
-							SetPlayerPos(playerid, 1559.242065, 1451.002929, 17.779771);
-							SetPlayerFacingAngle(playerid,  273.21);
-							SetPlayerVirtualWorld(playerid, 0);
-							SetPlayerInterior(playerid, 0);
+		SetFreezePos(playerid, 1559.242065, 1451.002929, 17.779771);//spawnfix
+		SetPlayerFacingAngle(playerid,  273.21);
+		SetPlayerVirtualWorld(playerid, 0);
+		SetPlayerInterior(playerid, 0);
 
-							SetCameraBehindPlayer(playerid);
-							StopAudioStreamForPlayerEx(playerid);
-							TogglePlayerControllable(playerid, 1);
-							GivePlayerCash(playerid, 70000);
-							PI[playerid][pWeaponRestricted] = 1;
-							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
-                            mysql_tquery(connectionID, queryBuffer);
+		SetCameraBehindPlayer(playerid);
+		StopAudioStreamForPlayerEx(playerid);
+		TogglePlayerControllable(playerid, 1);
+		GivePlayerCash(playerid, 70000);
+		PI[playerid][pWeaponRestricted] = 1;
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
+		mysql_tquery(connectionID, queryBuffer);
 
-                            new Float:x, Float:y, Float:z, Float:a;
-                            GetPlayerPos(playerid, x, y, z);
-			                GetPlayerFacingAngle(playerid, a);
-							
-							
-							// Refund
-							SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our website for news and updates.");
-							SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
-							SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
-						}
-					}
+		new Float:x, Float:y, Float:z, Float:a;
+		GetPlayerPos(playerid, x, y, z);
+		GetPlayerFacingAngle(playerid, a);
+		
+		// Refund
+		SCM(playerid, COLOR_WHITE, ""WHITE"Welcome to "ORANGE"NEW CITY ROLEPLAY"WHITE". Make sure to visit  our website for news and updates.");
+		SCM(playerid, COLOR_BLUE, "Use the "YELLOW"/locate command to point to locations of jobs, businesses, and common places.");
+		SMA(COLOR_LIGHTRED, ""ORANGE"Messages:"WHITE" Hey guys! "ORANGE"%s (%d) "WHITE"joined for the first time! Wish them a great stay!", GetRPName(playerid), playerid);
+	}
 }
 FUNCTION:DestroyCheck(playerid)
 {
@@ -83825,6 +83974,44 @@ stock GetVehicleCargoSize(modelid)
         default: return 20;
     }
     return 0;
+}
+stock CreatePostRegScreen(playerid) {
+	#include "module/TextDraw/postRegister.inc"
+}
+stock ShowPostRegScreen(playerid, bool:show)
+{
+	if(show == true)
+	{
+		CreatePostRegScreen(playerid);
+		PI[playerid][pGender] = 1;
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][4], "MALE");
+		PI[playerid][pAge] = 18;
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][8], "18");
+		PR_SelectedSkin[playerid] = 0;
+		SetPlayerSkin(playerid, MaleSkins[PR_SelectedSkin[playerid]]);
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][12], "2");
+		PI[playerid][pBirthDay] = 1;
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][16], "1");
+		PI[playerid][pBirthMonth] = 1;
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][20], "1");
+		PI[playerid][pBirthYear] = 2007;
+		PlayerTextDrawSetString(playerid, PostRegister[playerid][24], "2007");
+		for( new i = 0; i < 28; i ++)
+		{
+			PlayerTextDrawShowEx(playerid, PostRegister[playerid][i]);
+		}
+		SelectTextDraw(playerid, COLOR_WHITE);
+	}
+	else if(show == false)
+	{
+		for( new i = 0; i < 28; i ++)
+		{
+			PlayerTextDrawHide(playerid, PostRegister[playerid][i]);
+			PlayerTextDrawDestroy(playerid, PostRegister[playerid][i]);
+			PostRegister[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+			CancelSelectTextDraw(playerid);
+		}
+	}
 }
 
 stock ShowLoginScreen(playerid, bool:show)
