@@ -1,6 +1,6 @@
     //Post Register
-        
-    PostRegister[playerid][0] = CreatePlayerTextDraw(playerid, 515.000, 191.000, "_");
+
+    PostRegister[playerid][0] = CreatePlayerTextDraw(playerid, 135.000, 191.000, "_");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][0], 0.629, 21.899);
     PlayerTextDrawTextSize(playerid, PostRegister[playerid][0], 232.500, 150.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][0], 2);
@@ -13,7 +13,7 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][0], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][0], 1);
 
-    PostRegister[playerid][1] = CreatePlayerTextDraw(playerid, 465.000, 192.000, SERVER_NAME);
+    PostRegister[playerid][1] = CreatePlayerTextDraw(playerid, 85.000, 192.000, SERVER_NAME);
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][1], 0.300, 1.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][1], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][1], -1);
@@ -23,8 +23,8 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][1], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][1], 1);
 
-    PostRegister[playerid][2] = CreatePlayerTextDraw(playerid, 449.000, 228.000, "GENDER");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][2], 0.180, 0.598);
+    PostRegister[playerid][2] = CreatePlayerTextDraw(playerid, 69.000, 228.000, "GENDER");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][2], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][2], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][2], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][2], 0);
@@ -33,9 +33,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][2], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][2], 1);
 
-    PostRegister[playerid][3] = CreatePlayerTextDraw(playerid, 503.000, 228.000, "<<");
+    PostRegister[playerid][3] = CreatePlayerTextDraw(playerid, 123.000, 228.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][3], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][3], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][3], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][3], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][3], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][3], 1);
@@ -47,8 +47,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][3], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][3], 1);
 
-    PostRegister[playerid][4] = CreatePlayerTextDraw(playerid, 540.000, 228.000, "MALE");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][4], 0.180, 0.598);
+    PostRegister[playerid][4] = CreatePlayerTextDraw(playerid, 160.000, 228.000, "MALE");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][4], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][4], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][4], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][4], 0);
@@ -57,9 +57,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][4], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][4], 1);
 
-    PostRegister[playerid][5] = CreatePlayerTextDraw(playerid, 569.000, 228.000, ">>");
+    PostRegister[playerid][5] = CreatePlayerTextDraw(playerid, 189.000, 228.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][5], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][5], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][5], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][5], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][5], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][5], 1);
@@ -71,8 +71,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][5], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][5], 1);
 
-    PostRegister[playerid][6] = CreatePlayerTextDraw(playerid, 449.000, 250.000, "AGE");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][6], 0.180, 0.598);
+    PostRegister[playerid][6] = CreatePlayerTextDraw(playerid, 69.000, 250.000, "AGE");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][6], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][6], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][6], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][6], 0);
@@ -81,9 +81,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][6], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][6], 1);
 
-    PostRegister[playerid][7] = CreatePlayerTextDraw(playerid, 503.000, 249.000, "<<");
+    PostRegister[playerid][7] = CreatePlayerTextDraw(playerid, 123.000, 249.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][7], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][7], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][7], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][7], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][7], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][7], 1);
@@ -95,8 +95,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][7], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][7], 1);
 
-    PostRegister[playerid][8] = CreatePlayerTextDraw(playerid, 540.000, 249.000, "1");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][8], 0.180, 0.598);
+    PostRegister[playerid][8] = CreatePlayerTextDraw(playerid, 160.000, 249.000, "1");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][8], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][8], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][8], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][8], 0);
@@ -105,9 +105,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][8], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][8], 1);
 
-    PostRegister[playerid][9] = CreatePlayerTextDraw(playerid, 569.000, 249.000, ">>");
+    PostRegister[playerid][9] = CreatePlayerTextDraw(playerid, 189.000, 249.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][9], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][9], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][9], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][9], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][9], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][9], 1);
@@ -119,8 +119,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][9], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][9], 1);
 
-    PostRegister[playerid][10] = CreatePlayerTextDraw(playerid, 449.000, 270.000, "SKIN");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][10], 0.180, 0.598);
+    PostRegister[playerid][10] = CreatePlayerTextDraw(playerid, 69.000, 270.000, "SKIN");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][10], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][10], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][10], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][10], 0);
@@ -129,9 +129,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][10], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][10], 1);
 
-    PostRegister[playerid][11] = CreatePlayerTextDraw(playerid, 503.000, 270.000, "<<");
+    PostRegister[playerid][11] = CreatePlayerTextDraw(playerid, 123.000, 270.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][11], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][11], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][11], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][11], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][11], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][11], 1);
@@ -143,8 +143,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][11], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][11], 1);
 
-    PostRegister[playerid][12] = CreatePlayerTextDraw(playerid, 540.000, 270.000, "1");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][12], 0.180, 0.598);
+    PostRegister[playerid][12] = CreatePlayerTextDraw(playerid, 160.000, 270.000, "1");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][12], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][12], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][12], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][12], 0);
@@ -153,9 +153,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][12], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][12], 1);
 
-    PostRegister[playerid][13] = CreatePlayerTextDraw(playerid, 569.000, 270.000, ">>");
+    PostRegister[playerid][13] = CreatePlayerTextDraw(playerid, 189.000, 270.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][13], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][13], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][13], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][13], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][13], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][13], 1);
@@ -167,8 +167,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][13], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][13], 1);
 
-    PostRegister[playerid][14] = CreatePlayerTextDraw(playerid, 449.000, 292.000, "BIRTH DATE");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][14], 0.180, 0.598);
+    PostRegister[playerid][14] = CreatePlayerTextDraw(playerid, 69.000, 292.000, "BIRTH DATE");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][14], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][14], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][14], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][14], 0);
@@ -177,9 +177,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][14], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][14], 1);
 
-    PostRegister[playerid][15] = CreatePlayerTextDraw(playerid, 503.000, 291.000, "<<");
+    PostRegister[playerid][15] = CreatePlayerTextDraw(playerid, 123.000, 291.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][15], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][15], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][15], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][15], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][15], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][15], 1);
@@ -191,8 +191,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][15], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][15], 1);
 
-    PostRegister[playerid][16] = CreatePlayerTextDraw(playerid, 540.000, 291.000, "1");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][16], 0.180, 0.598);
+    PostRegister[playerid][16] = CreatePlayerTextDraw(playerid, 160.000, 291.000, "1");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][16], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][16], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][16], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][16], 0);
@@ -201,9 +201,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][16], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][16], 1);
 
-    PostRegister[playerid][17] = CreatePlayerTextDraw(playerid, 569.000, 291.000, ">>");
+    PostRegister[playerid][17] = CreatePlayerTextDraw(playerid, 189.000, 291.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][17], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][17], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][17], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][17], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][17], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][17], 1);
@@ -215,8 +215,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][17], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][17], 1);
 
-    PostRegister[playerid][18] = CreatePlayerTextDraw(playerid, 449.000, 312.000, "BIRTH MONTH");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][18], 0.180, 0.598);
+    PostRegister[playerid][18] = CreatePlayerTextDraw(playerid, 69.000, 312.000, "BIRTH MONTH");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][18], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][18], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][18], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][18], 0);
@@ -225,9 +225,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][18], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][18], 1);
 
-    PostRegister[playerid][19] = CreatePlayerTextDraw(playerid, 503.000, 312.000, "<<");
+    PostRegister[playerid][19] = CreatePlayerTextDraw(playerid, 123.000, 312.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][19], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][19], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][19], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][19], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][19], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][19], 1);
@@ -239,8 +239,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][19], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][19], 1);
 
-    PostRegister[playerid][20] = CreatePlayerTextDraw(playerid, 540.000, 312.000, "LS");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][20], 0.180, 0.598);
+    PostRegister[playerid][20] = CreatePlayerTextDraw(playerid, 160.000, 312.000, "LS");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][20], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][20], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][20], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][20], 0);
@@ -249,9 +249,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][20], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][20], 1);
 
-    PostRegister[playerid][21] = CreatePlayerTextDraw(playerid, 569.000, 312.000, ">>");
+    PostRegister[playerid][21] = CreatePlayerTextDraw(playerid, 189.000, 312.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][21], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][21], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][21], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][21], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][21], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][21], 1);
@@ -263,8 +263,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][21], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][21], 1);
 
-    PostRegister[playerid][22] = CreatePlayerTextDraw(playerid, 449.000, 333.000, "BIRTH YEAR");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][22], 0.180, 0.598);
+    PostRegister[playerid][22] = CreatePlayerTextDraw(playerid, 69.000, 333.000, "BIRTH YEAR");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][22], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][22], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][22], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][22], 0);
@@ -273,9 +273,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][22], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][22], 1);
 
-    PostRegister[playerid][23] = CreatePlayerTextDraw(playerid, 503.000, 333.000, "<<");
+    PostRegister[playerid][23] = CreatePlayerTextDraw(playerid, 123.000, 333.000, "<<");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][23], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][23], 512.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][23], 131.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][23], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][23], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][23], 1);
@@ -287,8 +287,8 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][23], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][23], 1);
 
-    PostRegister[playerid][24] = CreatePlayerTextDraw(playerid, 540.000, 333.000, "LS");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][24], 0.180, 0.598);
+    PostRegister[playerid][24] = CreatePlayerTextDraw(playerid, 160.000, 333.000, "LS");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][24], 0.180, 0.597);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][24], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][24], -1);
     PlayerTextDrawSetShadow(playerid, PostRegister[playerid][24], 0);
@@ -297,9 +297,9 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][24], 1);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][24], 1);
 
-    PostRegister[playerid][25] = CreatePlayerTextDraw(playerid, 569.000, 333.000, ">>");
+    PostRegister[playerid][25] = CreatePlayerTextDraw(playerid, 189.000, 333.000, ">>");
     PlayerTextDrawLetterSize(playerid, PostRegister[playerid][25], 0.170, 0.699);
-    PlayerTextDrawTextSize(playerid, PostRegister[playerid][25], 578.500, 14.500);
+    PlayerTextDrawTextSize(playerid, PostRegister[playerid][25], 197.500, 14.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][25], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][25], -1);
     PlayerTextDrawUseBox(playerid, PostRegister[playerid][25], 1);
@@ -311,7 +311,7 @@
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][25], 1);
     PlayerTextDrawSetSelectable(playerid, PostRegister[playerid][25], 1);
 
-    PostRegister[playerid][26] = CreatePlayerTextDraw(playerid, 472.000, 364.000, "LD_SPAC:white");
+    PostRegister[playerid][26] = CreatePlayerTextDraw(playerid, 92.000, 364.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PostRegister[playerid][26], 90.000, 19.000);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][26], 1);
     PlayerTextDrawColor(playerid, PostRegister[playerid][26], 512819199);
@@ -321,8 +321,8 @@
     PlayerTextDrawFont(playerid, PostRegister[playerid][26], 4);
     PlayerTextDrawSetProportional(playerid, PostRegister[playerid][26], 1);
 
-    PostRegister[playerid][27] = CreatePlayerTextDraw(playerid, 517.000, 368.000, "JOIN");
-    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][27], 0.320, 1.299);
+    PostRegister[playerid][27] = CreatePlayerTextDraw(playerid, 137.000, 368.000, "JOIN");
+    PlayerTextDrawLetterSize(playerid, PostRegister[playerid][27], 0.319, 1.299);
     PlayerTextDrawTextSize(playerid, PostRegister[playerid][27], 535.500, 88.500);
     PlayerTextDrawAlignment(playerid, PostRegister[playerid][27], 2);
     PlayerTextDrawColor(playerid, PostRegister[playerid][27], -1);
