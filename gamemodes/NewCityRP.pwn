@@ -18188,7 +18188,8 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				{
 					SvMutePlayerEnable(extraid);
 				}
-				SetPlayerToSpawn(extraid);
+				//SetPlayerToSpawn(extraid);
+				ShowChooseLocScreen(extraid, true);
 				LoadNCRPV6PhoneData(extraid);
 	        }
 	    }
@@ -20421,6 +20422,7 @@ public OnGameModeInit()
     #include "module/TextDraw/nametag.inc"
     #include "module/TextDraw/blood.inc"
 	#include "module/TextDraw/bottombarglobal.inc"
+	#include "module/TextDraw/chooseLoc.inc"
 	#include "module/TextDraw/announce.inc"
 	
 	for(new i = 0; i < sizeof(allsaintsPositions); i ++)
@@ -22573,6 +22575,164 @@ public OnCancelDynamicTextDraw(playerid)
 	if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
 	if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
     return 0;
+}
+public OnClickDynamicTextDraw(playerid, Text:textid)
+{
+	// Choose Spawn Location system
+    if(textid == ChooseSwnLoc[6])  // last location
+    {
+		spwn_SelectedLoc[playerid] = 1;
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Last Location to spawn");
+	}
+	if(textid == ChooseSwnLoc[8]) // Main Garage
+	{
+		spwn_SelectedLoc[playerid] = 2;
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[17]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[18]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[19]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Main Garage to spawn");
+	}
+	if(textid == ChooseSwnLoc[10]) // Muthuk Garage
+	{
+		spwn_SelectedLoc[playerid] = 3;
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
+
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[20]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[21]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[22]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Muthuk Garage to spawn");
+	}
+	if(textid == ChooseSwnLoc[12]) // Las Venturas
+	{
+		spwn_SelectedLoc[playerid] = 4;
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
+
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[23]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[24]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[25]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Las Venturas to spawn");
+	}
+	if(textid == ChooseSwnLoc[14]) // San Fierro
+	{
+		spwn_SelectedLoc[playerid] = 5;
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
+
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
+		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
+
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[26]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[27]);
+		TextDrawShowForPlayer(playerid, ChooseSwnLoc[28]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected San Fierro to spawn");
+	}
+	if(textid == ChooseSwnLoc[16])
+	{
+		if(!spwn_SelectedLoc[playerid])
+		{
+			ShowNotification(playerid, "New City Roleplay", "Choose a location to spawn");
+			return 1;
+		}
+		switch(spwn_SelectedLoc[playerid])
+		{
+			case 1: 
+			{
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 2:
+			{
+				PI[playerid][pPosX] = 1224.131713;
+                PI[playerid][pPosY] = -1366.748168;
+                PI[playerid][pPosZ] = 12.986870;
+                PI[playerid][pPosA] = 174.42;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 3:
+			{
+				PI[playerid][pPosX] = 349.960968;
+                PI[playerid][pPosY] = -1777.760864;
+                PI[playerid][pPosZ] = 5.332116;
+                PI[playerid][pPosA] = 1.64;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 4:
+			{
+				PI[playerid][pPosX] = 1670.6908;
+                PI[playerid][pPosY] = 1423.5240;
+                PI[playerid][pPosZ] = 10.7811;
+                PI[playerid][pPosA] = 270.0000;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 5:
+			{
+				PI[playerid][pPosX] = -1421.5629;
+                PI[playerid][pPosY] = -288.9972;
+                PI[playerid][pPosZ] = 14.1484;
+                PI[playerid][pPosA] = 135.0000;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+		}
+		spwn_SelectedLoc[playerid] = 0;
+	}
+	return 1;
 }
 public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 {
@@ -46034,6 +46194,17 @@ CMD:flip(playerid, params[])
     GetVehicleZAngle(vehicleid, angle);
     SetVehicleZAngle(vehicleid, angle);
 	SendClientMessage(playerid, COLOR_GREY3, "vehicle fliped");
+ 	return 1;
+}
+CMD:not(playerid, params[])
+{
+	new text[128];
+	if(!isDeveloper(playerid)) return -1;
+	if(sscanf(params, "s[328]", text))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /not [text]");
+	}
+	ShowNotification(playerid, "Welcome To NCRP", text, "hud:radar_triads");
  	return 1;
 }
 CMD:nearplayer(playerid, params[])
@@ -84081,6 +84252,25 @@ stock ShowRegisterScreen(playerid, bool:show)
 			LoginScreen[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 			CancelSelectTextDraw(playerid);
 		}
+	}
+}
+stock ShowChooseLocScreen(playerid, bool:show)
+{
+	if(show == true)
+	{
+		for( new i = 0; i < 17; i ++)
+		{
+			TextDrawShowForPlayer(playerid, ChooseSwnLoc[i]);
+		}
+		SelectTextDraw(playerid, COLOR_WHITE);
+	}
+	else if(show == false)
+	{
+		for(new i = 0; i < 29; i++) 
+        {
+            TextDrawHideForPlayer(playerid, ChooseSwnLoc[i]);
+        }
+		CancelSelectTextDraw(playerid);
 	}
 }
 stock UploadAntiCheatSettings()

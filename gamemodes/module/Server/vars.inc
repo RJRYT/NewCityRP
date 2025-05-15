@@ -133,6 +133,10 @@ new Float:introVersionX[MAX_PLAYERS] = {410.0,...}, Float:introVersionY[MAX_PLAY
 new PlayerText: PostRegister[MAX_PLAYERS][28];
 new PR_SelectedSkin[MAX_PLAYERS] = {1, ...};
 
+//Choose Spawn Location
+new Text:ChooseSwnLoc[29];
+new spwn_SelectedLoc[MAX_PLAYERS] = {0, ...};
+
 //Bottom Bar
 new Text:PBottomBarGlobal[13];
 new PlayerText:PBottomBarPlayer[MAX_PLAYERS][13];

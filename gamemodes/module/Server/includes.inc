@@ -27,6 +27,7 @@
 #include <mxINI>
 #include <crashdetecter>
 #include <OnPlayerFakeKill>
+#include <notifications>
 
 #pragma warning disable 239
 #pragma warning disable 214
