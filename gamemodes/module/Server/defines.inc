@@ -31,19 +31,6 @@
 #define MODEL_SELECTION_BB     		5
 #define MAX_DROP_ITEMS 100
 #define MAX_GSSTATION  30
-// Flymode system
-#define MOVE_SPEED              100.0
-#define ACCEL_RATE              0.03
-#define CAMERA_MODE_NONE    	0
-#define CAMERA_MODE_FLY     	1
-#define MOVE_FORWARD    		1
-#define MOVE_BACK       		2
-#define MOVE_LEFT       		3
-#define MOVE_RIGHT      		4
-#define MOVE_FORWARD_LEFT       5
-#define MOVE_FORWARD_RIGHT      6
-#define MOVE_BACK_LEFT          7
-#define MOVE_BACK_RIGHT         8
 
 #define AC_TABLE_SETTINGS "anticheat_settings" // Name of the table in the database with anti-cheat settings
 #define AC_TABLE_FIELD_CODE "ac_code" // Name of the field with the anti-cheat code in the table
