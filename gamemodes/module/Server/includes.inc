@@ -16,6 +16,7 @@
 #include <sampvoice>
 #include <progress2>
 #include <eSelection>
+#include <invSelection>
 #include <callbacks>
 #include <SKY>
 #include <colandreas>

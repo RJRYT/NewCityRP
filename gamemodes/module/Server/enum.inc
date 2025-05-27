@@ -436,7 +436,8 @@ enum
 	//tab
 	DIALOG_PCP,
 	DIALOG_PCP_KICK,
-	DIALOG_PCP_BAN1
+	DIALOG_PCP_BAN1,
+	DIALOG_ITEMLIST
 };
 
 enum
@@ -1034,7 +1035,6 @@ enum pEnum
 	pNotification,
     pNotifyTime,
 	pInventoryItem,
-	pCapacity,
 	pStorageSelect,
 	pStorageItem,
 	pGiveItem,

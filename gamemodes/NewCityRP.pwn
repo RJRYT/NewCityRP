@@ -90,16 +90,41 @@ FUNCTION:OpenPublicLockerSlot(playerid)
    			amounts[i] = PLStorage[playerid][i][plItemQuantity];
 		}
 		else {
-		    items[i] = 19475;
+		    items[i] = 18000;
 		    amounts[i] = -1;
 		}
 	}
-	return ShowModelSelectionMenu(playerid, header, MODEL_SELECTION_PUBLICLOCKER, items, sizeof(items), 0.0, 0.0, 0.0, 1.0, -1, true, amounts);
+	OpenInventory(playerid);
+	return ShowInvSelectionSubMenu(playerid, header, MODEL_SELECTION_PUBLICLOCKER, items, MAX_PL_SLOT_ITEMS, PublicLocker_GetTotalWeight(playerid), MAX_PL_WEIGHT, true, amounts);
 }
 FUNCTION:OnPublicLockerItemAdd(playerid, itemid)
 {
 	PLStorage[playerid][itemid][plItemID] = cache_insert_id(connectionID);
 	return 1;
+}
+
+FUNCTION:ShowDroppedItems(playerid)
+{
+	new
+	    items[20],
+		amounts[20],
+		count = 0, 
+		Float:sum = 0;
+
+	for (new i = 0; i < MAX_DROPPED_ITEMS; i ++) if (count < 20 && DroppedItems[i][droppedModel] && IsPlayerInRangeOfPoint(playerid, 1.5, DroppedItems[i][droppedPos][0], DroppedItems[i][droppedPos][1], DroppedItems[i][droppedPos][2]) && GetPlayerInterior(playerid) == DroppedItems[i][droppedInt] && GetPlayerVirtualWorld(playerid) == DroppedItems[i][droppedWorld]) {
+		NearestItems[playerid][count++] = i;
+		items[i] = DroppedItems[i][droppedModel];
+		amounts[i] = DroppedItems[i][droppedQuantity];
+		new itemid = Inventory_GetDefinedItemID(DroppedItems[i][droppedItem]);
+        if(itemid != -1) sum += (Inventory_GetDefinedItemWeight(itemid) / 100.0)*DroppedItems[i][droppedQuantity];
+	}
+	for(new i = 0; i < 20; i++) if(!items[i])
+	{
+		items[i] = 18000;
+		amounts[i] = -1;
+	}
+	PI[playerid][pStorageSelect] = 0;
+	return ShowInvSelectionSubMenu(playerid, "DROPPED ITEMS", MODEL_SELECTION_DROPPEDITEM, items, 20, floatround(sum), MAX_INVENTORY_WEIGHT, true, amounts);
 }
 
 FUNCTION:OpenInventory(playerid)
@@ -108,20 +133,19 @@ FUNCTION:OpenInventory(playerid)
 	    items[MAX_INVENTORY],
 		amounts[MAX_INVENTORY];
 
-    for (new i = 0; i < PI[playerid][pCapacity]; i ++)
+    for (new i = 0; i < MAX_INVENTORY; i ++)
 	{
  		if (InventoryData[playerid][i][invExists]) {
    			items[i] = InventoryData[playerid][i][invModel];
    			amounts[i] = InventoryData[playerid][i][invQuantity];
 		}
 		else {
-		    items[i] = -1;
+		    items[i] = 18000;
 		    amounts[i] = -1;
 		}
 	}
 	PI[playerid][pStorageSelect] = 0;
-	SM(playerid, SERVER_COLOR, "[Inventory]: Total Weight: %dkg/%dkg", Inventory_GetTotalWeight(playerid), MAX_INVENTORY_WEIGHT);
-	return ShowModelSelectionMenu(playerid, "Inventory", MODEL_SELECTION_INVENTORY, items, sizeof(items), 0.0, 0.0, 0.0, 1.0, -1, true, amounts);
+	return ShowInvSelectionMenu(playerid, "INVENTORY", MODEL_SELECTION_INVENTORY, items, MAX_INVENTORY, Inventory_GetTotalWeight(playerid), MAX_INVENTORY_WEIGHT, true, amounts);
 }
 FUNCTION:OnInventoryAdd(playerid, itemid)
 {
@@ -715,7 +739,7 @@ stock PublicLocker_GetItemID(playerid, item[])
 
 stock PublicLocker_GetFreeID(playerid)
 {
-	if (PublicLocker_Items(playerid) >= PI[playerid][pCapacity])
+	if (PublicLocker_Items(playerid) >= MAX_INVENTORY)
 		return -1;
 
 	for (new i = 0; i < MAX_PL_SLOT_ITEMS; i ++)
@@ -934,7 +958,7 @@ stock Inventory_GetTotalWeight(playerid)
 
 stock Inventory_GetFreeID(playerid)
 {
-	if (Inventory_Items(playerid) >= PI[playerid][pCapacity])
+	if (Inventory_Items(playerid) >= MAX_INVENTORY)
 		return -1;
 
 	for (new i = 0; i < MAX_INVENTORY; i ++)
@@ -4609,7 +4633,6 @@ ShowDialogToPlayer(playerid, dialogid)
 		        format(string, sizeof(string), "%s\n%s", string, furnitureCategories[i]);
 		    }
 		    ShowPlayerDialog(playerid, DIALOG_BUYFURNITURE1, DIALOG_STYLE_LIST, "Choose a category to browse.", string, "Select", "Cancel");
-			//ShowModelSelectionMenuEx(playerid, furnitureArray, "Select an item to buy", DIALOG_BUYFURNITURE1, 16.0, 0.0, 130.0);
 		}
 		case DIALOG_BUYFURNITURE2:
 		{
@@ -16250,7 +16273,7 @@ FUNCTION:OnPLItemsLookUp(playerid, header[], lockerid, slotid)
 		cache_get_field_content(i, "itemname", name, connectionID, sizeof(name));
 		strpack(PLStorage[playerid][i][plItemName], name, 32 char);
 	}
-	SM(playerid, SERVER_COLOR, "[PublicLocker]: Total weight: %dkg/10000kg", PublicLocker_GetTotalWeight(playerid));
+	SM(playerid, SERVER_COLOR, "[PublicLocker]: Total weight: %dkg/%dkg", PublicLocker_GetTotalWeight(playerid), MAX_PL_WEIGHT);
 	OpenPublicLockerSlot(playerid);
 	return 1;
 }
@@ -17985,7 +18008,6 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				cache_get_field_content(0, "discordname", PI[extraid][pDiscordName], connectionID, 16);
 				cache_get_field_content(0, "discordid", PI[extraid][pDiscordId], connectionID, 36);
 
-                 
 				// Drug core
 				PI[extraid][pDrugWater] = cache_get_field_content_int(0, "drugwater");
 				PI[extraid][pDrugMuriatic] = cache_get_field_content_int(0, "drugmuriatic");
@@ -25153,6 +25175,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	// if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	// {
 	//     OpenInventory(playerid);
+	//	   ShowDroppedItems(playerid);
 	// }
 	//  ==========  ALL KEY BINDS FOR KEY FORWARD ============ //
 	if(newkeys & KEY_VEHICLE_FORWARD && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -26173,6 +26196,11 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	}
 	return 1;
 }
+public OnInvSelectionResponse(playerid, extraid, index, modelid, response, type)
+{
+	return 1;
+}
+
 public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 {
     if (extraid == MODEL_SELECTION_INVENTORY && response)
@@ -26238,13 +26266,13 @@ public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
 			}
 			default:
 			{
-				  ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
+				ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
 			}
 		}
 	}
 	else if(extraid == MODEL_SELECTION_PUBLICLOCKER && response)
 	{
-		if(modelid == 19475)
+		if(modelid == 18000)
 		{
 			OpenInventory(playerid);
 			PI[playerid][pStorageSelect] = 3;
@@ -26826,7 +26854,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    models[MAX_INVENTORY],
 			    amount[MAX_INVENTORY];
 	
-			for (new i = 0; i < PI[playerid][pCapacity]; i ++)
+			for (new i = 0; i < MAX_INVENTORY; i ++)
 			{
 		 		if (InventoryData[playerid][i][invExists]) {
 		   			models[i] = InventoryData[playerid][i][invModel];
@@ -26838,7 +26866,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		    PI[playerid][pFriskOffer] = INVALID_PLAYER_ID;
-		    ShowModelSelectionMenu(targetid, GetRPName(playerid), MODEL_SELECTION_FRISK, models, sizeof(models), 0.0, 0.0, 0.0, 1.0, -1, true, amount);
+			SM(targetid, COLOR_AQUA, "%s Accepted Your Frisk request",GetRPName(playerid));
+			ShowInvSelectionMenu(targetid, "INV - FRISK", MODEL_SELECTION_FRISK, models, sizeof(models), Inventory_GetTotalWeight(playerid), MAX_INVENTORY_WEIGHT, true, amount, true);
 	   }
 	    if (!response)
 	    {
@@ -29454,6 +29483,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 		return 1;
 	}
+	//spawn item from list
+	if(dialogid == DIALOG_ITEMLIST)
+	{
+		if(response)
+		{
+			return callcmd::spawnitem(playerid, inputtext);
+		}
+	}
 	//emenu
 	if(dialogid == DIALOG_EMSSMENU)
 	{
@@ -29751,7 +29788,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    models[MAX_INVENTORY],
 			    amount[MAX_INVENTORY];
 	
-			for (new i = 0; i < PI[targetid][pCapacity]; i ++)
+			for (new i = 0; i < MAX_INVENTORY; i ++)
 			{
 		 		if (InventoryData[targetid][i][invExists]) {
 		   			models[i] = InventoryData[targetid][i][invModel];
@@ -29762,7 +29799,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    amount[i] = -1;
 				}
 			}
-		    ShowModelSelectionMenu(playerid, GetRPName(playerid), MODEL_SELECTION_FRISK, models, sizeof(models), 0.0, 0.0, 0.0, 1.0, -1, true, amount);
+			SM(playerid, COLOR_YELLOW,"showing %s's inventory", GetRPName(targetid));
+			ShowInvSelectionMenu(playerid, "INV - FRISK", MODEL_SELECTION_FRISK, models, sizeof(models), Inventory_GetTotalWeight(targetid), MAX_INVENTORY_WEIGHT, true, amount, true);
 		}
 	}
 	if(dialogid == DIALOG_PDEPLOYMENT) // POLICE
@@ -34294,7 +34332,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    models[MAX_INVENTORY],
 			    amount[MAX_INVENTORY];
 	
-			for (new i = 0; i < PI[targetid][pCapacity]; i ++)
+			for (new i = 0; i < MAX_INVENTORY; i ++)
 			{
 		 		if (InventoryData[targetid][i][invExists]) {
 		   			models[i] = InventoryData[targetid][i][invModel];
@@ -34305,8 +34343,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    amount[i] = -1;
 				}
 			}
-		    ShowModelSelectionMenu(playerid, GetRPName(playerid), MODEL_SELECTION_FRISK, models, sizeof(models), 0.0, 0.0, 0.0, 1.0, -1, true, amount);
-			SM(playerid, COLOR_YELLOW,"showing %s 's inventory", GetRPName(targetid));
+			ShowInvSelectionMenu(playerid, "INV - FRISK", MODEL_SELECTION_FRISK, models, sizeof(models), Inventory_GetTotalWeight(targetid), MAX_INVENTORY_WEIGHT, true, amount, true);
+			SM(playerid, COLOR_YELLOW,"showing %s's inventory", GetRPName(targetid));
 		}
 		else AdminMainMenu(playerid);
 	}
@@ -48106,7 +48144,7 @@ CMD:checkinv(playerid, params[])
 		    new
 			    models[MAX_INVENTORY],
 			    amount[MAX_INVENTORY];
-		    for (new i = 0; i < PI[giveplayerid][pCapacity]; i ++)
+		    for (new i = 0; i < MAX_INVENTORY; i ++)
 			{
 		 		if (InventoryData[giveplayerid][i][invExists]) {
 		   			models[i] = InventoryData[giveplayerid][i][invModel];
@@ -48117,7 +48155,8 @@ CMD:checkinv(playerid, params[])
 				    amount[i] = -1;
 				}
 			}
-		    ShowModelSelectionMenu(playerid, GetRPName(giveplayerid), MODEL_SELECTION_FRISK, models, sizeof(models), 0.0, 0.0, 0.0, 1.0, -1, true, amount);
+			ShowInvSelectionMenu(playerid, "INV - FRISK", MODEL_SELECTION_FRISK, models, sizeof(models), Inventory_GetTotalWeight(giveplayerid), MAX_INVENTORY_WEIGHT, true, amount, true);
+			SM(playerid, COLOR_YELLOW,"showing %s 's inventory", GetRPName(giveplayerid));
 	 	}
 		else SendClientMessageEx(playerid, COLOR_GRAD1, "Invalid player specified.");
 	}
@@ -48450,6 +48489,7 @@ CMD:pdtakeimp(playerid, params[])
 CMD:inv(playerid, params[])
 {
    OpenInventory(playerid);
+   ShowDroppedItems(playerid);
    return 1;
 }
 
@@ -68463,7 +68503,7 @@ CMD:itemlist(playerid, params[])
 			format(string, sizeof(string), "%s%s\n", string, g_aInventoryItems[i][e_InventoryItem]);
 		}
 	}
-	return ShowPlayerDialog(playerid, 0, DIALOG_STYLE_LIST, "List of Items", string, "Select", "Cancel");
+	return ShowPlayerDialog(playerid, DIALOG_ITEMLIST, DIALOG_STYLE_LIST, "List of Items", string, "Select", "Cancel");
 }
 CMD:giveitem(playerid, params[])
 {
@@ -92981,7 +93021,6 @@ Player_OnPlayerConnect(playerid)
 	    PLStorage[playerid][i][plItemModel] = 0;
 	    PLStorage[playerid][i][plItemQuantity] = 0;
 	}
-	PI[playerid][pCapacity] =36;
 	
 	ResetPlayerWeapons(playerid);
 	StopAudioStreamForPlayerEx(playerid);
