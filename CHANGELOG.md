@@ -177,3 +177,17 @@
 - Removed inventory from ALT. use("/inv")
 - Paycheck tax & interest logic updated
 - Meatchop job updated to fix major bug
+
+### ---------------------V7.00.1--------------------------
+
+- New updated Intro added
+- New Register screen and login screen added
+- Post Registration section added
+- Choose Spawn on Login added
+- New Speedometer added
+- New Mining Map added
+- Weapons fully moved to inventory and added new ammo system
+- New Muthuk mapping added
+- Flymode system removed
+- New Notification system added
+- Integrated inventory system added

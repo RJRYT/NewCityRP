@@ -1,6 +1,30 @@
-// invSelection.inc - Rewritten version of eSelection.inc
-// Created for New City Roleplay - 25/05/2025 @ 12:38 AM.
+/***
+ *     /$$                       /$$$$$$            /$$                       /$$     /$$                         /$$                    
+ *    |__/                      /$$__  $$          | $$                      | $$    |__/                        |__/                    
+ *     /$$ /$$$$$$$  /$$    /$$| $$  \__/  /$$$$$$ | $$  /$$$$$$   /$$$$$$$ /$$$$$$   /$$  /$$$$$$  /$$$$$$$      /$$ /$$$$$$$   /$$$$$$$
+ *    | $$| $$__  $$|  $$  /$$/|  $$$$$$  /$$__  $$| $$ /$$__  $$ /$$_____/|_  $$_/  | $$ /$$__  $$| $$__  $$    | $$| $$__  $$ /$$_____/
+ *    | $$| $$  \ $$ \  $$/$$/  \____  $$| $$$$$$$$| $$| $$$$$$$$| $$        | $$    | $$| $$  \ $$| $$  \ $$    | $$| $$  \ $$| $$      
+ *    | $$| $$  | $$  \  $$$/   /$$  \ $$| $$_____/| $$| $$_____/| $$        | $$ /$$| $$| $$  | $$| $$  | $$    | $$| $$  | $$| $$      
+ *    | $$| $$  | $$   \  $/   |  $$$$$$/|  $$$$$$$| $$|  $$$$$$$|  $$$$$$$  |  $$$$/| $$|  $$$$$$/| $$  | $$ /$$| $$| $$  | $$|  $$$$$$$
+ *    |__/|__/  |__/    \_/     \______/  \_______/|__/ \_______/ \_______/   \___/  |__/ \______/ |__/  |__/|__/|__/|__/  |__/ \_______/
+ *                                                                                                                                       
+ *    invSelection.inc - Rewritten version of eSelection.inc                                                                                                                                   
+ *    Created for New City Roleplay - 25/05/2025 @ 12:38 AM.                                                                                                                                   
+ */
 
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/***
+ *     /$$$$$$$             /$$$$$$  /$$                              
+ *    | $$__  $$           /$$__  $$|__/                              
+ *    | $$  \ $$  /$$$$$$ | $$  \__/ /$$ /$$$$$$$   /$$$$$$   /$$$$$$$
+ *    | $$  | $$ /$$__  $$| $$$$    | $$| $$__  $$ /$$__  $$ /$$_____/
+ *    | $$  | $$| $$$$$$$$| $$_/    | $$| $$  \ $$| $$$$$$$$|  $$$$$$ 
+ *    | $$  | $$| $$_____/| $$      | $$| $$  | $$| $$_____/ \____  $$
+ *    | $$$$$$$/|  $$$$$$$| $$      | $$| $$  | $$|  $$$$$$$ /$$$$$$$/
+ *    |_______/  \_______/|__/      |__/|__/  |__/ \_______/|_______/ 
+ *                                                                                                                                   
+ */
 #if !defined MAX_INV_MENU_ITEMS
 	#define MAX_INV_MENU_ITEMS (300)
 #endif
@@ -9,17 +33,24 @@
 	#define MAX_INV_CUSTOM_ROTATIONS (100)
 #endif
 
-#define INV_RESPONSE_CANCEL (0)
-#define INV_RESPONSE_SELECT (1)
-
 #define INV_ITEMS_PER_PAGE (20)
 #define INV_ITEMS_PER_ROW (5)
 
-#define INV_MENU_TYPE_MAIN (0)
-#define INV_MENU_TYPE_SUB (1)
-
 #define INV_CLICK_COOLDOWN (500) // 500ms cooldown
 
+
+
+/***
+ *     /$$$$$$$$                                            
+ *    | $$_____/                                            
+ *    | $$       /$$$$$$$  /$$   /$$ /$$$$$$/$$$$   /$$$$$$$
+ *    | $$$$$   | $$__  $$| $$  | $$| $$_  $$_  $$ /$$_____/
+ *    | $$__/   | $$  \ $$| $$  | $$| $$ \ $$ \ $$|  $$$$$$ 
+ *    | $$      | $$  | $$| $$  | $$| $$ | $$ | $$ \____  $$
+ *    | $$$$$$$$| $$  | $$|  $$$$$$/| $$ | $$ | $$ /$$$$$$$/
+ *    |________/|__/  |__/ \______/ |__/ |__/ |__/|_______/ 
+ *                                                                                                                   
+ */
 enum g_ePlayerInvEnum {
 	PlayerText:g_eInvBaseTD[5],
 	PlayerText:g_eInvWeightTD[3],
@@ -32,6 +63,7 @@ enum g_ePlayerInvEnum {
 	PlayerText:g_eInv2ndItemsTD[INV_ITEMS_PER_PAGE],
 	PlayerText:g_eInv2ndAmountsTD[INV_ITEMS_PER_PAGE],
 	PlayerText:g_eInv2ndPaginationTD[3],
+	PlayerText:g_eInvBlinkTD,
 	Float:g_eItemRot[4],
 	g_eInvModels[MAX_INV_MENU_ITEMS],
 	g_eInvAmount[MAX_INV_MENU_ITEMS],
@@ -51,7 +83,8 @@ enum g_ePlayerInvEnum {
 	g_eInvSelected,
 	g_eInv2ndSelected,
 	g_eInvIgnore,
-	g_eInvTime
+	g_eInvTime,
+	g_eInvQuantity
 };
 enum g_eInvItemRotEnum {
 	g_eItemModel,
@@ -61,10 +94,35 @@ enum g_eInvItemRotEnum {
 	Float:g_eItemZoom
 };
 
+
+/***
+ *     /$$    /$$                    /$$           /$$       /$$                    
+ *    | $$   | $$                   |__/          | $$      | $$                    
+ *    | $$   | $$ /$$$$$$   /$$$$$$  /$$  /$$$$$$ | $$$$$$$ | $$  /$$$$$$   /$$$$$$$
+ *    |  $$ / $$/|____  $$ /$$__  $$| $$ |____  $$| $$__  $$| $$ /$$__  $$ /$$_____/
+ *     \  $$ $$/  /$$$$$$$| $$  \__/| $$  /$$$$$$$| $$  \ $$| $$| $$$$$$$$|  $$$$$$ 
+ *      \  $$$/  /$$__  $$| $$      | $$ /$$__  $$| $$  | $$| $$| $$_____/ \____  $$
+ *       \  $/  |  $$$$$$$| $$      | $$|  $$$$$$$| $$$$$$$/| $$|  $$$$$$$ /$$$$$$$/
+ *        \_/    \_______/|__/      |__/ \_______/|_______/ |__/ \_______/|_______/ 
+ *                                                                                                                                                                  
+ */
 static stock
 	g_ePlayerInvData[MAX_PLAYERS][g_ePlayerInvEnum],
 	g_eInvCustomRotation[MAX_INV_CUSTOM_ROTATIONS][g_eInvItemRotEnum]
 ;
+
+
+/***
+ *     /$$$$$$$$                              /$$     /$$                              
+ *    | $$_____/                             | $$    |__/                              
+ *    | $$    /$$   /$$ /$$$$$$$   /$$$$$$$ /$$$$$$   /$$  /$$$$$$  /$$$$$$$   /$$$$$$$
+ *    | $$$$$| $$  | $$| $$__  $$ /$$_____/|_  $$_/  | $$ /$$__  $$| $$__  $$ /$$_____/
+ *    | $$__/| $$  | $$| $$  \ $$| $$        | $$    | $$| $$  \ $$| $$  \ $$|  $$$$$$ 
+ *    | $$   | $$  | $$| $$  | $$| $$        | $$ /$$| $$| $$  | $$| $$  | $$ \____  $$
+ *    | $$   |  $$$$$$/| $$  | $$|  $$$$$$$  |  $$$$/| $$|  $$$$$$/| $$  | $$ /$$$$$$$/
+ *    |__/    \______/ |__/  |__/ \_______/   \___/  |__/ \______/ |__/  |__/|_______/ 
+ *                                                                                                                                                                     
+ */
 
 stock SetInvPreviewRotation(modelid, Float:x, Float:y, Float:z, Float:zoom = 1.0)
 {
@@ -187,6 +245,97 @@ stock HideInvSelectionSubMenu(playerid)
 	g_ePlayerInvData[playerid][g_eInv2ndPage] = 1;
 	g_ePlayerInvData[playerid][g_eInv2ndPages] = 0;
 	g_ePlayerInvData[playerid][g_eInv2ndSelected] = -1;
+	return 1;
+}
+
+stock HideInvTemporary(playerid)
+{
+	if (!IsPlayerConnected(playerid) || !g_ePlayerInvData[playerid][g_eInvShown])
+	    return 0;
+
+	for (new i = 0; i < 5; i ++) {
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvBaseTD][i]);
+	}
+	for (new i = 0; i < 3; i ++) {
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvWeightTD][i]);
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvPaginationTD][i]);
+	}
+	for (new i = 0; i < 5; i ++) {
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][i]);
+	}
+	for (new i = 0; i < 3; i ++) if(g_ePlayerInvData[playerid][g_eInv2ndShown]) {
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndBaseTD][i]);
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndWeightTD][i]);
+	    PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndPaginationTD][i]);
+	}
+	for (new i = 0; i != MAX_INV_MENU_ITEMS; i ++)
+	{
+	    if (i < INV_ITEMS_PER_PAGE)
+	    {
+	        if (g_ePlayerInvData[playerid][g_eInvItemsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	        {
+	            PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
+			}
+	    	if (g_ePlayerInvData[playerid][g_eInvAmountsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	    	{
+                PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvAmountsTD][i]);
+			}
+			if (g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	        {
+	            PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
+			}
+	    	if (g_ePlayerInvData[playerid][g_eInv2ndAmountsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	    	{
+                PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndAmountsTD][i]);
+			}
+		}
+	}
+	return 1;
+}
+
+stock ShowTempHidedInv(playerid)
+{
+	if (!IsPlayerConnected(playerid) || !g_ePlayerInvData[playerid][g_eInvShown])
+	    return 0;
+	for (new i = 0; i < 5; i ++) {
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvBaseTD][i]);
+	}
+	for (new i = 0; i < 3; i ++) {
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvWeightTD][i]);
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvPaginationTD][i]);
+	}
+	for (new i = 0; i < 5; i ++) {
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][i]);
+	}
+	for (new i = 0; i < 3; i ++) if(g_ePlayerInvData[playerid][g_eInv2ndShown]) {
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndBaseTD][i]);
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndWeightTD][i]);
+	    PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndPaginationTD][i]);
+	}
+	for (new i = 0; i != MAX_INV_MENU_ITEMS; i ++)
+	{
+	    if (i < INV_ITEMS_PER_PAGE)
+	    {
+	        if (g_ePlayerInvData[playerid][g_eInvItemsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	        {
+	            PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
+			}
+	    	if (g_ePlayerInvData[playerid][g_eInvAmountsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	    	{
+                PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvAmountsTD][i]);
+			}
+			if (g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	        {
+	            PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
+			}
+	    	if (g_ePlayerInvData[playerid][g_eInv2ndAmountsTD][i] != PlayerText:INVALID_TEXT_DRAW)
+	    	{
+                PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndAmountsTD][i]);
+			}
+		}
+	}
+	Inv_SetPage(playerid, g_ePlayerInvData[playerid][g_eInvPage]);
+	if(g_ePlayerInvData[playerid][g_eInv2ndShown]) InvSubMenu_SetPage(playerid, g_ePlayerInvData[playerid][g_eInv2ndPage]);
 	return 1;
 }
 
@@ -506,6 +655,7 @@ stock ShowInvSelectionMenu(playerid, header[], extraid, items[], size = sizeof(i
 	g_ePlayerInvData[playerid][g_eInvPages] = (size / INV_ITEMS_PER_PAGE) + 1;
 	g_ePlayerInvData[playerid][g_eInvTime] = GetTickCount();
 	g_ePlayerInvData[playerid][g_eInvSelected] = -1;
+	g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
 
     g_ePlayerInvData[playerid][g_eItemRot][0] = fRotX;
     g_ePlayerInvData[playerid][g_eItemRot][1] = fRotY;
@@ -790,21 +940,6 @@ stock ShowInvSelectionSubMenu(playerid, header[], extraid, items[], size = sizeo
 	return 1;
 }
 
-public OnPlayerClickTextDraw(playerid, Text:clickedid)
-{
-	if (g_ePlayerInvData[playerid][g_eInvIgnore] || (GetTickCount() - g_ePlayerInvData[playerid][g_eInvTime]) < 200)
-	{
-	    g_ePlayerInvData[playerid][g_eInvIgnore] = false;
-	    return CallLocalFunction("Inv_OnPlayerClickTextDraw", "dd", playerid, _:clickedid);
-	}
-	else if ((clickedid == Text:INVALID_TEXT_DRAW && g_ePlayerInvData[playerid][g_eInvShown]))
-	{
-	    CallLocalFunction("OnInvSelectionResponse", "dddddd", playerid, g_ePlayerInvData[playerid][g_eInvExtra], 0, 0, INV_RESPONSE_CANCEL, INV_MENU_TYPE_MAIN);
-	    HideInvSelectionMenu(playerid);
-	}
-	return CallLocalFunction("Inv_OnPlayerClickTextDraw", "dd", playerid, _:clickedid);
-}
-
 stock Inv_SetPage(playerid, page)
 {
 	if (g_ePlayerInvData[playerid][g_eInvShown])
@@ -934,6 +1069,112 @@ stock InvSubMenu_SetPage(playerid, page)
 	return 1;
 }
 
+stock BlinkTextdraw(playerid, PlayerText:blinkTD)
+{
+	PlayerTextDrawBoxColor(playerid, blinkTD, -1603704416); 
+	PlayerTextDrawHide(playerid, blinkTD);
+	PlayerTextDrawShow(playerid, blinkTD);
+	g_ePlayerInvData[playerid][g_eInvBlinkTD] = blinkTD;
+	SetTimerEx("BlinkTextdrawHide", 800, 0, "d", playerid);
+}
+
+stock InputItemQuantity(playerid, response, inputtext[])
+{
+	if(response)
+	{
+		new amount, str[16];
+		new index = g_ePlayerInvData[playerid][g_eInvSelected];
+		new index2 = g_ePlayerInvData[playerid][g_eInv2ndSelected];
+		if(index != -1)
+		{
+			new itemamount = g_ePlayerInvData[playerid][g_eInvAmount][index];
+			if(itemamount != -1)
+			{
+				if(sscanf(inputtext, "i", amount))
+				{
+					BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+				}
+				else if(amount < 1)
+				{
+					g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
+				}
+				else if(amount <= itemamount)
+				{
+					format(str, 16, "%d", amount);
+					g_ePlayerInvData[playerid][g_eInvQuantity] = amount;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], str);
+				}
+				else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+			}
+			else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+		}
+		else if(index2 != -1)
+		{
+			new itemamount = g_ePlayerInvData[playerid][g_eInv2ndAmount][index2];
+			if(itemamount != -1)
+			{
+				if(sscanf(inputtext, "i", amount))
+				{
+					BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+				}
+				else if(amount < 1)
+				{
+					g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
+				}
+				else if(amount <= itemamount)
+				{
+					format(str, 16, "%d", amount);
+					g_ePlayerInvData[playerid][g_eInvQuantity] = amount;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], str);
+				}
+				else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+			}
+			else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+		}
+		else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+	}
+	ShowTempHidedInv(playerid);
+	return 1;
+}
+
+
+/***
+ *      /$$$$$$            /$$ /$$ /$$                           /$$                
+ *     /$$__  $$          | $$| $$| $$                          | $$                
+ *    | $$  \__/  /$$$$$$ | $$| $$| $$$$$$$   /$$$$$$   /$$$$$$$| $$   /$$  /$$$$$$$
+ *    | $$       |____  $$| $$| $$| $$__  $$ |____  $$ /$$_____/| $$  /$$/ /$$_____/
+ *    | $$        /$$$$$$$| $$| $$| $$  \ $$  /$$$$$$$| $$      | $$$$$$/ |  $$$$$$ 
+ *    | $$    $$ /$$__  $$| $$| $$| $$  | $$ /$$__  $$| $$      | $$_  $$  \____  $$
+ *    |  $$$$$$/|  $$$$$$$| $$| $$| $$$$$$$/|  $$$$$$$|  $$$$$$$| $$ \  $$ /$$$$$$$/
+ *     \______/  \_______/|__/|__/|_______/  \_______/ \_______/|__/  \__/|_______/ 
+ *                                                                                                                                                                  
+ */
+
+public OnPlayerClickTextDraw(playerid, Text:clickedid)
+{
+	if (g_ePlayerInvData[playerid][g_eInvIgnore] || (GetTickCount() - g_ePlayerInvData[playerid][g_eInvTime]) < 200)
+	{
+	    g_ePlayerInvData[playerid][g_eInvIgnore] = false;
+	    return CallLocalFunction("Inv_OnPlayerClickTextDraw", "dd", playerid, _:clickedid);
+	}
+	else if ((clickedid == Text:INVALID_TEXT_DRAW && g_ePlayerInvData[playerid][g_eInvShown]))
+	{
+	    HideInvSelectionMenu(playerid);
+	}
+	return CallLocalFunction("Inv_OnPlayerClickTextDraw", "dd", playerid, _:clickedid);
+}
+
+forward BlinkTextdrawHide(playerid);
+public BlinkTextdrawHide(playerid)
+{
+	PlayerTextDrawBoxColor(playerid, g_ePlayerInvData[playerid][g_eInvBlinkTD], 1768515990); 
+	PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvBlinkTD]);
+	PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvBlinkTD]);
+	g_ePlayerInvData[playerid][g_eInvBlinkTD] = PlayerText:INVALID_TEXT_DRAW;
+}
+
 public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 {
 	if ((GetTickCount() - g_ePlayerInvData[playerid][g_eInvTime]) < INV_CLICK_COOLDOWN) return 1; // Ignore spam click
@@ -941,25 +1182,67 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 	{
 		return CallLocalFunction("Inv_OnPlayerClickPlayerTextDraw", "ii", playerid, _:playertextid);
 	}
-	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][0])
+	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][0]) // amount 
 	{
-
+		HideInvTemporary(playerid);
+		ShowPlayerDialog(playerid, 32800, DIALOG_STYLE_INPUT, "Inventory", "Input Amount", "Proceed", "Close");
 	}
-	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][1])
+	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][1]) // give
 	{
-
+		new index = g_ePlayerInvData[playerid][g_eInvSelected];
+		if(index != -1)
+		{
+			new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
+			new modelid = g_ePlayerInvData[playerid][g_eInvModels][index];
+			new itemamount = g_ePlayerInvData[playerid][g_eInvAmount][index];
+			new amount = g_ePlayerInvData[playerid][g_eInvQuantity];
+			if(amount > itemamount || itemamount == -1) BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][1]);
+			else
+			{
+				HideInvSelectionMenu(playerid);
+				CallLocalFunction("OnInvSelectionResponseGive", "ddddd", playerid, extraid, index, modelid, amount);
+			} 
+		}
+		else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][1]);
 	}
-	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][2])
+	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][2]) // use
 	{
-
+		new index = g_ePlayerInvData[playerid][g_eInvSelected];
+		if(index != -1)
+		{
+			new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
+			new modelid = g_ePlayerInvData[playerid][g_eInvModels][index];
+			new itemamount = g_ePlayerInvData[playerid][g_eInvAmount][index];
+			new amount = g_ePlayerInvData[playerid][g_eInvQuantity];
+			if(itemamount == -1 || amount != 1) BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][2]);
+			else
+			{
+				HideInvSelectionMenu(playerid);
+				CallLocalFunction("OnInvSelectionResponseUse", "dddd", playerid, extraid, index, modelid);
+			} 
+		}
+		else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][2]);
 	}
-	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][3])
+	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][3]) // info
 	{
-
+		new index = g_ePlayerInvData[playerid][g_eInvSelected];
+		if(index != -1)
+		{
+			new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
+			new modelid = g_ePlayerInvData[playerid][g_eInvModels][index];
+			new itemamount = g_ePlayerInvData[playerid][g_eInvAmount][index];
+			new amount = g_ePlayerInvData[playerid][g_eInvQuantity];
+			if(itemamount == -1 || amount != 1) BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3]);
+			else
+			{
+				HideInvSelectionMenu(playerid);
+				CallLocalFunction("OnInvSelectionResponseInfo", "dddd", playerid, extraid, index, modelid);
+			} 
+		}
+		else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3]);
 	}
-	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][4])
+	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][4]) // close
 	{
-        CallLocalFunction("OnInvSelectionResponse", "dddddd", playerid, g_ePlayerInvData[playerid][g_eInvExtra], 0, 0, INV_RESPONSE_CANCEL, INV_MENU_TYPE_MAIN);
         return HideInvSelectionMenu(playerid);
 	}
 	else if (playertextid == g_ePlayerInvData[playerid][g_eInvPaginationTD][2])
@@ -997,6 +1280,8 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
 					g_ePlayerInvData[playerid][g_eInvSelected] = -1;
+					g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
 					break;
 				}
 				if (prevPage == g_ePlayerInvData[playerid][g_eInvPage]) 
@@ -1007,15 +1292,40 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][box]);
 				}
 			}
+			if(g_ePlayerInvData[playerid][g_eInv2ndSelected] != -1 && g_ePlayerInvData[playerid][g_eInv2ndAmount][g_ePlayerInvData[playerid][g_eInv2ndSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInvAmount][i] == -1 || g_ePlayerInvData[playerid][g_eInv2ndModels][g_ePlayerInvData[playerid][g_eInv2ndSelected]] == g_ePlayerInvData[playerid][g_eInvModels][index]))
+			{
+				new itemAmount = g_ePlayerInvData[playerid][g_eInvQuantity];
+				new itemIndex = g_ePlayerInvData[playerid][g_eInv2ndSelected];
+				new extraid = g_ePlayerInvData[playerid][g_eInv2ndExtra];
+				new newExtraid = g_ePlayerInvData[playerid][g_eInvExtra];
+				new modelid = g_ePlayerInvData[playerid][g_eInv2ndModels][itemIndex];
+				if(itemAmount <= g_ePlayerInvData[playerid][g_eInv2ndAmount][itemIndex])
+				{
+					HideInvSelectionMenu(playerid);
+					CallLocalFunction("OnInvSelectionResponseMove", "dddddd", playerid, extraid, newExtraid, itemIndex, modelid, itemAmount);
+					break;
+				}
+				else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+			}
+			if (g_ePlayerInvData[playerid][g_eInv2ndSelected] != -1)
+			{
+				new prevIndex = g_ePlayerInvData[playerid][g_eInv2ndSelected];
+				new prevPage = (prevIndex / INV_ITEMS_PER_PAGE) + 1;
+				if (prevPage == g_ePlayerInvData[playerid][g_eInv2ndPage]) 
+				{
+					new box = prevIndex % INV_ITEMS_PER_PAGE;
+					PlayerTextDrawBackgroundColor(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][box], 1768515960); 
+					PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][box]);
+					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][box]);
+					g_ePlayerInvData[playerid][g_eInv2ndSelected] = -1;
+				}
+			}
+			g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
 			g_ePlayerInvData[playerid][g_eInvSelected] = index;
+			PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
 			PlayerTextDrawBackgroundColor(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i], -1603704416); 
 			PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
 			PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][i]);
-			
-			//new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
-			//new modelid = g_ePlayerInvData[playerid][g_eInvModels][index];
-			//HideInvSelectionMenu(playerid);
-			//CallLocalFunction("OnInvSelectionResponse", "dddddd", playerid, extraid, index, modelid, INV_RESPONSE_SELECT, INV_MENU_TYPE_MAIN);
 			break;
 		}
 		else if (g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i] == playertextid)
@@ -1031,6 +1341,8 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
 					g_ePlayerInvData[playerid][g_eInv2ndSelected] = -1;
+					g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
+					PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
 					break;
 				}
 				if (prevPage == g_ePlayerInvData[playerid][g_eInv2ndPage]) 
@@ -1041,16 +1353,40 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][box]);
 				}
 			}
-
+			if(g_ePlayerInvData[playerid][g_eInvSelected] != -1 && g_ePlayerInvData[playerid][g_eInvAmount][g_ePlayerInvData[playerid][g_eInvSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInv2ndAmount][i] == -1 || g_ePlayerInvData[playerid][g_eInvModels][g_ePlayerInvData[playerid][g_eInvSelected]] == g_ePlayerInvData[playerid][g_eInv2ndModels][index]))
+			{
+				new itemAmount = g_ePlayerInvData[playerid][g_eInvQuantity];
+				new itemIndex = g_ePlayerInvData[playerid][g_eInvSelected];
+				new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
+				new newExtraid = g_ePlayerInvData[playerid][g_eInv2ndExtra];
+				new modelid = g_ePlayerInvData[playerid][g_eInvModels][itemIndex];
+				if(itemAmount <= g_ePlayerInvData[playerid][g_eInvAmount][itemIndex])
+				{
+					HideInvSelectionMenu(playerid);
+					CallLocalFunction("OnInvSelectionResponseMove", "dddddd", playerid, extraid, newExtraid, itemIndex, modelid, itemAmount);
+					break;
+				}
+				else BlinkTextdraw(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0]);
+			}
+			if(g_ePlayerInvData[playerid][g_eInvSelected] != -1)
+			{
+				new prevIndex = g_ePlayerInvData[playerid][g_eInvSelected];
+				new prevPage = (prevIndex / INV_ITEMS_PER_PAGE) + 1;
+				if (prevPage == g_ePlayerInvData[playerid][g_eInvPage]) 
+				{
+					new box = prevIndex % INV_ITEMS_PER_PAGE;
+					PlayerTextDrawBackgroundColor(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][box], 1768515960); 
+					PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][box]);
+					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][box]);
+					g_ePlayerInvData[playerid][g_eInvSelected] = -1;
+				}
+			}
+			g_ePlayerInvData[playerid][g_eInvQuantity] = 1;
 			g_ePlayerInvData[playerid][g_eInv2ndSelected] = index;
+			PlayerTextDrawSetString(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], "AMOUNT");
 			PlayerTextDrawBackgroundColor(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i], -1603704416); 
 			PlayerTextDrawHide(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
 			PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][i]);
-
-			//new extraid = g_ePlayerInvData[playerid][g_eInvExtra];
-			//new modelid = g_ePlayerInvData[playerid][g_eInvModels][index];
-			//HideInvSelectionMenu(playerid);
-			//CallLocalFunction("OnInvSelectionResponse", "dddddd", playerid, extraid, index, modelid, INV_RESPONSE_SELECT, INV_MENU_TYPE_SUB);
 			break;
 		}
 	}
@@ -1058,22 +1394,91 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 	return CallLocalFunction("Inv_OnPlayerClickPlayerTextDraw", "dd", playerid, _:playertextid);
 }
 
+public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
+{
+	// Sanitize inputs.
+	for (new i = 0, l = strlen(inputtext); i < l; i ++) if (inputtext[i] == '%') inputtext[i] = '#';
+	if (dialogid == 32800) InputItemQuantity(playerid, response, inputtext);
+	#if defined Inv_OnDialogResponse
+		return Inv_OnDialogResponse(playerid, dialogid, response, listitem, inputtext);
+	#else
+		return 0;
+	#endif
+}
+
+/***
+ *     /$$   /$$                     /$$                
+ *    | $$  | $$                    | $$                
+ *    | $$  | $$  /$$$$$$   /$$$$$$ | $$   /$$  /$$$$$$$
+ *    | $$$$$$$$ /$$__  $$ /$$__  $$| $$  /$$/ /$$_____/
+ *    | $$__  $$| $$  \ $$| $$  \ $$| $$$$$$/ |  $$$$$$ 
+ *    | $$  | $$| $$  | $$| $$  | $$| $$_  $$  \____  $$
+ *    | $$  | $$|  $$$$$$/|  $$$$$$/| $$ \  $$ /$$$$$$$/
+ *    |__/  |__/ \______/  \______/ |__/  \__/|_______/ 
+ *                                                                                                         
+ */
 #if defined _ALS_OnPlayerClickTextDraw
 	#undef OnPlayerClickTextDraw
 #else
 	#define _ALS_OnPlayerClickTextDraw
 #endif
 
+#define OnPlayerClickTextDraw Inv_OnPlayerClickTextDraw
+
+#if defined Inv_OnPlayerClickTextDraw
+	forward Inv_OnPlayerClickTextDraw(playerid, Text:clickedid);
+#endif
+////////////////////////////////////////////////////
 #if defined _ALS_OnPlayerClickPlayerTD
 	#undef OnPlayerClickPlayerTextDraw
 #else
 	#define _ALS_OnPlayerClickPlayerTD
 #endif
 
-#define OnPlayerClickTextDraw Inv_OnPlayerClickTextDraw
 #define OnPlayerClickPlayerTextDraw Inv_OnPlayerClickPlayerTextDraw
 
-forward Inv_OnPlayerClickTextDraw(playerid, Text:clickedid);
-forward Inv_OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid);
+#if defined Inv_OnPlayerClickPlayerTextDraw
+	forward Inv_OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid);
+#endif
+////////////////////////////////////////////////////
+#if defined _ALS_OnDialogResponse
+	#undef OnDialogResponse
+#else
+	#define _ALS_OnDialogResponse
+#endif
 
-forward OnInvSelectionResponse(playerid, extraid, index, modelid, response, type);
+#define OnDialogResponse Inv_OnDialogResponse
+
+#if defined Inv_OnDialogResponse
+	forward Inv_OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]);
+#endif
+////////////////////////////////////////////////////
+#if defined OnInvSelectionResponseGive
+	forward OnInvSelectionResponseGive(playerid, extraid, index, modelid, amount);
+#endif
+////////////////////////////////////////////////////
+#if defined OnInvSelectionResponseUse
+	forward OnInvSelectionResponseUse(playerid, extraid, index, modelid);
+#endif
+////////////////////////////////////////////////////
+#if defined OnInvSelectionResponseInfo
+	forward OnInvSelectionResponseInfo(playerid, extraid, index, modelid);
+#endif
+////////////////////////////////////////////////////
+#if defined OnInvSelectionResponseMove
+	forward OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid, amount);
+#endif
+
+/***
+ *     /$$$$$$$$                 /$$        /$$$$$$   /$$$$$$         /$$$$$$                  /$$          
+ *    | $$_____/                | $$       /$$__  $$ /$$__  $$       /$$__  $$                | $$          
+ *    | $$       /$$$$$$$   /$$$$$$$      | $$  \ $$| $$  \__/      | $$  \__/  /$$$$$$   /$$$$$$$  /$$$$$$ 
+ *    | $$$$$   | $$__  $$ /$$__  $$      | $$  | $$| $$$$          | $$       /$$__  $$ /$$__  $$ /$$__  $$
+ *    | $$__/   | $$  \ $$| $$  | $$      | $$  | $$| $$_/          | $$      | $$  \ $$| $$  | $$| $$$$$$$$
+ *    | $$      | $$  | $$| $$  | $$      | $$  | $$| $$            | $$    $$| $$  | $$| $$  | $$| $$_____/
+ *    | $$$$$$$$| $$  | $$|  $$$$$$$      |  $$$$$$/| $$            |  $$$$$$/|  $$$$$$/|  $$$$$$$|  $$$$$$$
+ *    |________/|__/  |__/ \_______/       \______/ |__/             \______/  \______/  \_______/ \_______/
+ *                                                                                                          
+ *    © 2025 invSelection.inc | By RJRYT for New City Roleplay                                                                                                      
+ *                                                                                                          
+ */

@@ -1,11 +1,11 @@
 // --- Server Information --- //
 #define SERVER_BOT       "NCRP Manager"
-#define VERSION          "V6.06.1"
-#define REVISION         "NCRP V6"
+#define VERSION          "V7.00.1"
+#define REVISION         "NCRP V7"
 #define SERVER_NAME      "NEW CITY ROLEPLAY"
 #define SERVER_SHORT_A   "NC"
 #define SERVER_SHORT_B   "RP"
-#define SERVER_UPDATE    "V6"
+#define SERVER_UPDATE    "V7"
 #define SERVER_DIALOG    "{EC7063}"SERVER_NAME" "WHITE""VERSION""
 #define SERVER_URL       "ncrp.gitbook.io"
 #define SERVER_MUSIC_URL "api.endcloudhost.com:5123"
@@ -185,7 +185,8 @@
 #define MODEL_SELECTION_FRISK (3)
 #define MODEL_SELECTION_PUBLICLOCKER (4)
 #define MODEL_SELECTION_TRUNK (5)
-#define MODEL_SELECTION_DROPPEDITEM (6)
+#define MODEL_SELECTION_TRUNK_FRISK (6)
+#define MODEL_SELECTION_DROPPEDITEM (7)
 
 #define MAX_INVENTORY (50)
 #define MAX_DROPPED_ITEMS (5000)
