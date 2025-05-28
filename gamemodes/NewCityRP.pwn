@@ -26276,7 +26276,6 @@ public OnInvSelectionResponseInfo(playerid, extraid, index, modelid)
 
 public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid, amount)
 {
-	printf("OnInvSelectionResponseMove: extraid:%d, newextraid:%d, index:%d, modelid:%d, amount:%d", extraid, newextraid, index, modelid, amount);
 	if (extraid == MODEL_SELECTION_INVENTORY)
 	{
 		switch(newextraid)
@@ -26294,7 +26293,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 				static
 					carid = -1,
 					string[32];
-				if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked] && CarStorage[carid][index][cItemExists])
+				if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked] && InventoryData[playerid][index][invExists])
 				{
 					strunpack(string, CarStorage[carid][index][cItemName]);
 					new id = Inventory_GetItemID(playerid, string);
@@ -26315,7 +26314,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 			case MODEL_SELECTION_PUBLICLOCKER:
 			{
 				static string[32];
-				if (GetNearbyPublicLocker(playerid) != -1 && PLStorage[playerid][index][plItemExists])
+				if (GetNearbyPublicLocker(playerid) != -1 && InventoryData[playerid][index][invExists])
 				{
 					strunpack(string, PLStorage[playerid][index][plItemName]);
 					new id = Inventory_GetItemID(playerid, string);

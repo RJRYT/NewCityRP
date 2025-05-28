@@ -290,6 +290,7 @@ stock HideInvTemporary(playerid)
 			}
 		}
 	}
+	CancelSelectTextDraw(playerid);
 	return 1;
 }
 
@@ -336,6 +337,7 @@ stock ShowTempHidedInv(playerid)
 	}
 	Inv_SetPage(playerid, g_ePlayerInvData[playerid][g_eInvPage]);
 	if(g_ePlayerInvData[playerid][g_eInv2ndShown]) InvSubMenu_SetPage(playerid, g_ePlayerInvData[playerid][g_eInv2ndPage]);
+	SelectTextDraw(playerid, -1);
 	return 1;
 }
 
@@ -1292,7 +1294,7 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInvItemsTD][box]);
 				}
 			}
-			if(g_ePlayerInvData[playerid][g_eInv2ndSelected] != -1 && g_ePlayerInvData[playerid][g_eInv2ndAmount][g_ePlayerInvData[playerid][g_eInv2ndSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInvAmount][i] == -1 || g_ePlayerInvData[playerid][g_eInv2ndModels][g_ePlayerInvData[playerid][g_eInv2ndSelected]] == g_ePlayerInvData[playerid][g_eInvModels][index]))
+			if(g_ePlayerInvData[playerid][g_eInv2ndSelected] != -1 && g_ePlayerInvData[playerid][g_eInv2ndAmount][g_ePlayerInvData[playerid][g_eInv2ndSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInvAmount][index] == -1 || g_ePlayerInvData[playerid][g_eInv2ndModels][g_ePlayerInvData[playerid][g_eInv2ndSelected]] == g_ePlayerInvData[playerid][g_eInvModels][index]))
 			{
 				new itemAmount = g_ePlayerInvData[playerid][g_eInvQuantity];
 				new itemIndex = g_ePlayerInvData[playerid][g_eInv2ndSelected];
@@ -1353,7 +1355,7 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 					PlayerTextDrawShow(playerid, g_ePlayerInvData[playerid][g_eInv2ndItemsTD][box]);
 				}
 			}
-			if(g_ePlayerInvData[playerid][g_eInvSelected] != -1 && g_ePlayerInvData[playerid][g_eInvAmount][g_ePlayerInvData[playerid][g_eInvSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInv2ndAmount][i] == -1 || g_ePlayerInvData[playerid][g_eInvModels][g_ePlayerInvData[playerid][g_eInvSelected]] == g_ePlayerInvData[playerid][g_eInv2ndModels][index]))
+			if(g_ePlayerInvData[playerid][g_eInvSelected] != -1 && g_ePlayerInvData[playerid][g_eInvAmount][g_ePlayerInvData[playerid][g_eInvSelected]] != -1 && (g_ePlayerInvData[playerid][g_eInv2ndAmount][index] == -1 || g_ePlayerInvData[playerid][g_eInvModels][g_ePlayerInvData[playerid][g_eInvSelected]] == g_ePlayerInvData[playerid][g_eInv2ndModels][index]))
 			{
 				new itemAmount = g_ePlayerInvData[playerid][g_eInvQuantity];
 				new itemIndex = g_ePlayerInvData[playerid][g_eInvSelected];
