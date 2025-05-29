@@ -126,7 +126,22 @@ static stock
 
 stock SetInvPreviewRotation(modelid, Float:x, Float:y, Float:z, Float:zoom = 1.0)
 {
+	printf("[Debug][SetInvPreviewRotation]: modelid:%d, x:%f, y:%f, z:%f, zoom:%f", modelid, x, y, z, zoom);
 	for (new i = 0; i != MAX_INV_CUSTOM_ROTATIONS; i ++) if (!g_eInvCustomRotation[i][g_eItemModel]) {
+		g_eInvCustomRotation[i][g_eItemModel] = modelid;
+		g_eInvCustomRotation[i][g_eItemRotX] = x;
+		g_eInvCustomRotation[i][g_eItemRotY] = y;
+		g_eInvCustomRotation[i][g_eItemRotZ] = z;
+		g_eInvCustomRotation[i][g_eItemZoom] = zoom;
+
+		break;
+	}
+	return 0;
+}
+
+stock UpdateInvPreviewRotation(modelid, Float:x, Float:y, Float:z, Float:zoom = 1.0)
+{
+	for (new i = 0; i != MAX_INV_CUSTOM_ROTATIONS; i ++) if (g_eInvCustomRotation[i][g_eItemModel] && g_eInvCustomRotation[i][g_eItemModel] == modelid) {
 		g_eInvCustomRotation[i][g_eItemModel] = modelid;
 		g_eInvCustomRotation[i][g_eItemRotX] = x;
 		g_eInvCustomRotation[i][g_eItemRotY] = y;

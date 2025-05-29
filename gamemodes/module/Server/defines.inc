@@ -192,6 +192,7 @@
 #define MAX_DROPPED_ITEMS (5000)
 #define MAX_LISTED_ITEMS (10)
 #define MAX_PL_SLOT_ITEMS (54)
+#define MAX_INV_CUSTOM_ROTATIONS (100)
 
 
 //==============>[ SERVER CONFIG ]<==============//

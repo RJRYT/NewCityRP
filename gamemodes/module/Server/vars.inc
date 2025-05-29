@@ -65,6 +65,7 @@ new ptmCBugFreezeOver[MAX_PLAYERS];
 new ptsLastFiredWeapon[MAX_PLAYERS];
 
 new VendorData[MAX_VENDOR][vendorData];
+new InvItemRot[MAX_INV_CUSTOM_ROTATIONS][InvItemRotEnum];
 
 new ReconnectIP[MAX_PLAYERS][32];
 new bool: Reconnecting[MAX_PLAYERS];

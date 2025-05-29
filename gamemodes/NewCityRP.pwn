@@ -2342,6 +2342,25 @@ public OnRconLoginAttempt(ip[], password[], success)
 	return 1;
 }
 
+public OnInvItemEditorSave(playerid, modelid, Float:x, Float:y, Float:z, Float:zoom)
+{
+	printf("[OnInvItemEditorSave]: modelid:%d, x:%f, y:%f, z:%f, zoom:%f", modelid, x, y, z, zoom);
+	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i ++) if(InvItemRot[i][InvRotExists] && InvItemRot[i][InvRotModelId] == modelid)
+	{
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE item_rotations SET modelid = '%d', rot_x = '%f', rot_y = '%f', rot_z = '%f', zoom = '%f' WHERE id = %i", modelid, x, y, z, zoom, InvItemRot[i][InvRotID]);
+	    mysql_tquery(connectionID, queryBuffer);
+		UpdateInvPreviewRotation(InvItemRot[i][InvRotModelId], InvItemRot[i][InvRotX], InvItemRot[i][InvRotY], InvItemRot[i][InvRotZ], InvItemRot[i][InvRotZoom]);
+		return 1;
+	}
+	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i ++) if(!InvItemRot[i][InvRotExists])
+	{
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `item_rotations` (`modelid`, `rot_x`, `rot_y`, `rot_z`, `zoom`) VALUES (%d, %.2f, %.2f, %.2f, %.2f)", modelid, x, y, z, zoom);
+        mysql_tquery(connectionID, queryBuffer, "OnAdminCreateItemRot", "iiiffff", playerid, i, modelid, x, y, z, zoom);
+		return 1;
+	}
+	return 1;
+}
+
 stock ShowPlayerDialogEx(playerid, dialogid, style, caption[], info[], button1[], button2[]) {
 	SetPVarInt(playerid, "dialog", dialogid);
 	ShowPlayerDialog(playerid, dialogid, style, caption, info, button1, button2);
@@ -16726,6 +16745,19 @@ FUNCTION:OnAdminCreatePublicLocker(playerid, lockerId, Float:x, Float:y, Float:z
 	ReloadPublicLocker(lockerId);
 	SM(playerid, COLOR_TEAL, "Public Locker "WHITE"[%i]"TEAL" created at %.1f, %.1f, %.1f.", lockerId, x, y, z);
 }
+FUNCTION:OnAdminCreateItemRot(playerid, id, modelid, Float:x, Float:y, Float:z, Float:zoom)
+{
+    InvItemRot[id][InvRotID] = cache_insert_id(connectionID);
+	InvItemRot[id][InvRotExists] = true;
+	InvItemRot[id][InvRotModelId] = modelid;
+    InvItemRot[id][InvRotX] = x;
+    InvItemRot[id][InvRotY] = y;
+    InvItemRot[id][InvRotZ] = z;
+    InvItemRot[id][InvRotZoom] = zoom;
+	SetInvPreviewRotation(InvItemRot[id][InvRotModelId], InvItemRot[id][InvRotX], InvItemRot[id][InvRotY], InvItemRot[id][InvRotZ], InvItemRot[id][InvRotZoom]);
+    
+	SM(playerid, COLOR_TEAL, "Model custom rotation "WHITE"[%i]"TEAL" created.", modelid);
+}
 FUNCTION:OnAdminCreateLocker(playerid, lockerid, factionid, Float:x, Float:y, Float:z, interior, world)
 {
 	LockerInfo[lockerid][lID] = cache_insert_id(connectionID);
@@ -18527,6 +18559,22 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				}
 			}
 		}
+		case THREAD_LOAD_CUSTOM_INV_ROT:
+		{
+			for(new i = 0; i < rows && i < MAX_INV_CUSTOM_ROTATIONS; i ++)
+		    {
+				InvItemRot[i][InvRotID] = cache_get_field_content_int(i, "id");
+				InvItemRot[i][InvRotModelId] = cache_get_field_content_int(i, "modelid");
+				InvItemRot[i][InvRotX] = cache_get_field_content_float(i, "rot_x");
+				InvItemRot[i][InvRotY] = cache_get_field_content_float(i, "rot_y");
+				InvItemRot[i][InvRotZ] = cache_get_field_content_float(i, "rot_z");
+				InvItemRot[i][InvRotZoom] = cache_get_field_content_float(i, "zoom");
+				InvItemRot[i][InvRotExists] = true;
+				SetInvPreviewRotation(InvItemRot[i][InvRotModelId], InvItemRot[i][InvRotX], InvItemRot[i][InvRotY], InvItemRot[i][InvRotZ], InvItemRot[i][InvRotZoom]);
+			}
+
+			printf("[DATA] : %i Custom rotations loaded", (rows < MAX_INV_CUSTOM_ROTATIONS) ? (rows) : (MAX_INV_CUSTOM_ROTATIONS));
+		}
 		case THREAD_LOAD_GARAGES:
 		{
 		    for(new i = 0; i < rows && i < MAX_GARAGES; i ++)
@@ -20091,6 +20139,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM houses", "OnQueryFinished", "ii", THREAD_LOAD_HOUSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM furniture", "OnQueryFinished", "ii", THREAD_LOAD_FURNITURE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM garages", "OnQueryFinished", "ii", THREAD_LOAD_GARAGES, 0);
+	mysql_tquery(connectionID, "SELECT * FROM item_rotations", "OnQueryFinished", "ii", MAX_INV_CUSTOM_ROTATIONS, 0);
 	mysql_tquery(connectionID, "SELECT * FROM businesses", "OnQueryFinished", "ii", THREAD_LOAD_BUSINESSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM gangs", "OnQueryFinished", "ii", THREAD_LOAD_GANGS, 0);
     mysql_tquery(connectionID, "SELECT * FROM gangranks", "OnQueryFinished", "ii", THREAD_LOAD_GANGRANKS, 0);
@@ -72607,6 +72656,32 @@ CMD:setfaction(playerid, params[])
 
 	return 1;
 }
+
+// Command to edit item rotations
+CMD:edititem(playerid, params[])
+{
+    new modelid;
+	if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
+	}
+    if (sscanf(params, "i", modelid))
+        return SendClientMessage(playerid, COLOR_ERROR, "Usage: /edititem [modelid]");
+
+	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i++) if(InvItemRot[i][InvRotExists] && InvItemRot[i][InvRotModelId] == modelid)
+	{
+		ShowInvItemEditor(playerid, modelid, 
+			InvItemRot[i][InvRotX], 
+			InvItemRot[i][InvRotY], 
+			InvItemRot[i][InvRotZ], 
+			InvItemRot[i][InvRotZoom]);
+		return 1;
+	}
+
+    ShowInvItemEditor(playerid, modelid, 0.0, 0.0, 0.0, 1.0);
+    return 1;
+}
+
 CMD:anc(playerid, params[])
 {
 	new string[200];

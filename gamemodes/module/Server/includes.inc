@@ -17,6 +17,7 @@
 #include <progress2>
 #include <eSelection>
 #include <invSelection>
+#include <invPreviewEditor>
 #include <callbacks>
 #include <SKY>
 #include <colandreas>

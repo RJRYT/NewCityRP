@@ -2297,6 +2297,17 @@ enum vendorData
 	Text3D: vendorTextId
 };
 
+enum InvItemRotEnum
+{
+	InvRotID,
+	InvRotExists,
+	InvRotModelId,
+	Float:InvRotX,
+	Float:InvRotY,
+	Float:InvRotZ,
+	Float:InvRotZoom
+};
+
 enum speedData {
 	speedID,
 	speedExists,
