@@ -290,7 +290,6 @@ stock HideInvTemporary(playerid)
 			}
 		}
 	}
-	CancelSelectTextDraw(playerid);
 	return 1;
 }
 
@@ -1186,8 +1185,8 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
 	}
 	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][0]) // amount 
 	{
+		ShowPlayerDialog(playerid, 1000, DIALOG_STYLE_INPUT, "Inventory", "Input Amount", "Proceed", "Close");
 		HideInvTemporary(playerid);
-		ShowPlayerDialog(playerid, 32800, DIALOG_STYLE_INPUT, "Inventory", "Input Amount", "Proceed", "Close");
 	}
 	else if (playertextid == g_ePlayerInvData[playerid][g_eInvButtonsTD][1]) // give
 	{
@@ -1400,7 +1399,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 {
 	// Sanitize inputs.
 	for (new i = 0, l = strlen(inputtext); i < l; i ++) if (inputtext[i] == '%') inputtext[i] = '#';
-	if (dialogid == 32800) InputItemQuantity(playerid, response, inputtext);
+	if (dialogid == 1000) InputItemQuantity(playerid, response, inputtext);
 	#if defined Inv_OnDialogResponse
 		return Inv_OnDialogResponse(playerid, dialogid, response, listitem, inputtext);
 	#else

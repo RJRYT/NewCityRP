@@ -1127,13 +1127,17 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
+	new droppedId = -1;
+	if((droppedId = IsPlayerInRangeOfItem(playerid, string)) != -1) Item_AddQuantity(droppedId, quantity);
+	else droppedId = DropItem(string, GetRPName(playerid), InventoryData[playerid][itemid][invModel], quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 
-	DropItem(string, GetRPName(playerid), InventoryData[playerid][itemid][invModel], quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
-    Inventory_Remove(playerid, string, quantity);
-
-	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-    ShowActionBubble(playerid, "**{C2A2DA}%s has dropped a %s", GetRPName(playerid),string);
-	return 1;
+	if(droppedId != -1) 
+	{
+    	Inventory_Remove(playerid, string, quantity);
+		ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
+		ShowActionBubble(playerid, "**{C2A2DA}%s has dropped a %s", GetRPName(playerid),string);
+	}
+	return droppedId;
 }
 
 DropItemEx(playerid, item[], quantity = 1, removeFromInv = true)
@@ -1144,12 +1148,18 @@ DropItemEx(playerid, item[], quantity = 1, removeFromInv = true)
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
 
-	DropItem(item, GetRPName(playerid), Inventory_GetDefinedItemModel(itemid), quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
-    if(removeFromInv) Inventory_Remove(playerid, item, quantity);
+	new droppedId = -1;
+	if((droppedId = IsPlayerInRangeOfItem(playerid, item)) != -1) Item_AddQuantity(droppedId, quantity);
+	else droppedId = DropItem(item, GetRPName(playerid), Inventory_GetDefinedItemModel(itemid), quantity, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 
-	ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-    ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", item);
-	SM(playerid, COLOR_ERROR, "Item %s(%d) dropped", item, quantity);
+	if(droppedId != -1)
+	{
+    	if(removeFromInv) Inventory_Remove(playerid, item, quantity);
+		ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
+		ShowActionBubble(playerid, "**{C2A2DA}%s has dropped from his inventory", item);
+		SM(playerid, COLOR_ERROR, "Item %s(%d) dropped", item, quantity);
+	}
+	return droppedId;
 }
 
 DropItem(item[], player[], model, quantity, Float:x, Float:y, Float:z, interior, world, weaponid = 0, ammo = 0)
@@ -1208,9 +1218,28 @@ Item_Nearest(playerid)
 	return -1;
 }
 
+IsPlayerInRangeOfItem(playerid, item[])
+{
+	for (new i = 0; i < MAX_DROPPED_ITEMS; i ++) {
+		if (DroppedItems[i][droppedModel] && !strcmp(DroppedItems[i][droppedItem], item, true) && IsPlayerInRangeOfPoint(playerid, 1.5, DroppedItems[i][droppedPos][0], DroppedItems[i][droppedPos][1], DroppedItems[i][droppedPos][2]) && GetPlayerInterior(playerid) == DroppedItems[i][droppedInt] && GetPlayerVirtualWorld(playerid) == DroppedItems[i][droppedWorld])
+			return i;
+	}
+	return -1;
+}
+
+Item_AddQuantity(itemid, amount)
+{
+	if (itemid != -1 && DroppedItems[itemid][droppedModel])
+	{
+		DroppedItems[itemid][droppedQuantity] += amount;
+		//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `dropped` SET `itemQuantity` = `itemQuantity` + %d WHERE `ID` = '%d'", amount, DroppedItems[itemid][droppedID]);
+		//mysql_tquery(connectionID, queryBuffer);
+	}
+	return 1;
+}
+
 Item_SetQuantity(itemid, amount)
 {
-
 	if (itemid != -1 && DroppedItems[itemid][droppedModel])
 	{
 	    DroppedItems[itemid][droppedQuantity] = amount;
@@ -26295,7 +26324,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 					string[32];
 				if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked] && InventoryData[playerid][index][invExists])
 				{
-					strunpack(string, CarStorage[carid][index][cItemName]);
+					strunpack(string, InventoryData[playerid][index][invItem]);
 					new id = Inventory_GetItemID(playerid, string);
 					new trunkitem = GetCarTrunkLimit(carid, string);
 
@@ -26316,7 +26345,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 				static string[32];
 				if (GetNearbyPublicLocker(playerid) != -1 && InventoryData[playerid][index][invExists])
 				{
-					strunpack(string, PLStorage[playerid][index][plItemName]);
+					strunpack(string, InventoryData[playerid][index][invItem]);
 					new id = Inventory_GetItemID(playerid, string);
 
 					if (id == -1) SCM(playerid,COLOR_RED, "You don't have anymore of this item to store!");
@@ -68682,9 +68711,11 @@ CMD:spawnitem(playerid, params[])
 
     for (new i = 0; i < sizeof(g_aInventoryItems); i ++) if (!strcmp(g_aInventoryItems[i][e_InventoryItem], params, true))
 	{
-	    new id = DropItem(g_aInventoryItems[i][e_InventoryItem], "Admin", g_aInventoryItems[i][e_InventoryModel], 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+		new droppedId = -1;
+		if((droppedId = IsPlayerInRangeOfItem(playerid, g_aInventoryItems[i][e_InventoryItem])) != -1) Item_AddQuantity(droppedId, 1);
+		else droppedId = DropItem(g_aInventoryItems[i][e_InventoryItem], "Admin", g_aInventoryItems[i][e_InventoryModel], 1, x, y, z - 0.9, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 
-	    if (id == -1)
+	    if (droppedId == -1)
 	        return SCM(playerid, COLOR_RED, "The server has reached a limit for spawned items.");
 	
 		SM(playerid, COLOR_SYNTAX, "You have spawned a \"%s\" (type /setquantity to set the quantity).", g_aInventoryItems[i][e_InventoryItem]);
