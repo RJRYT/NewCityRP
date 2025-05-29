@@ -20139,7 +20139,7 @@ public OnGameModeInit()
 	mysql_tquery(connectionID, "SELECT * FROM houses", "OnQueryFinished", "ii", THREAD_LOAD_HOUSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM furniture", "OnQueryFinished", "ii", THREAD_LOAD_FURNITURE, 0);
 	mysql_tquery(connectionID, "SELECT * FROM garages", "OnQueryFinished", "ii", THREAD_LOAD_GARAGES, 0);
-	mysql_tquery(connectionID, "SELECT * FROM item_rotations", "OnQueryFinished", "ii", MAX_INV_CUSTOM_ROTATIONS, 0);
+	mysql_tquery(connectionID, "SELECT * FROM item_rotations", "OnQueryFinished", "ii", THREAD_LOAD_CUSTOM_INV_ROT, 0);
 	mysql_tquery(connectionID, "SELECT * FROM businesses", "OnQueryFinished", "ii", THREAD_LOAD_BUSINESSES, 0);
 	mysql_tquery(connectionID, "SELECT * FROM gangs", "OnQueryFinished", "ii", THREAD_LOAD_GANGS, 0);
     mysql_tquery(connectionID, "SELECT * FROM gangranks", "OnQueryFinished", "ii", THREAD_LOAD_GANGRANKS, 0);
