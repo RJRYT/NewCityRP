@@ -2344,17 +2344,20 @@ public OnRconLoginAttempt(ip[], password[], success)
 
 public OnInvItemEditorSave(playerid, modelid, Float:x, Float:y, Float:z, Float:zoom)
 {
-	printf("[OnInvItemEditorSave]: modelid:%d, x:%f, y:%f, z:%f, zoom:%f", modelid, x, y, z, zoom);
 	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i ++) if(InvItemRot[i][InvRotExists] && InvItemRot[i][InvRotModelId] == modelid)
 	{
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE item_rotations SET modelid = '%d', rot_x = '%f', rot_y = '%f', rot_z = '%f', zoom = '%f' WHERE id = %i", modelid, x, y, z, zoom, InvItemRot[i][InvRotID]);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE item_rotations SET modelid = '%d', rot_x = '%f', rot_y = '%f', rot_z = '%f', zoom = '%.3f' WHERE id = %i", modelid, x, y, z, zoom, InvItemRot[i][InvRotID]);
 	    mysql_tquery(connectionID, queryBuffer);
-		UpdateInvPreviewRotation(InvItemRot[i][InvRotModelId], InvItemRot[i][InvRotX], InvItemRot[i][InvRotY], InvItemRot[i][InvRotZ], InvItemRot[i][InvRotZoom]);
+		UpdateInvPreviewRotation(modelid, x, y, z, zoom);
+		InvItemRot[i][InvRotX] = x;
+		InvItemRot[i][InvRotY] = y;
+		InvItemRot[i][InvRotZ] = z;
+		InvItemRot[i][InvRotZoom] = zoom;
 		return 1;
 	}
 	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i ++) if(!InvItemRot[i][InvRotExists])
 	{
-		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `item_rotations` (`modelid`, `rot_x`, `rot_y`, `rot_z`, `zoom`) VALUES (%d, %.2f, %.2f, %.2f, %.2f)", modelid, x, y, z, zoom);
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO `item_rotations` (`modelid`, `rot_x`, `rot_y`, `rot_z`, `zoom`) VALUES (%d, %f, %f, %f, %.3f)", modelid, x, y, z, zoom);
         mysql_tquery(connectionID, queryBuffer, "OnAdminCreateItemRot", "iiiffff", playerid, i, modelid, x, y, z, zoom);
 		return 1;
 	}
@@ -16754,7 +16757,7 @@ FUNCTION:OnAdminCreateItemRot(playerid, id, modelid, Float:x, Float:y, Float:z, 
     InvItemRot[id][InvRotY] = y;
     InvItemRot[id][InvRotZ] = z;
     InvItemRot[id][InvRotZoom] = zoom;
-	SetInvPreviewRotation(InvItemRot[id][InvRotModelId], InvItemRot[id][InvRotX], InvItemRot[id][InvRotY], InvItemRot[id][InvRotZ], InvItemRot[id][InvRotZoom]);
+	SetInvPreviewRotation(modelid, x, y, z, zoom);
     
 	SM(playerid, COLOR_TEAL, "Model custom rotation "WHITE"[%i]"TEAL" created.", modelid);
 }
@@ -29769,6 +29772,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		if(response)
 		{
 			return callcmd::spawnitem(playerid, inputtext);
+		}
+	}
+	if(dialogid == DIALOG_ITEMLIST_EDIT)
+	{
+		if(response)
+		{
+			new modelid;
+			if (!sscanf(inputtext, "i", modelid))
+			{
+				for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i++) if(InvItemRot[i][InvRotExists] && InvItemRot[i][InvRotModelId] == modelid)
+				{
+					ShowInvItemEditor(playerid, modelid, 
+						InvItemRot[i][InvRotX], 
+						InvItemRot[i][InvRotY], 
+						InvItemRot[i][InvRotZ], 
+						InvItemRot[i][InvRotZoom]);
+					return 1;
+				}
+
+				ShowInvItemEditor(playerid, modelid, 0.0, 0.0, 0.0, 1.0);
+			}
 		}
 	}
 	//emenu
@@ -72660,26 +72684,18 @@ CMD:setfaction(playerid, params[])
 // Command to edit item rotations
 CMD:edititem(playerid, params[])
 {
-    new modelid;
-	if(PI[playerid][pAdmin] < 7)
+	static string[2048];
+	if(PI[playerid][pAdmin] < 9)
 	{
 	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
 	}
-    if (sscanf(params, "i", modelid))
-        return SendClientMessage(playerid, COLOR_ERROR, "Usage: /edititem [modelid]");
 
-	for(new i = 0; i < MAX_INV_CUSTOM_ROTATIONS; i++) if(InvItemRot[i][InvRotExists] && InvItemRot[i][InvRotModelId] == modelid)
-	{
-		ShowInvItemEditor(playerid, modelid, 
-			InvItemRot[i][InvRotX], 
-			InvItemRot[i][InvRotY], 
-			InvItemRot[i][InvRotZ], 
-			InvItemRot[i][InvRotZoom]);
-		return 1;
+	if (!strlen(string)) {
+		for (new i = 0; i < sizeof(g_aInventoryItems); i ++) {
+			format(string, sizeof(string), "%s%d\t%s\n", string, g_aInventoryItems[i][e_InventoryModel], g_aInventoryItems[i][e_InventoryItem]);
+		}
 	}
-
-    ShowInvItemEditor(playerid, modelid, 0.0, 0.0, 0.0, 1.0);
-    return 1;
+	return ShowPlayerDialog(playerid, DIALOG_ITEMLIST_EDIT, DIALOG_STYLE_TABLIST, "Edit Item", string, "Edit", "Cancel");
 }
 
 CMD:anc(playerid, params[])
@@ -79779,10 +79795,8 @@ CMD:gsellcar(playerid, params[])
 CMD:startpointwar(playerid, params[])
 {
     new pointid;
-    printf("[DEBUG] Params for /startpointwar: '%s'", params); // Log the input
     if(sscanf(params, "i", pointid))
     {
-        printf("[DEBUG] sscanf failed for player %d", playerid); // Log failure
         return SendClientMessage(playerid, -1, "Usage: /startpointwar [pointid]");
     }
     

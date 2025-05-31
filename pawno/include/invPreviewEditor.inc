@@ -163,7 +163,7 @@ stock ShowInvItemEditor(playerid, modelid, Float:x = 0.0, Float:y = 0.0, Float:z
     PlayerTextDrawFont(playerid, g_InvItemRotEditTD[playerid][3], 5);
     PlayerTextDrawSetProportional(playerid, g_InvItemRotEditTD[playerid][3], 0);
     PlayerTextDrawSetPreviewModel(playerid, g_InvItemRotEditTD[playerid][3], modelid);
-    PlayerTextDrawSetPreviewRot(playerid, g_InvItemRotEditTD[playerid][3], 0.000, 0.000, 0.000, 1.000);
+    PlayerTextDrawSetPreviewRot(playerid, g_InvItemRotEditTD[playerid][3], x, y, z, zoom);
     PlayerTextDrawSetPreviewVehCol(playerid, g_InvItemRotEditTD[playerid][3], 0, 0);
 
     g_InvItemRotEditTD[playerid][4] = CreatePlayerTextDraw(playerid, 368.000, 274.000, "amount");
@@ -365,13 +365,30 @@ stock UpdateEditorValueDisplay(playerid)
 }
 
 // Adjust values and update preview
-stock AdjustEditorValue(playerid, Float:amount)
+stock IncrementEditorValue(playerid)
 {
     switch (g_ePlayerEditor[playerid][g_eEditorSelected]) {
-        case 0: g_ePlayerEditor[playerid][g_eEditorX] += amount;
-        case 1: g_ePlayerEditor[playerid][g_eEditorY] += amount;
-        case 2: g_ePlayerEditor[playerid][g_eEditorZ] += amount;
-        case 3: g_ePlayerEditor[playerid][g_eEditorZoom] += amount / 10.0;
+        case 0: g_ePlayerEditor[playerid][g_eEditorX] = floatadd(g_ePlayerEditor[playerid][g_eEditorX], 1.0);
+        case 1: g_ePlayerEditor[playerid][g_eEditorY] = floatadd(g_ePlayerEditor[playerid][g_eEditorY], 1.0);
+        case 2: g_ePlayerEditor[playerid][g_eEditorZ] = floatadd(g_ePlayerEditor[playerid][g_eEditorZ], 1.0);
+        case 3: g_ePlayerEditor[playerid][g_eEditorZoom] = floatadd(g_ePlayerEditor[playerid][g_eEditorZoom], 0.10);
+    }
+    PlayerTextDrawSetPreviewRot(playerid, g_InvItemRotEditTD[playerid][3],
+        g_ePlayerEditor[playerid][g_eEditorX],
+        g_ePlayerEditor[playerid][g_eEditorY],
+        g_ePlayerEditor[playerid][g_eEditorZ],
+        g_ePlayerEditor[playerid][g_eEditorZoom]);
+    PlayerTextDrawHide(playerid, g_InvItemRotEditTD[playerid][3]);
+    PlayerTextDrawShow(playerid, g_InvItemRotEditTD[playerid][3]);
+    UpdateEditorValueDisplay(playerid);
+}
+stock DecrementEditorValue(playerid)
+{
+    switch (g_ePlayerEditor[playerid][g_eEditorSelected]) {
+        case 0: g_ePlayerEditor[playerid][g_eEditorX] = floatsub(g_ePlayerEditor[playerid][g_eEditorX], 1.0);
+        case 1: g_ePlayerEditor[playerid][g_eEditorY] = floatsub(g_ePlayerEditor[playerid][g_eEditorY], 1.0);
+        case 2: g_ePlayerEditor[playerid][g_eEditorZ] = floatsub(g_ePlayerEditor[playerid][g_eEditorZ], 1.0);
+        case 3: g_ePlayerEditor[playerid][g_eEditorZoom] = floatsub(g_ePlayerEditor[playerid][g_eEditorZoom], 0.10);
     }
     PlayerTextDrawSetPreviewRot(playerid, g_InvItemRotEditTD[playerid][3],
         g_ePlayerEditor[playerid][g_eEditorX],
@@ -438,13 +455,13 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
         UpdateEditorValueDisplay(playerid);
     }
     else if (playertextid == g_InvItemRotEditTD[playerid][5]) {
-        AdjustEditorValue(playerid, 1.0);
+        IncrementEditorValue(playerid);
     }
     else if (playertextid == g_InvItemRotEditTD[playerid][6]) {
-        AdjustEditorValue(playerid, -1.0);
+        DecrementEditorValue(playerid);
     }
     else if (playertextid == g_InvItemRotEditTD[playerid][12]) {
-        CallLocalFunction("OnInvItemEditorSave", "dffff", playerid,
+        CallLocalFunction("OnInvItemEditorSave", "ddffff", playerid,
             g_ePlayerEditor[playerid][g_eEditorModel],
             g_ePlayerEditor[playerid][g_eEditorX],
             g_ePlayerEditor[playerid][g_eEditorY],

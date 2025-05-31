@@ -18,6 +18,7 @@
 #include <eSelection>
 #include <invSelection>
 #include <invPreviewEditor>
+#include <notifications>
 #include <callbacks>
 #include <SKY>
 #include <colandreas>
@@ -29,7 +30,6 @@
 #include <mxINI>
 #include <crashdetecter>
 #include <OnPlayerFakeKill>
-#include <notifications>
 
 #pragma warning disable 239
 #pragma warning disable 214
