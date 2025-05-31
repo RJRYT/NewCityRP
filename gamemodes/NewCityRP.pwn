@@ -123,7 +123,6 @@ FUNCTION:ShowDroppedItems(playerid)
 		items[i] = 18000;
 		amounts[i] = -1;
 	}
-	PI[playerid][pStorageSelect] = 0;
 	return ShowInvSelectionSubMenu(playerid, "DROPPED ITEMS", MODEL_SELECTION_DROPPEDITEM, items, 20, floatround(sum), MAX_INVENTORY_WEIGHT, true, amounts);
 }
 
@@ -144,7 +143,6 @@ FUNCTION:OpenInventory(playerid)
 		    amounts[i] = -1;
 		}
 	}
-	PI[playerid][pStorageSelect] = 0;
 	return ShowInvSelectionMenu(playerid, "INVENTORY", MODEL_SELECTION_INVENTORY, items, MAX_INVENTORY, Inventory_GetTotalWeight(playerid), MAX_INVENTORY_WEIGHT, true, amounts);
 }
 FUNCTION:OnInventoryAdd(playerid, itemid)
@@ -20802,9 +20800,7 @@ public OnPlayerDisconnect(playerid, reason)
 	NCRPV6PhoneActive[playerid] = 0;
 	RobberyInfo[jPlanning] = 0;
     PI[playerid][pVoiceRadio] = 0;
-	PI[playerid][pStorageItem] = 0;
 	PI[playerid][pInventoryItem] = 0;
-	PI[playerid][pStorageSelect] = 0;
 	PI[playerid][pDrob1] =0;
 	if(PI[playerid][pLockBreak] != INVALID_VEHICLE_ID)
 	{
@@ -26322,7 +26318,6 @@ public OnInvSelectionResponseUse(playerid, extraid, index, modelid)
 		new name[48];
 
 		strunpack(name, InventoryData[playerid][index][invItem]);
-	    PI[playerid][pInventoryItem] = index;
 		CallLocalFunction("OnPlayerUseItem", "dds", playerid, index, name);
 	}
 	return 1;
@@ -26337,7 +26332,6 @@ public OnInvSelectionResponseInfo(playerid, extraid, index, modelid)
 		new itemname[48];
 
 		strunpack(itemname, InventoryData[playerid][index][invItem]);
-	    PI[playerid][pInventoryItem] = index;
 		
 		new defineditemid = Inventory_GetDefinedItemID(itemname);
 		if(defineditemid != -1)
@@ -26466,103 +26460,6 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 	return 1;
 }
 
-public OnModelSelectionResponse(playerid, extraid, index, modelid, response)
-{
-    if (extraid == MODEL_SELECTION_INVENTORY && response)
-	{
-		if(index >= MAX_INVENTORY) return 1;
-		if(!InventoryData[playerid][index][invExists]) return 1;
-	    new name[48],id = -1,Str[320];
-	
-		strunpack(name, InventoryData[playerid][index][invItem]);
-	    PI[playerid][pInventoryItem] = index;
-
-		switch (PI[playerid][pStorageSelect])
-		{
-			case 1:
-		    {
-		        if (!strcmp(name, "Backpack"))
-		            return SCM(playerid, COLOR_RED, "This item cannot be stored.");
-
-		        if (InventoryData[playerid][index][invQuantity] != 1)
-				{
-					ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
-				}
-				PI[playerid][pStorageSelect] = 0;
-			}
-			case 2:
-		    {
-		    	if ((id = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[id][vLocked])
-				{
-					if (InventoryData[playerid][index][invQuantity] == 1)
-					{
-						if(Car_AddItem(playerid, id, name, InventoryData[playerid][index][invModel]) >= 0)
-						{
-							Inventory_Remove(playerid, name);
-							Car_ShowTrunk(playerid, id);
-						}
-		        	}
-		        	else {
-		               format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", name, InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity]);
-			           ShowPlayerDialog(playerid, DIALOG_CARDEPOSIT, DIALOG_STYLE_INPUT, "Car Deposit", Str, "Store", "Back");
-			        }
-				}
-				PI[playerid][pStorageSelect] = 0;
-			}
-			case 3:
-			{
-				new lockerid = GetNearbyPublicLocker(playerid);
-				if(lockerid >= 0)
-				{
-					if (InventoryData[playerid][index][invQuantity] == 1)
-					{
-						if(PublicLocker_Add(playerid, name, InventoryData[playerid][index][invModel]) >= 0)
-						{
-							Inventory_Remove(playerid, name);
-							OpenPublicLockerSlot(playerid);
-						}
-		        	}
-		        	else {
-		               format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", name, InventoryData[playerid][index][invQuantity]);
-			           ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
-			        }
-				}
-				PI[playerid][pStorageSelect] = 0;
-			}
-			default:
-			{
-				ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_LIST, name, "Use Item\nGive Item\nThrow Out\nView Details", "Select", "Cancel");
-			}
-		}
-	}
-	else if(extraid == MODEL_SELECTION_PUBLICLOCKER && response)
-	{
-		if(modelid == 18000)
-		{
-			OpenInventory(playerid);
-			PI[playerid][pStorageSelect] = 3;
-		}
-		else
-		{
-			if (PLStorage[playerid][index][plItemExists])
-			{
-				static string[640];
-				PI[playerid][pStorageItem] = index;
-
-				strunpack(string, PLStorage[playerid][index][plItemName]);
-
-				format(string, sizeof(string), "Public locker | %s (Quantity: %d)", string, PLStorage[playerid][index][plItemQuantity]);
-				ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_OPTIONS, DIALOG_STYLE_LIST, string,"Take Item\nStore Item", "Select", "Back");
-			}
-			else
-			{
-				OpenInventory(playerid);
-				PI[playerid][pStorageSelect] = 3;
-			}
-		}
-	}
-    return 1;
-}
 public OnPlayerEditAttachedObject(playerid, response, index, modelid, boneid, Float:fOffsetX, Float:fOffsetY, Float:fOffsetZ, Float:fRotX, Float:fRotY, Float:fRotZ, Float:fScaleX, Float:fScaleY, Float:fScaleZ)
 {
 	if(!(-3.0 <= fScaleX <= 3.0)) fScaleX = fScaleX < -3.0 ? 0.0 : 3.0;
@@ -27141,73 +27038,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        PI[playerid][pFriskOffer] = INVALID_PLAYER_ID;
 	    }
 	}
-	if(dialogid == DIALOG_INVENTORY)
-	{
-	    if (response)
-		{
-		    new
-				itemid = PI[playerid][pInventoryItem],
-				string[640], Str[320];
-	
-		    strunpack(string, InventoryData[playerid][itemid][invItem]);
-	
-		    switch (listitem)
-		    {
-		        case 0:
-		        {
-			        CallLocalFunction("OnPlayerUseItem", "dds", playerid, itemid, string);
-		        }
-		        case 1:
-		        {
-					PI[playerid][pInventoryItem] = itemid;
-					new String[MAX_PLAYER_NAME * 100], count = 0, name[MAX_PLAYER_NAME+1];
-				    strcat(String, "ID\tName");
-				    count++;
-				    GetPlayerName(playerid, name, sizeof(name));
-				    format(String, sizeof(String), "%s\n%d\t%s", String, playerid, name);
-				    foreach(Player, i)
-				    {
-				        if(IsPlayerConnected(i) && IsPlayerInRangeOfPlayer(i, playerid, 5) && i != playerid)
-				        {
-				            count++;
-				            GetPlayerName(i, name, sizeof(name));
-				            format(String, sizeof(String), "%s\n%d\t%s\t", String, i, name);
-				        }
-				    }
-					ShowPlayerDialog(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_INPUT, "Give Item : Enter The id", String, "Give", "Close");
-		        }
-		        case 2:
-		        {
-		            if (IsPlayerInAnyVehicle(playerid) || !IsPlayerSpawned(playerid))
-		                return SCM(playerid, COLOR_RED, "You can't drop items right now.");
-	
-					else if (InventoryData[playerid][itemid][invQuantity] == 1)
-						DropPlayerItem(playerid, itemid);
-
-					else
-		            {
-					    format(Str, sizeof(Str), "Please specify how much of this item you wish to drop:", "Drop", "Cancel");
-				        ShowPlayerDialog(playerid, DIALOG_DROPITEM, DIALOG_STYLE_INPUT, "Drop Item", Str, "Drop", "Cancel");
-				    }
-		        }
-				case 3:
-				{
-					new defineditemid = Inventory_GetDefinedItemID(string);
-					if(defineditemid != -1)
-					{
-						new formatString[1000], description[120], name[32];
-						new limit = Inventory_GetDefinedItemLimit(defineditemid);
-						new weight = Inventory_GetDefinedItemWeight(defineditemid);
-						strcpy(description, g_aInventoryItems[defineditemid][e_InventoryDescription]);
-						strcpy(name, g_aInventoryItems[defineditemid][e_InventoryItem]);
-
-						format(formatString, sizeof(formatString), "\nItem: %s\n\n%s\nWeight per unit: %.0f%kg\nLimit per slot: %d.\n\nCurrent quantity: %d\nTotal weight: %.0f%kg", name, description, weight/100.0, limit, InventoryData[playerid][itemid][invQuantity], (weight/100.0)*InventoryData[playerid][itemid][invQuantity]);
-						ShowPlayerDialog(playerid, DIALOG_INVENTORYDETAILS, DIALOG_STYLE_TABLIST, name, formatString, "Ok", "Close");
-					}
-				}
-		    }
-		}
-	}
 	if(dialogid == DIALOG_GIVEITEM)
 	{
 	    if (response)
@@ -27215,7 +27045,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    new
 		        userid = -1,
 				itemid = -1,
-				string[32], Str[320];
+				string[32];
 	
 			if (sscanf(inputtext, "u", userid))
 			    return ShowPlayerDialog(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_INPUT, "Give Item", "Please enter the name or the ID of the player:", "Give", "Close");
@@ -27241,85 +27071,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if(amount > InventoryData[playerid][itemid][invQuantity]) return SCM(playerid,COLOR_RED,"Error:You Dont Have That much.");
 				new id = Inventory_Add(userid, string, InventoryData[playerid][itemid][invModel], amount);
 
-				if (id == -1)
-					return SCM(playerid,COLOR_RED,"That player doesn't have anymore inventory slots.");
+				if (id == -1) return SCM(playerid,COLOR_RED,"That player doesn't have anymore inventory slots.");
 				SM(userid, COLOR_PINK,"%s has given you a %s(added to inventory).", GetRPName(playerid), string);
                 SM(playerid, COLOR_PINK,"You give %s a %s.", GetRPName(userid), string);
 				Inventory_Remove(playerid, string, amount);
 				DeletePVar(playerid, "Inv_ItemAmount");
-				callcmd::inv(playerid, "\1");
 			}
-			else if (InventoryData[playerid][itemid][invQuantity] == 1)
-			{
-			    new id = Inventory_Add(userid, string, InventoryData[playerid][itemid][invModel]);
-	
-			    if (id == -1)
-					return SCM(playerid,COLOR_RED,"That player doesn't have anymore inventory slots.");
-     			SM(userid, COLOR_PINK,"%s has given you a %s(added to inventory).", GetRPName(playerid), string);
-                SM(playerid, COLOR_PINK,"You give %s a %s.", GetRPName(userid), string);
-				Inventory_Remove(playerid, string);
-	  		}
-			else
-			{
-			    format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the amount of this item you wish to give %s:", string, InventoryData[playerid][itemid][invQuantity], GetRPName(userid));
-				ShowPlayerDialog(playerid, DIALOG_GIVEQUANTITY, DIALOG_STYLE_INPUT, "Give Item", Str, "Give", "Cancel"); 
-			    PI[playerid][pGiveItem] = userid;
-			}
+			else SCM(playerid,COLOR_RED,"Failed to give item");
+			callcmd::inv(playerid, "\1");
 		}
 		else callcmd::inv(playerid, "\1"); 
-	}
-	if(dialogid == DIALOG_GIVEQUANTITY)
-	{
-	    if (response && PI[playerid][pGiveItem] != INVALID_PLAYER_ID)
-		{
-		    new
-		        userid = PI[playerid][pGiveItem],
-		        itemid = PI[playerid][pInventoryItem],
-				string[32], Str[320];
-				
-			strunpack(string, InventoryData[playerid][itemid][invItem]);
-	
-			if (isnull(inputtext))
-			{
-			    format(Str, sizeof(Str),"Error:Enter Quantity.\n Item: %s (Quantity: %d)\n\nPlease enter the amount of this item you wish to give %s:", string, InventoryData[playerid][itemid][invQuantity], GetRPName(userid));
-				return ShowPlayerDialog(playerid, DIALOG_GIVEQUANTITY, DIALOG_STYLE_INPUT, "Give Item", Str, "Give", "Cancel");
-	        }
-			if (strval(inputtext) < 1 || strval(inputtext) > InventoryData[playerid][itemid][invQuantity])
-			{
-			    format(Str, sizeof(Str),"Error:You Dont Have That much.\nItem: %s (Quantity: %d)\n\nPlease enter the amount of this item you wish to give %s:", string, InventoryData[playerid][itemid][invQuantity], GetRPName(userid));
-				return ShowPlayerDialog(playerid, DIALOG_GIVEQUANTITY, DIALOG_STYLE_INPUT, "Give Item", Str, "Give", "Cancel");
-			}
-	        new id = Inventory_Add(userid, string, InventoryData[playerid][itemid][invModel], strval(inputtext));
-	
-		    if (id == -1)
-				return SCM(playerid,COLOR_RED,"That player doesn't have anymore inventory slots.");
-    		SM(userid, COLOR_PINK,"%s has given you %i %s (added to inventory).", GetRPName(playerid), strval(inputtext), string);
-    		SM(playerid, COLOR_PINK,"You give %s %i %s.", GetRPName(userid), strval(inputtext), string);
-			Inventory_Remove(playerid, string, strval(inputtext));
-		}
-	}
-	if(dialogid == DIALOG_DROPITEM)
-	{
-	    new
-	    itemid = PI[playerid][pInventoryItem],
-	    string[32],Str[320];
-
-		strunpack(string, InventoryData[playerid][itemid][invItem]);
-	
-		if (response)
-		{
-		    if (isnull(inputtext))
-		    {
-		        format(Str, sizeof(Str), "Error: Enter amount \n Please specify how much of this item you wish to drop:", "Drop", "Cancel");
-		        return  ShowPlayerDialog(playerid, DIALOG_DROPITEM, DIALOG_STYLE_INPUT, "Drop Item", Str, "Drop", "Cancel");
-	        }
-			if (strval(inputtext) < 1 || strval(inputtext) > InventoryData[playerid][itemid][invQuantity])
-			{
-			    format(Str, sizeof(Str), "Error: insufficient amount.\nPlease specify how much of this item you wish to drop:", "Drop", "Cancel");
-			    return ShowPlayerDialog(playerid, DIALOG_DROPITEM, DIALOG_STYLE_INPUT, "Drop Item", Str, "Drop", "Cancel");
-	        }
-			DropPlayerItem(playerid, itemid, strval(inputtext));
-		}
 	}
 	if(dialogid == DIALOG_PICKUPITEM)
 	{
@@ -27332,16 +27093,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    if (DroppedItems[id][droppedWeapon] != 0)
 				{
 				    GiveWeaponToInventory(playerid, DroppedItems[id][droppedWeapon], DroppedItems[id][droppedAmmo]);
-	
 					Item_Delete(id);
-					SCM(playerid,COLOR_GREEN,"PICKED");
 				}
-				else if (PickupItem(playerid, id))
+				else if (!PickupItem(playerid, id))
 				{
-					SCM(playerid,COLOR_GREEN,"PICKED");
-				}
-				else
 					SCM(playerid, COLOR_RED,"You don't have any room in your inventory.");
+				}	
 			}
 			else SCM(playerid,COLOR_RED, "This item was already picked up.");
 		}
@@ -27443,176 +27200,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        format(string, sizeof(string), "Hello sir You have %d bait.\nEnter the amount of fish bait which you want to buy.", PI[playerid][pFishingBait]);
 	        ShowPlayerDialog(playerid, DIALOG_BUYFISHBAIT, DIALOG_STYLE_INPUT, "Fish Market", string,"buy", "Exit");
 	    }
-	}
-	if(dialogid == DIALOG_CARTRUNKFRISK)
-	{
-	    return 1;
-	}
-	if(dialogid == DIALOG_CARTRUNK)
-	{
-		static
-	    carid = -1,
-		string[640];
-
-		if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked])
-		{
-			if (response)
-			{
-			    if (CarStorage[carid][listitem][cItemExists])
-				{
-	   				PI[playerid][pStorageItem] = listitem;
-	   				PI[playerid][pInventoryItem] = listitem;
-	
-					strunpack(string, CarStorage[carid][listitem][cItemName]);
-	
-					format(string, sizeof(string), "%s (Quantity: %d)", string, CarStorage[carid][listitem][cItemQuantity]);
-					ShowPlayerDialog(playerid, DIALOG_TRUNKOPTION, DIALOG_STYLE_LIST, string,"Take Item\nStore Item", "Select", "Back");
-				}
-				else {
-	   				OpenInventory(playerid);
-	
-					PI[playerid][pStorageSelect] = 2;
-				}
-			}
-		}
-	}
-	if(dialogid == DIALOG_TRUNKOPTION)
-	{
-	    static
-	    carid = -1,
-		itemid = -1,
-		Str[320],
-		string[32];
-
-		if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked])
-		{
-		    itemid = PI[playerid][pStorageItem];
-	
-		    strunpack(string, CarStorage[carid][itemid][cItemName]);
-	
-			if (response)
-			{
-				switch (listitem)
-				{
-				    case 0:
-				    {
-				        if (CarStorage[carid][itemid][cItemQuantity] == 1)
-				        {
-							if (Inventory_Add(playerid, string, CarStorage[carid][itemid][cItemModel]) >= 0) {
-								Car_RemoveItem(playerid, carid, string);
-								Car_ShowTrunk(playerid, carid);
-							}
-				        }
-				        else
-				        {
-				            format(Str, sizeof(Str),"Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to take for this item:",string, CarStorage[carid][itemid][cItemQuantity]);
-			                ShowPlayerDialog(playerid, DIALOG_CARTAKE, DIALOG_STYLE_INPUT, "Car Take", Str, "Store", "Back");
-				
-				        }
-				    }
-					case 1:
-					{
-						new id = Inventory_GetItemID(playerid, string);
-	
-						/*if (!strcmp(string, "Backpack")) {
-						    Car_ShowTrunk(playerid, carid);
-	
-							return SCM(playerid, COLOR_RED,"You can only store one backpack in your trunk.");
-						}*/
-						if (id == -1) {
-							Car_ShowTrunk(playerid, carid);
-	
-							return SCM(playerid,COLOR_RED, "You don't have anymore of this item to store!");
-						}
-						else if (InventoryData[playerid][id][invQuantity] == 1)
-						{
-							new trunkitem = GetCarTrunkLimit(carid, string);
-							if(trunkitem != -1)
-							{
-						    	if((CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity] + 1) > trunkitem)
-						    	{
-						        	return SM(playerid,COLOR_RED, "vehicle have currently the %d/%d, cant add more.", CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity], trunkitem);
-						    	}
-							}
-							if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], 1) >= 0)
-							{
-								Inventory_Remove(playerid, string);
-								Car_ShowTrunk(playerid, carid);
-							}
-						}
-						else if (InventoryData[playerid][id][invQuantity] > 1) {
-						    PI[playerid][pInventoryItem] = id;
-						
-	                        format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", string, InventoryData[playerid][id][invQuantity]);
-			                ShowPlayerDialog(playerid, DIALOG_CARDEPOSIT, DIALOG_STYLE_INPUT, "Car Deposit", Str, "Store", "Back");
-						}
-					}
-				}
-			}
-			else
-			{
-			    Car_ShowTrunk(playerid, carid);
-			}
-		}
-	}
-	if(dialogid == DIALOG_PL_STORAGE_OPTIONS)
-	{
-		static
-		itemid = -1,
-		Str[320],
-		string[32];
-
-		if (GetNearbyPublicLocker(playerid) != -1)
-		{
-			itemid = PI[playerid][pStorageItem];
-			strunpack(string, PLStorage[playerid][itemid][plItemName]);
-
-			if (response)
-			{
-				switch (listitem)
-				{
-				    case 0:
-				    {
-				        if (PLStorage[playerid][itemid][plItemQuantity] == 1)
-				        {
-							if (Inventory_Add(playerid, string, PLStorage[playerid][itemid][plItemModel]) >= 0)
-							{
-								PublicLocker_Remove(playerid, string);
-								OpenPublicLockerSlot(playerid);
-							}
-				        }
-				        else
-				        {
-				            format(Str, sizeof(Str),"Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to take for this item:",string, PLStorage[playerid][itemid][plItemQuantity]);
-			                ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITYTAKE, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
-				
-				        }
-				    }
-					case 1:
-					{
-						new id = Inventory_GetItemID(playerid, string);
-	
-						if (id == -1) {
-							return SCM(playerid,COLOR_RED, "You don't have anymore of this item to store!");
-						}
-						else if (InventoryData[playerid][id][invQuantity] == 1)
-						{
-							if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel]) >= 0)
-							{
-								Inventory_Remove(playerid, string);
-								OpenPublicLockerSlot(playerid);
-							}
-						}
-						else if (InventoryData[playerid][id][invQuantity] > 1) {
-						    PI[playerid][pInventoryItem] = id;
-						
-							format(Str, sizeof(Str), "Item: %s (Quantity: %d)\n\nPlease enter the quantity that you wish to store for this item:", string, InventoryData[playerid][id][invQuantity]);
-			           		ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", Str, "Store", "Back");
-						}
-					}
-				}
-			} else OpenPublicLockerSlot(playerid);
-		}
 	}
 	if(dialogid == DIALOG_PHONE_SMS)
 	{
@@ -28512,110 +28099,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(str, sizeof(str), "You have successfully recharged your phone with a addon pack.\nPrice: $%d\nThis pack will provide extra\n+%dMB Data, +%d Voice and +%d SMS", RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RPrice], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RData], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RVoice], RechargePlans[PhoneInfo[playerid][Recharge_Selected]][RSms]);
 				ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "Recharge Sucess", str, "Close", "");
 			}
-		}
-	}
-	if(dialogid == DIALOG_PL_STORAGE_QUANTITY)
-	{
-	    static string[32];
-
-	    if (GetNearbyPublicLocker(playerid) != -1)
-		{
-		    strunpack(string, InventoryData[playerid][PI[playerid][pInventoryItem]][invItem]);
-	
-			if (response)
-			{
-				new amount = strval(inputtext);
-				if (amount < 1 || amount > InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity])
-				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITY, DIALOG_STYLE_INPUT, "Public Locker", "Please enter the quantity that you wish to store for this item:", "Store", "Back");
-
-				if(PublicLocker_Add(playerid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount) >= 0)
-				{
-					Inventory_Remove(playerid, string, amount);
-					OpenPublicLockerSlot(playerid);
-				}
-			} else OpenPublicLockerSlot(playerid);
-		}
-	}
-	if(dialogid == DIALOG_PL_STORAGE_QUANTITYTAKE)
-	{
-	    static string[32];
-
-	    if (GetNearbyPublicLocker(playerid) != -1)
-		{
-		    strunpack(string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemName]);
-	
-			if (response)
-			{
-				new amount = strval(inputtext);
-	
-				if (amount < 1 || amount > PLStorage[playerid][PI[playerid][pStorageItem]][plItemQuantity])
-				    return ShowPlayerDialog(playerid, DIALOG_PL_STORAGE_QUANTITYTAKE, DIALOG_STYLE_INPUT, "Car take", "Please enter the quantity that you wish to take for this item:", "Store", "Back");
-	
-				if (Inventory_Add(playerid, string, PLStorage[playerid][PI[playerid][pStorageItem]][plItemModel], amount) >= 0)
-				{
-					PublicLocker_Remove(playerid, string, amount);
-					OpenPublicLockerSlot(playerid);
-				}
-			} else OpenPublicLockerSlot(playerid);
-		}
-	}
-	if(dialogid == DIALOG_CARDEPOSIT)
-	{
-	    static
-	    carid = -1,
-	    string[32];
-
-	    if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked])
-		{
-		    strunpack(string, InventoryData[playerid][PI[playerid][pInventoryItem]][invItem]);
-	
-			if (response)
-			{
-				new amount = strval(inputtext);
-				new trunkitem = GetCarTrunkLimit(carid, string);
-				if(trunkitem != -1)
-				{
-    				if((CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity] + amount) > trunkitem)
-    				{
-        				return SM(playerid,COLOR_RED, "vehicle have currently the %d/%d %s, cant add %d to it.", CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity], trunkitem, string, amount);
-    				}
-				}
-				if (amount < 1 || amount > InventoryData[playerid][PI[playerid][pInventoryItem]][invQuantity])
-				    return ShowPlayerDialog(playerid, DIALOG_CARDEPOSIT, DIALOG_STYLE_INPUT, "Car Deposit", "Please enter the quantity that you wish to store for this item:", "Store", "Back");
-
-				if(Car_AddItem(playerid, carid, string, InventoryData[playerid][PI[playerid][pInventoryItem]][invModel], amount) >= 0)
-				{
-					Inventory_Remove(playerid, string, amount);
-					Car_ShowTrunk(playerid, carid);
-				}
-			}
-			else Car_ShowTrunk(playerid, carid);
-		}
-	}
-	if(dialogid == DIALOG_CARTAKE)
-	{
-	    static
-	    carid = -1,
-	    string[32];
-
-	    if ((carid = GetNearbyVehicle(playerid)) != -1 && !VehicleInfo[carid][vLocked])
-		{
-		    strunpack(string, CarStorage[carid][PI[playerid][pStorageItem]][cItemName]);
-	
-			if (response)
-			{
-				new amount = strval(inputtext);
-	
-				if (amount < 1 || amount > CarStorage[carid][PI[playerid][pStorageItem]][cItemQuantity])
-				    return ShowPlayerDialog(playerid, DIALOG_CARTAKE, DIALOG_STYLE_INPUT, "Car take", "Please enter the quantity that you wish to take for this item:", "Store", "Back");
-	
-				if (Inventory_Add(playerid, string, CarStorage[carid][PI[playerid][pStorageItem]][cItemModel], amount) >= 0)
-				{
-					Car_RemoveItem(playerid, carid, string, amount);
-					Car_ShowTrunk(playerid, carid);
-				}
-			}
-			else Car_ShowTrunk(playerid, carid);
 		}
 	}
 	// Anti Cheat
@@ -92958,9 +92441,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pBandage] = 0;
 	PI[playerid][pMedkit] = 0;
 	PI[playerid][pReceivingAid] = 0;
-	PI[playerid][pStorageItem] = 0;
 	PI[playerid][pInventoryItem] = 0;
-	PI[playerid][pStorageSelect] = 0;
 	PI[playerid][pRepairkit] = 0;
     PI[playerid][pChatAnim] = 0;
 	PI[playerid][pEditGate] = -1;
