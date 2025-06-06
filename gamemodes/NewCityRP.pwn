@@ -80480,10 +80480,10 @@ CMD:watch(playerid, params[])
 
 CMD:pw(playerid, params[])
 {
-	if(!PI[playerid][pWatch])
-	{
-	    return SCM(playerid, COLOR_SYNTAX, "You don't have a pocket watch. You can buy one at 24/7.");
-	}
+	// if(!PI[playerid][pWatch])
+	// {
+	//     return SCM(playerid, COLOR_SYNTAX, "You don't have a pocket watch. You can buy one at 24/7.");
+	// }
 
 	if(!PI[playerid][pWatchOn])
 	{
@@ -92268,7 +92268,7 @@ stock Float:GetHUDValueFromPercentage(Float:percentage)
 stock InitServerHUD(playerid)
 {
 	if(!PI[playerid][pToggleTextdraws]){
-		for(new i = 0; i < 31; i++) TextDrawShowForPlayer(playerid, g_NCRP_HUD[i]);
+		for(new i = 0; i < 28; i++) TextDrawShowForPlayer(playerid, g_NCRP_HUD[i]);
 		for(new i = 0; i < 5; i++) PlayerTextDrawShowEx(playerid, p_NCRP_HUD[playerid][i]);
 	}
 }
@@ -92276,7 +92276,7 @@ stock InitServerHUD(playerid)
 stock HideServerHUD(playerid)
 {
 	for(new i = 0; i < 5; i++) PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
-	for(new i = 0; i < 31; i++) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
+	for(new i = 0; i < 28; i++) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
 }
 
 stock RemovePlayerServerHUD(playerid)
@@ -92285,14 +92285,14 @@ stock RemovePlayerServerHUD(playerid)
 		PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
 		PlayerTextDrawDestroy(playerid, p_NCRP_HUD[playerid][i]);
 	}
-	for(new i = 0; i < 31; i++){
+	for(new i = 0; i < 28; i++){
 		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
 	}
 }
 
 stock DestroyServerHUD()
 {
-	for(new i = 0; i < 31; i++){
+	for(new i = 0; i < 28; i++){
 		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawDestroy(g_NCRP_HUD[i]);
 	}
 }
@@ -92306,28 +92306,12 @@ stock UpdateHUDValues(playerid)
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], GetHUDValueFromPercentage(PI[playerid][pThirst]), 2.000);
 	for(new i = 0; i < 4; i++) PlayerTextDrawShow(playerid, p_NCRP_HUD[playerid][i]);
 	new string[180];
-	if(PI[playerid][pFaction] >= 0 && PI[playerid][pDuty]) {
+	if(PI[playerid][pFaction] >= 0) {
 		format(string, sizeof(string), "%s", FactionInfo[PI[playerid][pFaction]][fShortName]);
-	} else if(PI[playerid][pJob] == JOB_FARMER ) {
-		format(string, sizeof(string), "Farmer");
-	} else if(PlayerHasJob(playerid, JOB_PIZZAMAN)) {
-		format(string, sizeof(string), "Pizzaman");
-    } else if(PlayerHasJob(playerid, JOB_MINER)) {
-		format(string, sizeof(string), "Miner");
-    } else if(PlayerHasJob(playerid, JOB_COURIER)) {
-		format(string, sizeof(string), "Trucker");
-	} else if(PlayerHasJob(playerid, JOB_TAXIDRIVER)) {
-		format(string, sizeof(string), "TaxiDriver");
-	} else if(PlayerHasJob(playerid, JOB_GARBAGEMAN)) {
-		format(string, sizeof(string), "GarbageMan");
-	} else if(PlayerHasJob(playerid, JOB_CONSTRUCTIONWORKER)) {
-		format(string, sizeof(string), "Construction");
-	} else if(PlayerHasJob(playerid, JOB_FUELWORKER)) {
-		format(string, sizeof(string), "FuelWorker");
 	} else if(PI[playerid][pGang] >= 0) {
 		format(string, sizeof(string), "%s", GangInfo[PI[playerid][pGang]][gName]);
 	} else {
-		format(string, sizeof(string), "UnEmployed");
+		format(string, sizeof(string), "NCRP Citizen");
 	}
 	PlayerTextDrawSetString(playerid, p_NCRP_HUD[playerid][4], string);
 	return 1;

@@ -279,37 +279,6 @@
     TextDrawFont(g_NCRP_HUD[27], 4);
     TextDrawSetProportional(g_NCRP_HUD[27], 1);
 
-    //JobHUD global
-    g_NCRP_HUD[28] = TextDrawCreate(590.000, 97.000, "LD_BEAT:chit");
-    TextDrawTextSize(g_NCRP_HUD[28], 23.000, 27.000);
-    TextDrawAlignment(g_NCRP_HUD[28], 1);
-    TextDrawColor(g_NCRP_HUD[28], -2139062017);
-    TextDrawSetShadow(g_NCRP_HUD[28], 0);
-    TextDrawSetOutline(g_NCRP_HUD[28], 0);
-    TextDrawBackgroundColor(g_NCRP_HUD[28], 255);
-    TextDrawFont(g_NCRP_HUD[28], 4);
-    TextDrawSetProportional(g_NCRP_HUD[28], 1);
-
-    g_NCRP_HUD[29] = TextDrawCreate(532.000, 97.000, "LD_BEAT:chit");
-    TextDrawTextSize(g_NCRP_HUD[29], 23.000, 27.000);
-    TextDrawAlignment(g_NCRP_HUD[29], 1);
-    TextDrawColor(g_NCRP_HUD[29], -2139062017);
-    TextDrawSetShadow(g_NCRP_HUD[29], 0);
-    TextDrawSetOutline(g_NCRP_HUD[29], 0);
-    TextDrawBackgroundColor(g_NCRP_HUD[29], 255);
-    TextDrawFont(g_NCRP_HUD[29], 4);
-    TextDrawSetProportional(g_NCRP_HUD[29], 1);
-
-    g_NCRP_HUD[30] = TextDrawCreate(544.000, 101.500, "LD_BUM:blkdot");
-    TextDrawTextSize(g_NCRP_HUD[30], 59.000, 18.000);
-    TextDrawAlignment(g_NCRP_HUD[30], 1);
-    TextDrawColor(g_NCRP_HUD[30], -2139062017);
-    TextDrawSetShadow(g_NCRP_HUD[30], 0);
-    TextDrawSetOutline(g_NCRP_HUD[30], 0);
-    TextDrawBackgroundColor(g_NCRP_HUD[30], 255);
-    TextDrawFont(g_NCRP_HUD[30], 4);
-    TextDrawSetProportional(g_NCRP_HUD[30], 1);
-
      //NavHUD Global
     g_NavHUD[0] = TextDrawCreate(79.000, 188.000, "_");
     TextDrawLetterSize(g_NavHUD[0], 0.300, 2.899);

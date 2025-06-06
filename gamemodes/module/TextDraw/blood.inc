@@ -119,7 +119,7 @@
 	// TextDrawUseBox(TimeTD, 1);
 	// TextDrawBoxColor(TimeTD, 85);
 	// TextDrawTextSize(TimeTD, 0.000000, 19.000000);
-    TimeTD = TextDrawCreate(542.000, 4.000, "Time: ~g~12:56 ~w~Date: ~g~june 06, 2025");
+    TimeTD = TextDrawCreate(566.000, 4.000, "Time: ~g~12:56 ~w~Date: ~g~june 06, 2025");
     TextDrawLetterSize(TimeTD, 0.230, 1.098);
     TextDrawAlignment(TimeTD, 3);
     TextDrawColor(TimeTD, -1);

@@ -201,4 +201,3 @@
 - Location Display With Direction added
 - Intro Bug Fixed
 - Player ID shown in screen
-- 

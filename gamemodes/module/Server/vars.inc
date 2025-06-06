@@ -104,7 +104,7 @@ new PlayerText:WireTD[MAX_PLAYERS][4];
 new PlayerText:IDTD[MAX_PLAYERS][16];
 
 //NCRP v7 HUD
-new Text: g_NCRP_HUD[31];
+new Text: g_NCRP_HUD[28];
 new PlayerText: p_NCRP_HUD[MAX_PLAYERS][5];
 new Text: g_NavHUD[2];
 new PlayerText: p_NavHUD[MAX_PLAYERS];

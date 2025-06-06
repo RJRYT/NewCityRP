@@ -114,13 +114,14 @@
 	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][3], 1);
 
 	//JobHUD player
-	p_NCRP_HUD[playerid][4] = CreatePlayerTextDraw(playerid, 572.000, 104.000, "unemployed");
-	PlayerTextDrawLetterSize(playerid, p_NCRP_HUD[playerid][4], 0.170, 1.199);
-	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][4], 604.000, 69.000);
-	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][4], 2);
+	p_NCRP_HUD[playerid][4] = CreatePlayerTextDraw(playerid, 635.000, 111.000, "NCRP Citizen");
+	PlayerTextDrawLetterSize(playerid, p_NCRP_HUD[playerid][4], 0.219, 1.199);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][4], 3);
 	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][4], -1);
+	PlayerTextDrawUseBox(playerid, p_NCRP_HUD[playerid][4], 1);
+	PlayerTextDrawBoxColor(playerid, p_NCRP_HUD[playerid][4], 0);
 	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][4], 0);
-	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][4], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][4], 1);
 	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][4], 150);
 	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][4], 2);
 	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][4], 1);
@@ -149,10 +150,12 @@
 	PlayerTextDrawSetProportional(playerid, p_GpsHUD[playerid], 1);
 
 	//Citizen ID textdraw
-	p_IDHUD[playerid] = CreatePlayerTextDraw(playerid, 7.000, 425.000, "Citizen ID: ~g~0");
-	PlayerTextDrawLetterSize(playerid, p_IDHUD[playerid], 0.220, 1.199);
-	PlayerTextDrawAlignment(playerid, p_IDHUD[playerid], 1);
+	p_IDHUD[playerid] = CreatePlayerTextDraw(playerid, 635.000, 99.000, "Citizen ID: ~g~88");
+	PlayerTextDrawLetterSize(playerid, p_IDHUD[playerid], 0.219, 1.199);
+	PlayerTextDrawAlignment(playerid, p_IDHUD[playerid], 3);
 	PlayerTextDrawColor(playerid, p_IDHUD[playerid], -1);
+	PlayerTextDrawUseBox(playerid, p_IDHUD[playerid], 1);
+	PlayerTextDrawBoxColor(playerid, p_IDHUD[playerid], 0);
 	PlayerTextDrawSetShadow(playerid, p_IDHUD[playerid], 0);
 	PlayerTextDrawSetOutline(playerid, p_IDHUD[playerid], 1);
 	PlayerTextDrawBackgroundColor(playerid, p_IDHUD[playerid], 150);
