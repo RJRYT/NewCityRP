@@ -13007,7 +13007,7 @@ FUNCTION:SecondTimer()
 				       }
 				   }
 			   }
-		   }
+		    }
 		    if(GetPVarInt(i, "fueltd") == 1)
 		    {
 			    new gsid = GetNearbyGSstation(i);
@@ -21164,7 +21164,7 @@ public OnPlayerSpawn(playerid)
 	new idTD[50];
 	format(idTD, sizeof(idTD), "Citizen ID: ~g~%d", playerid);
 	PlayerTextDrawSetString(playerid, p_IDHUD[playerid], idTD);
-	PlayerTextDrawShowEx(playerid, p_IDHUD[playerid]);
+	if(!PI[playerid][pToggleTextdraws]) PlayerTextDrawShowEx(playerid, p_IDHUD[playerid]);
 	//GPS TD
 	if(PI[playerid][pGPSOn] && !PI[playerid][pToggleTextdraws])
 	{
@@ -67870,6 +67870,7 @@ CMD:toggle(playerid, params[])
 	        TextDrawHideForPlayer(playerid, TimeTD);
 			HideServerHUD(playerid);
 			HideNameTagTD(playerid);
+			PlayerTextDrawHide(playerid, p_IDHUD[playerid]);
 	        SCM(playerid, COLOR_AQUA, "Textdraws toggled. You will no longer see any textdraws.");
 	    }
 	    else
@@ -67896,6 +67897,7 @@ CMD:toggle(playerid, params[])
 	        PI[playerid][pToggleTextdraws] = 0;
 			InitServerHUD(playerid);
 			ShowNameTagTD(playerid);
+			PlayerTextDrawShowEx(playerid, p_IDHUD[playerid]);
 	        SCM(playerid, COLOR_AQUA, "Textdraws enabled. You will now see textdraws again.");
 	    }
 	}
@@ -92300,6 +92302,7 @@ stock DestroyServerHUD()
 stock UpdateHUDValues(playerid)
 {
 	if(!IsPlayerSpawned(playerid)) return 0;
+	if(PI[playerid][pToggleTextdraws]) return 0;
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], GetHUDValueFromPercentage(PI[playerid][pHealth]), 2.000);
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], GetHUDValueFromPercentage(PI[playerid][pArmor]), 2.000);
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], GetHUDValueFromPercentage(PI[playerid][pHunger]), 2.000);
