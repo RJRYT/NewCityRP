@@ -55,13 +55,13 @@
 	PlayerTextDrawSetProportional(playerid, IntroTD[playerid][3], 1);
 	PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][3], 0);
 
-	IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, 320.000000, 204.000000, "_");
+	IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, 437.000000, 204.000000, "_");
 	PlayerTextDrawFont(playerid, IntroTD[playerid][4], 1);
 	PlayerTextDrawLetterSize(playerid, IntroTD[playerid][4], 0.662499, 3.099997);
-	PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], 367.000000, 237.500000);
+	PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], 190.000000, 237.500000);
 	PlayerTextDrawSetOutline(playerid, IntroTD[playerid][4], 1);
 	PlayerTextDrawSetShadow(playerid, IntroTD[playerid][4], 0);
-	PlayerTextDrawAlignment(playerid, IntroTD[playerid][4], 2);
+	PlayerTextDrawAlignment(playerid, IntroTD[playerid][4], 1);
 	PlayerTextDrawColor(playerid, IntroTD[playerid][4], -1);
 	PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][4], -16776961);
 	PlayerTextDrawBoxColor(playerid, IntroTD[playerid][4], 233);
@@ -69,13 +69,13 @@
 	PlayerTextDrawSetProportional(playerid, IntroTD[playerid][4], 1);
 	PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][4], 0);
 
-	IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, 410.000000, 237.000000, "_");
+	IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, 440.000000, 237.000000, "_");
 	PlayerTextDrawFont(playerid, IntroTD[playerid][5], 1);
 	PlayerTextDrawLetterSize(playerid, IntroTD[playerid][5], 0.670831, 0.799996);
-	PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], 369.000000, 53.500000);
+	PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], 360.000000, 53.500000);
 	PlayerTextDrawSetOutline(playerid, IntroTD[playerid][5], 1);
 	PlayerTextDrawSetShadow(playerid, IntroTD[playerid][5], 0);
-	PlayerTextDrawAlignment(playerid, IntroTD[playerid][5], 2);
+	PlayerTextDrawAlignment(playerid, IntroTD[playerid][5], 1);
 	PlayerTextDrawColor(playerid, IntroTD[playerid][5], -1);
 	PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][5], -16776961);
 	PlayerTextDrawBoxColor(playerid, IntroTD[playerid][5], 255);

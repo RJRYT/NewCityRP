@@ -71,3 +71,90 @@
 	PlayerTextDrawUseBox(playerid, DrugUseEffect[playerid], 1);
 	PlayerTextDrawSetProportional(playerid, DrugUseEffect[playerid], 1);
 	PlayerTextDrawSetSelectable(playerid, DrugUseEffect[playerid], 0);
+
+	//NCRP V7 HUD Progressbars
+	p_NCRP_HUD[playerid][0] = CreatePlayerTextDraw(playerid, 615.000, 431.000, "LD_BUM:blkdot");
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], 12.000, 2.000);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][0], 1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][0], -1306385665);
+	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][0], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][0], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][0], 255);
+	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][0], 4);
+	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][0], 1);
+
+	p_NCRP_HUD[playerid][1] = CreatePlayerTextDraw(playerid, 615.000, 399.000, "LD_BUM:blkdot");
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], 12.000, 2.000);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][1], 1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][1], -1);
+	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][1], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][1], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][1], 255);
+	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][1], 4);
+	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][1], 1);
+
+	p_NCRP_HUD[playerid][2] = CreatePlayerTextDraw(playerid, 615.000, 367.000, "LD_BUM:blkdot");
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], 12.000, 2.000);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][2], 1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][2], -12254977);
+	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][2], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][2], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][2], 255);
+	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][2], 4);
+	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][2], 1);
+
+	p_NCRP_HUD[playerid][3] = CreatePlayerTextDraw(playerid, 615.000, 335.000, "LD_BUM:blkdot");
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], 12.000, 2.000);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][3], 1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][3], -1);
+	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][3], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][3], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][3], 255);
+	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][3], 4);
+	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][3], 1);
+
+	//JobHUD player
+	p_NCRP_HUD[playerid][4] = CreatePlayerTextDraw(playerid, 572.000, 104.000, "unemployed");
+	PlayerTextDrawLetterSize(playerid, p_NCRP_HUD[playerid][4], 0.170, 1.199);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][4], 604.000, 69.000);
+	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][4], 2);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][4], -1);
+	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][4], 0);
+	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][4], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][4], 150);
+	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][4], 2);
+	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][4], 1);
+
+	//NavHUD Player Textdraw
+	p_NavHUD[playerid] = CreatePlayerTextDraw(playerid, 79.000, 202.000, "Distance Left: 1589.46M");
+	PlayerTextDrawLetterSize(playerid, p_NavHUD[playerid], 0.180, 1.099);
+	PlayerTextDrawTextSize(playerid, p_NavHUD[playerid], 12.000, 105.000);
+	PlayerTextDrawAlignment(playerid, p_NavHUD[playerid], 2);
+	PlayerTextDrawColor(playerid, p_NavHUD[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, p_NavHUD[playerid], 1);
+	PlayerTextDrawSetOutline(playerid, p_NavHUD[playerid], 1);
+	PlayerTextDrawBackgroundColor(playerid, p_NavHUD[playerid], 150);
+	PlayerTextDrawFont(playerid, p_NavHUD[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, p_NavHUD[playerid], 1);
+
+	//GpsHUD player textdraw
+	p_GpsHUD[playerid] = CreatePlayerTextDraw(playerid, 636.000, 436.000, "Location");
+	PlayerTextDrawLetterSize(playerid, p_GpsHUD[playerid], 0.200, 0.899);
+	PlayerTextDrawAlignment(playerid, p_GpsHUD[playerid], 3);
+	PlayerTextDrawColor(playerid, p_GpsHUD[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, p_GpsHUD[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, p_GpsHUD[playerid], 0);
+	PlayerTextDrawBackgroundColor(playerid, p_GpsHUD[playerid], 150);
+	PlayerTextDrawFont(playerid, p_GpsHUD[playerid], 2);
+	PlayerTextDrawSetProportional(playerid, p_GpsHUD[playerid], 1);
+
+	//Citizen ID textdraw
+	p_IDHUD[playerid] = CreatePlayerTextDraw(playerid, 7.000, 425.000, "Citizen ID: ~g~0");
+	PlayerTextDrawLetterSize(playerid, p_IDHUD[playerid], 0.220, 1.199);
+	PlayerTextDrawAlignment(playerid, p_IDHUD[playerid], 1);
+	PlayerTextDrawColor(playerid, p_IDHUD[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, p_IDHUD[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, p_IDHUD[playerid], 1);
+	PlayerTextDrawBackgroundColor(playerid, p_IDHUD[playerid], 150);
+	PlayerTextDrawFont(playerid, p_IDHUD[playerid], 2);
+	PlayerTextDrawSetProportional(playerid, p_IDHUD[playerid], 1);

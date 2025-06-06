@@ -103,6 +103,14 @@ new PlayerText:WireTD[MAX_PLAYERS][4];
 // showidtd
 new PlayerText:IDTD[MAX_PLAYERS][16];
 
+//NCRP v7 HUD
+new Text: g_NCRP_HUD[31];
+new PlayerText: p_NCRP_HUD[MAX_PLAYERS][5];
+new Text: g_NavHUD[2];
+new PlayerText: p_NavHUD[MAX_PLAYERS];
+new PlayerText: p_GpsHUD[MAX_PLAYERS];
+new PlayerText: p_IDHUD[MAX_PLAYERS];
+
 //bank//////////////
 new PlayerText:BankReceiptTD[MAX_PLAYERS][8];
 new PlayerText:BankTD[MAX_PLAYERS][38];
@@ -127,8 +135,8 @@ new InsideTut[MAX_PLAYERS];
 // Login/Register Textdraws by RJRYT
 new PlayerText:IntroTD[MAX_PLAYERS][7];
 new introTimer[MAX_PLAYERS];
-new Float:introNameX[MAX_PLAYERS] = {320.0,...}, Float:introNameY[MAX_PLAYERS] = {204.0,...};
-new Float:introVersionX[MAX_PLAYERS] = {410.0,...}, Float:introVersionY[MAX_PLAYERS] = {237.0,...};
+new Float:introNameX[MAX_PLAYERS] = {190.0,...};
+new Float:introVersionX[MAX_PLAYERS] = {360.0,...};
 
 //PostRegister Textdraw
 new PlayerText: PostRegister[MAX_PLAYERS][28];
@@ -137,10 +145,6 @@ new PR_SelectedSkin[MAX_PLAYERS] = {1, ...};
 //Choose Spawn Location
 new Text:ChooseSwnLoc[29];
 new spwn_SelectedLoc[MAX_PLAYERS] = {0, ...};
-
-//Bottom Bar
-new Text:PBottomBarGlobal[13];
-new PlayerText:PBottomBarPlayer[MAX_PLAYERS][13];
 
 new PlayerText:PullDraw[MAX_PLAYERS][12];
 

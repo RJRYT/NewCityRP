@@ -386,16 +386,12 @@
 	PlayerTextDrawSetProportional(playerid, Notification[playerid][27], 1);
 	PlayerTextDrawSetSelectable(playerid, Notification[playerid][27], 0);
 
-	Notification[playerid][28]  = CreatePlayerTextDraw(playerid, 10.000000, 424.000000, "priorty activity : available");
-	PlayerTextDrawFont(playerid, Notification[playerid][28] , 2);
-	PlayerTextDrawLetterSize(playerid, Notification[playerid][28] , 0.183333, 1.100000);
-	PlayerTextDrawTextSize(playerid, Notification[playerid][28] , 400.000000, 17.000000);
-	PlayerTextDrawSetOutline(playerid, Notification[playerid][28] , 1);
-	PlayerTextDrawSetShadow(playerid, Notification[playerid][28] , 0);
-	PlayerTextDrawAlignment(playerid, Notification[playerid][28] , 1);
-	PlayerTextDrawColor(playerid, Notification[playerid][28] , -1);
-	PlayerTextDrawBackgroundColor(playerid, Notification[playerid][28] , 255);
-	PlayerTextDrawBoxColor(playerid, Notification[playerid][28] , 50);
-	PlayerTextDrawUseBox(playerid, Notification[playerid][28] , 0);
-	PlayerTextDrawSetProportional(playerid, Notification[playerid][28] , 1);
-	PlayerTextDrawSetSelectable(playerid, Notification[playerid][28] , 0);
+	Notification[playerid][28] = CreatePlayerTextDraw(playerid, 7.000, 435.000, "priorty activity : available");
+	PlayerTextDrawLetterSize(playerid, Notification[playerid][28], 0.220, 1.199);
+	PlayerTextDrawAlignment(playerid, Notification[playerid][28], 1);
+	PlayerTextDrawColor(playerid, Notification[playerid][28], -1);
+	PlayerTextDrawSetShadow(playerid, Notification[playerid][28], 0);
+	PlayerTextDrawSetOutline(playerid, Notification[playerid][28], 1);
+	PlayerTextDrawBackgroundColor(playerid, Notification[playerid][28], 150);
+	PlayerTextDrawFont(playerid, Notification[playerid][28], 2);
+	PlayerTextDrawSetProportional(playerid, Notification[playerid][28], 1);

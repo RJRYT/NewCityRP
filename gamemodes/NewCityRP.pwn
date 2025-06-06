@@ -610,13 +610,14 @@ FUNCTION:Nav_RefreshTimer(playerid)
 	new Float:mesafe, str[32];
 	mesafe = GetPlayerDistanceFromPoint(playerid, pPos[0], pPos[1], pPos[2]);
 	format(str, sizeof(str), "Distance Left: ~y~%0.2fm", mesafe);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][11], str);
+	PlayerTextDrawSetString(playerid, p_NavHUD[playerid], str);
 	if(IsPlayerInRangeOfPoint(playerid, 10.0, pPos[0], pPos[1], pPos[2]))
 	{
 		KillTimer(PI[playerid][pNavTimer]);
 		DestroyDynamicObject(PI[playerid][pNavObj]);
-		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][11]);	
-		TextDrawHideForPlayer(playerid, PBottomBarGlobal[12]);
+		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
+		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
+		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
 		DisablePlayerCheckpoint(playerid);
 		PlayerPlaySound(playerid,1137,0.0,0.0,0.0);
 		PI[playerid][pNavState] = 0;
@@ -647,8 +648,9 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 			KillTimer(PI[playerid][pNavTimer]);
 			PI[playerid][pNavTimer] = SetTimerEx("Nav_RefreshTimer", 100, true, "d", playerid);
 			if(!PI[playerid][pToggleTextdraws]){
-				PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][11]);
-				TextDrawShowForPlayer(playerid, PBottomBarGlobal[12]);
+				PlayerTextDrawShowEx(playerid, p_NavHUD[playerid]);
+				TextDrawShowForPlayer(playerid, g_NavHUD[0]);
+				TextDrawShowForPlayer(playerid, g_NavHUD[1]);
 			}
 			PlayerPlaySound(playerid,1139,0.0,0.0,0.0);
 			PI[playerid][pNavState] = 1;
@@ -1682,7 +1684,7 @@ FUNCTION:pollend(playerid)
 FUNCTION:AutoMessage() {
 	new string[138];
 	format(string, sizeof(string), "%s", AutoMessages[random(sizeof(AutoMessages))]);
-	foreach(new i : Player){
+	foreach(new i : Player) if(IsPlayerSpawned(i)) {
 	    NotifyPlayer(i, 7, string, 15000);
  	}
 	return 1;
@@ -4366,12 +4368,12 @@ GivePlayerDirtyCash(playerid, amount)
 		if(amount < 0)
 		{
             format(string, sizeof(string), "~r~%d $ ~w~black money has debited from your ~g~wallet", amount);
-	        NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Black Money Debit", string, "hud:radar_cash");
 		}
 		if(amount > 0)
 		{
             format(string, sizeof(string), "~g~%d $ ~w~ black money has credited to your wallet", amount);
-        	NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Black Money Credit", string, "hud:radar_cash");
 		}
 		new id = Inventory_Add(playerid, "Black Money", 1550, amount);
 		if(id < 0) return id;
@@ -4416,7 +4418,7 @@ GivePlayerCash(playerid, amount)
 		if(amount < 0)
 		{
             format(string, sizeof(string), "~r~%d $ ~w~has debited from your ~g~wallet", amount);
-	        NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Cash Debit", string, "hud:radar_cash");
 	        new rate = amount-(amount*2);
 	        new money = GetPlayerCash(playerid), balance = 0;
 	        if(rate > money)
@@ -4434,7 +4436,7 @@ GivePlayerCash(playerid, amount)
 		if(amount > 0)
 		{
             format(string, sizeof(string), "~g~%d $ ~w~has credited to your wallet", amount);
-        	NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Cash Credit", string, "hud:radar_cash");
 			if(Inventory_Add(playerid, "white money", 1212, amount) < 0) 
 			{
 				DropItemEx(playerid, "white money", amount);
@@ -4452,12 +4454,12 @@ GivePlayerGold(playerid, amount)
 		if(amount < 0)
 		{
             format(string, sizeof(string), "~r~%d ~w~gold has debited from your ~g~wallet", amount);
-	        NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Gold Debit", string, "hud:radar_cash");
 		}
 		if(amount > 0)
 		{
             format(string, sizeof(string), "~g~%d ~w~ gold has credited to your wallet", amount);
-        	NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Gold Credit", string, "hud:radar_cash");
 		}
 		new id = Inventory_Add(playerid, "Gold", 19941, amount);
 		if(id < 0) return id;
@@ -5615,15 +5617,30 @@ LoadServerInfo()
 
 RefreshTime()
 {
-	new hour, minute, string[12];
+	new hour, minute, string[100], monthStr[50], month, date, year;
 
 	gettime(hour, minute);
+	getdate(year, month, date);
 	if(hour>12) hour-=12;
 	else if(hour==0) hour=12;
-    format(string, sizeof(string), "%02d:%02d", hour, minute);
+	switch(month)
+	{
+	    case 1: monthStr = "January";
+	    case 2: monthStr = "February";
+	    case 3: monthStr = "March";
+	    case 4: monthStr = "April";
+	    case 5: monthStr = "May";
+	    case 6: monthStr = "June";
+	    case 7: monthStr = "July";
+	    case 8: monthStr = "August";
+	    case 9: monthStr = "September";
+	    case 10: monthStr = "October";
+	    case 11: monthStr = "November";
+	    case 12: monthStr = "December";
+	}
+    format(string, sizeof(string), "Time: ~g~%02d:%02d ~w~Date: ~g~%s %02d, %i", hour, minute, monthStr, date, year);
 	TextDrawSetString(TimeTD, string);
 }
-
 
 GetBankRobbers()
 {
@@ -8567,13 +8584,11 @@ stock SetPlayerHigh(playerid, toggle) // 0 = Not high, 1 = High
 
 // Jeck
 stock ShowGPSTextdraw(playerid) {
-	TextDrawShowForPlayer(playerid, PBottomBarGlobal[11]);
-	PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][10]);
+	PlayerTextDrawShowEx(playerid, p_GpsHUD[playerid]);
 }
 
 stock HideGPSTextdraw(playerid) {
-	TextDrawHideForPlayer(playerid, PBottomBarGlobal[11]);
-	PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][10]);
+	PlayerTextDrawHide(playerid, p_GpsHUD[playerid]);
 }
 stock ShowStonedTextdraw(playerid) {
 	PlayerTextDrawShowEx(playerid, DrugUseEffect[playerid]);
@@ -12922,7 +12937,7 @@ FUNCTION:SecondTimer()
 		    AFKCheck(i);
 			AntiCarSurf(i);
 			SavePlayerVariables(i);
-			UpdateBottomBar(i);
+			UpdateHUDValues(i);
 			UpdateSmoking(i);
 			UpdatePhoneTime(i);
 			if(PI[i][pOnCall] == 1) UpdatePhoneCallTime(i);
@@ -13188,15 +13203,31 @@ FUNCTION:SecondTimer()
 				        HideGPSTextdraw(i);
 					}
 				    else {
-						new Float:rz;
+						new Float:rz, String[10], output[100];
 						if(IsPlayerInAnyVehicle(i)) {
 							GetVehicleZAngle(GetPlayerVehicleID(i), rz);
 						}
 						else {
 							GetPlayerFacingAngle(i, rz);
 						}
-
-						PlayerTextDrawSetString(i, PBottomBarPlayer[i][10], GetPlayerZoneName(i));
+						if(rz >= 348.75 || rz < 11.25) String = "N";
+						else if(rz >= 326.25 && rz < 348.75) String = "NNE";
+						else if(rz >= 303.75 && rz < 326.25) String = "NE";
+						else if(rz >= 281.25 && rz < 303.75) String = "ENE";
+						else if(rz >= 258.75 && rz < 281.25) String = "E";
+						else if(rz >= 236.25 && rz < 258.75) String = "ESE";
+						else if(rz >= 213.75 && rz < 236.25) String = "SE";
+						else if(rz >= 191.25 && rz < 213.75) String = "SSE";
+						else if(rz >= 168.75 && rz < 191.25) String = "S";
+						else if(rz >= 146.25 && rz < 168.75) String = "SSW";
+						else if(rz >= 123.25 && rz < 146.25) String = "SW";
+						else if(rz >= 101.25 && rz < 123.25) String = "WSW";
+						else if(rz >= 78.75 && rz < 101.25) String = "W";
+						else if(rz >= 56.25 && rz < 78.75) String = "WNW";
+						else if(rz >= 33.75 && rz < 56.25) String = "NW";
+						else if(rz >= 11.5 && rz < 33.75) String = "NNW";
+						format(output, sizeof(output), "~w~%s ~y~i~w~ %s", GetPlayerZoneName(i), String);
+						PlayerTextDrawSetString(i, p_GpsHUD[i], output);
 					}
 				}
 				if(PI[i][pWatchOn])
@@ -15659,10 +15690,10 @@ FUNCTION:OnPlayerSpawnImpoundVehicle(playerid, parked)
 
 			ReloadVehicle(vehicleid);
 			if(IsLawEnforcement(playerid))
-			      NotifyPlayer(playerid, 1, "Vehicle Released .");
+				  ShowNotification(playerid, "Motor Vehicle Department", "Vehicle Released.", "hud:radar_police");
 			
 			else{
-			     NotifyPlayer(playerid, 1, "You have paid $5000 to Release The Vehicle");
+				 ShowNotification(playerid, "Motor Vehicle Department", "You have paid $5000 to Release The Vehicle", "hud:radar_police");
 			     GivePlayerCash(playerid, -5000);
 				 AddToTaxVault(5000);
 			}
@@ -17584,42 +17615,14 @@ FUNCTION:AtmApply(playerid)
 
 FUNCTION:TickTimerIntro(playerid)
 {
-	if(introNameX[playerid] <= 560) {
+	if(introNameX[playerid] <= 433) {
 		new Float:temp = introNameX[playerid]+1.0;
-		PlayerTextDrawHideEx(playerid, IntroTD[playerid][4]);
-		PlayerTextDrawDestroy(playerid, IntroTD[playerid][4]);
-		IntroTD[playerid][4] = CreatePlayerTextDraw(playerid, temp, introNameY[playerid], "_");
-		PlayerTextDrawFont(playerid, IntroTD[playerid][4], 1);
-		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][4], 0.662499, 3.099997);
-		PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], 367.000000, 237.500000);
-		PlayerTextDrawSetOutline(playerid, IntroTD[playerid][4], 1);
-		PlayerTextDrawSetShadow(playerid, IntroTD[playerid][4], 0);
-		PlayerTextDrawAlignment(playerid, IntroTD[playerid][4], 2);
-		PlayerTextDrawColor(playerid, IntroTD[playerid][4], -1);
-		PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][4], -16776961);
-		PlayerTextDrawBoxColor(playerid, IntroTD[playerid][4], 233);
-		PlayerTextDrawUseBox(playerid, IntroTD[playerid][4], 1);
-		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][4], 1);
-		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][4], 0);
+		PlayerTextDrawTextSize(playerid, IntroTD[playerid][4], temp, 237.500000);
 		PlayerTextDrawShow(playerid, IntroTD[playerid][4]);
 		introNameX[playerid]=temp;
-	} else if(introVersionX[playerid] <= 470) {
+	} else if(introVersionX[playerid] <= 436) {
 		new Float:temp = introVersionX[playerid]+1.0;
-		PlayerTextDrawHideEx(playerid, IntroTD[playerid][5]);
-		PlayerTextDrawDestroy(playerid, IntroTD[playerid][5]);
-		IntroTD[playerid][5] = CreatePlayerTextDraw(playerid, temp, introVersionY[playerid], "_");
-		PlayerTextDrawFont(playerid, IntroTD[playerid][5], 1);
-		PlayerTextDrawLetterSize(playerid, IntroTD[playerid][5], 0.670831, 0.799996);
-		PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], 369.000000, 53.500000);
-		PlayerTextDrawSetOutline(playerid, IntroTD[playerid][5], 1);
-		PlayerTextDrawSetShadow(playerid, IntroTD[playerid][5], 0);
-		PlayerTextDrawAlignment(playerid, IntroTD[playerid][5], 2);
-		PlayerTextDrawColor(playerid, IntroTD[playerid][5], -1);
-		PlayerTextDrawBackgroundColor(playerid, IntroTD[playerid][5], -16776961);
-		PlayerTextDrawBoxColor(playerid, IntroTD[playerid][5], 255);
-		PlayerTextDrawUseBox(playerid, IntroTD[playerid][5], 1);
-		PlayerTextDrawSetProportional(playerid, IntroTD[playerid][5], 1);
-		PlayerTextDrawSetSelectable(playerid, IntroTD[playerid][5], 0);
+		PlayerTextDrawTextSize(playerid, IntroTD[playerid][5], temp, 53.500000);
 		PlayerTextDrawShow(playerid, IntroTD[playerid][5]);
 		introVersionX[playerid]=temp;
 	} else {
@@ -20528,9 +20531,9 @@ public OnGameModeInit()
     #include "module/TextDraw/public.inc"
     #include "module/TextDraw/nametag.inc"
     #include "module/TextDraw/blood.inc"
-	#include "module/TextDraw/bottombarglobal.inc"
 	#include "module/TextDraw/chooseLoc.inc"
 	#include "module/TextDraw/announce.inc"
+	#include "module/TextDraw/serverHUD.inc"
 	
 	for(new i = 0; i < sizeof(allsaintsPositions); i ++)
 	{
@@ -20736,7 +20739,7 @@ public OnGameModeExit()
 	        DestroyObject(i);
 		}
 	}
-	DestroyBottomBar();
+	DestroyServerHUD();
 	KillTimer(FlashTimer);
 	mysql_close(connectionID);
 
@@ -20792,7 +20795,7 @@ public OnPlayerDisconnect(playerid, reason)
 	new string[150];
     format(string, sizeof(string), "> %s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
-	RemovePlayerBottomBar(playerid);
+	RemovePlayerServerHUD(playerid);
 	HidePlayerIntroTextdraw(playerid);
 	PI[playerid][pConstructionWork] = 0;
 	PI[playerid][pGodMod] = 0;
@@ -20847,6 +20850,7 @@ public OnPlayerDisconnect(playerid, reason)
 	Bit_Off(arrPlayerBits[playerid], taketest_bitState);
 	TerminateInfo(playerid, reason);
 	ResetNCRPV6PhoneVars(playerid);
+	PlayerTextDrawHide(playerid, p_IDHUD[playerid]);
 	gOnline -= 1;
 	if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
         PlayerRobberyData[playerid][rejoinTime] = GetTickCount();
@@ -20875,8 +20879,8 @@ stock HidePlayerIntroTextdraw(playerid) {
 		PlayerTextDrawDestroy(playerid, IntroTD[playerid][i]);
 		IntroTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
 	}
-	introNameX[playerid] = 320.0;
-	introVersionX[playerid] = 410.0;
+	introNameX[playerid] = 190.0;
+	introVersionX[playerid] = 360.0;
 }
 
 public OnPlayerRequestClass(playerid, classid)
@@ -21011,7 +21015,7 @@ public OnPlayerSpawn(playerid)
 	FCNPC_ShowInTabListForPlayer(Vale_Id, playerid);
 	FCNPC_ShowInTabListForPlayer(Doc_Id, playerid);
 	ResetChatBotVar(playerid);
-	InitBottomBar(playerid);
+	InitServerHUD(playerid);
 	ShowNameTagTD(playerid);
     
 	if(TeleportToPoint[playerid] != -1)
@@ -21156,7 +21160,17 @@ public OnPlayerSpawn(playerid)
 	{
 		printf("[DEBUG] PointStarted is %d, skipping check for player %d", PointStarted, playerid);
 	}
-
+	//CitizenID TD
+	new idTD[50];
+	format(idTD, sizeof(idTD), "Citizen ID: ~g~%d", playerid);
+	PlayerTextDrawSetString(playerid, p_IDHUD[playerid], idTD);
+	PlayerTextDrawShowEx(playerid, p_IDHUD[playerid]);
+	//GPS TD
+	if(PI[playerid][pGPSOn] && !PI[playerid][pToggleTextdraws])
+	{
+	    PlayerTextDrawSetString(playerid, p_GpsHUD[playerid], "Loading...");
+	    ShowGPSTextdraw(playerid);
+	}
 	return 1;
 }
 
@@ -22574,7 +22588,7 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 
 			ApplyAnimation(playerid, "CRACK", "crckdeth2", 4.1, 0, 0, 0, 1, 0, 1);
             PlayerPlaySound(playerid, 6003, 0.0, 0.0, 0.0);
-			NotifyPlayer(playerid, 3, "~r~You are tazed ");
+			NotifyPlayer(playerid, 5, "~r~You are tazed");
 			SendProximityMessage(issuerid, 20.0, SERVER_COLOR, "**{C2A2DA} %s aims their tazer full of electricity at %s and stuns them.", GetRPName(issuerid), GetRPName(playerid));
 			return 0;
 		}
@@ -25076,23 +25090,23 @@ public OnPlayerCommandReceived(playerid, cmd[], params[], flags)
 
 	if(!PI[playerid][pLogged])
 	{
-	    NotifyPlayer(playerid, 2, "~y~You cannot use commands if you're not logged in.");
+		ShowNotification(playerid, "New City Roleplay", "~y~You cannot use commands if you're not logged in.");
 		return 0;
 	}
 	if(GetPlayerState(playerid) == PLAYER_STATE_WASTED)
 	{
-	    NotifyPlayer(playerid, 2, "~y~You are currently dead. Commands are disabled.");
+		ShowNotification(playerid, "New City Roleplay", "~y~You are currently dead. Commands are disabled.");
     	return 0;
 	}
 	if(PI[playerid][pMuted])
 	{
-	    NotifyPlayer(playerid, 2, "~y~You are currently muted. Commands are disabled.");
+		ShowNotification(playerid, "New City Roleplay", "~y~You are currently muted. Commands are disabled.");
         return 0;
 	}
 	if(++PI[playerid][pSpamTime] >= 4 && PI[playerid][pAdmin] < 2)
 	{
 	    PI[playerid][pMuted] = 10;
-	    SCM(playerid, COLOR_YELLOW, " You've been temporarily muted for ten seconds due to suspected flooding.");
+		ShowNotification(playerid, "New City Roleplay", "~y~You've been temporarily muted for ten seconds due to suspected flooding.");
 	    return 0;
 	}
 	if(PI[playerid][pAdmin] < 7 && CheckServerAd(params))
@@ -26061,8 +26075,9 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	{
 		KillTimer(PI[playerid][pNavTimer]);
 		DestroyDynamicObject(PI[playerid][pNavObj]);
-		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][11]);	
-		TextDrawHideForPlayer(playerid, PBottomBarGlobal[12]);
+		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
+		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
+		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
 		PlayerPlaySound(playerid,1150,0.0,0.0,0.0);
 		DisablePlayerCheckpoint(playerid);
 		PI[playerid][pNavState] = 0;
@@ -27516,10 +27531,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			new string[210];
 			format(string, sizeof(string), "~g~%s ~w~has transferred ~g~$%i~w~ to your bank account.", GetRPName(playerid), amount);
-			NotifyPlayer(targetid, 1, string);
+			ShowNotification(targetid, "Money Transfer", string, "hud:radar_cash");
 
 			format(string, sizeof(string), "You have transferred~g~ $%i~w~ to~g~ %s. ~w~Your new balance is~g~ $%i.", amount, GetRPName(targetid), PI[playerid][pBank]);
-			NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Money Transfer", string, "hud:radar_cash");
 			PhoneInfo[playerid][GPay_CashSndId] = -1;
 		}
 	}
@@ -27898,10 +27913,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			new string[210];
 			format(string, sizeof(string), "~g~%s ~w~has transferred ~g~$%i~w~ to your bank account.", GetRPName(playerid), amount);
-			NotifyPlayer(targetid, 1, string);
+			ShowNotification(targetid, "Money Transfer", string, "hud:radar_cash");
 
 			format(string, sizeof(string), "You have transferred~g~ $%i~w~ to~g~ %s. ~w~Your new balance is~g~ $%i.", amount, GetRPName(targetid), PhoneInfo[playerid][Wallet_Balance]);
-			NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Money Transfer", string, "hud:radar_cash");
 			DeletePVar(playerid, "Wallet_SndID");
 		}
 	}
@@ -27982,7 +27997,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			new string[210];
 			format(string, sizeof(string), "~w~You transferred ~g~$%i~w~ to your wallet.", amount);
-			NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Money Transfer", string, "hud:radar_cash");
 		}
 	}
 	if(dialogid == DIALOG_PHONE_RECHARGE)
@@ -28309,10 +28324,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
 			new string[510];
 	    	format(string, sizeof(string), "~g~%s ~w~has transferred ~g~$%i~w~ to your bank account.", GetRPName(playerid), strval(inputtext));
-    	    NotifyPlayer(targetid, 1, string);
+    	    ShowNotification(targetid, "Money Transfer", string, "hud:radar_cash");
 
         	format(string, sizeof(string), "You have transferred~g~ $%i~w~ to~g~ %s. ~w~Your new balance is~g~ $%i.", strval(inputtext), GetRPName(targetid), PI[playerid][pBank]);
-        	NotifyPlayer(playerid, 1, string);
+			ShowNotification(playerid, "Money Transfer", string, "hud:radar_cash");
 		}
 	}
 	if(dialogid == DIALOG_DRUGBUY)
@@ -67853,7 +67868,7 @@ CMD:toggle(playerid, params[])
 	        }
 	        PI[playerid][pToggleTextdraws] = 1;
 	        TextDrawHideForPlayer(playerid, TimeTD);
-			HidePlayerBottomBar(playerid);
+			HideServerHUD(playerid);
 			HideNameTagTD(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws toggled. You will no longer see any textdraws.");
 	    }
@@ -67879,7 +67894,7 @@ CMD:toggle(playerid, params[])
 	            PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
 	        }
 	        PI[playerid][pToggleTextdraws] = 0;
-			InitBottomBar(playerid);
+			InitServerHUD(playerid);
 			ShowNameTagTD(playerid);
 	        SCM(playerid, COLOR_AQUA, "Textdraws enabled. You will now see textdraws again.");
 	    }
@@ -68590,8 +68605,9 @@ CMD:cancelcp(playerid, params[])
 	{
 		KillTimer(PI[playerid][pNavTimer]);
 		DestroyDynamicObject(PI[playerid][pNavObj]);
-		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][11]);	
-		TextDrawHideForPlayer(playerid, PBottomBarGlobal[12]);
+		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
+		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
+		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
 		PlayerPlaySound(playerid,1137,0.0,0.0,0.0);
 		PI[playerid][pNavState] = 0;
 		PI[playerid][pNavX] = 0.0;
@@ -80507,7 +80523,7 @@ CMD:gps(playerid, params[])
 
 	    PI[playerid][pGPSOn] = 1;
 
-	    PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][10], "Loading...");
+	    PlayerTextDrawSetString(playerid, p_GpsHUD[playerid], "Loading...");
 	    ShowGPSTextdraw(playerid);
 	}
 	else
@@ -92224,7 +92240,6 @@ stock CreatePlayerTextDraws(playerid)
     #include "module/TextDraw/login.inc"
     #include "module/TextDraw/bank.inc"
 	#include "module/TextDraw/influence.inc"
-	#include "module/TextDraw/bottombarplayer.inc"
 }
 stock ShowNameTagTD(playerid)
 {
@@ -92234,76 +92249,66 @@ stock ShowNameTagTD(playerid)
 		}
 	}
 }
-stock InitBottomBar(playerid)
-{
-	if(!PI[playerid][pToggleTextdraws]){
-		for(new i = 0; i < 11; i++){
-			TextDrawShowForPlayer(playerid, PBottomBarGlobal[i]);
-		}
-		for(new i = 0; i < 10; i++){
-			PlayerTextDrawShowEx(playerid, PBottomBarPlayer[playerid][i]);
-		}
-	}
-}
-// stock InfBar(playerid)
-// {
-// 	if(!PI[playerid][pToggleTextdraws]){
-// 		for(new i = 0; i < 11; i++){
-// 			TextDrawShowForPlayer(playerid, infbar[i]);
-// 		}
-// 	}
-// }
+
 stock HideNameTagTD(playerid)
 {
 	for(new i = 0; i < 24; i++){
 		TextDrawHideForPlayer(playerid, NCRPNameTag[i]);
 	}
 }
-stock HidePlayerBottomBar(playerid)
-{
-	for(new i = 0;i<=12;i++){
-		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][i]);
-	}
-	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
-		TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
-	}
-}
-stock RemovePlayerBottomBar(playerid)
-{
-	for(new i = 0;i<=12;i++){
-		PlayerTextDrawHide(playerid, PBottomBarPlayer[playerid][i]);
-		PlayerTextDrawDestroy(playerid, PBottomBarPlayer[playerid][i]);
-	}
-	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
-		if(IsValidDynamicTextDraw(PBottomBarGlobal[i])) TextDrawHideForPlayer(playerid, PBottomBarGlobal[i]);
-	}
-}
-stock DestroyBottomBar()
-{
-	for(new i = 0; i <= sizeof(PBottomBarGlobal)-1; i++){
-		if(IsValidDynamicTextDraw(PBottomBarGlobal[i])) TextDrawDestroy(PBottomBarGlobal[i]);
-	}
-}
-stock UpdateBottomBar(playerid)
-{
-	new string[180];
-    new date[3];
-    gettime(date[0], date[1], date[2]);
-	if(date[0]>12) date[0]-=12;
-	else if(date[0]==0) date[0]=12;
-	format(string, sizeof(string), "%02d:%02d", date[0], date[1]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][0], string);
 
-	if(PI[playerid][pGang] >= 0) {
-		format(string, sizeof(string), "%s", GangInfo[PI[playerid][pGang]][gName]);
-	} else if(PI[playerid][pFaction] >= 0) {
-		format(string, sizeof(string), "%s", FactionInfo[PI[playerid][pFaction]][fName]);
-	} else {
-		format(string, sizeof(string), "NCRP CITIZEN");
+//New Hunger/water/health/armor HUD
+stock Float:GetHUDValueFromPercentage(Float:percentage)
+{
+    if (percentage < 0.0) percentage = 0.0;
+    if (percentage > 100.0) percentage = 100.0;
+    return (percentage / 100.0) * 12.0;
+}
+
+stock InitServerHUD(playerid)
+{
+	if(!PI[playerid][pToggleTextdraws]){
+		for(new i = 0; i < 31; i++) TextDrawShowForPlayer(playerid, g_NCRP_HUD[i]);
+		for(new i = 0; i < 5; i++) PlayerTextDrawShowEx(playerid, p_NCRP_HUD[playerid][i]);
 	}
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][4], string);
-		
-	if(PI[playerid][pJob] == JOB_FARMER ) {
+}
+
+stock HideServerHUD(playerid)
+{
+	for(new i = 0; i < 5; i++) PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
+	for(new i = 0; i < 31; i++) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
+}
+
+stock RemovePlayerServerHUD(playerid)
+{
+	for(new i = 0; i < 5; i++){
+		PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
+		PlayerTextDrawDestroy(playerid, p_NCRP_HUD[playerid][i]);
+	}
+	for(new i = 0; i < 31; i++){
+		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
+	}
+}
+
+stock DestroyServerHUD()
+{
+	for(new i = 0; i < 31; i++){
+		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawDestroy(g_NCRP_HUD[i]);
+	}
+}
+
+stock UpdateHUDValues(playerid)
+{
+	if(!IsPlayerSpawned(playerid)) return 0;
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], GetHUDValueFromPercentage(PI[playerid][pHealth]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], GetHUDValueFromPercentage(PI[playerid][pArmor]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], GetHUDValueFromPercentage(PI[playerid][pHunger]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], GetHUDValueFromPercentage(PI[playerid][pThirst]), 2.000);
+	for(new i = 0; i < 4; i++) PlayerTextDrawShow(playerid, p_NCRP_HUD[playerid][i]);
+	new string[180];
+	if(PI[playerid][pFaction] >= 0 && PI[playerid][pDuty]) {
+		format(string, sizeof(string), "%s", FactionInfo[PI[playerid][pFaction]][fShortName]);
+	} else if(PI[playerid][pJob] == JOB_FARMER ) {
 		format(string, sizeof(string), "Farmer");
 	} else if(PlayerHasJob(playerid, JOB_PIZZAMAN)) {
 		format(string, sizeof(string), "Pizzaman");
@@ -92319,41 +92324,15 @@ stock UpdateBottomBar(playerid)
 		format(string, sizeof(string), "Construction");
 	} else if(PlayerHasJob(playerid, JOB_FUELWORKER)) {
 		format(string, sizeof(string), "FuelWorker");
+	} else if(PI[playerid][pGang] >= 0) {
+		format(string, sizeof(string), "%s", GangInfo[PI[playerid][pGang]][gName]);
 	} else {
 		format(string, sizeof(string), "UnEmployed");
 	}
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][3], string);
-	format(string, sizeof(string), "%d",playerid);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][2], string);
-	getdate(date[0], date[1], date[2]);
-	switch(date[1])
-	{
-	    case 1: string = "January";
-	    case 2: string = "February";
-	    case 3: string = "March";
-	    case 4: string = "April";
-	    case 5: string = "May";
-	    case 6: string = "June";
-	    case 7: string = "July";
-	    case 8: string = "August";
-	    case 9: string = "September";
-	    case 10: string = "October";
-	    case 11: string = "November";
-	    case 12: string = "December";
-	}
-	format(string, sizeof(string), "%s %02d, %i", string, date[2], date[0]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][1], string);
-	format(string, sizeof(string), "%.0f%", PI[playerid][pHealth]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][5], string);
-	format(string, sizeof(string), "%.0f%", PI[playerid][pArmor]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][6], string);
-	format(string, sizeof(string), "%d%", PI[playerid][pHunger]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][7], string);
-	format(string, sizeof(string), "%d%", PI[playerid][pThirst]);
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][8], string);
-	format(string, sizeof(string), "$%d", GetPlayerCash(playerid));
-	PlayerTextDrawSetString(playerid, PBottomBarPlayer[playerid][9], string);
+	PlayerTextDrawSetString(playerid, p_NCRP_HUD[playerid][4], string);
+	return 1;
 }
+
 stock UpdateSmoking(playerid)
 {
 	if(Smoke[playerid] == 1){
@@ -92843,6 +92822,7 @@ ServerTextdraws(playerid)
 {
 	#include "module/TextDraw/notify.inc"
 	#include "module/TextDraw/idcard.inc"
+    #include "module/TextDraw/others.inc"
     #include "module/TextDraw/others.inc"
    
 	Streamer_ToggleIdleUpdate(playerid, true);

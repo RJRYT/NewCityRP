@@ -1,6 +1,6 @@
 // --- Server Information --- //
 #define SERVER_BOT       "NCRP Manager"
-#define VERSION          "V7.00.1"
+#define VERSION          "V7.01.0"
 #define REVISION         "NCRP V7"
 #define SERVER_NAME      "NEW CITY ROLEPLAY"
 #define SERVER_SHORT_A   "NC"

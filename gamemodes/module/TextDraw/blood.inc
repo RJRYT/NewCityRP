@@ -107,18 +107,27 @@
     TextDrawSetProportional(Blood[8], 0);
     TextDrawSetShadow(Blood[8], 0);
 
-    TimeTD = TextDrawCreate(578.000000, 27.000000, "12:34");
-	TextDrawAlignment(TimeTD, 2);
-	TextDrawBackgroundColor(TimeTD, 255);
-	TextDrawFont(TimeTD, 2);
-	TextDrawLetterSize(TimeTD, 0.140000, 1.200000);
-	TextDrawColor(TimeTD, -1);
-	TextDrawSetOutline(TimeTD, 0);
-	TextDrawSetProportional(TimeTD, 1);
-	TextDrawSetShadow(TimeTD, 1);
-	TextDrawUseBox(TimeTD, 1);
-	TextDrawBoxColor(TimeTD, 85);
-	TextDrawTextSize(TimeTD, 0.000000, 19.000000);
+    // TimeTD = TextDrawCreate(578.000000, 27.000000, "12:34");
+	// TextDrawAlignment(TimeTD, 2);
+	// TextDrawBackgroundColor(TimeTD, 255);
+	// TextDrawFont(TimeTD, 2);
+	// TextDrawLetterSize(TimeTD, 0.140000, 1.200000);
+	// TextDrawColor(TimeTD, -1);
+	// TextDrawSetOutline(TimeTD, 0);
+	// TextDrawSetProportional(TimeTD, 1);
+	// TextDrawSetShadow(TimeTD, 1);
+	// TextDrawUseBox(TimeTD, 1);
+	// TextDrawBoxColor(TimeTD, 85);
+	// TextDrawTextSize(TimeTD, 0.000000, 19.000000);
+    TimeTD = TextDrawCreate(542.000, 4.000, "Time: ~g~12:56 ~w~Date: ~g~june 06, 2025");
+    TextDrawLetterSize(TimeTD, 0.230, 1.098);
+    TextDrawAlignment(TimeTD, 3);
+    TextDrawColor(TimeTD, -1);
+    TextDrawSetShadow(TimeTD, 0);
+    TextDrawSetOutline(TimeTD, 0);
+    TextDrawBackgroundColor(TimeTD, 1768516095);
+    TextDrawFont(TimeTD, 2);
+    TextDrawSetProportional(TimeTD, 1);
 
 	// Animation textdraw
 	AnimationTD = TextDrawCreate(261.000000, 395.000000, "Press ~p~~k~~PED_SPRINT~~w~ to stop animation");
@@ -134,3 +143,4 @@
 	TextDrawUseBox(AnimationTD, 0);
 	TextDrawSetProportional(AnimationTD, 1);
 	TextDrawSetSelectable(AnimationTD, 0);
+    

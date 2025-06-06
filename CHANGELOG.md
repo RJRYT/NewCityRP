@@ -191,3 +191,14 @@
 - Flymode system removed
 - New Notification system added
 - Integrated inventory system added
+
+### ---------------------V7.01.0--------------------------
+
+- BottomBar Removed
+- New Hunger Hud Added
+- Some Messages are moved to notification system
+- New Date & Time TD added
+- Location Display With Direction added
+- Intro Bug Fixed
+- Player ID shown in screen
+- 

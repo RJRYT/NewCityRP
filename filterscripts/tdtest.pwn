@@ -4,1275 +4,359 @@ Nickk888 is the author of the NTD script
 */
 
 #include <a_samp>
+#pragma warning disable 239
 
-new PlayerText: Text_Player[MAX_PLAYERS][104];
+new Text: Text_Global[28];
+new PlayerText: Text_Player[MAX_PLAYERS][4];
 
 public OnFilterScriptInit()
 {
+    Text_Global[0] = TextDrawCreate(610.000, 412.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[0], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[0], 1);
+    TextDrawColor(Text_Global[0], -1);
+    TextDrawSetShadow(Text_Global[0], 0);
+    TextDrawSetOutline(Text_Global[0], 0);
+    TextDrawBackgroundColor(Text_Global[0], 255);
+    TextDrawFont(Text_Global[0], 4);
+    TextDrawSetProportional(Text_Global[0], 1);
+
+    Text_Global[1] = TextDrawCreate(619.000, 412.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[1], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[1], 1);
+    TextDrawColor(Text_Global[1], -1);
+    TextDrawSetShadow(Text_Global[1], 0);
+    TextDrawSetOutline(Text_Global[1], 0);
+    TextDrawBackgroundColor(Text_Global[1], 255);
+    TextDrawFont(Text_Global[1], 4);
+    TextDrawSetProportional(Text_Global[1], 1);
+
+    Text_Global[2] = TextDrawCreate(619.000, 423.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[2], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[2], 1);
+    TextDrawColor(Text_Global[2], -1);
+    TextDrawSetShadow(Text_Global[2], 0);
+    TextDrawSetOutline(Text_Global[2], 0);
+    TextDrawBackgroundColor(Text_Global[2], 255);
+    TextDrawFont(Text_Global[2], 4);
+    TextDrawSetProportional(Text_Global[2], 1);
+
+    Text_Global[3] = TextDrawCreate(610.000, 423.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[3], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[3], 1);
+    TextDrawColor(Text_Global[3], -1);
+    TextDrawSetShadow(Text_Global[3], 0);
+    TextDrawSetOutline(Text_Global[3], 0);
+    TextDrawBackgroundColor(Text_Global[3], 255);
+    TextDrawFont(Text_Global[3], 4);
+    TextDrawSetProportional(Text_Global[3], 1);
+
+    Text_Global[4] = TextDrawCreate(612.000, 419.000, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[4], 17.500, 12.000);
+    TextDrawAlignment(Text_Global[4], 1);
+    TextDrawColor(Text_Global[4], -1);
+    TextDrawSetShadow(Text_Global[4], 0);
+    TextDrawSetOutline(Text_Global[4], 0);
+    TextDrawBackgroundColor(Text_Global[4], 255);
+    TextDrawFont(Text_Global[4], 4);
+    TextDrawSetProportional(Text_Global[4], 1);
+
+    Text_Global[5] = TextDrawCreate(615.500, 414.500, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[5], 10.000, 21.000);
+    TextDrawAlignment(Text_Global[5], 1);
+    TextDrawColor(Text_Global[5], -1);
+    TextDrawSetShadow(Text_Global[5], 0);
+    TextDrawSetOutline(Text_Global[5], 0);
+    TextDrawBackgroundColor(Text_Global[5], 255);
+    TextDrawFont(Text_Global[5], 4);
+    TextDrawSetProportional(Text_Global[5], 1);
+
+    Text_Global[6] = TextDrawCreate(615.500, 418.000, "HUD:radar_girlfriend");
+    TextDrawTextSize(Text_Global[6], 10.000, 11.000);
+    TextDrawAlignment(Text_Global[6], 1);
+    TextDrawColor(Text_Global[6], -1);
+    TextDrawSetShadow(Text_Global[6], 0);
+    TextDrawSetOutline(Text_Global[6], 0);
+    TextDrawBackgroundColor(Text_Global[6], 255);
+    TextDrawFont(Text_Global[6], 4);
+    TextDrawSetProportional(Text_Global[6], 1);
+
+    Text_Global[7] = TextDrawCreate(610.000, 380.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[7], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[7], 1);
+    TextDrawColor(Text_Global[7], 1887473919);
+    TextDrawSetShadow(Text_Global[7], 0);
+    TextDrawSetOutline(Text_Global[7], 0);
+    TextDrawBackgroundColor(Text_Global[7], 255);
+    TextDrawFont(Text_Global[7], 4);
+    TextDrawSetProportional(Text_Global[7], 1);
+
+    Text_Global[8] = TextDrawCreate(619.000, 380.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[8], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[8], 1);
+    TextDrawColor(Text_Global[8], 1887473919);
+    TextDrawSetShadow(Text_Global[8], 0);
+    TextDrawSetOutline(Text_Global[8], 0);
+    TextDrawBackgroundColor(Text_Global[8], 255);
+    TextDrawFont(Text_Global[8], 4);
+    TextDrawSetProportional(Text_Global[8], 1);
+
+    Text_Global[9] = TextDrawCreate(619.000, 391.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[9], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[9], 1);
+    TextDrawColor(Text_Global[9], 1887473919);
+    TextDrawSetShadow(Text_Global[9], 0);
+    TextDrawSetOutline(Text_Global[9], 0);
+    TextDrawBackgroundColor(Text_Global[9], 255);
+    TextDrawFont(Text_Global[9], 4);
+    TextDrawSetProportional(Text_Global[9], 1);
+
+    Text_Global[10] = TextDrawCreate(610.000, 391.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[10], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[10], 1);
+    TextDrawColor(Text_Global[10], 1887473919);
+    TextDrawSetShadow(Text_Global[10], 0);
+    TextDrawSetOutline(Text_Global[10], 0);
+    TextDrawBackgroundColor(Text_Global[10], 255);
+    TextDrawFont(Text_Global[10], 4);
+    TextDrawSetProportional(Text_Global[10], 1);
+
+    Text_Global[11] = TextDrawCreate(612.000, 387.000, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[11], 17.500, 12.000);
+    TextDrawAlignment(Text_Global[11], 1);
+    TextDrawColor(Text_Global[11], 1887473919);
+    TextDrawSetShadow(Text_Global[11], 0);
+    TextDrawSetOutline(Text_Global[11], 0);
+    TextDrawBackgroundColor(Text_Global[11], 255);
+    TextDrawFont(Text_Global[11], 4);
+    TextDrawSetProportional(Text_Global[11], 1);
+
+    Text_Global[12] = TextDrawCreate(615.500, 382.500, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[12], 10.000, 21.000);
+    TextDrawAlignment(Text_Global[12], 1);
+    TextDrawColor(Text_Global[12], 1887473919);
+    TextDrawSetShadow(Text_Global[12], 0);
+    TextDrawSetOutline(Text_Global[12], 0);
+    TextDrawBackgroundColor(Text_Global[12], 255);
+    TextDrawFont(Text_Global[12], 4);
+    TextDrawSetProportional(Text_Global[12], 1);
+
+    Text_Global[13] = TextDrawCreate(615.500, 386.000, "HUD:radar_tshirt");
+    TextDrawTextSize(Text_Global[13], 10.000, 11.000);
+    TextDrawAlignment(Text_Global[13], 1);
+    TextDrawColor(Text_Global[13], -1);
+    TextDrawSetShadow(Text_Global[13], 0);
+    TextDrawSetOutline(Text_Global[13], 0);
+    TextDrawBackgroundColor(Text_Global[13], 255);
+    TextDrawFont(Text_Global[13], 4);
+    TextDrawSetProportional(Text_Global[13], 1);
+
+    Text_Global[14] = TextDrawCreate(610.000, 348.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[14], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[14], 1);
+    TextDrawColor(Text_Global[14], -8433409);
+    TextDrawSetShadow(Text_Global[14], 0);
+    TextDrawSetOutline(Text_Global[14], 0);
+    TextDrawBackgroundColor(Text_Global[14], 255);
+    TextDrawFont(Text_Global[14], 4);
+    TextDrawSetProportional(Text_Global[14], 1);
+
+    Text_Global[15] = TextDrawCreate(619.000, 348.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[15], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[15], 1);
+    TextDrawColor(Text_Global[15], -8433409);
+    TextDrawSetShadow(Text_Global[15], 0);
+    TextDrawSetOutline(Text_Global[15], 0);
+    TextDrawBackgroundColor(Text_Global[15], 255);
+    TextDrawFont(Text_Global[15], 4);
+    TextDrawSetProportional(Text_Global[15], 1);
+
+    Text_Global[16] = TextDrawCreate(619.000, 359.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[16], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[16], 1);
+    TextDrawColor(Text_Global[16], -8433409);
+    TextDrawSetShadow(Text_Global[16], 0);
+    TextDrawSetOutline(Text_Global[16], 0);
+    TextDrawBackgroundColor(Text_Global[16], 255);
+    TextDrawFont(Text_Global[16], 4);
+    TextDrawSetProportional(Text_Global[16], 1);
+
+    Text_Global[17] = TextDrawCreate(610.000, 359.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[17], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[17], 1);
+    TextDrawColor(Text_Global[17], -8433409);
+    TextDrawSetShadow(Text_Global[17], 0);
+    TextDrawSetOutline(Text_Global[17], 0);
+    TextDrawBackgroundColor(Text_Global[17], 255);
+    TextDrawFont(Text_Global[17], 4);
+    TextDrawSetProportional(Text_Global[17], 1);
+
+    Text_Global[18] = TextDrawCreate(612.000, 355.000, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[18], 17.500, 12.000);
+    TextDrawAlignment(Text_Global[18], 1);
+    TextDrawColor(Text_Global[18], -8433409);
+    TextDrawSetShadow(Text_Global[18], 0);
+    TextDrawSetOutline(Text_Global[18], 0);
+    TextDrawBackgroundColor(Text_Global[18], 255);
+    TextDrawFont(Text_Global[18], 4);
+    TextDrawSetProportional(Text_Global[18], 1);
+
+    Text_Global[19] = TextDrawCreate(615.500, 350.500, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[19], 10.000, 21.000);
+    TextDrawAlignment(Text_Global[19], 1);
+    TextDrawColor(Text_Global[19], -8433409);
+    TextDrawSetShadow(Text_Global[19], 0);
+    TextDrawSetOutline(Text_Global[19], 0);
+    TextDrawBackgroundColor(Text_Global[19], 255);
+    TextDrawFont(Text_Global[19], 4);
+    TextDrawSetProportional(Text_Global[19], 1);
+
+    Text_Global[20] = TextDrawCreate(615.500, 354.000, "HUD:radar_pizza");
+    TextDrawTextSize(Text_Global[20], 10.000, 11.000);
+    TextDrawAlignment(Text_Global[20], 1);
+    TextDrawColor(Text_Global[20], -1);
+    TextDrawSetShadow(Text_Global[20], 0);
+    TextDrawSetOutline(Text_Global[20], 0);
+    TextDrawBackgroundColor(Text_Global[20], 255);
+    TextDrawFont(Text_Global[20], 4);
+    TextDrawSetProportional(Text_Global[20], 1);
+
+    Text_Global[21] = TextDrawCreate(610.000, 316.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[21], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[21], 1);
+    TextDrawColor(Text_Global[21], 512819199);
+    TextDrawSetShadow(Text_Global[21], 0);
+    TextDrawSetOutline(Text_Global[21], 0);
+    TextDrawBackgroundColor(Text_Global[21], 255);
+    TextDrawFont(Text_Global[21], 4);
+    TextDrawSetProportional(Text_Global[21], 1);
+
+    Text_Global[22] = TextDrawCreate(619.000, 316.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[22], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[22], 1);
+    TextDrawColor(Text_Global[22], 512819199);
+    TextDrawSetShadow(Text_Global[22], 0);
+    TextDrawSetOutline(Text_Global[22], 0);
+    TextDrawBackgroundColor(Text_Global[22], 255);
+    TextDrawFont(Text_Global[22], 4);
+    TextDrawSetProportional(Text_Global[22], 1);
+
+    Text_Global[23] = TextDrawCreate(619.000, 327.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[23], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[23], 1);
+    TextDrawColor(Text_Global[23], 512819199);
+    TextDrawSetShadow(Text_Global[23], 0);
+    TextDrawSetOutline(Text_Global[23], 0);
+    TextDrawBackgroundColor(Text_Global[23], 255);
+    TextDrawFont(Text_Global[23], 4);
+    TextDrawSetProportional(Text_Global[23], 1);
+
+    Text_Global[24] = TextDrawCreate(610.000, 327.000, "LD_BEAT:chit");
+    TextDrawTextSize(Text_Global[24], 12.000, 15.000);
+    TextDrawAlignment(Text_Global[24], 1);
+    TextDrawColor(Text_Global[24], 512819199);
+    TextDrawSetShadow(Text_Global[24], 0);
+    TextDrawSetOutline(Text_Global[24], 0);
+    TextDrawBackgroundColor(Text_Global[24], 255);
+    TextDrawFont(Text_Global[24], 4);
+    TextDrawSetProportional(Text_Global[24], 1);
+
+    Text_Global[25] = TextDrawCreate(612.000, 323.000, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[25], 17.500, 12.000);
+    TextDrawAlignment(Text_Global[25], 1);
+    TextDrawColor(Text_Global[25], 512819199);
+    TextDrawSetShadow(Text_Global[25], 0);
+    TextDrawSetOutline(Text_Global[25], 0);
+    TextDrawBackgroundColor(Text_Global[25], 255);
+    TextDrawFont(Text_Global[25], 4);
+    TextDrawSetProportional(Text_Global[25], 1);
+
+    Text_Global[26] = TextDrawCreate(615.500, 318.500, "LD_SPAC:white");
+    TextDrawTextSize(Text_Global[26], 10.000, 21.000);
+    TextDrawAlignment(Text_Global[26], 1);
+    TextDrawColor(Text_Global[26], 512819199);
+    TextDrawSetShadow(Text_Global[26], 0);
+    TextDrawSetOutline(Text_Global[26], 0);
+    TextDrawBackgroundColor(Text_Global[26], 255);
+    TextDrawFont(Text_Global[26], 4);
+    TextDrawSetProportional(Text_Global[26], 1);
+
+    Text_Global[27] = TextDrawCreate(615.500, 322.000, "HUD:radar_diner");
+    TextDrawTextSize(Text_Global[27], 10.000, 11.000);
+    TextDrawAlignment(Text_Global[27], 1);
+    TextDrawColor(Text_Global[27], -1);
+    TextDrawSetShadow(Text_Global[27], 0);
+    TextDrawSetOutline(Text_Global[27], 0);
+    TextDrawBackgroundColor(Text_Global[27], 255);
+    TextDrawFont(Text_Global[27], 4);
+    TextDrawSetProportional(Text_Global[27], 1);
 	return 1;
 }
 
 public OnFilterScriptExit()
 {
-    // for(new i = 0; i < 17; i++) 
-    // {
-    //     TextDrawHideForAll(Text_Global[i]);
-    //     TextDrawDestroy(Text_Global[i]);
-    // }
+    for(new i = 0; i < 28; i++) 
+    {
+        TextDrawHideForAll(Text_Global[i]);
+        TextDrawDestroy(Text_Global[i]);
+    }
 	return 1;
+}
+
+stock Float:GetValueFromPercentage(Float:percentage)
+{
+    if (percentage < 0.0) percentage = 0.0;
+    if (percentage > 100.0) percentage = 100.0;
+    return (percentage / 100.0) * 12.0;
 }
 
 public OnPlayerConnect(playerid)
 {    
-    Text_Player[playerid][0] = CreatePlayerTextDraw(playerid, 99.000, 131.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][0], 185.000, 206.000);
+    Text_Player[playerid][0] = CreatePlayerTextDraw(playerid, 615.000, 431.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, Text_Player[playerid][0], GetValueFromPercentage(50.0), 2.000);
     PlayerTextDrawAlignment(playerid, Text_Player[playerid][0], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][0], 1887473742);
+    PlayerTextDrawColor(playerid, Text_Player[playerid][0], -1306385665);
     PlayerTextDrawSetShadow(playerid, Text_Player[playerid][0], 0);
     PlayerTextDrawSetOutline(playerid, Text_Player[playerid][0], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][0], -1);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][0], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][0], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][0], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][0], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][0], 0, 0);
+    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][0], 255);
+    PlayerTextDrawFont(playerid, Text_Player[playerid][0], 4);
+    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][0], 1);
 
-    Text_Player[playerid][1] = CreatePlayerTextDraw(playerid, 106.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][1], 32.000, 40.000);
+    Text_Player[playerid][1] = CreatePlayerTextDraw(playerid, 615.000, 399.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, Text_Player[playerid][1], GetValueFromPercentage(5.0), 2.000);
     PlayerTextDrawAlignment(playerid, Text_Player[playerid][1], 1);
     PlayerTextDrawColor(playerid, Text_Player[playerid][1], -1);
     PlayerTextDrawSetShadow(playerid, Text_Player[playerid][1], 0);
     PlayerTextDrawSetOutline(playerid, Text_Player[playerid][1], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][1], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][1], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][1], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][1], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][1], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][1], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][1], 1);
+    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][1], 255);
+    PlayerTextDrawFont(playerid, Text_Player[playerid][1], 4);
+    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][1], 1);
 
-    Text_Player[playerid][2] = CreatePlayerTextDraw(playerid, 141.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][2], 32.000, 40.000);
+    Text_Player[playerid][2] = CreatePlayerTextDraw(playerid, 615.000, 367.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, Text_Player[playerid][2], GetValueFromPercentage(95.0), 2.000);
     PlayerTextDrawAlignment(playerid, Text_Player[playerid][2], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][2], -1);
+    PlayerTextDrawColor(playerid, Text_Player[playerid][2], -12254977);
     PlayerTextDrawSetShadow(playerid, Text_Player[playerid][2], 0);
     PlayerTextDrawSetOutline(playerid, Text_Player[playerid][2], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][2], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][2], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][2], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][2], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][2], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][2], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][2], 1);
+    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][2], 255);
+    PlayerTextDrawFont(playerid, Text_Player[playerid][2], 4);
+    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][2], 1);
 
-    Text_Player[playerid][3] = CreatePlayerTextDraw(playerid, 176.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][3], 32.000, 40.000);
+    Text_Player[playerid][3] = CreatePlayerTextDraw(playerid, 615.000, 335.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, Text_Player[playerid][3], GetValueFromPercentage(31.0), 2.000);
     PlayerTextDrawAlignment(playerid, Text_Player[playerid][3], 1);
     PlayerTextDrawColor(playerid, Text_Player[playerid][3], -1);
     PlayerTextDrawSetShadow(playerid, Text_Player[playerid][3], 0);
     PlayerTextDrawSetOutline(playerid, Text_Player[playerid][3], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][3], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][3], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][3], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][3], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][3], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][3], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][3], 1);
-
-    Text_Player[playerid][4] = CreatePlayerTextDraw(playerid, 211.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][4], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][4], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][4], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][4], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][4], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][4], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][4], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][4], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][4], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][4], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][4], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][4], 1);
-
-    Text_Player[playerid][5] = CreatePlayerTextDraw(playerid, 246.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][5], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][5], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][5], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][5], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][5], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][5], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][5], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][5], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][5], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][5], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][5], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][5], 1);
-
-    Text_Player[playerid][6] = CreatePlayerTextDraw(playerid, 137.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][6], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][6], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][6], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][6], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][6], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][6], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][6], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][6], 1);
-
-    Text_Player[playerid][7] = CreatePlayerTextDraw(playerid, 172.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][7], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][7], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][7], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][7], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][7], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][7], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][7], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][7], 1);
-
-    Text_Player[playerid][8] = CreatePlayerTextDraw(playerid, 207.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][8], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][8], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][8], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][8], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][8], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][8], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][8], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][8], 1);
-
-    Text_Player[playerid][9] = CreatePlayerTextDraw(playerid, 242.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][9], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][9], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][9], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][9], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][9], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][9], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][9], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][9], 1);
-
-    Text_Player[playerid][10] = CreatePlayerTextDraw(playerid, 277.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][10], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][10], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][10], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][10], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][10], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][10], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][10], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][10], 1);
-
-    Text_Player[playerid][11] = CreatePlayerTextDraw(playerid, 106.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][11], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][11], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][11], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][11], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][11], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][11], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][11], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][11], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][11], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][11], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][11], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][11], 1);
-
-    Text_Player[playerid][12] = CreatePlayerTextDraw(playerid, 141.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][12], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][12], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][12], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][12], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][12], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][12], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][12], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][12], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][12], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][12], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][12], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][12], 1);
-
-    Text_Player[playerid][13] = CreatePlayerTextDraw(playerid, 176.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][13], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][13], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][13], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][13], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][13], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][13], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][13], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][13], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][13], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][13], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][13], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][13], 1);
-
-    Text_Player[playerid][14] = CreatePlayerTextDraw(playerid, 211.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][14], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][14], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][14], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][14], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][14], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][14], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][14], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][14], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][14], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][14], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][14], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][14], 1);
-
-    Text_Player[playerid][15] = CreatePlayerTextDraw(playerid, 246.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][15], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][15], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][15], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][15], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][15], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][15], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][15], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][15], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][15], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][15], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][15], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][15], 1);
-
-    Text_Player[playerid][16] = CreatePlayerTextDraw(playerid, 137.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][16], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][16], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][16], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][16], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][16], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][16], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][16], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][16], 1);
-
-    Text_Player[playerid][17] = CreatePlayerTextDraw(playerid, 172.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][17], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][17], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][17], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][17], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][17], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][17], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][17], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][17], 1);
-
-    Text_Player[playerid][18] = CreatePlayerTextDraw(playerid, 207.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][18], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][18], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][18], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][18], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][18], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][18], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][18], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][18], 1);
-
-    Text_Player[playerid][19] = CreatePlayerTextDraw(playerid, 242.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][19], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][19], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][19], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][19], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][19], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][19], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][19], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][19], 1);
-
-    Text_Player[playerid][20] = CreatePlayerTextDraw(playerid, 277.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][20], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][20], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][20], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][20], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][20], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][20], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][20], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][20], 1);
-
-    Text_Player[playerid][21] = CreatePlayerTextDraw(playerid, 106.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][21], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][21], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][21], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][21], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][21], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][21], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][21], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][21], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][21], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][21], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][21], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][21], 1);
-
-    Text_Player[playerid][22] = CreatePlayerTextDraw(playerid, 141.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][22], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][22], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][22], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][22], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][22], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][22], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][22], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][22], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][22], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][22], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][22], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][22], 1);
-
-    Text_Player[playerid][23] = CreatePlayerTextDraw(playerid, 176.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][23], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][23], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][23], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][23], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][23], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][23], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][23], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][23], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][23], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][23], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][23], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][23], 1);
-
-    Text_Player[playerid][24] = CreatePlayerTextDraw(playerid, 211.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][24], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][24], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][24], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][24], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][24], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][24], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][24], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][24], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][24], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][24], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][24], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][24], 1);
-
-    Text_Player[playerid][25] = CreatePlayerTextDraw(playerid, 246.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][25], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][25], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][25], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][25], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][25], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][25], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][25], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][25], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][25], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][25], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][25], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][25], 1);
-
-    Text_Player[playerid][26] = CreatePlayerTextDraw(playerid, 137.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][26], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][26], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][26], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][26], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][26], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][26], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][26], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][26], 1);
-
-    Text_Player[playerid][27] = CreatePlayerTextDraw(playerid, 172.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][27], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][27], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][27], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][27], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][27], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][27], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][27], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][27], 1);
-
-    Text_Player[playerid][28] = CreatePlayerTextDraw(playerid, 207.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][28], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][28], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][28], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][28], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][28], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][28], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][28], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][28], 1);
-
-    Text_Player[playerid][29] = CreatePlayerTextDraw(playerid, 242.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][29], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][29], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][29], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][29], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][29], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][29], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][29], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][29], 1);
-
-    Text_Player[playerid][30] = CreatePlayerTextDraw(playerid, 277.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][30], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][30], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][30], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][30], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][30], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][30], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][30], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][30], 1);
-
-    Text_Player[playerid][31] = CreatePlayerTextDraw(playerid, 106.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][31], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][31], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][31], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][31], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][31], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][31], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][31], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][31], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][31], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][31], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][31], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][31], 1);
-
-    Text_Player[playerid][32] = CreatePlayerTextDraw(playerid, 141.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][32], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][32], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][32], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][32], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][32], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][32], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][32], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][32], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][32], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][32], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][32], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][32], 1);
-
-    Text_Player[playerid][33] = CreatePlayerTextDraw(playerid, 176.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][33], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][33], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][33], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][33], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][33], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][33], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][33], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][33], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][33], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][33], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][33], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][33], 1);
-
-    Text_Player[playerid][34] = CreatePlayerTextDraw(playerid, 211.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][34], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][34], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][34], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][34], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][34], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][34], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][34], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][34], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][34], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][34], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][34], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][34], 1);
-
-    Text_Player[playerid][35] = CreatePlayerTextDraw(playerid, 246.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][35], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][35], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][35], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][35], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][35], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][35], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][35], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][35], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][35], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][35], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][35], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][35], 1);
-
-    Text_Player[playerid][36] = CreatePlayerTextDraw(playerid, 137.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][36], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][36], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][36], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][36], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][36], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][36], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][36], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][36], 1);
-
-    Text_Player[playerid][37] = CreatePlayerTextDraw(playerid, 172.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][37], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][37], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][37], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][37], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][37], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][37], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][37], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][37], 1);
-
-    Text_Player[playerid][38] = CreatePlayerTextDraw(playerid, 207.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][38], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][38], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][38], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][38], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][38], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][38], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][38], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][38], 1);
-
-    Text_Player[playerid][39] = CreatePlayerTextDraw(playerid, 242.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][39], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][39], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][39], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][39], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][39], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][39], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][39], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][39], 1);
-
-    Text_Player[playerid][40] = CreatePlayerTextDraw(playerid, 277.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][40], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][40], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][40], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][40], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][40], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][40], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][40], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][40], 1);
-
-    Text_Player[playerid][41] = CreatePlayerTextDraw(playerid, 106.000, 135.000, "INVENTORY");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][41], 0.189, 0.999);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][41], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][41], -16776961);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][41], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][41], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][41], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][41], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][41], 1);
-
-    Text_Player[playerid][42] = CreatePlayerTextDraw(playerid, 261.000, 135.000, "50000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][42], 0.119, 0.999);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][42], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][42], -16776961);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][42], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][42], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][42], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][42], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][42], 1);
-
-    Text_Player[playerid][43] = CreatePlayerTextDraw(playerid, 241.000, 135.000, "50000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][43], 0.119, 0.999);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][43], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][43], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][43], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][43], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][43], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][43], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][43], 1);
-
-    Text_Player[playerid][44] = CreatePlayerTextDraw(playerid, 256.000, 131.000, "/");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][44], 0.379, 1.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][44], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][44], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][44], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][44], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][44], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][44], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][44], 1);
-
-    Text_Player[playerid][45] = CreatePlayerTextDraw(playerid, 192.000, 320.000, "10/10");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][45], 0.280, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][45], -10.000, 32.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][45], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][45], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][45], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][45], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][45], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][45], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][45], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][45], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][45], 1);
-
-    Text_Player[playerid][46] = CreatePlayerTextDraw(playerid, 220.000, 320.000, ">");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][46], 0.328, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][46], -10.000, 8.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][46], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][46], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][46], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][46], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][46], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][46], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][46], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][46], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][46], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][46], 1);
-
-    Text_Player[playerid][47] = CreatePlayerTextDraw(playerid, 163.000, 320.000, "<");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][47], 0.328, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][47], -10.000, 8.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][47], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][47], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][47], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][47], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][47], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][47], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][47], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][47], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][47], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][47], 1);
-
-    Text_Player[playerid][48] = CreatePlayerTextDraw(playerid, 338.000, 131.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][48], 185.000, 206.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][48], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][48], 1887473742);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][48], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][48], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][48], -1);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][48], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][48], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][48], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][48], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][48], 0, 0);
-
-    Text_Player[playerid][49] = CreatePlayerTextDraw(playerid, 345.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][49], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][49], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][49], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][49], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][49], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][49], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][49], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][49], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][49], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][49], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][49], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][49], 1);
-
-    Text_Player[playerid][50] = CreatePlayerTextDraw(playerid, 380.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][50], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][50], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][50], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][50], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][50], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][50], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][50], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][50], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][50], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][50], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][50], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][50], 1);
-
-    Text_Player[playerid][51] = CreatePlayerTextDraw(playerid, 415.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][51], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][51], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][51], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][51], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][51], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][51], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][51], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][51], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][51], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][51], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][51], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][51], 1);
-
-    Text_Player[playerid][52] = CreatePlayerTextDraw(playerid, 450.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][52], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][52], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][52], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][52], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][52], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][52], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][52], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][52], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][52], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][52], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][52], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][52], 1);
-
-    Text_Player[playerid][53] = CreatePlayerTextDraw(playerid, 485.000, 149.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][53], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][53], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][53], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][53], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][53], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][53], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][53], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][53], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][53], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][53], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][53], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][53], 1);
-
-    Text_Player[playerid][54] = CreatePlayerTextDraw(playerid, 376.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][54], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][54], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][54], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][54], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][54], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][54], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][54], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][54], 1);
-
-    Text_Player[playerid][55] = CreatePlayerTextDraw(playerid, 411.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][55], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][55], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][55], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][55], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][55], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][55], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][55], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][55], 1);
-
-    Text_Player[playerid][56] = CreatePlayerTextDraw(playerid, 446.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][56], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][56], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][56], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][56], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][56], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][56], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][56], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][56], 1);
-
-    Text_Player[playerid][57] = CreatePlayerTextDraw(playerid, 481.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][57], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][57], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][57], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][57], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][57], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][57], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][57], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][57], 1);
-
-    Text_Player[playerid][58] = CreatePlayerTextDraw(playerid, 516.000, 181.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][58], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][58], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][58], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][58], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][58], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][58], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][58], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][58], 1);
-
-    Text_Player[playerid][59] = CreatePlayerTextDraw(playerid, 345.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][59], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][59], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][59], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][59], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][59], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][59], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][59], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][59], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][59], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][59], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][59], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][59], 1);
-
-    Text_Player[playerid][60] = CreatePlayerTextDraw(playerid, 380.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][60], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][60], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][60], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][60], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][60], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][60], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][60], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][60], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][60], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][60], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][60], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][60], 1);
-
-    Text_Player[playerid][61] = CreatePlayerTextDraw(playerid, 415.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][61], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][61], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][61], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][61], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][61], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][61], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][61], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][61], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][61], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][61], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][61], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][61], 1);
-
-    Text_Player[playerid][62] = CreatePlayerTextDraw(playerid, 450.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][62], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][62], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][62], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][62], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][62], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][62], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][62], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][62], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][62], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][62], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][62], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][62], 1);
-
-    Text_Player[playerid][63] = CreatePlayerTextDraw(playerid, 485.000, 191.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][63], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][63], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][63], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][63], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][63], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][63], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][63], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][63], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][63], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][63], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][63], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][63], 1);
-
-    Text_Player[playerid][64] = CreatePlayerTextDraw(playerid, 376.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][64], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][64], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][64], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][64], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][64], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][64], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][64], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][64], 1);
-
-    Text_Player[playerid][65] = CreatePlayerTextDraw(playerid, 411.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][65], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][65], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][65], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][65], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][65], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][65], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][65], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][65], 1);
-
-    Text_Player[playerid][66] = CreatePlayerTextDraw(playerid, 446.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][66], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][66], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][66], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][66], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][66], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][66], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][66], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][66], 1);
-
-    Text_Player[playerid][67] = CreatePlayerTextDraw(playerid, 481.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][67], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][67], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][67], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][67], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][67], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][67], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][67], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][67], 1);
-
-    Text_Player[playerid][68] = CreatePlayerTextDraw(playerid, 516.000, 223.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][68], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][68], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][68], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][68], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][68], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][68], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][68], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][68], 1);
-
-    Text_Player[playerid][69] = CreatePlayerTextDraw(playerid, 345.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][69], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][69], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][69], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][69], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][69], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][69], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][69], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][69], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][69], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][69], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][69], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][69], 1);
-
-    Text_Player[playerid][70] = CreatePlayerTextDraw(playerid, 380.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][70], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][70], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][70], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][70], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][70], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][70], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][70], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][70], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][70], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][70], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][70], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][70], 1);
-
-    Text_Player[playerid][71] = CreatePlayerTextDraw(playerid, 415.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][71], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][71], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][71], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][71], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][71], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][71], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][71], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][71], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][71], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][71], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][71], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][71], 1);
-
-    Text_Player[playerid][72] = CreatePlayerTextDraw(playerid, 450.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][72], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][72], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][72], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][72], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][72], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][72], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][72], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][72], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][72], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][72], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][72], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][72], 1);
-
-    Text_Player[playerid][73] = CreatePlayerTextDraw(playerid, 485.000, 233.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][73], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][73], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][73], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][73], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][73], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][73], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][73], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][73], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][73], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][73], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][73], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][73], 1);
-
-    Text_Player[playerid][74] = CreatePlayerTextDraw(playerid, 376.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][74], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][74], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][74], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][74], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][74], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][74], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][74], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][74], 1);
-
-    Text_Player[playerid][75] = CreatePlayerTextDraw(playerid, 411.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][75], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][75], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][75], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][75], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][75], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][75], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][75], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][75], 1);
-
-    Text_Player[playerid][76] = CreatePlayerTextDraw(playerid, 446.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][76], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][76], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][76], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][76], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][76], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][76], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][76], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][76], 1);
-
-    Text_Player[playerid][77] = CreatePlayerTextDraw(playerid, 481.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][77], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][77], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][77], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][77], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][77], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][77], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][77], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][77], 1);
-
-    Text_Player[playerid][78] = CreatePlayerTextDraw(playerid, 516.000, 265.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][78], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][78], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][78], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][78], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][78], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][78], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][78], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][78], 1);
-
-    Text_Player[playerid][79] = CreatePlayerTextDraw(playerid, 345.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][79], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][79], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][79], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][79], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][79], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][79], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][79], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][79], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][79], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][79], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][79], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][79], 1);
-
-    Text_Player[playerid][80] = CreatePlayerTextDraw(playerid, 380.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][80], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][80], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][80], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][80], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][80], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][80], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][80], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][80], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][80], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][80], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][80], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][80], 1);
-
-    Text_Player[playerid][81] = CreatePlayerTextDraw(playerid, 415.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][81], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][81], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][81], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][81], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][81], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][81], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][81], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][81], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][81], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][81], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][81], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][81], 1);
-
-    Text_Player[playerid][82] = CreatePlayerTextDraw(playerid, 450.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][82], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][82], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][82], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][82], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][82], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][82], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][82], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][82], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][82], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][82], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][82], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][82], 1);
-
-    Text_Player[playerid][83] = CreatePlayerTextDraw(playerid, 485.000, 275.000, "_");
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][83], 32.000, 40.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][83], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][83], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][83], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][83], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][83], 1768515940);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][83], 5);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][83], 0);
-    PlayerTextDrawSetPreviewModel(playerid, Text_Player[playerid][83], 18000);
-    PlayerTextDrawSetPreviewRot(playerid, Text_Player[playerid][83], 0.000, 0.000, 0.000, 1.000);
-    PlayerTextDrawSetPreviewVehCol(playerid, Text_Player[playerid][83], 0, 0);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][83], 1);
-
-    Text_Player[playerid][84] = CreatePlayerTextDraw(playerid, 376.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][84], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][84], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][84], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][84], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][84], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][84], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][84], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][84], 1);
-
-    Text_Player[playerid][85] = CreatePlayerTextDraw(playerid, 411.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][85], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][85], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][85], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][85], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][85], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][85], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][85], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][85], 1);
-
-    Text_Player[playerid][86] = CreatePlayerTextDraw(playerid, 446.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][86], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][86], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][86], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][86], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][86], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][86], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][86], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][86], 1);
-
-    Text_Player[playerid][87] = CreatePlayerTextDraw(playerid, 481.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][87], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][87], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][87], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][87], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][87], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][87], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][87], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][87], 1);
-
-    Text_Player[playerid][88] = CreatePlayerTextDraw(playerid, 516.000, 307.000, "1000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][88], 0.170, 0.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][88], 3);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][88], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][88], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][88], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][88], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][88], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][88], 1);
-
-    Text_Player[playerid][89] = CreatePlayerTextDraw(playerid, 431.000, 320.000, "10/10");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][89], 0.280, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][89], -10.000, 32.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][89], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][89], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][89], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][89], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][89], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][89], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][89], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][89], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][89], 1);
-
-    Text_Player[playerid][90] = CreatePlayerTextDraw(playerid, 459.000, 320.000, ">");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][90], 0.328, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][90], -10.000, 8.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][90], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][90], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][90], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][90], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][90], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][90], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][90], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][90], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][90], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][90], 1);
-
-    Text_Player[playerid][91] = CreatePlayerTextDraw(playerid, 402.000, 320.000, "<");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][91], 0.328, 1.098);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][91], -10.000, 8.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][91], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][91], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][91], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][91], 1887473919);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][91], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][91], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][91], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][91], 1);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][91], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][91], 1);
-
-    Text_Player[playerid][92] = CreatePlayerTextDraw(playerid, 344.000, 135.000, "NC");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][92], 0.259, 1.199);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][92], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][92], -16776961);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][92], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][92], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][92], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][92], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][92], 1);
-
-    Text_Player[playerid][93] = CreatePlayerTextDraw(playerid, 358.000, 135.000, "RP");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][93], 0.259, 1.199);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][93], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][93], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][93], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][93], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][93], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][93], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][93], 1);
-
-    Text_Player[playerid][94] = CreatePlayerTextDraw(playerid, 407.000, 134.000, "DROP ITEM");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][94], 0.200, 1.199);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][94], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][94], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][94], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][94], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][94], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][94], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][94], 1);
-
-    Text_Player[playerid][95] = CreatePlayerTextDraw(playerid, 406.000, 140.000, "-");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][95], 3.698, 1.199);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][95], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][95], -16776961);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][95], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][95], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][95], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][95], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][95], 1);
-
-    Text_Player[playerid][96] = CreatePlayerTextDraw(playerid, 104.000, 140.000, "-");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][96], 3.698, 1.199);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][96], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][96], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][96], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][96], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][96], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][96], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][96], 1);
-
-    Text_Player[playerid][97] = CreatePlayerTextDraw(playerid, 501.000, 135.000, "50000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][97], 0.119, 0.999);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][97], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][97], -16776961);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][97], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][97], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][97], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][97], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][97], 1);
-
-    Text_Player[playerid][98] = CreatePlayerTextDraw(playerid, 481.000, 135.000, "50000");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][98], 0.119, 0.999);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][98], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][98], -1);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][98], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][98], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][98], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][98], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][98], 1);
-
-    Text_Player[playerid][99] = CreatePlayerTextDraw(playerid, 496.000, 131.000, "/");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][99], 0.379, 1.799);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][99], 1);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][99], 255);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][99], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][99], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][99], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][99], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][99], 1);
-
-    Text_Player[playerid][100] = CreatePlayerTextDraw(playerid, 311.000, 180.000, "AMOUNT");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][100], 0.170, 1.199);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][100], -13.000, 28.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][100], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][100], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][100], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][100], -1061109505);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][100], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][100], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][100], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][100], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][100], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][100], 1);
-
-    Text_Player[playerid][101] = CreatePlayerTextDraw(playerid, 311.000, 204.000, "GIVE");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][101], 0.170, 1.199);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][101], -13.000, 28.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][101], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][101], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][101], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][101], -1061109505);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][101], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][101], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][101], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][101], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][101], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][101], 1);
-
-    Text_Player[playerid][102] = CreatePlayerTextDraw(playerid, 311.000, 228.000, "USE");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][102], 0.170, 1.199);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][102], -13.000, 28.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][102], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][102], -1);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][102], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][102], -1061109505);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][102], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][102], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][102], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][102], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][102], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][102], 1);
-
-    Text_Player[playerid][103] = CreatePlayerTextDraw(playerid, 311.000, 252.000, "CLOSE");
-    PlayerTextDrawLetterSize(playerid, Text_Player[playerid][103], 0.170, 1.199);
-    PlayerTextDrawTextSize(playerid, Text_Player[playerid][103], -13.000, 28.000);
-    PlayerTextDrawAlignment(playerid, Text_Player[playerid][103], 2);
-    PlayerTextDrawColor(playerid, Text_Player[playerid][103], -16776961);
-    PlayerTextDrawUseBox(playerid, Text_Player[playerid][103], 1);
-    PlayerTextDrawBoxColor(playerid, Text_Player[playerid][103], -1061109505);
-    PlayerTextDrawSetShadow(playerid, Text_Player[playerid][103], 0);
-    PlayerTextDrawSetOutline(playerid, Text_Player[playerid][103], 0);
-    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][103], 150);
-    PlayerTextDrawFont(playerid, Text_Player[playerid][103], 2);
-    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][103], 1);
-    PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][103], 1);
+    PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][3], 255);
+    PlayerTextDrawFont(playerid, Text_Player[playerid][3], 4);
+    PlayerTextDrawSetProportional(playerid, Text_Player[playerid][3], 1);
 	return 1;
 } 
 
 public OnPlayerDisconnect(playerid, reason)
 {
-	for(new i = 0; i < 104; i++) 
+	for(new i = 0; i < 4; i++) 
     {
         PlayerTextDrawHide(playerid, Text_Player[playerid][i]);
         PlayerTextDrawDestroy(playerid, Text_Player[playerid][i]);
@@ -1284,28 +368,28 @@ public OnPlayerCommandText(playerid, cmdtext[])
 {
 	if(!strcmp(cmdtext, "/tdt", true))
 	{
-		// for(new i = 0; i < 29; i++) 
-        // {
-        //     TextDrawShowForPlayer(playerid, Text_Global[i]);
-        // }
-        for(new i = 0; i < 104; i++) 
+		for(new i = 0; i < 28; i++) 
+        {
+            TextDrawShowForPlayer(playerid, Text_Global[i]);
+        }
+        for(new i = 0; i < 4; i++) 
         {
             PlayerTextDrawShow(playerid, Text_Player[playerid][i]);
         }
-		SelectTextDraw(playerid, 0xFF0000FF);
+		//SelectTextDraw(playerid, 0xFF0000FF);
 		return 1;
 	}
     if(!strcmp(cmdtext, "/tdth", true))
 	{
-		// for(new i = 0; i < 29; i++) 
-        // {
-        //     TextDrawHideForPlayer(playerid, Text_Global[i]);
-        // }
-        for(new i = 0; i < 104; i++) 
+		for(new i = 0; i < 28; i++) 
+        {
+            TextDrawHideForPlayer(playerid, Text_Global[i]);
+        }
+        for(new i = 0; i < 4; i++) 
         {
             PlayerTextDrawHide(playerid, Text_Player[playerid][i]);
         }
-		CancelSelectTextDraw(playerid);
+		//CancelSelectTextDraw(playerid);
 		return 1;
 	}
 	return 0;
