@@ -67797,12 +67797,6 @@ CMD:toggle(playerid, params[])
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][4]);
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
 
-			if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER && VehicleHasEngine(GetPlayerVehicleID(playerid)))
-	        {
-				for(new i = 0; i < 10; i ++) {
-					PlayerTextDrawHide(playerid, SpeedDrivingQuestion1[playerid][i]);
-				}
-	        }
 	        PI[playerid][pToggleTextdraws] = 1;
 	        TextDrawHideForPlayer(playerid, TimeTD);
 			HideServerHUD(playerid);
@@ -67812,12 +67806,6 @@ CMD:toggle(playerid, params[])
 	    }
 	    else
 	    {
-	        if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER && VehicleHasEngine(GetPlayerVehicleID(playerid)))
-	        {
-				for(new i = 0; i < 10; i ++) {
-					PlayerTextDrawShowEx(playerid, SpeedDrivingQuestion1[playerid][i]);
-				}
-	        }
 	        if(PI[playerid][pGPSOn])
 	        {
 	            ShowGPSTextdraw(playerid);
