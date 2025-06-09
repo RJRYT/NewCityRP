@@ -11748,40 +11748,20 @@ stock ShowNotificationTD(playerid, type, bool:show)
 {
 	if(show == true)
 	{
+		NotifyPlayer_CreateTD(playerid, type);
 		switch(type)
 		{
             case 1://bank notification
 			{
-                PlayerTextDrawShowEx(playerid, Notification[playerid][0]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][1]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][2]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][3]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][4]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][5]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][6]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][7]);
+                for(new j = 0; j < 8; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
 			}
 			case 2: //food notification
 			{
-                PlayerTextDrawShowEx(playerid, Notification[playerid][8]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][9]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][10]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][11]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][12]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][13]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][14]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][15]);
+                for(new j = 8; j < 16; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
 			}
 			case 3: //other notification
 			{
-                PlayerTextDrawShowEx(playerid, Notification[playerid][16]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][17]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][18]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][19]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][20]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][21]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][22]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][23]);
+                for(new j = 16; j < 24; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
 			}
 			case 4:
 			{
@@ -11789,8 +11769,7 @@ stock ShowNotificationTD(playerid, type, bool:show)
 			}
 			case 5:
 			{
-                PlayerTextDrawShowEx(playerid, Notification[playerid][25]);
-                PlayerTextDrawShowEx(playerid, Notification[playerid][26]);
+                for(new j = 25; j < 27; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
 			}
 			case 6:
 			{
@@ -11808,53 +11787,31 @@ stock ShowNotificationTD(playerid, type, bool:show)
 		{
             case 1: //bank
 			{
-                PlayerTextDrawHide(playerid, Notification[playerid][0]);
-                PlayerTextDrawHide(playerid, Notification[playerid][1]);
-                PlayerTextDrawHide(playerid, Notification[playerid][2]);
-                PlayerTextDrawHide(playerid, Notification[playerid][3]);
-                PlayerTextDrawHide(playerid, Notification[playerid][4]);
-                PlayerTextDrawHide(playerid, Notification[playerid][5]);
-                PlayerTextDrawHide(playerid, Notification[playerid][6]);
-                PlayerTextDrawHide(playerid, Notification[playerid][7]);
+				for(new j = 0; j < 8; j++) HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][j]);
 			}
 			case 2: //food
 			{
-                PlayerTextDrawHide(playerid, Notification[playerid][8]);
-                PlayerTextDrawHide(playerid, Notification[playerid][9]);
-                PlayerTextDrawHide(playerid, Notification[playerid][10]);
-                PlayerTextDrawHide(playerid, Notification[playerid][11]);
-                PlayerTextDrawHide(playerid, Notification[playerid][12]);
-                PlayerTextDrawHide(playerid, Notification[playerid][13]);
-                PlayerTextDrawHide(playerid, Notification[playerid][14]);
-                PlayerTextDrawHide(playerid, Notification[playerid][15]);
+				for(new j = 8; j < 16; j++) HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][j]);
 			}
 			case 3: //other
 			{
-                PlayerTextDrawHide(playerid, Notification[playerid][16]);
-                PlayerTextDrawHide(playerid, Notification[playerid][17]);
-                PlayerTextDrawHide(playerid, Notification[playerid][18]);
-                PlayerTextDrawHide(playerid, Notification[playerid][19]);
-                PlayerTextDrawHide(playerid, Notification[playerid][20]);
-                PlayerTextDrawHide(playerid, Notification[playerid][21]);
-                PlayerTextDrawHide(playerid, Notification[playerid][22]);
-                PlayerTextDrawHide(playerid, Notification[playerid][23]);
+				for(new j = 16; j < 24; j++) HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][j]);
 			}
 			case 4:
 			{
-                PlayerTextDrawHide(playerid, Notification[playerid][24]);
+                HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][24]);
 			}
 			case 5:
 			{
-                PlayerTextDrawHide(playerid, Notification[playerid][25]);
-                PlayerTextDrawHide(playerid, Notification[playerid][26]);
+				for(new j = 25; j < 27; j++) HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][j]);
 			}
 			case 6:
 			{
-			    PlayerTextDrawHide(playerid, Notification[playerid][27]);
+			    HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][27]);
 			}
 			case 7:
 			{
-			    PlayerTextDrawHide(playerid, Notification[playerid][28]);
+			    HideAndDestroyPlayerTextDraw(playerid, Notification[playerid][28]);
 			}
 		}
 	}
@@ -12872,31 +12829,19 @@ FUNCTION:NonPlayerSecondTimer()
 		    TurfInfo[WarTurf][tInfluence2] =0;
 		    for(new i = 0;i <MAX_PLAYERS;i++)
 		    {
-			     if(PI[i][pGang]==WarTeam1)
-			     {
-			           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][4]);
-			     }
-			     else if(PI[i][pGang]==WarTeam2)
-			     {
-			           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][4]);
-			     }
-			     else if(PI[i][pAdmin]>7)
-			     {
-			           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-			           PlayerTextDrawHide(i, TurfInfluence[i][4]);
-			     }
-			     ShowAnnouncement(i, "TURF WAR ENDED");
+				if(PI[i][pGang]==WarTeam1)
+				{
+					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+				}
+				else if(PI[i][pGang]==WarTeam2)
+				{
+					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+				}
+				else if(PI[i][pAdmin]>7)
+				{
+					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+				}
+				ShowAnnouncement(i, "TURF WAR ENDED");
 			}
 		    WarTeam1=0;
 		    WarTeam2=0;
@@ -13239,14 +13184,16 @@ FUNCTION:SecondTimer()
 				}
 				if(!PI[i][pToggleHUD])
 				{
+					new Float:armour;
+					GetPlayerArmour(playerid, armour);
 					if(GetPlayerState(i) == PLAYER_STATE_SPECTATING)
 					{
-						PlayerTextDrawHide(i, PI[i][pText][3]);
+						if(floatround(armour) > 0) PlayerTextDrawHide(i, PI[i][pText][3]);
 					    PlayerTextDrawHide(i, PI[i][pText][4]);
 					}
 					else
 					{
-					    PlayerTextDrawShowEx(i, PI[i][pText][3]);
+					    if(floatround(armour) > 0) PlayerTextDrawShowEx(i, PI[i][pText][3]);
 					    PlayerTextDrawShowEx(i, PI[i][pText][4]);
 					}
 				}
@@ -18121,7 +18068,9 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				{
 					if(!PI[extraid][pToggleHUD])
 					{
-					    PlayerTextDrawShowEx(extraid, PI[extraid][pText][3]);
+						new Float:armour;
+						GetPlayerArmour(playerid, armour);
+						if(floatround(armour) > 0) PlayerTextDrawShowEx(extraid, PI[playerid][pText][3]);
 					    PlayerTextDrawShowEx(extraid, PI[extraid][pText][4]);
 					}
 					if(PI[extraid][pWatchOn])
@@ -24641,20 +24590,12 @@ public OnPlayerUpdate(playerid)
 			if(PI[playerid][pGang] == WarTeam1)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][4]);
+				for(new j = 0; j < 5; j++) PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][j]);
 			}
 			else if(PI[playerid][pGang] == WarTeam2)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][4]);
+				for(new j = 0; j < 5; j++) PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][j]);
 			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
 			PI[playerid][pIsOnTurfWar] = 1;
 		}
@@ -24662,20 +24603,12 @@ public OnPlayerUpdate(playerid)
 			if(PI[playerid][pGang] == WarTeam1)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+				for(new j = 0; j < 5; j++) PlayerTextDrawHide(playerid, TurfInfluence[playerid][j]);
 			}
 			else if(PI[playerid][pGang] == WarTeam2)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][0]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][1]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][2]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][3]);
-				PlayerTextDrawHide(playerid, TurfInfluence[playerid][4]);
+				for(new j = 0; j < 5; j++) PlayerTextDrawHide(playerid, TurfInfluence[playerid][j]);
 			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has exited the turf war area.", GetRPName(playerid));
 			PI[playerid][pIsOnTurfWar] = 0;
 		}
@@ -78245,27 +78178,15 @@ CMD:endturfwar(playerid, params[])
     {
 	     if(PI[i][pGang]==WarTeam1)
 	     {
-	           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][4]);
+	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
 	     }
 	     else if(PI[i][pGang]==WarTeam2)
 	     {
-	           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][4]);
+	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
 	     }
 	     else if(PI[i][pAdmin]>0)
 	     {
-	           PlayerTextDrawHide(i, TurfInfluence[i][0]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][1]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][2]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][3]);
-	           PlayerTextDrawHide(i, TurfInfluence[i][4]);
+	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
 	     }
 	     ShowAnnouncement(i, "TURF WAR ENDED");
 	}
@@ -84043,8 +83964,8 @@ stock ShowPostRegScreen(playerid, bool:show)
 			PlayerTextDrawHide(playerid, PostRegister[playerid][i]);
 			PlayerTextDrawDestroy(playerid, PostRegister[playerid][i]);
 			PostRegister[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 
@@ -84083,8 +84004,8 @@ stock ShowLoginScreen(playerid, bool:show)
 			PlayerTextDrawHide(playerid, LoginScreen[playerid][i]);
 			PlayerTextDrawDestroy(playerid, LoginScreen[playerid][i]);
 			LoginScreen[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 stock ShowRegisterScreen(playerid, bool:show)
@@ -84113,8 +84034,8 @@ stock ShowRegisterScreen(playerid, bool:show)
 			PlayerTextDrawHide(playerid, LoginScreen[playerid][i]);
 			PlayerTextDrawDestroy(playerid, LoginScreen[playerid][i]);
 			LoginScreen[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 stock ShowChooseLocScreen(playerid, bool:show)
@@ -91914,8 +91835,8 @@ stock ShowFuelStationTD(playerid, bool:show)
 			PlayerTextDrawHide(playerid, FuelTD[playerid][i]);
 			PlayerTextDrawDestroy(playerid, FuelTD[playerid][i]);
 			FuelTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 
@@ -92019,8 +91940,8 @@ stock ShowHackingScreenTD(playerid, bool:show)
 			PlayerTextDrawHide(playerid, HackingScreen[playerid][i]);
 			PlayerTextDrawDestroy(playerid, HackingScreen[playerid][i]);
 			HackingScreen[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 WalkieTTD(playerid)
@@ -92088,8 +92009,8 @@ stock ShowWalkieTD(playerid, bool:show)
 			PlayerTextDrawHide(playerid, WalkieTD[playerid][i]);
 			PlayerTextDrawDestroy(playerid, WalkieTD[playerid][i]);
 			WalkieTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 // WalkieTTD(playerid)
@@ -92137,8 +92058,8 @@ stock ShowWalkieTD(playerid, bool:show)
 // 			PlayerTextDrawHide(playerid, Radio_Home[playerid][i]);
 // 			PlayerTextDrawDestroy(playerid, Radio_Home[playerid][i]);
 // 			Radio_Home[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-// 			CancelSelectTextDraw(playerid);
 // 		}
+// 		CancelSelectTextDraw(playerid);
 // 	}
 // }
 // stock ShowWalkieTDchannel(playerid, bool:show)
@@ -92162,8 +92083,8 @@ stock ShowWalkieTD(playerid, bool:show)
 // 			PlayerTextDrawHide(playerid, Radio_Channel[playerid][i]);
 // 			PlayerTextDrawDestroy(playerid, Radio_Channel[playerid][i]);
 // 			Radio_Channel[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-// 			CancelSelectTextDraw(playerid);
 // 		}
+// 		CancelSelectTextDraw(playerid);
 // 	}
 // }
 // stock ShowWalkieTDconnect(playerid, bool:show)
@@ -92187,8 +92108,8 @@ stock ShowWalkieTD(playerid, bool:show)
 // 			PlayerTextDrawHide(playerid, Radio_Connect[playerid][i]);
 // 			PlayerTextDrawDestroy(playerid, Radio_Connect[playerid][i]);
 // 			Radio_Connect[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-// 			CancelSelectTextDraw(playerid);
 // 		}
+// 		CancelSelectTextDraw(playerid);
 // 	}
 // }
 TimerTD(playerid)
@@ -93734,15 +93655,12 @@ FUNCTION:CreateChatBotTD(playerid)
 }
 FUNCTION:DestroyChatbotTD(playerid)
 {
-    PlayerTextDrawHide(playerid, ChatBotTD[playerid][0]);
-	PlayerTextDrawHide(playerid, ChatBotTD[playerid][1]);
-	PlayerTextDrawHide(playerid, ChatBotTD[playerid][2]);
-	PlayerTextDrawHide(playerid, ChatBotTD[playerid][3]);
-
-    PlayerTextDrawDestroy(playerid, ChatBotTD[playerid][0]);
-	PlayerTextDrawDestroy(playerid, ChatBotTD[playerid][1]);
-	PlayerTextDrawDestroy(playerid, ChatBotTD[playerid][2]);
-	PlayerTextDrawDestroy(playerid, ChatBotTD[playerid][3]);
+	for(new i = 0; i < 4; i++)
+	{
+    	PlayerTextDrawHide(playerid, ChatBotTD[playerid][i]);
+	    PlayerTextDrawDestroy(playerid, ChatBotTD[playerid][i]);
+		ChatBotTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+	}
 	CB_PChatBotActive[playerid] = 0;
 	return 1;
 }
@@ -93750,10 +93668,7 @@ FUNCTION:ShowChatBotTD(playerid, text[])
 {
 	if(CB_PChatBotActive[playerid] == 0){
 	    CreateChatBotTD(playerid);
-	    PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][0]);
-		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][1]);
-		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][2]);
-		PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][3]);
+		for(new i = 0; i < 4; i++) PlayerTextDrawShowEx(playerid, ChatBotTD[playerid][i]);
 		CB_PChatBotActive[playerid] = 1;
 	}
 	new str[500], str2[500];
@@ -94492,8 +94407,8 @@ stock ShowATMMachine(playerid, bool:show)
 			PlayerTextDrawHide(playerid, ATMTextdraw[playerid][i]);
 			PlayerTextDrawDestroy(playerid, ATMTextdraw[playerid][i]);
 			ATMTextdraw[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-			CancelSelectTextDraw(playerid);
 		}
+		CancelSelectTextDraw(playerid);
 	}
 }
 stock ATMClick(playerid, PlayerText:playertextid)
