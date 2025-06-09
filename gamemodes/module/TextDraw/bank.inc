@@ -637,7 +637,7 @@ stock BankReceipt_CreateTD(playerid)
 	PlayerTextDrawSetProportional(playerid, BankReceiptTD[playerid][2], 1);
 	PlayerTextDrawSetSelectable(playerid, BankReceiptTD[playerid][2], 0);
 
-	BankReceiptTD[playerid][3] = CreatePlayerTextDraw(playerid, 274.000000, 187.000000, "Simple");
+	BankReceiptTD[playerid][3] = CreatePlayerTextDraw(playerid, 274.000000, 187.000000, "NCRP");
 	PlayerTextDrawFont(playerid, BankReceiptTD[playerid][3], 3);
 	PlayerTextDrawLetterSize(playerid, BankReceiptTD[playerid][3], 0.762498, 2.749994);
 	PlayerTextDrawTextSize(playerid, BankReceiptTD[playerid][3], 400.000000, 17.000000);

@@ -1749,8 +1749,15 @@ FUNCTION:OnUndercover(playerid, tog, name[], level, Float:hp, Float:armor)
 
 stock ShowBank(playerid)
 {
+	new string[128];
 	Bank_CreateTD(playerid);
 	for(new i = 0; i < 38; i++) PlayerTextDrawShowEx(playerid, BankTD[playerid][i]);
+	format(string, sizeof(string), "Welcome_Back_%s", GetRPName(playerid));
+	PlayerTextDrawSetString(playerid, BankTD[playerid][3], string);
+	format(string, sizeof(string), "No._Acccount:_%d", playerid);
+	PlayerTextDrawSetString(playerid, BankTD[playerid][4], string);
+	format(string, sizeof(string), "%d$", PI[playerid][pBank]);
+	PlayerTextDrawSetString(playerid, BankTD[playerid][5], string);
     return 1;
 }
 
@@ -68526,15 +68533,8 @@ CMD:afklist(playerid, params[])
 }
 CMD:bank(playerid, params[])
 {
-    new string[128];
     if(IsPlayerInRangeOfPoint(playerid, 10.0, 1667.4260, -972.6691, 683.6873) || IsPlayerInRangeOfPoint(playerid, 10.0, 1387.738403, -30.444166, 1000.931030) || IsPlayerInRangeOfPoint(playerid, 10.0, -2666.701904, 796.444946, 1500.968750))
     {
-        format(string, sizeof(string), "Welcome_Back_%s", GetRPName(playerid));
-        PlayerTextDrawSetString(playerid, BankTD[playerid][3], string);
-        format(string, sizeof(string), "No._Acccount:_%d", playerid);
-        PlayerTextDrawSetString(playerid, BankTD[playerid][4], string);
-        format(string, sizeof(string), "%d$", PI[playerid][pBank]);
-        PlayerTextDrawSetString(playerid, BankTD[playerid][5], string);
         ShowBank1(playerid);
         ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 0, 0, 0, 0, 0);
         SelectTextDraw(playerid,0x33AA33AA);
