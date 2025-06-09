@@ -1758,12 +1758,14 @@ stock ShowBank(playerid)
 	PlayerTextDrawSetString(playerid, BankTD[playerid][4], string);
 	format(string, sizeof(string), "%d$", PI[playerid][pBank]);
 	PlayerTextDrawSetString(playerid, BankTD[playerid][5], string);
+	SetPVarInt(playerid,"PlayerOnBank", 1);
     return 1;
 }
 
 stock HideBank(playerid)
 {
     for(new i = 0; i < 38; i++) HideAndDestroyPlayerTextDraw(playerid, BankTD[playerid][i]);
+	DeletePVar(playerid, "PlayerOnBank");
     return 1;
 }
 stock ShowReceipt(playerid)
@@ -1782,12 +1784,14 @@ stock ShowBank1(playerid)
 {
 	Bank1_CreateTD(playerid);
     for(new i = 0; i < 8; i++) PlayerTextDrawShowEx(playerid, BankTD1[playerid][i]);
+	SetPVarInt(playerid,"PlayerOnBankLogin", 1);
     return 1;
 }
 
 stock HideBank1(playerid)
 {
     for(new i = 0; i < 8; i++) HideAndDestroyPlayerTextDraw(playerid, BankTD1[playerid][i]);
+	DeletePVar(playerid, "PlayerOnBankLogin");
     return 1;
 }
 stock GetCarBusiness(carid)
@@ -22694,6 +22698,9 @@ public OnCancelDynamicTextDraw(playerid)
 	if(GetPVarInt(playerid,"walkietd") == 1) ShowWalkieTD(playerid, false);
 	if(GetPVarInt(playerid,"usingatm") == 1) BdoATM(playerid);
 	if(GetPVarInt(playerid, "CarLockTD") == 1) ShowCenterLockTD(playerid, false);
+	if(GetPVarInt(playerid, "PlayerOnBank") == 1) HideBank(playerid);
+	if(GetPVarInt(playerid, "PlayerOnBankLogin") == 1) HideBank1(playerid);
+	if(UsingDriversTest[playerid]) DrivingTest(playerid);
     return 0;
 }
 public OnClickDynamicTextDraw(playerid, Text:textid)
@@ -83349,6 +83356,7 @@ DrivingTest(playerid)
 	else
 	{
 		HideDrivTest(playerid);
+		UsingDriversTest[playerid] = 0;
 		Bit_Off(arrPlayerBits[playerid], taketest_bitState);
 		CancelSelectTextDraw(playerid);
 	}
