@@ -11713,6 +11713,7 @@ stock NotifyPlayer(playerid, type, const str[], time = 7000) {
 	if (PI[playerid][pNotification]) {
 	    ShowNotificationTD(playerid, type, false);
 	}
+	NotifyPlayer_CreateTD(playerid, type);
 	new string[150];
 	strcpy(string, str);
 	switch(type)
@@ -11720,50 +11721,79 @@ stock NotifyPlayer(playerid, type, const str[], time = 7000) {
 		case 1: //bank
 		{
             PlayerTextDrawSetString(playerid, Notification[playerid][7], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 2: //food
 		{
             PlayerTextDrawSetString(playerid, Notification[playerid][15], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 3: //other
 		{
             PlayerTextDrawSetString(playerid, Notification[playerid][23], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 4: //message
 		{
             PlayerTextDrawSetString(playerid, Notification[playerid][24], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 5: //notice
 		{
             PlayerTextDrawSetString(playerid, Notification[playerid][26], string);
             PlayerTextDrawSetString(playerid, Notification[playerid][25], "Notice~n~_");
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 6:
 		{
 		    PlayerTextDrawSetString(playerid, Notification[playerid][27], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 		case 7:
 		{
 		    PlayerTextDrawSetString(playerid, Notification[playerid][28], string);
-            ShowNotificationTD(playerid, type, true);
 		}
 	}
+	SetTimerEx("ShowNotificationTDEx", 200, false, "dd", playerid, type);
+	ShowNotificationTD(playerid, type, true);
 	PI[playerid][pNotification] = true;
 	PI[playerid][pNotifyTime] = SetTimerEx("HidePlayerNotification", time, false, "di", playerid, type);
 	return 1;
+}
+
+FUNCTION:ShowNotificationTDEx(playerid, type)
+{
+	switch(type)
+	{
+		case 1://bank notification
+		{
+			for(new j = 0; j < 8; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
+		}
+		case 2: //food notification
+		{
+			for(new j = 8; j < 16; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
+		}
+		case 3: //other notification
+		{
+			for(new j = 16; j < 24; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
+		}
+		case 4:
+		{
+			PlayerTextDrawShowEx(playerid, Notification[playerid][24]);
+		}
+		case 5:
+		{
+			for(new j = 25; j < 27; j++) PlayerTextDrawShowEx(playerid, Notification[playerid][j]);
+		}
+		case 6:
+		{
+			PlayerTextDrawShowEx(playerid, Notification[playerid][27]);
+		}
+		case 7:
+		{
+			PlayerTextDrawShowEx(playerid, Notification[playerid][28]);
+		}
+	}
 }
 
 stock ShowNotificationTD(playerid, type, bool:show)
 {
 	if(show == true)
 	{
-		NotifyPlayer_CreateTD(playerid, type);
 		switch(type)
 		{
             case 1://bank notification
