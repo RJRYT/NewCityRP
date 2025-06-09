@@ -40,6 +40,7 @@
 //~~~~~~~~~~~~~~~~~~~EXTRA FUNCTIONS~~~~~~~~~~~~~~~~~~~~~//
 
 #include "module/TextDraw/notify.inc"
+#include "module/TextDraw/bank.inc"
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 //~~~~~~~~~~~~~~~~~~~~~NATIVES~~~~~~~~~~~~~~~~~~~~~~~~~~~//
@@ -1747,35 +1748,38 @@ FUNCTION:OnUndercover(playerid, tog, name[], level, Float:hp, Float:armor)
 
 stock ShowBank(playerid)
 {
+	Bank_CreateTD(playerid);
 	for(new i = 0; i < 38; i++) PlayerTextDrawShowEx(playerid, BankTD[playerid][i]);
     return 1;
 }
 
 stock HideBank(playerid)
 {
-    for(new i = 0; i < 38; i++) PlayerTextDrawHideEx(playerid, BankTD[playerid][i]);
+    for(new i = 0; i < 38; i++) HideAndDestroyPlayerTextDraw(playerid, BankTD[playerid][i]);
     return 1;
 }
 stock ShowReceipt(playerid)
 {
+	BankReceipt_CreateTD(playerid);
     for(new i = 0; i < 8; i++) PlayerTextDrawShowEx(playerid, BankReceiptTD[playerid][i]);
     return 1;
 }
 
 stock HideReceipt(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawHideEx(playerid, BankReceiptTD[playerid][i]);
+    for(new i = 0; i < 8; i++) HideAndDestroyPlayerTextDraw(playerid, BankReceiptTD[playerid][i]);
     return 1;
 }
 stock ShowBank1(playerid)
 {
+	Bank1_CreateTD(playerid);
     for(new i = 0; i < 8; i++) PlayerTextDrawShowEx(playerid, BankTD1[playerid][i]);
     return 1;
 }
 
 stock HideBank1(playerid)
 {
-    for(new i = 0; i < 8; i++) PlayerTextDrawHideEx(playerid, BankTD1[playerid][i]);
+    for(new i = 0; i < 8; i++) HideAndDestroyPlayerTextDraw(playerid, BankTD1[playerid][i]);
     return 1;
 }
 stock GetCarBusiness(carid)
@@ -23163,85 +23167,9 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 	{
 		DriverTestPTD(playerid, PlayerText:textid);
 		ATMClick(playerid, PlayerText:textid);
+		OnPlayerBankTDClick(playerid, PlayerText:textid);
 		OnPlayerClickPhoneTextDraw(playerid, PlayerText:textid);
 	}
-	//Bank
-    if(textid == BankTD1[playerid][2])
-	{
-		HideBank1(playerid);
-		ShowBank(playerid);
-		SM(playerid, COLOR_GREEN, "Your Fingerprints has succesfully confirm. You Have now Access To Your Bank Account");
-	}
-	if(textid == BankTD[playerid][9])
-	{
-	    if(PI[playerid][pBank] < 10000)
-		{
-	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
-	    	return 1;
-	    }
-        PI[playerid][pBank] -= 10000;
-        GivePlayerCash(playerid, 10000);
-        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
-        mysql_tquery(connectionID, queryBuffer);
-        SM(playerid, COLOR_AQUA, "You have withdrawn $10000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
-    }
-    if(textid == BankTD[playerid][11])
-	{
-	    if(PI[playerid][pBank] < 50000)
-		{
-	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
-	    	return 1;
-	    }
-        PI[playerid][pBank] -= 50000;
-        GivePlayerCash(playerid, 50000);
-        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
-        mysql_tquery(connectionID, queryBuffer);
-        SM(playerid, COLOR_AQUA, "You have withdrawn $50000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
-    }
-	if(textid == BankTD[playerid][13])
-	{
-	    if(PI[playerid][pBank] < 100000)
-		{
-	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
-	    	return 1;
-	    }
-        PI[playerid][pBank] -= 100000;
-        GivePlayerCash(playerid, 100000);
-        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
-        mysql_tquery(connectionID, queryBuffer);
-        SM(playerid, COLOR_AQUA, "You have withdrawn $100000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
-    }
-	if(textid == BankTD[playerid][19])
-	{
-        ShowDialogToPlayer(playerid, DIALOG_ATMDEPOSIT);
-    }
-	if(textid == BankTD[playerid][20])
-	{
-        ShowDialogToPlayer(playerid, DIALOG_ATM1);
-    }
-	if(textid == BankTD[playerid][21])
-	{
-        ShowDialogToPlayer(playerid, DIALOG_ATM_TRANSFER);
-    }
-    if(textid == BankTD[playerid][25])
-	{
-		HideBank(playerid);
-		CancelSelectTextDraw(playerid);
-	}
-	if(textid == BankTD[playerid][37])
-	{
-        if(PI[playerid][pBank] < 5000)
-        {
-            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money in your bank. You can't apply. (cost: 5000)");
-        }
-        if(PI[playerid][pAtm])
-        {
-            return SCM(playerid, COLOR_SYNTAX, "You have already atm card. You can't Reapply.");
-        }
-        HideBank(playerid);
-        GameTextForPlayer(playerid, "~g~Applying ~w~for ~g~ATM Card", 5000, 1);
-        SetTimerEx("AtmApply", 5000, false, "i", playerid);
-    }
 	if(textid == HackingScreen[playerid][21])
 	{
 	   if(PI[playerid][pPnconnect] == 1)
@@ -92143,7 +92071,6 @@ stock ShowTimerTD(playerid, bool:show)
 stock CreatePlayerTextDraws(playerid)
 {
     #include "module/TextDraw/login.inc"
-    #include "module/TextDraw/bank.inc"
 	#include "module/TextDraw/influence.inc"
 }
 stock ShowNameTagTD(playerid)
@@ -94390,6 +94317,87 @@ stock ShowATMMachine(playerid, bool:show)
 		}
 		CancelSelectTextDraw(playerid);
 	}
+}
+stock OnPlayerBankTDClick(playerid, PlayerText:playertextid)
+{
+	//Bank
+    if(playertextid == BankTD1[playerid][2])
+	{
+		HideBank1(playerid);
+		ShowBank(playerid);
+		SM(playerid, COLOR_GREEN, "Your Fingerprints has succesfully confirm. You Have now Access To Your Bank Account");
+	}
+	if(playertextid == BankTD[playerid][9])
+	{
+	    if(PI[playerid][pBank] < 10000)
+		{
+	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
+	    	return 1;
+	    }
+        PI[playerid][pBank] -= 10000;
+        GivePlayerCash(playerid, 10000);
+        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
+        mysql_tquery(connectionID, queryBuffer);
+        SM(playerid, COLOR_AQUA, "You have withdrawn $10000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
+    }
+    if(playertextid == BankTD[playerid][11])
+	{
+	    if(PI[playerid][pBank] < 50000)
+		{
+	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
+	    	return 1;
+	    }
+        PI[playerid][pBank] -= 50000;
+        GivePlayerCash(playerid, 50000);
+        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
+        mysql_tquery(connectionID, queryBuffer);
+        SM(playerid, COLOR_AQUA, "You have withdrawn $50000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
+    }
+	if(playertextid == BankTD[playerid][13])
+	{
+	    if(PI[playerid][pBank] < 100000)
+		{
+	    	SCM(playerid, COLOR_SYNTAX, "Insufficient amount. Please try again.");
+	    	return 1;
+	    }
+        PI[playerid][pBank] -= 100000;
+        GivePlayerCash(playerid, 100000);
+        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bank = %i WHERE uid = %i", PI[playerid][pBank], PI[playerid][pID]);
+        mysql_tquery(connectionID, queryBuffer);
+        SM(playerid, COLOR_AQUA, "You have withdrawn $100000 from your account. Your new balance is $%i.", PI[playerid][pBank]);
+    }
+	if(playertextid == BankTD[playerid][19])
+	{
+        ShowDialogToPlayer(playerid, DIALOG_ATMDEPOSIT);
+    }
+	if(playertextid == BankTD[playerid][20])
+	{
+        ShowDialogToPlayer(playerid, DIALOG_ATM1);
+    }
+	if(playertextid == BankTD[playerid][21])
+	{
+        ShowDialogToPlayer(playerid, DIALOG_ATM_TRANSFER);
+    }
+    if(playertextid == BankTD[playerid][25])
+	{
+		HideBank(playerid);
+		CancelSelectTextDraw(playerid);
+	}
+	if(playertextid == BankTD[playerid][37])
+	{
+        if(PI[playerid][pBank] < 5000)
+        {
+            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money in your bank. You can't apply. (cost: 5000)");
+        }
+        if(PI[playerid][pAtm])
+        {
+            return SCM(playerid, COLOR_SYNTAX, "You have already atm card. You can't Reapply.");
+        }
+        HideBank(playerid);
+        GameTextForPlayer(playerid, "~g~Applying ~w~for ~g~ATM Card", 5000, 1);
+        SetTimerEx("AtmApply", 5000, false, "i", playerid);
+    }
+	return 1;
 }
 stock ATMClick(playerid, PlayerText:playertextid)
 {

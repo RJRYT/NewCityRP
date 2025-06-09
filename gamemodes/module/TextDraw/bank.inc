@@ -1,4 +1,6 @@
 
+stock Bank_CreateTD(playerid)
+{
     BankTD[playerid][0] = CreatePlayerTextDraw(playerid, 320.000000, 186.000000, "_");
 	PlayerTextDrawFont(playerid, BankTD[playerid][0], 1);
 	PlayerTextDrawLetterSize(playerid, BankTD[playerid][0], 0.600000, 17.799980);
@@ -502,7 +504,10 @@
 	PlayerTextDrawUseBox(playerid, BankTD[playerid][37], 0);
 	PlayerTextDrawSetProportional(playerid, BankTD[playerid][37], 1);
 	PlayerTextDrawSetSelectable(playerid, BankTD[playerid][37], 1);
-	
+}
+
+stock Bank1_CreateTD(playerid)
+{
 	BankTD1[playerid][0] = CreatePlayerTextDraw(playerid, 320.000000, 186.000000, "_");
 	PlayerTextDrawFont(playerid, BankTD1[playerid][0], 1);
 	PlayerTextDrawLetterSize(playerid, BankTD1[playerid][0], 0.600000, 13.650015);
@@ -586,7 +591,10 @@
 	PlayerTextDrawUseBox(playerid, BankTD1[playerid][7], 0);
 	PlayerTextDrawSetProportional(playerid, BankTD1[playerid][7], 1);
 	PlayerTextDrawSetSelectable(playerid, BankTD1[playerid][7], 0);
+}
 
+stock BankReceipt_CreateTD(playerid)
+{
 	BankReceiptTD[playerid][0] = CreatePlayerTextDraw(playerid, 320.000000, 186.000000, "_");
 	PlayerTextDrawFont(playerid, BankReceiptTD[playerid][0], 1);
 	PlayerTextDrawLetterSize(playerid, BankReceiptTD[playerid][0], 0.600000, 13.650012);
@@ -670,3 +678,4 @@
 	PlayerTextDrawUseBox(playerid, BankReceiptTD[playerid][7], 0);
 	PlayerTextDrawSetProportional(playerid, BankReceiptTD[playerid][7], 1);
 	PlayerTextDrawSetSelectable(playerid, BankReceiptTD[playerid][7], 0);
+}
