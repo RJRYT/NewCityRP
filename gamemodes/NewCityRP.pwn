@@ -37,7 +37,11 @@
 #include "module/Server/consts.inc"
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+//~~~~~~~~~~~~~~~~~~~EXTRA FUNCTIONS~~~~~~~~~~~~~~~~~~~~~//
 
+#include "module/TextDraw/notify.inc"
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 //~~~~~~~~~~~~~~~~~~~~~NATIVES~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 
 native WP_Hash(buffer[], len, const str[]);
@@ -13185,7 +13189,7 @@ FUNCTION:SecondTimer()
 				if(!PI[i][pToggleHUD])
 				{
 					new Float:armour;
-					GetPlayerArmour(playerid, armour);
+					GetPlayerArmour(i, armour);
 					if(GetPlayerState(i) == PLAYER_STATE_SPECTATING)
 					{
 						if(floatround(armour) > 0) PlayerTextDrawHide(i, PI[i][pText][3]);
@@ -18069,8 +18073,8 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 					if(!PI[extraid][pToggleHUD])
 					{
 						new Float:armour;
-						GetPlayerArmour(playerid, armour);
-						if(floatround(armour) > 0) PlayerTextDrawShowEx(extraid, PI[playerid][pText][3]);
+						GetPlayerArmour(extraid, armour);
+						if(floatround(armour) > 0) PlayerTextDrawShowEx(extraid, PI[extraid][pText][3]);
 					    PlayerTextDrawShowEx(extraid, PI[extraid][pText][4]);
 					}
 					if(PI[extraid][pWatchOn])
@@ -92728,7 +92732,6 @@ Player_OnPlayerConnect(playerid)
 
 ServerTextdraws(playerid)
 {
-	#include "module/TextDraw/notify.inc"
 	#include "module/TextDraw/idcard.inc"
     #include "module/TextDraw/others.inc"
     #include "module/TextDraw/others.inc"

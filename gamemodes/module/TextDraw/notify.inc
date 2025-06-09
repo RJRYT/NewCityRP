@@ -1,5 +1,5 @@
-    //notification
-stock NotifyPlayer_CreateTD(playerid, type)
+//notification
+FUNCTION:NotifyPlayer_CreateTD(playerid, type)
 {
 	switch(type)
 	{
