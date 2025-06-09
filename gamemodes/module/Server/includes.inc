@@ -2,11 +2,9 @@
 #include <a_samp>
 #include <nex-ac>
 #include <crashdetect>
-#include <a_actor>
 #include <BustAim>
 #include <a_http>
 #include <a_mysql>
-#include <a_objects>
 #include <foreach>
 #include <selection>
 #include <memory>
