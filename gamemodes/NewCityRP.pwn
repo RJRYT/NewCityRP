@@ -77526,6 +77526,11 @@ CMD:showtlaws(playerid, params[])
 	return 1;
 }
 
+stock showid_CreateTD(playerid)
+{
+	#include "module/TextDraw/idcard.inc"
+}
+
 CMD:showlicenses(playerid, params[]) return callcmd::showid(playerid, params);
 CMD:showid(playerid, params[])
 {
@@ -77540,25 +77545,26 @@ CMD:showid(playerid, params[])
     }
     new string[32];
     if(!HidingOrNot[id2]) {
+		showid_CreateTD(id2);
         format(string, sizeof(string), "%s", GetRPName(playerid));
-        PlayerTextDrawSetString(id2, IDTD[playerid][6], string);
+        PlayerTextDrawSetString(id2, IDTD[id2][6], string);
         format(string, sizeof(string), "%s", (PI[playerid][pGender] == 2) ? ("Female") : ("Male"));
-        PlayerTextDrawSetString(id2, IDTD[playerid][8], string);
+        PlayerTextDrawSetString(id2, IDTD[id2][8], string);
         format(string, sizeof(string), "%i", PI[playerid][pAge]);
-        PlayerTextDrawSetString(id2, IDTD[playerid][9], string);
+        PlayerTextDrawSetString(id2, IDTD[id2][9], string);
         format(string, sizeof(string), "NCRP IDENTIFICATION CARD");
-        PlayerTextDrawSetString(id2, IDTD[playerid][4], string);
+        PlayerTextDrawSetString(id2, IDTD[id2][4], string);
         if(GetPlayerSkin(playerid) != GetPVarInt(playerid, "skin")){
-            PlayerTextDrawSetPreviewModel(id2, IDTD[playerid][12], GetPlayerSkin(playerid));
+            PlayerTextDrawSetPreviewModel(id2, IDTD[id2][12], GetPlayerSkin(playerid));
             SetPVarInt(id2, "skin", GetPlayerSkin(playerid));
         }
         SetTimerEx("HIDEIDTEXTDRAW", 10000, false, "i", id2); // 10 seconds delay
         SM(id2, COLOR_GREY1, "Drivers License: %s", (Inventory_HasItem(playerid, "Driving License")) ? (""SVRCLR"Yes") : (""SVRCLR"No"));
         SM(id2, COLOR_GREY1, "Weapon License: %s", (PI[playerid][pWeaponLicense]) ? (""SVRCLR"Yes") : (""SVRCLR"No"));
-		for(new i, j = 15; i < j; i++) PlayerTextDrawShowEx(id2, IDTD[playerid][i]);
+		for(new i = 0; i < 16; i++) PlayerTextDrawShowEx(id2, IDTD[id2][i]);
         HidingOrNot[id2] = true;
     } else {
-        for(new i, j = 15; i < j; i++) PlayerTextDrawHide(id2, IDTD[playerid][i]);
+        for(new i = 0; i < 16; i++) HideAndDestroyPlayerTextDraw(id2, IDTD[id2][i]);
         HidingOrNot[id2] = false;
     }
     if(id2 != playerid) ShowActionBubble(playerid, "%s shows their ID card to %s.", GetRPName(playerid), GetRPName(id2));
@@ -77566,9 +77572,9 @@ CMD:showid(playerid, params[])
 }
 FUNCTION:HIDEIDTEXTDRAW(playerid)
 {
-    for(new i, j = 15; i < j; i++)
+    for(new i = 0; i < 16; i++)
     {
-        PlayerTextDrawHide(playerid, IDTD[playerid][i]);
+        HideAndDestroyPlayerTextDraw(playerid, IDTD[playerid][i]);
     }
 	HidingOrNot[playerid] = false;
     return 1;
@@ -92704,7 +92710,6 @@ Player_OnPlayerConnect(playerid)
 
 ServerTextdraws(playerid)
 {
-	#include "module/TextDraw/idcard.inc"
     #include "module/TextDraw/others.inc"
     #include "module/TextDraw/others.inc"
    
