@@ -57,21 +57,6 @@
 	PlayerTextDrawSetProportional(playerid, DamageTD[playerid][1], 1);
 	PlayerTextDrawSetSelectable(playerid, DamageTD[playerid][1], 0);
 
-	//Drug Use Effect
-	DrugUseEffect[playerid] = CreatePlayerTextDraw(playerid, 295.000000, -46.000000, "_");
-	PlayerTextDrawFont(playerid, DrugUseEffect[playerid], 1);
-	PlayerTextDrawLetterSize(playerid, DrugUseEffect[playerid], 0.658333, 66.899993);
-	PlayerTextDrawTextSize(playerid, DrugUseEffect[playerid], 302.000000, 1005.500000);
-	PlayerTextDrawSetOutline(playerid, DrugUseEffect[playerid], 1);
-	PlayerTextDrawSetShadow(playerid, DrugUseEffect[playerid], 0);
-	PlayerTextDrawAlignment(playerid, DrugUseEffect[playerid], 2);
-	PlayerTextDrawColor(playerid, DrugUseEffect[playerid], -1);
-	PlayerTextDrawBackgroundColor(playerid, DrugUseEffect[playerid], 255);
-	PlayerTextDrawBoxColor(playerid, DrugUseEffect[playerid], 210);
-	PlayerTextDrawUseBox(playerid, DrugUseEffect[playerid], 1);
-	PlayerTextDrawSetProportional(playerid, DrugUseEffect[playerid], 1);
-	PlayerTextDrawSetSelectable(playerid, DrugUseEffect[playerid], 0);
-
 	//NCRP V7 HUD Progressbars
 	p_NCRP_HUD[playerid][0] = CreatePlayerTextDraw(playerid, 615.000, 431.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], 12.000, 2.000);

@@ -8592,11 +8592,24 @@ stock HideGPSTextdraw(playerid) {
 	PlayerTextDrawHide(playerid, p_GpsHUD[playerid]);
 }
 stock ShowStonedTextdraw(playerid) {
+	DrugUseEffect[playerid] = CreatePlayerTextDraw(playerid, 295.000000, -46.000000, "_");
+	PlayerTextDrawFont(playerid, DrugUseEffect[playerid], 1);
+	PlayerTextDrawLetterSize(playerid, DrugUseEffect[playerid], 0.658333, 66.899993);
+	PlayerTextDrawTextSize(playerid, DrugUseEffect[playerid], 302.000000, 1005.500000);
+	PlayerTextDrawSetOutline(playerid, DrugUseEffect[playerid], 1);
+	PlayerTextDrawSetShadow(playerid, DrugUseEffect[playerid], 0);
+	PlayerTextDrawAlignment(playerid, DrugUseEffect[playerid], 2);
+	PlayerTextDrawColor(playerid, DrugUseEffect[playerid], -1);
+	PlayerTextDrawBackgroundColor(playerid, DrugUseEffect[playerid], 255);
+	PlayerTextDrawBoxColor(playerid, DrugUseEffect[playerid], 210);
+	PlayerTextDrawUseBox(playerid, DrugUseEffect[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, DrugUseEffect[playerid], 1);
+	PlayerTextDrawSetSelectable(playerid, DrugUseEffect[playerid], 0);
 	PlayerTextDrawShowEx(playerid, DrugUseEffect[playerid]);
 }
 
 stock HideStonedTextdraw(playerid) {
-	PlayerTextDrawHide(playerid, DrugUseEffect[playerid]);
+	HideAndDestroyPlayerTextDraw(playerid, DrugUseEffect[playerid]);
 }
 
 stock IsPlayerNearDynamicObject(playerid, objectid, Float:range = 5.0) {
@@ -45485,33 +45498,11 @@ CMD:slots(playerid, params[])
 }
 FUNCTION:DisplayPullDraws(playerid)
 {
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][0]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][1]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][2]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][3]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][4]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][5]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][6]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][7]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][8]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][9]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][10]);
-	PlayerTextDrawShowEx(playerid, PullDraw[playerid][11]);
+	for(new i = 0; i < 12; i++) PlayerTextDrawShowEx(playerid, PullDraw[playerid][i]);
 }
 FUNCTION:RemovePullDraws(playerid)
 {
-	PlayerTextDrawHide(playerid, PullDraw[playerid][0]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][1]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][2]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][3]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][4]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][5]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][6]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][7]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][8]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][9]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][10]);
-	PlayerTextDrawHide(playerid, PullDraw[playerid][11]);
+	for(new i = 0; i < 12; i++) HideAndDestroyPlayerTextDraw(playerid, PullDraw[playerid][i]);
 }
 
 CMD:travel(playerid, params[])
