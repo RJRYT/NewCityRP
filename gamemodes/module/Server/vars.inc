@@ -98,7 +98,6 @@ new PlayerText:Speeddraw[MAX_PLAYERS][10];
 // notification system
 new PlayerText:Notification[MAX_PLAYERS][29];
 
-new PlayerText:WireTD[MAX_PLAYERS][4];
 // showidtd
 new PlayerText:IDTD[MAX_PLAYERS][16];
 

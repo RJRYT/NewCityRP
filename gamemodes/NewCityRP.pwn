@@ -1629,14 +1629,7 @@ FUNCTION:OnPlayerCheckGangLeader(playerid, targetid, rankid, gangid)
 	}
 	return 1;
 }
-FUNCTION:WireHide(playerid)
-{
-	for(new i = 0; i < 3; i ++)
-	{
-		PlayerTextDrawHide(playerid, WireTD[playerid][i]);
-	}
-    return 1;
-}
+
 FUNCTION:Five()
 {
 	GameTextForAll("~w~5",2000,3);
@@ -36941,8 +36934,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        {
 	            new id = GetPVarInt(playerid, "transfer_id"), amount, fee;
 	            new targetid;
-	            new string[128];
-	            new i;
 
 	            if(sscanf(inputtext, "i", amount))
 	            {
@@ -36997,13 +36988,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	            mysql_tquery(connectionID, queryBuffer);
 
 	            ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 0, 0, 0, 0, 0);
-	            format(string, sizeof(string), "%s has Wiretransferred", GetRPName(playerid));
-                PlayerTextDrawSetString(id, WireTD[playerid][1], string);
-	            format(string, sizeof(string), "~g~$%d", amount);
-                PlayerTextDrawSetString(id, WireTD[playerid][2], string);
-				PlayerTextDrawShowEx(id, WireTD[playerid][i]);
-				SetTimerEx("WireHide", 5000, false, "i", i);
-				SetTimerEx("WireHide", 5000, false, "d", playerid);
 	            SM(targetid, COLOR_AQUA, "%s has Wiretransferred $%i to your bank account.", GetRPName(playerid), amount);
 	            SM(playerid, COLOR_WHITE, "You have transferred %s to %s. Your new balance is %s.", FormatNumber(amount), GetRPName(id), FormatNumber(PI[playerid][pBank]));
 
