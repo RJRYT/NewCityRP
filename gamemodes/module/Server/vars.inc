@@ -245,7 +245,7 @@ new Contact_Names[MAX_PLAYERS][100][24];
 new Contact_Count[MAX_PLAYERS];
 new NCRPV6PhoneActive[MAX_PLAYERS];
 
-new PlayerText:ServerTimer[MAX_PLAYERS][1];
+new PlayerText:BRobbery_TimerTD[MAX_PLAYERS][1];
 
 // NEW ATM
 new PlayerText:ATMTextdraw[MAX_PLAYERS][35];
@@ -305,7 +305,9 @@ new queryBuffer[1024];
 
 ////////////VEHICLE PANEL/////////////////////////////////
 new PlayerText:CentelockTD[MAX_PLAYERS][24];
+////////////REFUEL PANEL/////////////////////////////////
 new PlayerText:FuelTD[MAX_PLAYERS][32];
+////////////RADIO PANEL/////////////////////////////////
 new PlayerText:WalkieTD[MAX_PLAYERS][2];
 
 new Text:AnimationTD;

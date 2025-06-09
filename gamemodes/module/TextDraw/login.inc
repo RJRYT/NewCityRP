@@ -1,3 +1,6 @@
+
+stock Login_CreateTD(playerid)
+{
 	//new login page
     LoginScreen[playerid][0] = CreatePlayerTextDraw(playerid, 320.000, 77.000, "_");
     PlayerTextDrawLetterSize(playerid, LoginScreen[playerid][0], 3.845, 32.949);
@@ -256,4 +259,4 @@
     PlayerTextDrawBackgroundColor(playerid, LoginScreen[playerid][23], 150);
     PlayerTextDrawFont(playerid, LoginScreen[playerid][23], 1);
     PlayerTextDrawSetProportional(playerid, LoginScreen[playerid][23], 1);
-
+}

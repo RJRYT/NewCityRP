@@ -41,6 +41,7 @@
 
 #include "module/TextDraw/notify.inc"
 #include "module/TextDraw/bank.inc"
+#include "module/TextDraw/login.inc"
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
 //~~~~~~~~~~~~~~~~~~~~~NATIVES~~~~~~~~~~~~~~~~~~~~~~~~~~~//
@@ -13769,7 +13770,7 @@ FUNCTION:SecondTimer()
 				    if(IsPlayerInBankRobbery(j))
 				    {
 		                format(string, sizeof(string), "%i", RobberyInfo[rVaulttime]);
-		                PlayerTextDrawSetString(j, ServerTimer[j][0] , string );
+		                PlayerTextDrawSetString(j, BRobbery_TimerTD[j][0] , string );
 					    
 					    if(RobberyInfo[rVaulttime] <= 1)
 			            {
@@ -13777,7 +13778,7 @@ FUNCTION:SecondTimer()
 			                MoveDynamicObject(vaultDoor[0],1891.014892, -2443.033935, 15.111455-0.0001,3, 44.999980, -449.999908, 179.999893);
 							MoveDynamicObject(vaultDoor[1],1892.410400, -2441.734619, 15.136989-0.0001,1.5, 270.000000, 0.000000, -84.700012);
 							vaultState = false;
-							ShowTimerTD(j, false);
+							BankRoberry_ShowTimerTD(j, false);
 							PI[j][pHackstrtd] =0;
                             PI[j][pPnconnect] =0;
 						    PI[j][pSerconnect] =0;
@@ -23653,7 +23654,7 @@ DriverTestPTD(playerid, PlayerText:playertextid)
 			{
 				for(new i = 0; i < 7; i++)
 				{
-					PlayerTextDrawHide(playerid, DrivingPassed[playerid][i]);
+					HideAndDestroyPlayerTextDraw(playerid, DrivingPassed[playerid][i]);
 				}
 				SCM(playerid, COLOR_CYAN, "You've taken on the drivers test. Go outside and enter one of the vehicles to begin.");
 				SCM(playerid, COLOR_CYAN, "Once you have passed the test, you will receive your license and pay a $500 licensing fee.");
@@ -37219,7 +37220,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 				    if(IsPlayerInBankRobbery(i))
 				    {
-				         ShowTimerTD(i, true);
+				         BankRoberry_ShowTimerTD(i, true);
 				         GameTextForPlayer(i, "~r~VAULT OPENED", 5000, 4);
 				     }
 				}
@@ -83876,6 +83877,7 @@ stock ShowLoginScreen(playerid, bool:show)
 	IsOnRegister[playerid] = false;
 	if(show == true)
 	{
+		Login_CreateTD(playerid);
 		new string[128];
 		if(gPlayerRecord > 100)
 		{
@@ -83914,6 +83916,7 @@ stock ShowRegisterScreen(playerid, bool:show)
 	strcpy(PlayerTempPassword[playerid], "");
 	if(show == true)
 	{
+		Login_CreateTD(playerid);
 		new string[128];
 		IsOnRegister[playerid] = true;
 		format(string, sizeof(string), "%s", GetPlayerNameEx(playerid));
@@ -92013,55 +92016,45 @@ stock ShowWalkieTD(playerid, bool:show)
 // 		CancelSelectTextDraw(playerid);
 // 	}
 // }
-TimerTD(playerid)
+BankRoberry_TimerTD(playerid)
 {
-    ServerTimer[playerid][0] = CreatePlayerTextDraw(playerid, 549.000000, 326.000000, "00:00");
-	PlayerTextDrawFont(playerid, ServerTimer[playerid][0], 2);
-	PlayerTextDrawLetterSize(playerid, ServerTimer[playerid][0], 0.600000, 2.000000);
-	PlayerTextDrawTextSize(playerid, ServerTimer[playerid][0], 363.000000, 22.500000);
-	PlayerTextDrawSetOutline(playerid, ServerTimer[playerid][0], 0);
-	PlayerTextDrawSetShadow(playerid, ServerTimer[playerid][0], 0);
-	PlayerTextDrawAlignment(playerid, ServerTimer[playerid][0], 1);
-	PlayerTextDrawColor(playerid, ServerTimer[playerid][0], -1);
-	PlayerTextDrawBackgroundColor(playerid, ServerTimer[playerid][0], 255);
-	PlayerTextDrawBoxColor(playerid, ServerTimer[playerid][0], 50);
-	PlayerTextDrawUseBox(playerid, ServerTimer[playerid][0], 0);
-	PlayerTextDrawSetProportional(playerid, ServerTimer[playerid][0], 1);
-	PlayerTextDrawSetSelectable(playerid, ServerTimer[playerid][0], 0);
+    BRobbery_TimerTD[playerid][0] = CreatePlayerTextDraw(playerid, 549.000000, 326.000000, "00:00");
+	PlayerTextDrawFont(playerid, BRobbery_TimerTD[playerid][0], 2);
+	PlayerTextDrawLetterSize(playerid, BRobbery_TimerTD[playerid][0], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, BRobbery_TimerTD[playerid][0], 363.000000, 22.500000);
+	PlayerTextDrawSetOutline(playerid, BRobbery_TimerTD[playerid][0], 0);
+	PlayerTextDrawSetShadow(playerid, BRobbery_TimerTD[playerid][0], 0);
+	PlayerTextDrawAlignment(playerid, BRobbery_TimerTD[playerid][0], 1);
+	PlayerTextDrawColor(playerid, BRobbery_TimerTD[playerid][0], -1);
+	PlayerTextDrawBackgroundColor(playerid, BRobbery_TimerTD[playerid][0], 255);
+	PlayerTextDrawBoxColor(playerid, BRobbery_TimerTD[playerid][0], 50);
+	PlayerTextDrawUseBox(playerid, BRobbery_TimerTD[playerid][0], 0);
+	PlayerTextDrawSetProportional(playerid, BRobbery_TimerTD[playerid][0], 1);
+	PlayerTextDrawSetSelectable(playerid, BRobbery_TimerTD[playerid][0], 0);
 }
-FUNCTION:ShowTimerTDEx(playerid)
+FUNCTION:BankRoberry_ShowTimerTDEx(playerid)
 {
-	for( new i = 0; i < 1; i ++)
-	{
-		PlayerTextDrawShowEx(playerid, ServerTimer[playerid][i]);
-	}
+	PlayerTextDrawShowEx(playerid, BRobbery_TimerTD[playerid][0]);
 	return 1;
 }
 
-stock ShowTimerTD(playerid, bool:show)
+stock BankRoberry_ShowTimerTD(playerid, bool:show)
 {
 	if(show == true)
 	{
-        TimerTD(playerid);
-		for( new i = 0; i < 1; i ++)
-		{
-			PlayerTextDrawShowEx(playerid, ServerTimer[playerid][i]);
-		}
+        BankRoberry_TimerTD(playerid);
+		PlayerTextDrawShowEx(playerid, BRobbery_TimerTD[playerid][0]);
 	}
 	else if(show == false)
 	{
-		for( new i = 0; i < 1; i ++)
-		{
-			PlayerTextDrawHide(playerid, ServerTimer[playerid][i]);
-			PlayerTextDrawDestroy(playerid, ServerTimer[playerid][i]);
-			ServerTimer[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
-		}
+		PlayerTextDrawHide(playerid, BRobbery_TimerTD[playerid][0]);
+		PlayerTextDrawDestroy(playerid, BRobbery_TimerTD[playerid][0]);
+		BRobbery_TimerTD[playerid][0] = PlayerText:INVALID_TEXT_DRAW;
 	}
 }
 
 stock CreatePlayerTextDraws(playerid)
 {
-    #include "module/TextDraw/login.inc"
 	#include "module/TextDraw/influence.inc"
 }
 stock ShowNameTagTD(playerid)
