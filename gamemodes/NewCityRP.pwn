@@ -10409,17 +10409,19 @@ ReloadBusiness(businessid)
 		}
 	}
 }
-
+stock Blood_CreateTD(playerid)
+{
+	#include "module/TextDraw/blood.inc"
+}
 ShowBlood(playerid, time)
 {
-    for(new i = 0; i < 8;i++)
-    {
-		if(PI[playerid][pLogged] && !PI[playerid][pAdminDuty])
-        {
-        	TextDrawShowForPlayer(playerid, Blood[i]);
-		}
+	if(PI[playerid][pLogged] && !PI[playerid][pAdminDuty])
+	{
+		for(new i = 0; i < 8;i++) HideAndDestroyPlayerTextDraw(playerid, Blood[playerid][i]);
+		Blood_CreateTD(playerid);
+		for(new i = 0; i < 8;i++) PlayerTextDrawShowEx(playerid, Blood[playerid][i]);
+		Timer[playerid] = SetTimerEx("RemoveBlood", time*1000, false, "i", playerid);
     }
-    Timer[playerid] = SetTimerEx("RemoveBlood", time*1000, false, "i", playerid);
     return 1;
 }
 
@@ -12652,7 +12654,7 @@ FUNCTION:RemoveBlood(playerid)
 {
     for(new i = 0; i < 8;i++)
     {
-        TextDrawHideForPlayer(playerid, Blood[i]);
+        HideAndDestroyPlayerTextDraw(playerid, Blood[playerid][i]);
     }
     pBlood[playerid] = false;
     return 1;
@@ -12887,15 +12889,15 @@ FUNCTION:NonPlayerSecondTimer()
 		    {
 				if(PI[i][pGang]==WarTeam1)
 				{
-					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+					for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 				}
 				else if(PI[i][pGang]==WarTeam2)
 				{
-					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+					for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 				}
 				else if(PI[i][pAdmin]>7)
 				{
-					for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+					for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 				}
 				ShowAnnouncement(i, "TURF WAR ENDED");
 			}
@@ -20535,9 +20537,6 @@ public OnGameModeInit()
 	//public textdraws
     #include "module/TextDraw/public.inc"
     #include "module/TextDraw/nametag.inc"
-    #include "module/TextDraw/blood.inc"
-	#include "module/TextDraw/chooseLoc.inc"
-	#include "module/TextDraw/announce.inc"
 	#include "module/TextDraw/serverHUD.inc"
 	
 	for(new i = 0; i < sizeof(allsaintsPositions); i ++)
@@ -20769,7 +20768,6 @@ public OnPlayerConnect(playerid)
 	if(IsPlayerNPC(playerid)) return true;
 	TeleportToPoint[playerid] = -1;
 	performBotCheck(playerid);
-	CreatePlayerTextDraws(playerid);
 	SampVoice(playerid);
 	Player_OnPlayerConnect(playerid);
 	ServerTextdraws(playerid);
@@ -22705,160 +22703,6 @@ public OnCancelDynamicTextDraw(playerid)
 }
 public OnClickDynamicTextDraw(playerid, Text:textid)
 {
-	// Choose Spawn Location system
-    if(textid == ChooseSwnLoc[6])  // last location
-    {
-		spwn_SelectedLoc[playerid] = 1;
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
-		ShowNotification(playerid, "New City Roleplay", "You Selected Last Location to spawn");
-	}
-	if(textid == ChooseSwnLoc[8]) // Main Garage
-	{
-		spwn_SelectedLoc[playerid] = 2;
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[17]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[18]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[19]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
-		ShowNotification(playerid, "New City Roleplay", "You Selected Main Garage to spawn");
-	}
-	if(textid == ChooseSwnLoc[10]) // Muthuk Garage
-	{
-		spwn_SelectedLoc[playerid] = 3;
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
-
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[20]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[21]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[22]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
-		ShowNotification(playerid, "New City Roleplay", "You Selected Muthuk Garage to spawn");
-	}
-	if(textid == ChooseSwnLoc[12]) // Las Venturas
-	{
-		spwn_SelectedLoc[playerid] = 4;
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
-
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[23]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[24]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[25]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[26]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[27]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[28]);
-		ShowNotification(playerid, "New City Roleplay", "You Selected Las Venturas to spawn");
-	}
-	if(textid == ChooseSwnLoc[14]) // San Fierro
-	{
-		spwn_SelectedLoc[playerid] = 5;
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[17]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[18]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[19]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[20]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[21]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[22]);
-
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[23]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[24]);
-		TextDrawHideForPlayer(playerid, ChooseSwnLoc[25]);
-
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[26]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[27]);
-		TextDrawShowForPlayer(playerid, ChooseSwnLoc[28]);
-		ShowNotification(playerid, "New City Roleplay", "You Selected San Fierro to spawn");
-	}
-	if(textid == ChooseSwnLoc[16])
-	{
-		if(!spwn_SelectedLoc[playerid])
-		{
-			ShowNotification(playerid, "New City Roleplay", "Choose a location to spawn");
-			return 1;
-		}
-		switch(spwn_SelectedLoc[playerid])
-		{
-			case 1: 
-			{
-				SetPlayerToSpawn(playerid);
-				ShowChooseLocScreen(playerid, false);
-			}
-			case 2:
-			{
-				PI[playerid][pPosX] = 1224.131713;
-                PI[playerid][pPosY] = -1366.748168;
-                PI[playerid][pPosZ] = 12.986870;
-                PI[playerid][pPosA] = 174.42;
-				SetPlayerToSpawn(playerid);
-				ShowChooseLocScreen(playerid, false);
-			}
-			case 3:
-			{
-				PI[playerid][pPosX] = 349.960968;
-                PI[playerid][pPosY] = -1777.760864;
-                PI[playerid][pPosZ] = 5.332116;
-                PI[playerid][pPosA] = 1.64;
-				SetPlayerToSpawn(playerid);
-				ShowChooseLocScreen(playerid, false);
-			}
-			case 4:
-			{
-				PI[playerid][pPosX] = 1670.6908;
-                PI[playerid][pPosY] = 1423.5240;
-                PI[playerid][pPosZ] = 10.7811;
-                PI[playerid][pPosA] = 270.0000;
-				SetPlayerToSpawn(playerid);
-				ShowChooseLocScreen(playerid, false);
-			}
-			case 5:
-			{
-				PI[playerid][pPosX] = -1421.5629;
-                PI[playerid][pPosY] = -288.9972;
-                PI[playerid][pPosZ] = 14.1484;
-                PI[playerid][pPosA] = 135.0000;
-				SetPlayerToSpawn(playerid);
-				ShowChooseLocScreen(playerid, false);
-			}
-		}
-		spwn_SelectedLoc[playerid] = 0;
-	}
 	return 1;
 }
 public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
@@ -23048,6 +22892,250 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 		PI[playerid][pTutorial] = 1;
 		PI[playerid][pTutorialTimer] = SetTimerEx("PlayerSpawn", 2000, false, "ii", playerid);
 		ShowPostRegScreen(playerid, false);
+	}
+	// Choose Spawn Location system
+    if(textid == ChooseSwnLoc[playerid][6])  // last location
+    {
+		spwn_SelectedLoc[playerid] = 1;
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][17]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][18]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][19]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][20]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][21]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][22]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][23]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][24]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][25]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][26]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][27]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][28]);
+
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][5], 1768515960); //color red
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][7], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][9], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][11], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][13], 1887473919); //color grey
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][13]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][13]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Last Location to spawn");
+	}
+	if(textid == ChooseSwnLoc[playerid][8]) // Main Garage
+	{
+		spwn_SelectedLoc[playerid] = 2;
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][17]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][18]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][19]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][20]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][21]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][22]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][23]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][24]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][25]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][26]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][27]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][28]);
+
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][5], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][7], 1768515960); //color red
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][9], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][11], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][13], 1887473919); //color grey
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][13]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][13]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Main Garage to spawn");
+	}
+	if(textid == ChooseSwnLoc[playerid][10]) // Muthuk Garage
+	{
+		spwn_SelectedLoc[playerid] = 3;
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][17]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][18]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][19]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][20]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][21]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][22]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][23]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][24]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][25]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][26]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][27]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][28]);
+
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][5], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][7], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][9], 1768515960); //color red
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][11], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][13], 1887473919); //color grey
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][13]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][13]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Muthuk Garage to spawn");
+	}
+	if(textid == ChooseSwnLoc[playerid][12]) // Las Venturas
+	{
+		spwn_SelectedLoc[playerid] = 4;
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][17]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][18]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][19]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][20]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][21]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][22]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][23]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][24]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][25]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][26]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][27]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][28]);
+
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][5], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][7], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][9], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][11], 1768515960); //color red
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][13], 1887473919); //color grey
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][13]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][13]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected Las Venturas to spawn");
+	}
+	if(textid == ChooseSwnLoc[playerid][14]) // San Fierro
+	{
+		spwn_SelectedLoc[playerid] = 5;
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][17]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][18]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][19]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][20]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][21]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][22]);
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][23]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][24]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][25]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][26]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][27]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][28]);
+
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][5], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][7], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][9], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][11], 1887473919); //color grey
+		PlayerTextDrawColor(playerid, ChooseSwnLoc[playerid][13], 1768515960); //color red
+
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawHide(playerid, ChooseSwnLoc[playerid][13]);
+
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][5]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][7]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][9]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][11]);
+		PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][13]);
+		ShowNotification(playerid, "New City Roleplay", "You Selected San Fierro to spawn");
+	}
+	if(textid == ChooseSwnLoc[playerid][16])
+	{
+		if(!spwn_SelectedLoc[playerid])
+		{
+			ShowNotification(playerid, "New City Roleplay", "Choose a location to spawn");
+			return 1;
+		}
+		switch(spwn_SelectedLoc[playerid])
+		{
+			case 1: 
+			{
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 2:
+			{
+				PI[playerid][pPosX] = 1224.131713;
+                PI[playerid][pPosY] = -1366.748168;
+                PI[playerid][pPosZ] = 12.986870;
+                PI[playerid][pPosA] = 174.42;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 3:
+			{
+				PI[playerid][pPosX] = 349.960968;
+                PI[playerid][pPosY] = -1777.760864;
+                PI[playerid][pPosZ] = 5.332116;
+                PI[playerid][pPosA] = 1.64;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 4:
+			{
+				PI[playerid][pPosX] = 1670.6908;
+                PI[playerid][pPosY] = 1423.5240;
+                PI[playerid][pPosZ] = 10.7811;
+                PI[playerid][pPosA] = 270.0000;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+			case 5:
+			{
+				PI[playerid][pPosX] = -1421.5629;
+                PI[playerid][pPosY] = -288.9972;
+                PI[playerid][pPosZ] = 14.1484;
+                PI[playerid][pPosA] = 135.0000;
+				SetPlayerToSpawn(playerid);
+				ShowChooseLocScreen(playerid, false);
+			}
+		}
+		spwn_SelectedLoc[playerid] = 0;
 	}
     ///////////////////////////////////////////////////////////////////////
     //------------------[centerlock]---------------------
@@ -24408,7 +24496,7 @@ public OnPlayerUpdate(playerid)
 		GetPlayerHealth(playerid, health);
 		GetPlayerArmour(playerid, armour);
 
-		if(floatround(armour) > 0)
+		if(floatround(armour) > 0 && IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][3]))
 		{
 			format(string, sizeof(string), "%.0f", armour);
 			PlayerTextDrawSetString(playerid, PI[playerid][pText][3], string);
@@ -24416,7 +24504,7 @@ public OnPlayerUpdate(playerid)
 		}
 		else
 		{
-		    PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
+		    if(IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][3])) PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
 		}
 
 		format(string, sizeof(string), "%.0f", health);
@@ -24573,12 +24661,12 @@ public OnPlayerUpdate(playerid)
 			if(PI[playerid][pGang] == WarTeam1)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				for(new j = 0; j < 5; j++) PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][j]);
+				ShowTurfInfluenceTD(playerid);
 			}
 			else if(PI[playerid][pGang] == WarTeam2)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has entered the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				for(new j = 0; j < 5; j++) PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][j]);
+				ShowTurfInfluenceTD(playerid);
 			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has entered the turf war area.", GetRPName(playerid));
 			PI[playerid][pIsOnTurfWar] = 1;
 		}
@@ -24586,12 +24674,12 @@ public OnPlayerUpdate(playerid)
 			if(PI[playerid][pGang] == WarTeam1)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				for(new j = 0; j < 5; j++) PlayerTextDrawHide(playerid, TurfInfluence[playerid][j]);
+				for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(playerid, TurfInfluence[playerid][j]);
 			}
 			else if(PI[playerid][pGang] == WarTeam2)
 			{
 				SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW"[{%06x}%s"YELLOW"] %s has exited the turf war area.", GangInfo[PI[playerid][pGang]][gColor] >>> 8, GangInfo[PI[playerid][pGang]][gName], GetRPName(playerid));
-				for(new j = 0; j < 5; j++) PlayerTextDrawHide(playerid, TurfInfluence[playerid][j]);
+				for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(playerid, TurfInfluence[playerid][j]);
 			}else SAM(COLOR_DARKAQUA, "[TurfWar]:"YELLOW" %s has exited the turf war area.", GetRPName(playerid));
 			PI[playerid][pIsOnTurfWar] = 0;
 		}
@@ -25132,10 +25220,7 @@ FUNCTION:DEATHACTOR(playerid)
 }
 FUNCTION:HideAnnouncement(playerid)
 {
-	for(new i = 0; i < 7; i ++)
-	{
-		TextDrawHideForPlayer(playerid, NCRPAnnounceTD[i]);
-	}
+	for(new i = 0; i < 5; i ++) HideAndDestroyPlayerTextDraw(playerid, NCRPAnnounceTD[playerid][i]);
     return 1;
 }
 
@@ -56703,13 +56788,16 @@ CMD:count(playerid, params[])
     }
     return 1;
 }
+stock Announcement_CreateTD(playerid)
+{
+	#include "module/TextDraw/announce.inc"
+}
 FUNCTION:ShowAnnouncement(playerid, text[])
 {
-	TextDrawSetString(NCRPAnnounceTD[6], text);
-	for(new f = 0; f < 7; f ++)
-	{
-		TextDrawShowForPlayer(playerid, NCRPAnnounceTD[f]);
-	}
+	for(new f = 0; f < 5; f ++) HideAndDestroyPlayerTextDraw(playerid, NCRPAnnounceTD[playerid][f]);
+	Announcement_CreateTD(playerid);
+	PlayerTextDrawSetString(playerid, NCRPAnnounceTD[playerid][4], text);
+	for(new f = 0; f < 5; f ++) PlayerTextDrawShow(playerid, NCRPAnnounceTD[playerid][f]);
 	SetTimerEx("HideAnnouncement", 10000, false, "i", playerid);
 	PlayerPlaySound(playerid,1150,0.0,0.0,0.0);
 }
@@ -56871,6 +56959,67 @@ CMD:fixmyveh(playerid, params[])
 CMD:cleanmyscreen(playerid, params[])
 {
 	ClearChat(playerid);
+	return 1;
+}
+new valevehicleid;
+CMD:vale(playerid, params[])
+{
+	new Float:x, Float:y, Float:z, Float:X, Float:Y, Float:Z;
+	new Path:valePath, MapNode:StartNode, MapNode:EndNode, size;
+	GetPlayerPos(playerid, x, y, z);
+	FCNPC_GetPosition(Vale_Id, X, Y, Z);
+	new botpathid = FCNPC_CreateMovePath();
+	GetClosestMapNodeToPoint(X, Y, Z, StartNode);
+	GetClosestMapNodeToPoint(x, y, z, EndNode);
+	FindPath(StartNode, EndNode, valePath);
+	GetPathSize(valePath, size);
+
+	new MapNode:nodeid, Float:xxx, Float:yyy, Float:zzz, Float:ANGLE;
+	for (new index; index < size; index++) 
+	{
+		GetPathNode(valePath, index, nodeid);
+		GetMapNodePos(nodeid, xxx, yyy, zzz);
+		FCNPC_AddPointToMovePath(botpathid, xxx, yyy, zzz);
+		GetMapNodeAngleFromPoint(nodeid,xxx, yyy, ANGLE);
+		printf("[GPS Pathfinding]: new point added: X: %0.2f, Y: %0.2f, Z: %0.2f, A: %0.2f", xxx, yyy, ANGLE);
+	}
+	DestroyVehicle(valevehicleid);
+	valevehicleid = CreateVehicle(400, X, Y, Z, 0.0, 1, 2, -1);
+	FCNPC_PutInVehicle(Vale_Id, valevehicleid, 0);
+	FCNPC_SetSpeed(Vale_Id, 15);
+	FCNPC_GoByMovePath(Vale_Id, botpathid, 0, FCNPC_MOVE_TYPE_DRIVE, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5);
+	return 1;
+}
+
+public FCNPC_OnFinishMovePath(npcid, pathid)
+{
+	ShowActionBubble(npcid, "Thanks bro. See you later. path(%d) finished", pathid);
+	FCNPC_SetSpeed(npcid, 0);
+	FCNPC_ExitVehicle(npcid);
+	return 1;
+}
+public FCNPC_OnFinishMovePathPoint(npcid, pathid, pointid)
+{
+	ShowActionBubble(npcid, "Moving to point %d of path %d", pointid, pathid);
+	return 1;
+}
+
+CMD:debugtd(playerid, params[])
+{
+	printf("PTD count: %d", PlayerTextDrawGetSize(playerid));
+	for(new i = 0; i < PlayerTextDrawGetSize(playerid); i++)
+	{
+		new str[500];
+		DynamicPlayerTextDrawGetString(playerid, PlayerText:i, str, 500);
+		printf("[PTD]id: %d, valid: %d, Text: %s, box: %d, Visible: %d", i, IsValidDynamicPlayerTextDraw(playerid, PlayerText:i), str, DynamicPlayerTextDrawIsBox(playerid, PlayerText:i), IsDynamicPlayerTextDrawVisible(playerid, PlayerText:i));
+	}
+	printf("GTD count: %d", DynamicTextDrawGetSize());
+	for(new i = 0; i < DynamicTextDrawGetSize(); i++)
+	{
+		new str[500];
+		DynamicTextDrawGetString(Text:i, str, 500);
+		printf("[GTD]id: %d, valid: %d, Text: %s, box: %d, Visible: %d", i, IsValidDynamicTextDraw(Text:i), str, DynamicTextDrawIsBox(Text:i), IsDynTextDrawVisibleForPlayer(playerid, Text:i));
+	}
 	return 1;
 }
 
@@ -78012,6 +78161,21 @@ CMD:gangs(playerid, params[])
 	}
 	return 1;
 }
+stock TurfInfluence_CreateTD(playerid)
+{
+	#include "module/TextDraw/influence.inc"
+}
+stock ShowTurfInfluenceTD(playerid)
+{
+	if(!IsValidDynamicPlayerTextDraw(playerid, TurfInfluence[playerid][0])) {
+		TurfInfluence_CreateTD(playerid);
+	}
+	for(new i = 0; i< 5; i++)
+	{
+		PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
+	}
+	return 1;
+}
 CMD:startTurf(playerid, params[])
 {
      if (PI[playerid][pAdmin] < 7)
@@ -78031,17 +78195,14 @@ CMD:startTurf(playerid, params[])
 CMD:ainf(playerid, params[])
 {
      if(PI[playerid][pAdmin] < 1)
-         return SCM(playerid, COLOR_RED, "You Are Not Authorized To Use This Command");
+        return SCM(playerid, COLOR_RED, "You Are Not Authorized To Use This Command");
 	 if(WarReadyToStart !=1)
-         return SCM(playerid, COLOR_RED, "there is no turfwar setuped");
+        return SCM(playerid, COLOR_RED, "there is no turfwar setuped");
      if(TurfStarted !=1)
-         return SCM(playerid, COLOR_RED, "there is no turfwar started");
+        return SCM(playerid, COLOR_RED, "there is no turfwar started");
      if(PI[playerid][pAdmin] > 0)
      {
-	     for(new i = 0; i< 5; i++)
-	     {
-	          PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
-	     }
+		ShowTurfInfluenceTD(playerid);
 	}
      return 1;
 }
@@ -78058,17 +78219,11 @@ CMD:showinf(playerid, params[])
          
     if(PI[playerid][pGang]== WarTeam1)
 	{
-	     for(new i = 0; i< 5; i++)
-         {
-              PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
-         }
+	     ShowTurfInfluenceTD(playerid);
     }
 	else if(PI[playerid][pGang]== WarTeam1)
     {
-	     for(new i = 0; i< 5; i++)
-         {
-              PlayerTextDrawShowEx(playerid, TurfInfluence[playerid][i]);
-         }
+	     ShowTurfInfluenceTD(playerid);
     } 
     return 1;
 }
@@ -78117,15 +78272,15 @@ CMD:endturfwar(playerid, params[])
     {
 	     if(PI[i][pGang]==WarTeam1)
 	     {
-	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+	           for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 	     }
-	     else if(PI[i][pGang]==WarTeam2)
+	     else if(PI[i][pGang]==WarTeam2) 
 	     {
-	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+	           for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 	     }
 	     else if(PI[i][pAdmin]>0)
 	     {
-	           for(new j = 0; j < 5; j++) PlayerTextDrawHide(i, TurfInfluence[i][j]);
+	           for(new j = 0; j < 5; j++) HideAndDestroyPlayerTextDraw(i, TurfInfluence[i][j]);
 	     }
 	     ShowAnnouncement(i, "TURF WAR ENDED");
 	}
@@ -83980,13 +84135,18 @@ stock ShowRegisterScreen(playerid, bool:show)
 		CancelSelectTextDraw(playerid);
 	}
 }
+stock ChooseSpwn_CreateTD(playerid)
+{
+	#include "module/TextDraw/chooseLoc.inc"
+}
 stock ShowChooseLocScreen(playerid, bool:show)
 {
 	if(show == true)
 	{
+		ChooseSpwn_CreateTD(playerid);
 		for( new i = 0; i < 17; i ++)
 		{
-			TextDrawShowForPlayer(playerid, ChooseSwnLoc[i]);
+			PlayerTextDrawShowEx(playerid, ChooseSwnLoc[playerid][i]);
 		}
 		SelectTextDraw(playerid, COLOR_WHITE);
 	}
@@ -83994,7 +84154,7 @@ stock ShowChooseLocScreen(playerid, bool:show)
 	{
 		for(new i = 0; i < 29; i++) 
         {
-            TextDrawHideForPlayer(playerid, ChooseSwnLoc[i]);
+            HideAndDestroyPlayerTextDraw(playerid, ChooseSwnLoc[playerid][i]);
         }
 		CancelSelectTextDraw(playerid);
 	}
@@ -92091,24 +92251,16 @@ stock BankRoberry_ShowTimerTD(playerid, bool:show)
 	}
 }
 
-stock CreatePlayerTextDraws(playerid)
-{
-	#include "module/TextDraw/influence.inc"
-}
 stock ShowNameTagTD(playerid)
 {
 	if(!PI[playerid][pToggleTextdraws]){
-		for(new i = 0; i < 24; i++){
-			TextDrawShowForPlayer(playerid, NCRPNameTag[i]);
-		}
+		TextDrawShowForPlayer(playerid, NCRPNameTag);
 	}
 }
 
 stock HideNameTagTD(playerid)
 {
-	for(new i = 0; i < 24; i++){
-		TextDrawHideForPlayer(playerid, NCRPNameTag[i]);
-	}
+	TextDrawHideForPlayer(playerid, NCRPNameTag);
 }
 
 //New Hunger/water/health/armor HUD
@@ -92122,7 +92274,7 @@ stock Float:GetHUDValueFromPercentage(Float:percentage)
 stock InitServerHUD(playerid)
 {
 	if(!PI[playerid][pToggleTextdraws]){
-		for(new i = 0; i < 28; i++) TextDrawShowForPlayer(playerid, g_NCRP_HUD[i]);
+		for(new i = 0; i < 8; i++) TextDrawShowForPlayer(playerid, g_NCRP_HUD[i]);
 		for(new i = 0; i < 5; i++) PlayerTextDrawShowEx(playerid, p_NCRP_HUD[playerid][i]);
 	}
 }
@@ -92130,7 +92282,7 @@ stock InitServerHUD(playerid)
 stock HideServerHUD(playerid)
 {
 	for(new i = 0; i < 5; i++) PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
-	for(new i = 0; i < 28; i++) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
+	for(new i = 0; i < 8; i++) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
 }
 
 stock RemovePlayerServerHUD(playerid)
@@ -92139,14 +92291,14 @@ stock RemovePlayerServerHUD(playerid)
 		PlayerTextDrawHide(playerid, p_NCRP_HUD[playerid][i]);
 		PlayerTextDrawDestroy(playerid, p_NCRP_HUD[playerid][i]);
 	}
-	for(new i = 0; i < 28; i++){
+	for(new i = 0; i < 8; i++){
 		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawHideForPlayer(playerid, g_NCRP_HUD[i]);
 	}
 }
 
 stock DestroyServerHUD()
 {
-	for(new i = 0; i < 28; i++){
+	for(new i = 0; i < 8; i++){
 		if(IsValidDynamicTextDraw(g_NCRP_HUD[i])) TextDrawDestroy(g_NCRP_HUD[i]);
 	}
 }
@@ -92155,10 +92307,10 @@ stock UpdateHUDValues(playerid)
 {
 	if(!IsPlayerSpawned(playerid)) return 0;
 	if(PI[playerid][pToggleTextdraws]) return 0;
-	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], GetHUDValueFromPercentage(PI[playerid][pHealth]), 2.000);
-	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], GetHUDValueFromPercentage(PI[playerid][pArmor]), 2.000);
-	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], GetHUDValueFromPercentage(PI[playerid][pHunger]), 2.000);
-	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], GetHUDValueFromPercentage(PI[playerid][pThirst]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], GetHUDValueFromPercentage(PI[playerid][pHealth]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], GetHUDValueFromPercentage(PI[playerid][pArmor]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], GetHUDValueFromPercentage(PI[playerid][pHunger]), 2.000);
+	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], GetHUDValueFromPercentage(PI[playerid][pThirst]), 2.000);
 	for(new i = 0; i < 4; i++) PlayerTextDrawShow(playerid, p_NCRP_HUD[playerid][i]);
 	new string[180];
 	if(PI[playerid][pFaction] >= 0) {
@@ -92659,7 +92811,6 @@ Player_OnPlayerConnect(playerid)
 
 ServerTextdraws(playerid)
 {
-    #include "module/TextDraw/others.inc"
     #include "module/TextDraw/others.inc"
    
 	Streamer_ToggleIdleUpdate(playerid, true);

@@ -19,6 +19,7 @@
 #include <notifications>
 #include <callbacks>
 #include <SKY>
+#include <GPS>
 #include <colandreas>
 #include <mapandreas>
 #include <weapon-config> 

@@ -58,40 +58,40 @@
 	PlayerTextDrawSetSelectable(playerid, DamageTD[playerid][1], 0);
 
 	//NCRP V7 HUD Progressbars
-	p_NCRP_HUD[playerid][0] = CreatePlayerTextDraw(playerid, 615.000, 431.000, "LD_BUM:blkdot");
+	p_NCRP_HUD[playerid][0] = CreatePlayerTextDraw(playerid, 615.000, 335.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][0], 12.000, 2.000);
 	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][0], -1306385665);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][0], -1);
 	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][0], 0);
 	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][0], 0);
 	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][0], 255);
 	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][0], 4);
 	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][0], 1);
 
-	p_NCRP_HUD[playerid][1] = CreatePlayerTextDraw(playerid, 615.000, 399.000, "LD_BUM:blkdot");
+	p_NCRP_HUD[playerid][1] = CreatePlayerTextDraw(playerid, 615.000, 367.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][1], 12.000, 2.000);
 	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][1], 1);
-	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][1], -1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][1], -12254977);
 	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][1], 0);
 	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][1], 0);
 	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][1], 255);
 	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][1], 4);
 	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][1], 1);
 
-	p_NCRP_HUD[playerid][2] = CreatePlayerTextDraw(playerid, 615.000, 367.000, "LD_BUM:blkdot");
+	p_NCRP_HUD[playerid][2] = CreatePlayerTextDraw(playerid, 615.000, 399.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][2], 12.000, 2.000);
 	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][2], -12254977);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][2], -1);
 	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][2], 0);
 	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][2], 0);
 	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][2], 255);
 	PlayerTextDrawFont(playerid, p_NCRP_HUD[playerid][2], 4);
 	PlayerTextDrawSetProportional(playerid, p_NCRP_HUD[playerid][2], 1);
 
-	p_NCRP_HUD[playerid][3] = CreatePlayerTextDraw(playerid, 615.000, 335.000, "LD_BUM:blkdot");
+	p_NCRP_HUD[playerid][3] = CreatePlayerTextDraw(playerid, 615.000, 431.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, p_NCRP_HUD[playerid][3], 12.000, 2.000);
 	PlayerTextDrawAlignment(playerid, p_NCRP_HUD[playerid][3], 1);
-	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][3], -1);
+	PlayerTextDrawColor(playerid, p_NCRP_HUD[playerid][3], -1306385665);
 	PlayerTextDrawSetShadow(playerid, p_NCRP_HUD[playerid][3], 0);
 	PlayerTextDrawSetOutline(playerid, p_NCRP_HUD[playerid][3], 0);
 	PlayerTextDrawBackgroundColor(playerid, p_NCRP_HUD[playerid][3], 255);

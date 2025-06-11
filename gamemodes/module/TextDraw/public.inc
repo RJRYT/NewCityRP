@@ -125,3 +125,29 @@
 	TextDrawBackgroundColor(BannedTD[4], 255);
 	TextDrawFont(BannedTD[4], 1);
 	TextDrawSetProportional(BannedTD[4], 1);
+
+	//Time TD
+    TimeTD = TextDrawCreate(566.000, 4.000, "Time: ~g~12:56 ~w~Date: ~g~june 06, 2025");
+    TextDrawLetterSize(TimeTD, 0.230, 1.098);
+    TextDrawAlignment(TimeTD, 3);
+    TextDrawColor(TimeTD, -1);
+    TextDrawSetShadow(TimeTD, 0);
+    TextDrawSetOutline(TimeTD, 0);
+    TextDrawBackgroundColor(TimeTD, 1768516095);
+    TextDrawFont(TimeTD, 2);
+    TextDrawSetProportional(TimeTD, 1);
+
+	// Animation textdraw
+	AnimationTD = TextDrawCreate(261.000000, 395.000000, "Press ~p~~k~~PED_SPRINT~~w~ to stop animation");
+	TextDrawFont(AnimationTD, 2);
+	TextDrawLetterSize(AnimationTD, 0.199996, 1.649996);
+	TextDrawTextSize(AnimationTD, 636.500000, -174.500000);
+	TextDrawSetOutline(AnimationTD, 1);
+	TextDrawSetShadow(AnimationTD, 0);
+	TextDrawAlignment(AnimationTD, 1);
+	TextDrawColor(AnimationTD, -1);
+	TextDrawBackgroundColor(AnimationTD, 255);
+	TextDrawBoxColor(AnimationTD, 50);
+	TextDrawUseBox(AnimationTD, 0);
+	TextDrawSetProportional(AnimationTD, 1);
+	TextDrawSetSelectable(AnimationTD, 0);

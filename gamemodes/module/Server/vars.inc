@@ -102,7 +102,7 @@ new PlayerText:Notification[MAX_PLAYERS][29];
 new PlayerText:IDTD[MAX_PLAYERS][16];
 
 //NCRP v7 HUD
-new Text: g_NCRP_HUD[28];
+new Text: g_NCRP_HUD[8];
 new PlayerText: p_NCRP_HUD[MAX_PLAYERS][5];
 new Text: g_NavHUD[2];
 new PlayerText: p_NavHUD[MAX_PLAYERS];
@@ -118,7 +118,7 @@ new NCRPSHOP;
 new ActorJob[12];
 //new StaffActor[15];
 // Blood Effects
-new Text:Blood[9];
+new PlayerText: Blood[MAX_PLAYERS][9];
 new Timer[MAX_PLAYERS];
 new bool:pBlood[MAX_PLAYERS] = {false,...};
 
@@ -141,7 +141,7 @@ new PlayerText: PostRegister[MAX_PLAYERS][28];
 new PR_SelectedSkin[MAX_PLAYERS] = {1, ...};
 
 //Choose Spawn Location
-new Text:ChooseSwnLoc[29];
+new PlayerText: ChooseSwnLoc[MAX_PLAYERS][29];
 new spwn_SelectedLoc[MAX_PLAYERS] = {0, ...};
 
 new PlayerText:PullDraw[MAX_PLAYERS][12];
@@ -309,11 +309,12 @@ new PlayerText:CentelockTD[MAX_PLAYERS][24];
 new PlayerText:FuelTD[MAX_PLAYERS][32];
 ////////////RADIO PANEL/////////////////////////////////
 new PlayerText:WalkieTD[MAX_PLAYERS][2];
+////////////ANNOUNCE PANEL//////////////////////////////
+new PlayerText: NCRPAnnounceTD[MAX_PLAYERS][5];
 
 new Text:AnimationTD;
 new Text:TimeTD;
-new Text:NCRPAnnounceTD[7];
-new Text:NCRPNameTag[24];
+new Text:NCRPNameTag;
 
 // GTA V inspired
 new Text:BannedTD[5];
