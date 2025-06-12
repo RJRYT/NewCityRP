@@ -13233,14 +13233,14 @@ FUNCTION:SecondTimer()
 						PlayerTextDrawSetString(i, p_GpsHUD[i], output);
 					}
 				}
-				if(PI[i][pWatchOn])
+				if(PI[i][pWatchOn] && IsValidDynamicTextDraw(TimeTD))
 				{
 					if(GetPlayerState(i) == PLAYER_STATE_SPECTATING)
 						TextDrawHideForPlayer(i, TimeTD);
 					else
 					    TextDrawShowForPlayer(i, TimeTD);
 				}
-				if(!PI[i][pToggleHUD])
+				if(!PI[i][pToggleHUD] && IsValidDynamicPlayerTextDraw(i, PI[i][pText][3]))
 				{
 					new Float:armour;
 					GetPlayerArmour(i, armour);
@@ -56981,7 +56981,7 @@ CMD:vale(playerid, params[])
 		GetMapNodePos(nodeid, xxx, yyy, zzz);
 		FCNPC_AddPointToMovePath(botpathid, xxx, yyy, zzz);
 		GetMapNodeAngleFromPoint(nodeid,xxx, yyy, ANGLE);
-		printf("[GPS Pathfinding]: new point added: X: %0.2f, Y: %0.2f, Z: %0.2f, A: %0.2f", xxx, yyy, ANGLE);
+		printf("[GPS Pathfinding]: new point added: X: %0.2f, Y: %0.2f, Z: %0.2f, A: %0.2f", xxx, yyy, zzz, ANGLE);
 	}
 	DestroyVehicle(valevehicleid);
 	valevehicleid = CreateVehicle(400, X, Y, Z, 0.0, 1, 2, -1);
