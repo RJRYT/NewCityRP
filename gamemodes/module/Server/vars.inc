@@ -193,8 +193,7 @@ new PlayerText:InstaMessage[MAX_PLAYERS][7];
 //NCRP V6 Phone By RJRYT
 //Phone Lock Screen, Home page, Apps Icon, Base
 new PlayerText:NCRPV6PhoneLockScreenTD[MAX_PLAYERS][44]; 
-new PlayerText:NCRPV6PhoneHomeScreenTD[MAX_PLAYERS][139];
-new PlayerText:NCRPV6PhoneExtraAppTD[MAX_PLAYERS][118];
+new PlayerText:NCRPV6PhoneHomeScreenTD[MAX_PLAYERS][117];
 new PlayerText:NCRPV6PhoneBaseTD[MAX_PLAYERS][34]; 
 //All apps Loading screen, App crash td
 new PlayerText:PhoneLoadingScreenBase[MAX_PLAYERS][36];

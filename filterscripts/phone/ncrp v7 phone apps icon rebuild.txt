@@ -1,0 +1,806 @@
+####################################################################################################
+
+new PlayerText: Text_Player[MAX_PLAYERS][62];
+//Phone Base
+Text_Player[playerid][0] = CreatePlayerTextDraw(playerid, 385.299, 431.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][0], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][0], 29.000, -37.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][0], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][0], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][0], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][0], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][0], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][0], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][0], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][0], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][0], 1);
+
+Text_Player[playerid][1] = CreatePlayerTextDraw(playerid, 488.299, 431.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][1], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][1], 29.000, -36.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][1], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][1], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][1], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][1], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][1], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][1], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][1], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][1], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][1], 1);
+
+Text_Player[playerid][2] = CreatePlayerTextDraw(playerid, 488.299, 136.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][2], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][2], 29.000, 38.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][2], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][2], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][2], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][2], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][2], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][2], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][2], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][2], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][2], 1);
+
+Text_Player[playerid][3] = CreatePlayerTextDraw(playerid, 385.299, 136.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][3], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][3], 29.000, 38.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][3], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][3], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][3], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][3], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][3], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][3], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][3], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][3], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][3], 1);
+
+Text_Player[playerid][4] = CreatePlayerTextDraw(playerid, 386.000, 153.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][4], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][4], 131.000, 263.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][4], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][4], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][4], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][4], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][4], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][4], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][4], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][4], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][4], 1);
+
+Text_Player[playerid][5] = CreatePlayerTextDraw(playerid, 414.500, 427.299, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][5], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][5], -26.500, -29.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][5], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][5], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][5], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][5], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][5], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][5], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][5], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][5], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][5], 1);
+
+Text_Player[playerid][6] = CreatePlayerTextDraw(playerid, 515.000, 427.500, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][6], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][6], -26.500, -30.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][6], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][6], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][6], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][6], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][6], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][6], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][6], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][6], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][6], 1);
+
+Text_Player[playerid][7] = CreatePlayerTextDraw(playerid, 514.799, 151.500, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][7], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][7], -22.000, 27.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][7], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][7], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][7], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][7], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][7], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][7], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][7], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][7], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][7], 1);
+
+Text_Player[playerid][8] = CreatePlayerTextDraw(playerid, 414.000, 151.300, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][8], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][8], -26.000, 30.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][8], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][8], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][8], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][8], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][8], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][8], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][8], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][8], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][8], 1);
+
+Text_Player[playerid][9] = CreatePlayerTextDraw(playerid, 398.000, 152.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][9], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][9], 107.000, 274.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][9], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][9], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][9], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][9], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][9], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][9], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][9], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][9], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][9], 1);
+
+Text_Player[playerid][10] = CreatePlayerTextDraw(playerid, 423.299, 141.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][10], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][10], -8.000, 8.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][10], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][10], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][10], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][10], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][10], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][10], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][10], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][10], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][10], 1);
+
+Text_Player[playerid][11] = CreatePlayerTextDraw(playerid, 421.700, 142.000, "ld_pool:ball");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][11], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][11], -5.000, 6.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][11], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][11], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][11], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][11], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][11], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][11], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][11], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][11], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][11], 1);
+
+Text_Player[playerid][12] = CreatePlayerTextDraw(playerid, 488.000, 162.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][12], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][12], 1.500, -8.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][12], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][12], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][12], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][12], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][12], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][12], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][12], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][12], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][12], 1);
+
+Text_Player[playerid][13] = CreatePlayerTextDraw(playerid, 486.000, 162.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][13], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][13], 1.500, -6.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][13], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][13], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][13], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][13], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][13], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][13], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][13], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][13], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][13], 1);
+
+Text_Player[playerid][14] = CreatePlayerTextDraw(playerid, 495.000, 162.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][14], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][14], 11.500, -6.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][14], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][14], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][14], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][14], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][14], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][14], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][14], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][14], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][14], 1);
+
+Text_Player[playerid][15] = CreatePlayerTextDraw(playerid, 395.000, 151.000, "10:00");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][15], 0.254, 1.299);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][15], 429.000, -4.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][15], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][15], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][15], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][15], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][15], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][15], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][15], 1);
+
+Text_Player[playerid][16] = CreatePlayerTextDraw(playerid, 425.000, 177.000, "10:00");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][16], 0.412, 2.898);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][16], 470.500, -4.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][16], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][16], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][16], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][16], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][16], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][16], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][16], 1);
+
+Text_Player[playerid][17] = CreatePlayerTextDraw(playerid, 413.000, 220.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][17], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][17], 75.500, 14.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][17], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][17], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][17], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][17], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][17], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][17], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][17], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][17], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][17], 1);
+
+Text_Player[playerid][18] = CreatePlayerTextDraw(playerid, 403.000, 217.000, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][18], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][18], 19.500, 20.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][18], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][18], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][18], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][18], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][18], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][18], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][18], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][18], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][18], 1);
+
+Text_Player[playerid][19] = CreatePlayerTextDraw(playerid, 478.000, 216.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][19], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][19], 19.500, 21.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][19], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][19], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][19], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][19], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][19], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][19], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][19], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][19], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][19], 1);
+
+Text_Player[playerid][20] = CreatePlayerTextDraw(playerid, 479.000, 219.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][20], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][20], 15.000, 15.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][20], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][20], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][20], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][20], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][20], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][20], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][20], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][20], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][20], 1);
+
+
+//Apps Start here
+
+//Default apps(Call, Contact, Messages & Store)
+//Call
+Text_Player[playerid][21] = CreatePlayerTextDraw(playerid, 394.000, 379.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][21], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][21], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][21], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][21], 65430);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][21], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][21], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][21], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][21], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][21], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][21], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][21], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][21], 1);
+
+Text_Player[playerid][22] = CreatePlayerTextDraw(playerid, 405.000, 380.000, "C");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][22], 0.499, 3.698);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][22], 417.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][22], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][22], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][22], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][22], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][22], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][22], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][22], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][22], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][22], 1);
+
+//Contact
+Text_Player[playerid][23] = CreatePlayerTextDraw(playerid, 422.000, 379.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][23], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][23], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][23], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][23], 1097458070);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][23], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][23], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][23], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][23], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][23], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][23], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][23], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][23], 1);
+
+Text_Player[playerid][24] = CreatePlayerTextDraw(playerid, 433.000, 388.000, "C");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][24], 0.499, 1.998);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][24], 445.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][24], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][24], 909522687);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][24], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][24], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][24], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][24], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][24], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][24], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][24], 1);
+
+//Messages
+Text_Player[playerid][25] = CreatePlayerTextDraw(playerid, 450.000, 379.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][25], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][25], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][25], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][25], 9145238);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][25], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][25], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][25], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][25], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][25], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][25], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][25], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][25], 1);
+
+Text_Player[playerid][26] = CreatePlayerTextDraw(playerid, 459.000, 388.000, "M");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][26], 0.499, 1.998);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][26], 471.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][26], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][26], -15428609);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][26], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][26], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][26], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][26], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][26], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][26], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][26], 1);
+
+//Store
+Text_Player[playerid][27] = CreatePlayerTextDraw(playerid, 477.000, 379.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][27], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][27], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][27], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][27], 1097458175);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][27], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][27], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][27], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][27], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][27], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][27], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][27], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][27], 1);
+
+Text_Player[playerid][28] = CreatePlayerTextDraw(playerid, 490.000, 403.500, "u");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][28], 0.293, -2.098);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][28], 418.500, 7.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][28], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][28], -764862721);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][28], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][28], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][28], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][28], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][28], 1);
+
+Text_Player[playerid][29] = CreatePlayerTextDraw(playerid, 486.000, 413.500, "o");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][29], 0.614, -2.799);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][29], 418.500, 7.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][29], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][29], -764862721);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][29], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][29], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][29], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][29], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][29], 1);
+
+
+//Pagination buttons
+Text_Player[playerid][30] = CreatePlayerTextDraw(playerid, 435.000, 373.000, "ld_drv:blkdot");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][30], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][30], 5.000, 6.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][30], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][30], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][30], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][30], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][30], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][30], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][30], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][30], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][30], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][30], 1);
+
+Text_Player[playerid][31] = CreatePlayerTextDraw(playerid, 441.000, 371.000, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][31], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][31], 9.000, 10.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][31], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][31], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][31], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][31], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][31], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][31], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][31], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][31], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][31], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][31], 1);
+
+Text_Player[playerid][32] = CreatePlayerTextDraw(playerid, 449.000, 371.000, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][32], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][32], 9.000, 10.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][32], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][32], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][32], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][32], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][32], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][32], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][32], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][32], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][32], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][32], 1);
+
+//Apps Start
+//Theme(Permenent installed)
+Text_Player[playerid][33] = CreatePlayerTextDraw(playerid, 394.000, 326.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][33], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][33], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][33], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][33], 65535);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][33], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][33], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][33], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][33], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][33], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][33], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][33], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][33], 1);
+
+Text_Player[playerid][34] = CreatePlayerTextDraw(playerid, 406.000, 333.000, "T");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][34], 0.549, 2.598);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][34], 417.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][34], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][34], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][34], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][34], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][34], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][34], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][34], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][34], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][34], 1);
+
+Text_Player[playerid][35] = CreatePlayerTextDraw(playerid, 402.000, 357.000, "Theme");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][35], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][35], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][35], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][35], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][35], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][35], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][35], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][35], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][35], 1);
+
+//Settings(Permently Installed)
+Text_Player[playerid][36] = CreatePlayerTextDraw(playerid, 422.000, 326.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][36], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][36], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][36], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][36], 1296911871);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][36], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][36], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][36], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][36], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][36], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][36], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][36], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][36], 1);
+
+Text_Player[playerid][37] = CreatePlayerTextDraw(playerid, 434.000, 333.000, "S");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][37], 0.549, 2.598);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][37], 445.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][37], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][37], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][37], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][37], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][37], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][37], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][37], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][37], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][37], 1);
+
+Text_Player[playerid][38] = CreatePlayerTextDraw(playerid, 428.000, 357.000, "Settings");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][38], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][38], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][38], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][38], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][38], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][38], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][38], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][38], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][38], 1);
+
+//Gpay
+Text_Player[playerid][39] = CreatePlayerTextDraw(playerid, 450.000, 326.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][39], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][39], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][39], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][39], -16776961);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][39], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][39], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][39], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][39], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][39], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][39], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][39], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][39], 1);
+
+Text_Player[playerid][40] = CreatePlayerTextDraw(playerid, 459.000, 334.500, "G");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][40], 0.375, 1.399);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][40], 418.500, 7.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][40], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][40], 255);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][40], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][40], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][40], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][40], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][40], 1);
+
+Text_Player[playerid][41] = CreatePlayerTextDraw(playerid, 463.000, 344.500, "Pay");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][41], 0.211, 0.949);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][41], 418.500, 7.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][41], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][41], 255);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][41], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][41], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][41], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][41], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][41], 1);
+
+Text_Player[playerid][42] = CreatePlayerTextDraw(playerid, 459.000, 358.000, "G Pay");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][42], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][42], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][42], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][42], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][42], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][42], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][42], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][42], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][42], 1);
+
+//GPS
+Text_Player[playerid][43] = CreatePlayerTextDraw(playerid, 478.000, 326.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][43], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][43], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][43], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][43], 35839);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][43], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][43], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][43], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][43], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][43], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][43], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][43], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][43], 1);
+
+Text_Player[playerid][44] = CreatePlayerTextDraw(playerid, 490.000, 358.000, "GPS");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][44], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][44], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][44], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][44], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][44], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][44], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][44], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][44], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][44], 1);
+
+Text_Player[playerid][45] = CreatePlayerTextDraw(playerid, 490.000, 359.000, "V");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][45], 0.388, -2.900);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][45], 500.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][45], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][45], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][45], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][45], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][45], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][45], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][45], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][45], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][45], 1);
+
+Text_Player[playerid][46] = CreatePlayerTextDraw(playerid, 490.000, 354.000, "V");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][46], 0.388, -0.800);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][46], 500.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][46], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][46], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][46], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][46], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][46], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][46], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][46], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][46], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][46], 1);
+
+//Valet
+Text_Player[playerid][47] = CreatePlayerTextDraw(playerid, 394.000, 284.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][47], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][47], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][47], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][47], 1211993087);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][47], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][47], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][47], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][47], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][47], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][47], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][47], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][47], 1);
+
+Text_Player[playerid][48] = CreatePlayerTextDraw(playerid, 406.000, 288.000, "V");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][48], 0.388, 2.997);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][48], 416.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][48], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][48], -1);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][48], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][48], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][48], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][48], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][48], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][48], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][48], 1);
+
+Text_Player[playerid][49] = CreatePlayerTextDraw(playerid, 404.000, 315.000, "Valet");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][49], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][49], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][49], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][49], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][49], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][49], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][49], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][49], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][49], 1);
+
+//OLX
+Text_Player[playerid][50] = CreatePlayerTextDraw(playerid, 422.000, 284.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][50], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][50], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][50], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][50], 16777215);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][50], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][50], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][50], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][50], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][50], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][50], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][50], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][50], 1);
+
+Text_Player[playerid][51] = CreatePlayerTextDraw(playerid, 429.000, 292.000, "O");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][51], 0.337, 2.148);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][51], 446.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][51], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][51], 255);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][51], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][51], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][51], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][51], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][51], 1);
+
+Text_Player[playerid][52] = CreatePlayerTextDraw(playerid, 438.000, 289.000, "l");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][52], 0.407, 2.799);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][52], 446.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][52], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][52], 255);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][52], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][52], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][52], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][52], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][52], 1);
+
+Text_Player[playerid][53] = CreatePlayerTextDraw(playerid, 442.000, 294.000, "x");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][53], 0.303, 1.598);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][53], 446.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][53], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][53], 255);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][53], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][53], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][53], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][53], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][53], 1);
+
+Text_Player[playerid][54] = CreatePlayerTextDraw(playerid, 434.000, 315.000, "Olx");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][54], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][54], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][54], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][54], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][54], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][54], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][54], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][54], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][54], 1);
+
+//Instagram
+Text_Player[playerid][55] = CreatePlayerTextDraw(playerid, 450.000, 284.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][55], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][55], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][55], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][55], -16776961);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][55], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][55], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][55], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][55], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][55], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][55], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][55], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][55], 1);
+
+Text_Player[playerid][56] = CreatePlayerTextDraw(playerid, 458.000, 290.000, "O");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][56], 0.708, 2.648);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][56], 446.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][56], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][56], -1);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][56], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][56], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][56], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][56], 2);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][56], 1);
+
+Text_Player[playerid][57] = CreatePlayerTextDraw(playerid, 464.500, 295.000, "o");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][57], 0.307, 1.498);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][57], 446.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][57], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][57], -1);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][57], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][57], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][57], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][57], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][57], 1);
+
+Text_Player[playerid][58] = CreatePlayerTextDraw(playerid, 454.000, 315.000, "Instagram");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][58], 0.170, 1.100);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][58], 518.000, 114.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][58], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][58], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][58], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][58], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][58], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][58], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][58], 1);
+
+//Radio
+Text_Player[playerid][59] = CreatePlayerTextDraw(playerid, 478.000, 284.500, "ld_beat:chit");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][59], 0.600, 2.000);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][59], 34.500, 37.500);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][59], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][59], 1687547391);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][59], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][59], 50);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][59], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][59], 1);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][59], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][59], 4);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][59], 1);
+PlayerTextDrawSetSelectable(playerid, Text_Player[playerid][59], 1);
+
+Text_Player[playerid][60] = CreatePlayerTextDraw(playerid, 490.000, 291.000, "R");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][60], 0.549, 2.598);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][60], 500.000, 0.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][60], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][60], 255);
+PlayerTextDrawUseBox(playerid, Text_Player[playerid][60], 1);
+PlayerTextDrawBoxColor(playerid, Text_Player[playerid][60], 0);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][60], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][60], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][60], 150);
+PlayerTextDrawFont(playerid, Text_Player[playerid][60], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][60], 1);
+
+Text_Player[playerid][61] = CreatePlayerTextDraw(playerid, 486.000, 317.000, "Radio");
+PlayerTextDrawLetterSize(playerid, Text_Player[playerid][61], 0.237, 0.749);
+PlayerTextDrawTextSize(playerid, Text_Player[playerid][61], 421.000, 8.000);
+PlayerTextDrawAlignment(playerid, Text_Player[playerid][61], 1);
+PlayerTextDrawColor(playerid, Text_Player[playerid][61], 1296911871);
+PlayerTextDrawSetShadow(playerid, Text_Player[playerid][61], 0);
+PlayerTextDrawSetOutline(playerid, Text_Player[playerid][61], 0);
+PlayerTextDrawBackgroundColor(playerid, Text_Player[playerid][61], 255);
+PlayerTextDrawFont(playerid, Text_Player[playerid][61], 1);
+PlayerTextDrawSetProportional(playerid, Text_Player[playerid][61], 1);
+

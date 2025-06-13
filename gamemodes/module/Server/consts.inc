@@ -1389,9 +1389,9 @@ new const g_aInventoryItems[][e_InventoryItems] = {
 
 new const NCRPV6PhoneAppList[][appDetails] = 
 {
-    {1, "G Pay", 0, 52}, {2, "GPS", 0, 36}, {3, "Valet", 0, 12}, {4, "Theme", 0, 32}, {5, "Instagram", 0, 43}, {6, "Olx", 0, 23},
-    {7, "True Caller", 1, 40}, {8, "Discord", 1, 67}, {9, "WhatsApp", 1, 75}, {10, "Radio", 1, 12}, {11, "Spotify", 1, 29},
-    {12, "Notes", 1, 7}, {13, "Music", 1, 12}, {14, "Calculator", 2, 5}, {15, "Wallet", 2, 39}, {16, "Reminder", 2, 11}, {17, "Sim Manager", 1, 37}
+    {1, "G Pay", 0, 52}, {2, "GPS", 0, 36}, {3, "Valet", 0, 12}, {6, "Instagram", 0, 43}, {7, "Olx", 0, 23}, {8, "True Caller", 1, 40}, 
+    {9, "Discord", 1, 67}, {10, "WhatsApp", 1, 75}, {11, "Radio", 0, 12}, {12, "Spotify", 1, 29}, {13, "Notes", 1, 7}, 
+    {14, "Calculator", 1, 5}, {15, "Wallet", 1, 39}, {16, "Reminder", 2, 11}, {17, "Sim Manager", 1, 37}, {18, "FaceBook", 2, 59}
 };
 new const PhoneThemes[ThemeEnum][] =
 {
@@ -1422,11 +1422,11 @@ new const AllAppList[][allApps] =
     {"Radio", "R", 1687547391, 255},
     {"Spotify", "S", 16711935, 255},
     {"Notes", "N", -65281, 255},
-    {"Music", "M", -16776961, 65535},
     {"Calculator", "C", 16777215, 255},
     {"Wallet", "W", 2094792959, -764862721},
     {"Reminder", "R", 65535, -1},
-    {"Sim Manager", "S", -1094795521, -2686721}
+    {"Sim Manager", "S", -1094795521, -2686721},
+    {"FaceBook", "F", 65535, -1}
 };
 new const RadioStations[][RadioEnum] =
 {

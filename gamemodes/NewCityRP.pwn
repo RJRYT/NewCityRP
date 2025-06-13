@@ -84772,10 +84772,10 @@ FUNCTION:ShowNCRPV6PhoneLockScreenEx(playerid)
 }
 FUNCTION:ShowNCRPV6PhoneHomeScreenEx(playerid)
 {
-	for(new i = 0; i < 78; i ++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+	for(new i = 0; i < 58; i ++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 	SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
-	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][137]);
-	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][138]);
+	if(PI[playerid][pTogglePhone] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][114]);
+	if(PhoneInfo[playerid][PhProvider] == 1) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][115]);
 }
 FUNCTION:ShowNCRPV6PhoneBaseEx(playerid)
 {
@@ -84818,7 +84818,7 @@ stock ShowNCRPV6PhoneHomeScreen(playerid, bool:show)
 		PhoneInfo[playerid][HomeButtonPressed] = 0;
 		PhoneInfo[playerid][PhoneAppPage] = 0;
 		PlayerTextDrawSetString(playerid, NCRPV6PhoneHomeScreenTD[playerid][33], GetFormatedDate(playerid));
-		PlayerTextDrawSetString(playerid, NCRPV6PhoneHomeScreenTD[playerid][138], GetServiceProviderName(PhoneInfo[playerid][PhSim]));
+		PlayerTextDrawSetString(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], GetServiceProviderName(PhoneInfo[playerid][PhSim]));
 		SetTimerEx("AddPhoneApps", 500, false, "dd", playerid, PhoneInfo[playerid][PhoneAppPage]);
 	}
 	else if(show == false)
@@ -84831,9 +84831,9 @@ stock ShowNCRPV6PhoneHomeScreen(playerid, bool:show)
 		PhoneInfo[playerid][HomeButtonPressed] = 0;
 		RemoveInstalledApps(playerid, PhoneInfo[playerid][PhoneAppPage]);
 		DeletePVar(playerid, "NCRPV6PhoneHomeScreen");
-		for( new i = 0; i < 78; i ++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][137]);
-		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][138]);
+		for( new i = 0; i < 58; i ++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][114]);
+		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][115]);
 	}
 }
 stock ShowNCRPV6PhoneBase(playerid, bool:show)
@@ -84919,27 +84919,27 @@ stock ShowNCRPPhoneNotification(playerid, const msgs[])
 		if(GetPVarInt(playerid, "NCRPV6PhoneNotification") == 1)
 		{
 			KillTimer(PhoneInfo[playerid][NotifyTimer]);
-			PlayerTextDrawSetString(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], msg);
+			PlayerTextDrawSetString(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], msg);
 			PhoneInfo[playerid][NotifyTimer] = SetTimerEx("HideNCRPV6PhoneNotification", PhoneInfo[playerid][NotificationTime]*1000, false, "d", playerid);
 			PlayerPlaySound(playerid, 1083, 0.0, 0.0, 0.0);
 		}
 		else 
 		{
-			NCRPV6PhoneHomeScreenTD[playerid][136] = CreatePlayerTextDraw(playerid, 394.000000, 165.000000, msg);
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 2);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 0.129167, 0.949998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 507.500000, 17.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], PhoneInfo[playerid][NotifyTheme]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], -1);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], PhoneInfo[playerid][NotifyBgTheme]);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][136], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][116] = CreatePlayerTextDraw(playerid, 394.000000, 165.000000, msg);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 2);
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0.129167, 0.949998);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 507.500000, 17.000000);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], PhoneInfo[playerid][NotifyTheme]);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], -1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], PhoneInfo[playerid][NotifyBgTheme]);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0);
 
-			PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][136]);
+			PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][116]);
 			PhoneInfo[playerid][NotifyTimer] = SetTimerEx("HideNCRPV6PhoneNotification", PhoneInfo[playerid][NotificationTime]*1000, false, "d", playerid);
 			SetPVarInt(playerid, "NCRPV6PhoneNotification", 1);
 			PlayerPlaySound(playerid, 1083, 0.0, 0.0, 0.0);
@@ -84954,7 +84954,7 @@ FUNCTION:HideNCRPV6PhoneNotification(playerid)
 {
 	if(GetPVarInt(playerid, "NCRPV6PhoneNotification") == 1)
 	{
-		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][136]);
+		HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][116]);
 		DeletePVar(playerid, "NCRPV6PhoneNotification");
 	}
 }
@@ -84977,1704 +84977,735 @@ stock AddApp(playerid, app)
 	switch(app)
 	{
 		case APP_GPAY:{
-			NCRPV6PhoneHomeScreenTD[playerid][78] = CreatePlayerTextDraw(playerid, 449.000000, 329.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], -16776961);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][58] = CreatePlayerTextDraw(playerid, 450.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], -16776961);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][58], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][79] = CreatePlayerTextDraw(playerid, 458.000000, 337.500000, "G");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0.375000, 1.399999);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 418.500000, 7.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][59] = CreatePlayerTextDraw(playerid, 459.000, 334.500, "G");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 0.375, 1.399);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 418.500, 7.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 255);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][59], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][80] = CreatePlayerTextDraw(playerid, 462.000000, 347.500000, "Pay");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0.212500, 0.949998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 418.500000, 7.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][60] = CreatePlayerTextDraw(playerid, 463.000, 344.500, "Pay");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 0.211, 0.949);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 418.500, 7.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 255);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][60], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][81] = CreatePlayerTextDraw(playerid, 451.000000, 331.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][61] = CreatePlayerTextDraw(playerid, 459.000, 358.000, "G Pay");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][61], 1);
+			for(new i = 58; i < 62; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_GPS:{
+			NCRPV6PhoneHomeScreenTD[playerid][62] = CreatePlayerTextDraw(playerid, 478.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 35839);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][62], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][63] = CreatePlayerTextDraw(playerid, 490.000, 358.000, "GPS");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][63], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][64] = CreatePlayerTextDraw(playerid, 490.000, 359.000, "V");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 0.388, -2.900);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 500.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 2);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][64], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][65] = CreatePlayerTextDraw(playerid, 490.000, 354.000, "V");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 0.388, -0.800);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 500.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 2);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][65], 1);
+			for(new i = 62; i < 66; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_VALET:{
+			NCRPV6PhoneHomeScreenTD[playerid][66] = CreatePlayerTextDraw(playerid, 394.000, 284.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1211993087);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][66], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][67] = CreatePlayerTextDraw(playerid, 406.000, 288.000, "V");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 0.388, 2.997);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 416.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 2);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][67], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][68] = CreatePlayerTextDraw(playerid, 404.000, 315.000, "Valet");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][68], 1);
+			for(new i = 66; i < 69; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_INSTAGRAM:{
+			NCRPV6PhoneHomeScreenTD[playerid][74] = CreatePlayerTextDraw(playerid, 450.000, 284.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], -16776961);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][74], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][75] = CreatePlayerTextDraw(playerid, 458.000, 290.000, "O");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 0.708, 2.648);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 446.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], -1);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 2);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][75], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][76] = CreatePlayerTextDraw(playerid, 464.500, 295.000, "o");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 0.307, 1.498);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 446.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], -1);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][76], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][77] = CreatePlayerTextDraw(playerid, 454.000, 315.000, "Instagram");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][77], 1);
+			for(new i = 74; i < 78; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_OLX:{
+			NCRPV6PhoneHomeScreenTD[playerid][69] = CreatePlayerTextDraw(playerid, 422.000, 284.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 16777215);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][69], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][70] = CreatePlayerTextDraw(playerid, 429.000, 292.000, "O");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 0.337, 2.148);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 446.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 255);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][70], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][71] = CreatePlayerTextDraw(playerid, 438.000, 289.000, "l");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 0.407, 2.799);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 446.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 255);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][71], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][72] = CreatePlayerTextDraw(playerid, 442.000, 294.000, "x");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 0.303, 1.598);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 446.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 255);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][72], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][73] = CreatePlayerTextDraw(playerid, 434.000, 315.000, "Olx");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][73], 1);
+			for(new i = 69; i < 74; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_TRUECALLER:{
+			NCRPV6PhoneHomeScreenTD[playerid][81] = CreatePlayerTextDraw(playerid, 394.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 65535);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][81], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][82] = CreatePlayerTextDraw(playerid, 458.000000, 358.000000, "G Pay");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][82] = CreatePlayerTextDraw(playerid, 404.000, 331.000, "T");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0.479, 2.098);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 417.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][82], 0);
-			for(new i = 78; i < 83; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_GPS:{
-			NCRPV6PhoneHomeScreenTD[playerid][83] = CreatePlayerTextDraw(playerid, 478.000000, 329.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0);
+
+			NCRPV6PhoneHomeScreenTD[playerid][83] = CreatePlayerTextDraw(playerid, 406.000, 347.000, "Caller");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0.159, 0.698);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 417.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 35839);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][83], 0);
 
-			NCRPV6PhoneHomeScreenTD[playerid][84] = CreatePlayerTextDraw(playerid, 488.000000, 357.500000, "HUD:radar_centre");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 13.500000, -18.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][84] = CreatePlayerTextDraw(playerid, 399.000, 357.000, "True Caller");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], -1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][84], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][85] = CreatePlayerTextDraw(playerid, 492.500000, 341.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 4.500000, 6.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][86] = CreatePlayerTextDraw(playerid, 480.000000, 331.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][87] = CreatePlayerTextDraw(playerid, 490.000000, 358.000000, "GPS");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
-			for(new i = 83; i < 88; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 81; i < 85; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
-		case APP_VALET:{
-			NCRPV6PhoneHomeScreenTD[playerid][88] = CreatePlayerTextDraw(playerid, 478.000000, 284.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 0);
+		case APP_DISCORD:{
+			NCRPV6PhoneHomeScreenTD[playerid][88] = CreatePlayerTextDraw(playerid, 449.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1296911871);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 35839);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 0);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][89] = CreatePlayerTextDraw(playerid, 504.000000, 294.500000, "HUD:skipicon");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], -18.500000, 20.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][89] = CreatePlayerTextDraw(playerid, 461.000, 334.000, "D");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0.509, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 472.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 50);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
 
-			NCRPV6PhoneHomeScreenTD[playerid][90] = CreatePlayerTextDraw(playerid, 480.000000, 286.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][90] = CreatePlayerTextDraw(playerid, 458.000, 357.000, "Discord");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], -251);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][90], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][91] = CreatePlayerTextDraw(playerid, 489.000000, 315.000000, "Valet");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
+			for(new i = 88; i < 91; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_WHATSAPP:{
+			NCRPV6PhoneHomeScreenTD[playerid][91] = CreatePlayerTextDraw(playerid, 478.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 255);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 16711935);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 0);
-			for(new i = 88; i < 92; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_THEME:{
-			NCRPV6PhoneHomeScreenTD[playerid][92] = CreatePlayerTextDraw(playerid, 449.000000, 284.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][92] = CreatePlayerTextDraw(playerid, 488.000, 334.000, "W");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0.449, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 502.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
 
-			NCRPV6PhoneHomeScreenTD[playerid][93] = CreatePlayerTextDraw(playerid, 455.000000, 291.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 24.000000, 16.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][93] = CreatePlayerTextDraw(playerid, 484.000, 357.000, "WhatsApp");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], -1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][93], 0);
+			for(new i = 91; i < 94; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_RADIO:{
+			NCRPV6PhoneHomeScreenTD[playerid][78] = CreatePlayerTextDraw(playerid, 478.000, 284.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1687547391);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][94] = CreatePlayerTextDraw(playerid, 456.000000, 291.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 14.500000, 25.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][79] = CreatePlayerTextDraw(playerid, 490.000, 291.000, "R");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0.549, 2.598);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 500.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 255);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][80] = CreatePlayerTextDraw(playerid, 486.000, 317.000, "Radio");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0.237, 0.749);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 421.000, 8.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][80], 1);
+			for(new i = 78; i < 81; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_SPOTIFY:{
+			NCRPV6PhoneHomeScreenTD[playerid][85] = CreatePlayerTextDraw(playerid, 421.000, 326.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 12189951);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][86] = CreatePlayerTextDraw(playerid, 433.000, 334.000, "S");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0.509, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 443.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 255);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][87] = CreatePlayerTextDraw(playerid, 430.000, 357.000, "Spotify");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][87], 1);
+			for(new i = 85; i < 88; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_NOTES:{
+			NCRPV6PhoneHomeScreenTD[playerid][94] = CreatePlayerTextDraw(playerid, 394.000, 283.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], -65281);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 0);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][95] = CreatePlayerTextDraw(playerid, 459.000000, 306.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 14.500000, 8.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][95] = CreatePlayerTextDraw(playerid, 405.000, 291.000, "N");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0.509, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 417.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 255);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
 
-			NCRPV6PhoneHomeScreenTD[playerid][96] = CreatePlayerTextDraw(playerid, 459.000000, 297.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 5.000000, 6.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][96] = CreatePlayerTextDraw(playerid, 403.000, 315.000, "Notes");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], -16776961);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][96], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][97] = CreatePlayerTextDraw(playerid, 463.000000, 294.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 5.000000, 6.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], -65281);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][98] = CreatePlayerTextDraw(playerid, 469.000000, 296.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 5.000000, 6.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 9109759);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][99] = CreatePlayerTextDraw(playerid, 460.000000, 303.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 5.000000, 6.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 35839);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][100] = CreatePlayerTextDraw(playerid, 451.000000, 286.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][101] = CreatePlayerTextDraw(playerid, 458.000000, 315.000000, "Theme");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
-			for(new i = 92; i < 102; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 94; i < 97; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
-		case APP_INSTAGRAM:{
-			NCRPV6PhoneHomeScreenTD[playerid][102] = CreatePlayerTextDraw(playerid, 422.000000, 284.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], -16776961);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][103] = CreatePlayerTextDraw(playerid, 430.000000, 290.000000, "O");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 2);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0.708332, 2.649996);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][104] = CreatePlayerTextDraw(playerid, 436.500000, 295.000000, "o");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0.308331, 1.499999);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0);
+		case APP_CALCULATOR:{
+			NCRPV6PhoneHomeScreenTD[playerid][104] = CreatePlayerTextDraw(playerid, 478.000, 283.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 255);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 16777215);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 0);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][104], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][105] = CreatePlayerTextDraw(playerid, 424.000000, 286.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][105] = CreatePlayerTextDraw(playerid, 488.000, 289.000, "+-");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0.399, 1.798);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 502.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 255);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][105], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][106] = CreatePlayerTextDraw(playerid, 426.000000, 315.000000, "Instagram");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][106] = CreatePlayerTextDraw(playerid, 488.000, 298.000, "x=");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0.349, 1.598);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 502.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 255);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][106], 0);
-			for(new i = 102; i < 107; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_OLX:{
-			NCRPV6PhoneHomeScreenTD[playerid][107] = CreatePlayerTextDraw(playerid, 393.000000, 284.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0);
+
+			NCRPV6PhoneHomeScreenTD[playerid][107] = CreatePlayerTextDraw(playerid, 484.000, 314.000, "Calculator");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 16777215);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][107], 0);
+			for(new i = 104; i < 108; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_WALLET:{
+			NCRPV6PhoneHomeScreenTD[playerid][101] = CreatePlayerTextDraw(playerid, 449.000, 283.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 16744447);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][108] = CreatePlayerTextDraw(playerid, 400.000000, 292.000000, "O");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0.337498, 2.149996);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][102] = CreatePlayerTextDraw(playerid, 458.000, 291.000, "W");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0.509, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 472.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], -12254977);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][103] = CreatePlayerTextDraw(playerid, 459.000, 314.000, "Wallet");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][103], 1);
+			for(new i = 101; i < 104; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_REMINDER:{
+			NCRPV6PhoneHomeScreenTD[playerid][108] = CreatePlayerTextDraw(playerid, 394.000, 241.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 255);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 35839);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 0);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][109] = CreatePlayerTextDraw(playerid, 409.000000, 289.000000, "l");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0.408331, 2.799998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][109] = CreatePlayerTextDraw(playerid, 405.000, 249.000, "R");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0.578, 2.298);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 417.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
 
-			NCRPV6PhoneHomeScreenTD[playerid][110] = CreatePlayerTextDraw(playerid, 413.000000, 294.000000, "x");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0.304165, 1.599997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][110] = CreatePlayerTextDraw(playerid, 399.000, 273.000, "Reminder");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 255);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][110], 0);
+			for(new i = 108; i < 111; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_SIMMANAGER:{
+			NCRPV6PhoneHomeScreenTD[playerid][97] = CreatePlayerTextDraw(playerid, 421.000, 283.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 34.500, 37.500);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], -1448498689);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 4);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
+			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][111] = CreatePlayerTextDraw(playerid, 395.000000, 286.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][98] = CreatePlayerTextDraw(playerid, 430.000, 289.000, "S");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0.459, 2.398);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 443.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], -65281);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][99] = CreatePlayerTextDraw(playerid, 439.000, 298.000, "m");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0.249, 1.398);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 443.000, 0.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], -65281);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
+
+			NCRPV6PhoneHomeScreenTD[playerid][100] = CreatePlayerTextDraw(playerid, 423.000, 314.000, "Sim Manager");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 0.149, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 518.000, 114.000);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
+			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][100], 1);
+			for(new i = 97; i < 101; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_FACEBOOK:
+		{
+			NCRPV6PhoneHomeScreenTD[playerid][111] = CreatePlayerTextDraw(playerid, 422.000, 241.500, "ld_beat:chit");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 0.600, 2.000);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 34.500, 37.500);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 50);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 65535);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 50);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 255);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 4);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][112] = CreatePlayerTextDraw(playerid, 405.000000, 315.000000, "Olx");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
+			NCRPV6PhoneHomeScreenTD[playerid][112] = CreatePlayerTextDraw(playerid, 433.000, 248.000, "F");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0.578, 3.197);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 417.000, 0.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], -1);
+			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
+			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
+			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 150);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
-			for(new i = 107; i < 113; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_TRUECALLER:{
-			NCRPV6PhoneHomeScreenTD[playerid][113] = CreatePlayerTextDraw(playerid, 393.000000, 239.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0);
+
+			NCRPV6PhoneHomeScreenTD[playerid][113] = CreatePlayerTextDraw(playerid, 427.000, 273.000, "FaceBook");
+			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0.170, 1.100);
+			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 518.000, 114.000);
 			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1097458175);
+			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], PhoneInfo[playerid][TextColor]);
+			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0);
+			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0);
 			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1);
+			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][113], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][114] = CreatePlayerTextDraw(playerid, 402.000000, 247.000000, "(");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 0.470831, 2.149996);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][114], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][115] = CreatePlayerTextDraw(playerid, 404.000000, 249.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 6.500000, 7.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][115], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][116] = CreatePlayerTextDraw(playerid, 403.000000, 260.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 6.500000, 7.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][116], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][117] = CreatePlayerTextDraw(playerid, 410.000000, 252.000000, "true");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 0.149994, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 446.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][117], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][118] = CreatePlayerTextDraw(playerid, 395.000000, 241.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][118], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][119] = CreatePlayerTextDraw(playerid, 396.000000, 271.000000, "True Caller");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][119], 0);
-			for(new i = 113; i < 120; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_DISCORD:{
-			NCRPV6PhoneHomeScreenTD[playerid][120] = CreatePlayerTextDraw(playerid, 422.000000, 239.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 35839);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][120], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][121] = CreatePlayerTextDraw(playerid, 426.000000, 248.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 25.500000, 18.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][121], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][122] = CreatePlayerTextDraw(playerid, 429.000000, 248.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 7.000000, 18.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][122], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][123] = CreatePlayerTextDraw(playerid, 441.000000, 248.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 7.000000, 18.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][123], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][124] = CreatePlayerTextDraw(playerid, 438.000000, 254.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 7.000000, 6.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 35839);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][124], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][125] = CreatePlayerTextDraw(playerid, 432.000000, 254.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 7.000000, 6.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 35839);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][125], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][126] = CreatePlayerTextDraw(playerid, 424.000000, 241.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][126], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][127] = CreatePlayerTextDraw(playerid, 431.000000, 271.000000, "Discord");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][127], 0);
-			for(new i = 120; i < 128; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_WHATSAPP:{
-			NCRPV6PhoneHomeScreenTD[playerid][128] = CreatePlayerTextDraw(playerid, 449.000000, 239.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][128], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][129] = CreatePlayerTextDraw(playerid, 451.000000, 241.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 30.500000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][129], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][130] = CreatePlayerTextDraw(playerid, 453.000000, 243.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 27.000000, 30.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][130], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][131] = CreatePlayerTextDraw(playerid, 458.000000, 249.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 7.000000, 23.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][131], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][132] = CreatePlayerTextDraw(playerid, 460.000000, 246.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 14.500000, 23.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][132], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][133] = CreatePlayerTextDraw(playerid, 464.000000, 245.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 11.000000, 22.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][133], 0);
-
-			NCRPV6PhoneHomeScreenTD[playerid][134] = CreatePlayerTextDraw(playerid, 451.000000, 241.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 31.000000, 34.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][134], 1);
-
-			NCRPV6PhoneHomeScreenTD[playerid][135] = CreatePlayerTextDraw(playerid, 454.000000, 271.000000, "Whatsapp");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0.170833, 1.100000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 518.000000, 114.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][135], 0);
-			for(new i = 128; i < 136; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_RADIO:{
-			NCRPV6PhoneExtraAppTD[playerid][57] = CreatePlayerTextDraw(playerid, 393.000000, 322.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 1687547391);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][57], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][58] = CreatePlayerTextDraw(playerid, 407.000000, 335.000000, "o");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 0.283331, 0.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][58], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][59] = CreatePlayerTextDraw(playerid, 411.000000, 335.000000, ")");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 0.283331, 0.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][59], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][60] = CreatePlayerTextDraw(playerid, 405.000000, 335.000000, "(");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 0.283331, 0.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][60], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][61] = CreatePlayerTextDraw(playerid, 402.000000, 332.000000, "(");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 0.358332, 1.599997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][61], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][62] = CreatePlayerTextDraw(playerid, 413.000000, 332.000000, ")");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 0.341666, 1.599997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][62], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][63] = CreatePlayerTextDraw(playerid, 395.000000, 324.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][63], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][63], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][64] = CreatePlayerTextDraw(playerid, 401.000000, 354.000000, "Radio");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0.237498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][64], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][64], 0);
-			for(new i = 57; i < 65; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_SPOTIFY:{
-			NCRPV6PhoneExtraAppTD[playerid][65] = CreatePlayerTextDraw(playerid, 421.000000, 322.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][65], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][66] = CreatePlayerTextDraw(playerid, 426.000000, 331.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 24.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][66], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][67] = CreatePlayerTextDraw(playerid, 426.000000, 334.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 24.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][67], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][68] = CreatePlayerTextDraw(playerid, 427.000000, 336.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 22.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][68], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][69] = CreatePlayerTextDraw(playerid, 427.000000, 339.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 22.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][69], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][70] = CreatePlayerTextDraw(playerid, 428.000000, 341.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 20.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][70], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][71] = CreatePlayerTextDraw(playerid, 428.000000, 344.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 0.991666, 1.999997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 20.000000, 10.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 16711935);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][71], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][72] = CreatePlayerTextDraw(playerid, 423.000000, 324.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][72], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][72], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][73] = CreatePlayerTextDraw(playerid, 426.000000, 354.000000, "Spotify");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0.237498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][73], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][73], 0);
-			for(new i = 65; i < 74; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_NOTES:{
-			NCRPV6PhoneExtraAppTD[playerid][74] = CreatePlayerTextDraw(playerid, 451.000000, 322.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][74], -65281);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][74], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][75] = CreatePlayerTextDraw(playerid, 464.000000, 334.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 9.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][75], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][76] = CreatePlayerTextDraw(playerid, 465.000000, 335.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 6.500000, 10.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][76], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][76], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][77] = CreatePlayerTextDraw(playerid, 466.000000, 337.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 4.000000, 1.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][77], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][78] = CreatePlayerTextDraw(playerid, 466.000000, 340.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 4.000000, 1.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][78], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][79] = CreatePlayerTextDraw(playerid, 466.000000, 343.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 4.000000, 1.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][79], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][80] = CreatePlayerTextDraw(playerid, 453.000000, 324.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][80], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][80], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][81] = CreatePlayerTextDraw(playerid, 458.000000, 354.000000, "Notes");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0.237498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][81], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][81], 0);
-			for(new i = 74; i < 82; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_MUSIC:{
-			NCRPV6PhoneExtraAppTD[playerid][82] = CreatePlayerTextDraw(playerid, 479.000000, 322.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][82], -16776961);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][82], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][83] = CreatePlayerTextDraw(playerid, 491.000000, 333.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 11.000000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][83], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][84] = CreatePlayerTextDraw(playerid, 493.000000, 336.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 7.500000, 13.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][84], -16776961);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][84], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][85] = CreatePlayerTextDraw(playerid, 487.000000, 342.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 7.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][85], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][86] = CreatePlayerTextDraw(playerid, 496.000000, 340.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 7.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][86], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][87] = CreatePlayerTextDraw(playerid, 481.000000, 324.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][87], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][87], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][88] = CreatePlayerTextDraw(playerid, 487.000000, 354.000000, "Music");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0.237498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][88], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][88], 0);
-			for(new i = 82; i < 89; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_CALCULATOR:{
-			NCRPV6PhoneExtraAppTD[playerid][89] = CreatePlayerTextDraw(playerid, 479.000000, 278.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 16777215);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][89], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][90] = CreatePlayerTextDraw(playerid, 490.000000, 289.000000, "+ -");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 0.224998, 0.899998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 508.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][90], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][91] = CreatePlayerTextDraw(playerid, 490.000000, 296.000000, "x =");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 0.224998, 0.899998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 508.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][91], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][92] = CreatePlayerTextDraw(playerid, 481.000000, 280.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][92], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][92], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][93] = CreatePlayerTextDraw(playerid, 480.000000, 313.000000, "Calculator");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0.212498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][93], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][93], 0);
-			for(new i = 89; i < 94; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_WALLET:{
-			NCRPV6PhoneExtraAppTD[playerid][94] = CreatePlayerTextDraw(playerid, 448.000000, 278.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 2094792959);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][94], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][95] = CreatePlayerTextDraw(playerid, 458.000000, 291.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 14.500000, 11.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][95], -764862721);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][95], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][96] = CreatePlayerTextDraw(playerid, 466.000000, 294.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 6.500000, 4.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][96], -2686721);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][96], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][97] = CreatePlayerTextDraw(playerid, 467.000000, 295.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 1.500000, 2.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][97], -764862721);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][97], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][98] = CreatePlayerTextDraw(playerid, 450.000000, 280.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][98], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][98], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][99] = CreatePlayerTextDraw(playerid, 455.000000, 313.000000, "Wallet");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0.212498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][99], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][99], 0);
-			for(new i = 94; i < 100; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_REMINDER:{
-			NCRPV6PhoneExtraAppTD[playerid][100] = CreatePlayerTextDraw(playerid, 419.000000, 278.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][100], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][101] = CreatePlayerTextDraw(playerid, 430.000000, 292.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 13.000000, 2.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][101], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][101], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][102] = CreatePlayerTextDraw(playerid, 430.000000, 296.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 13.000000, 2.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][102], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][102], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][103] = CreatePlayerTextDraw(playerid, 430.000000, 300.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 13.000000, 2.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][103], -1);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][103], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][104] = CreatePlayerTextDraw(playerid, 431.000000, 291.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 2.000000, 14.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 65535);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][104], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][105] = CreatePlayerTextDraw(playerid, 421.000000, 280.500000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 30.500000, 33.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][105], -251);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][105], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][106] = CreatePlayerTextDraw(playerid, 422.000000, 313.000000, "Reminder");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0.212498, 0.749997);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 421.000000, 8.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][106], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][106], 0);
-			for(new i = 100; i < 107; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_SIMMANAGER:{
-			NCRPV6PhoneExtraAppTD[playerid][107] = CreatePlayerTextDraw(playerid, 391.000000, 285.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 34.500000, 37.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][107], -1094795521);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][107], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][108] = CreatePlayerTextDraw(playerid, 401.000000, 298.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 15.500000, 11.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][108], -2686721);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][108], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][109] = CreatePlayerTextDraw(playerid, 401.000000, 301.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 15.500000, 0.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][109], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][110] = CreatePlayerTextDraw(playerid, 401.000000, 306.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 11.500000, 0.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][110], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][111] = CreatePlayerTextDraw(playerid, 412.000000, 305.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 0.500000, 5.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][111], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][112] = CreatePlayerTextDraw(playerid, 406.000000, 305.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 0.500000, 5.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][112], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][113] = CreatePlayerTextDraw(playerid, 403.000000, 298.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 0.500000, 3.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][113], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][114] = CreatePlayerTextDraw(playerid, 408.000000, 298.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 0.500000, 3.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][114], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][115] = CreatePlayerTextDraw(playerid, 412.000000, 298.000000, "ld_drv:blkdot");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 0.500000, 3.500000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 255);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][115], 0);
-
-			NCRPV6PhoneExtraAppTD[playerid][116] = CreatePlayerTextDraw(playerid, 393.000000, 287.000000, "ld_beat:chit");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 4);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 0.600000, 2.000000);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 30.500000, 33.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 1);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 1);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][116], -1094795766);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 1);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][116], 1);
-
-			NCRPV6PhoneExtraAppTD[playerid][117] = CreatePlayerTextDraw(playerid, 408.000000, 318.000000, "Sim Manager");
-			PlayerTextDrawFont(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 1);
-			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0.170832, 0.749998);
-			PlayerTextDrawTextSize(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 442.000000, 62.000000);
-			PlayerTextDrawSetOutline(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
-			PlayerTextDrawSetShadow(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 2);
-			PlayerTextDrawColor(playerid, NCRPV6PhoneExtraAppTD[playerid][117], PhoneInfo[playerid][TextColor]);
-			PlayerTextDrawBackgroundColor(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 255);
-			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 50);
-			PlayerTextDrawUseBox(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
-			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 1);
-			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneExtraAppTD[playerid][117], 0);
-			for(new i = 107; i < 118; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 111; i < 114; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 	}
 	return 1;
@@ -86694,55 +85725,52 @@ stock RemoveApp(playerid, app)
 	switch(app)
 	{
 		case APP_GPAY:{
-			for(new i = 78; i < 83; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 58; i < 62; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_GPS:{
-			for(new i = 83; i < 88; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 62; i < 66; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_VALET:{
-			for(new i = 88; i < 92; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		}
-		case APP_THEME:{
-			for(new i = 92; i < 102; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 66; i < 69; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_INSTAGRAM:{
-			for(new i = 102; i < 107; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 74; i < 78; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_OLX:{
-			for(new i = 107; i < 113; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 69; i < 74; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_TRUECALLER:{
-			for(new i = 113; i < 120; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 81; i < 85; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_DISCORD:{
-			for(new i = 120; i < 128; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 88; i < 91; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_WHATSAPP:{
-			for(new i = 128; i < 136; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+			for(new i = 91; i < 94; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_RADIO:{
-			for(new i = 57; i < 65; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 78; i < 81; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_SPOTIFY:{
-			for(new i = 65; i < 74; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 85; i < 88; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_NOTES:{
-			for(new i = 74; i < 82; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
-		}
-		case APP_MUSIC:{
-			for(new i = 82; i < 89; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 94; i < 97; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_CALCULATOR:{
-			for(new i = 89; i < 94; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 104; i < 108; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_WALLET:{
-			for(new i = 94; i < 100; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 101; i < 104; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_REMINDER:{
-			for(new i = 100; i < 107; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 108; i < 111; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 		case APP_SIMMANAGER:{
-			for(new i = 107; i < 118; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneExtraAppTD[playerid][i]);
+			for(new i = 97; i < 101; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		}
+		case APP_FACEBOOK:{
+			for(new i = 111; i < 114; i++) HideAndDestroyPlayerTextDraw(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 		}
 	}
 	return 1;
@@ -86752,11 +85780,11 @@ stock SwitchPhoneAppListPage(playerid, newpage, oldpage)
 	if(!GetPVarInt(playerid, "NCRPV6PhoneHomeScreen")) return 0;
 	if(newpage == 0){
 		for(new i = 32; i < 39; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		for(new i = 63; i < 78; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		for(new i = 52; i < 58; i++) PlayerTextDrawShowEx(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 	}
 	if(oldpage == 0){
 		for(new i = 32; i < 39; i++) PlayerTextDrawHide(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
-		for(new i = 63; i < 78; i++) PlayerTextDrawHide(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
+		for(new i = 52; i < 58; i++) PlayerTextDrawHide(playerid, NCRPV6PhoneHomeScreenTD[playerid][i]);
 	}
 	RemoveInstalledApps(playerid, oldpage);
 	PhoneInfo[playerid][PhoneAppPage] = newpage;
@@ -87255,7 +86283,7 @@ FUNCTION:ShowAppLoadingScreenEx(playerid, app)
 
 			for(new i = 32;i < 44; i++) PlayerTextDrawShowEx(playerid, PhoneLoadingScreenTheme[playerid][i]);
 		}
-		case APP_LOADING_SCREEN_CALL, APP_LOADING_SCREEN_CONTACT, APP_LOADING_SCREEN_MESSAGES, APP_LOADING_SCREEN_CAMERA, APP_LOADING_SCREEN_GPAY, APP_LOADING_SCREEN_GPS, APP_LOADING_SCREEN_VALET, APP_LOADING_SCREEN_INSTAGRAM, APP_LOADING_SCREEN_OLX, APP_LOADING_SCREEN_TRUECALLER, APP_LOADING_SCREEN_DISCORD, APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_MUSIC, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER:{
+		case APP_LOADING_SCREEN_CALL, APP_LOADING_SCREEN_CONTACT, APP_LOADING_SCREEN_MESSAGES, APP_LOADING_SCREEN_CAMERA, APP_LOADING_SCREEN_GPAY, APP_LOADING_SCREEN_GPS, APP_LOADING_SCREEN_VALET, APP_LOADING_SCREEN_INSTAGRAM, APP_LOADING_SCREEN_OLX, APP_LOADING_SCREEN_TRUECALLER, APP_LOADING_SCREEN_DISCORD, APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER, APP_LOADING_SCREEN_FACEBOOK:{
 			CreateAppLoadingScreenEx(playerid, app);
 		}
 	}
@@ -87277,7 +86305,7 @@ FUNCTION:HideAppLoadingScreen(playerid, app)
 		case APP_LOADING_SCREEN_CALL, APP_LOADING_SCREEN_CONTACT, APP_LOADING_SCREEN_MESSAGES, APP_LOADING_SCREEN_CAMERA, APP_LOADING_SCREEN_GPAY, APP_LOADING_SCREEN_GPS, APP_LOADING_SCREEN_VALET, APP_LOADING_SCREEN_INSTAGRAM, APP_LOADING_SCREEN_OLX, APP_LOADING_SCREEN_TRUECALLER, APP_LOADING_SCREEN_DISCORD:{
 			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
 		}
-		case APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_MUSIC, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER:{
+		case APP_LOADING_SCREEN_WHATSAPP, APP_LOADING_SCREEN_RADIO, APP_LOADING_SCREEN_SPOTIFY, APP_LOADING_SCREEN_NOTES, APP_LOADING_SCREEN_CALCULATOR, APP_LOADING_SCREEN_WALLET, APP_LOADING_SCREEN_REMINDER, APP_LOADING_SCREEN_SIMMANAGER, APP_LOADING_SCREEN_FACEBOOK:{
 			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
 		}
 	}
@@ -87384,10 +86412,6 @@ FUNCTION:OpenAppMainScreen(playerid, app)
 			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
 			ShowAppCrashedScreenTD(playerid, app, true);
 		}
-		case APP_LOADING_SCREEN_MUSIC:{
-			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
-			ShowAppCrashedScreenTD(playerid, app, true);
-		}
 		case APP_LOADING_SCREEN_CALCULATOR:{
 			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
 			ShowAppCrashedScreenTD(playerid, app, true);
@@ -87404,6 +86428,10 @@ FUNCTION:OpenAppMainScreen(playerid, app)
 		case APP_LOADING_SCREEN_SIMMANAGER:{
 			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
 			ShowSimManagerScreenTD(playerid, true);
+		} 
+		case APP_LOADING_SCREEN_FACEBOOK:{
+			for(new i = 32; i < 36; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneLoadingScreenBase[playerid][i]);
+			ShowAppCrashedScreenTD(playerid, app, true);
 		} 
 	}
 	return 1;
@@ -87575,7 +86603,7 @@ stock ShowAppInstallScreenTD(playerid, app, bool:show)
 		for(new i=32;i<38;i++) PlayerTextDrawShowEx(playerid, AppInstallationScreenTD[playerid][i]);
 		format(Str, sizeof(Str), "App: %s", NCRPV6PhoneAppList[app][AppName]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][34], Str);
-		format(Str, sizeof(Str), "Size: 0 Mbps/%d Mbps", NCRPV6PhoneAppList[app][AppSize]);
+		format(Str, sizeof(Str), "Size: 0 MB/%d MB", NCRPV6PhoneAppList[app][AppSize]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][35], Str);
 		AppInstallBar[playerid] = CreatePlayerProgressBar(playerid, 420.000000, 285.000000, 62.000000, 2.500000, PhoneInfo[playerid][TextColor], PhoneInfo[playerid][App_Size], 0);
 		SetPlayerProgressBarValue(playerid, AppInstallBar[playerid], 0.0);
@@ -87601,7 +86629,7 @@ FUNCTION:DownLoadApp(playerid)
 	if(PhoneInfo[playerid][App_DownLoadedSize] >= PhoneInfo[playerid][App_Size])
 	{
 		PhoneInfo[playerid][App_DownLoadedSize] = PhoneInfo[playerid][App_Size];
-		format(Str, sizeof(Str), "Size: %d Mbps/%d Mbps", PhoneInfo[playerid][App_DownLoadedSize], PhoneInfo[playerid][App_Size]);
+		format(Str, sizeof(Str), "Size: %d MB/%d MB", PhoneInfo[playerid][App_DownLoadedSize], PhoneInfo[playerid][App_Size]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][35], Str);
 		SetPlayerProgressBarValue(playerid, AppInstallBar[playerid], PhoneInfo[playerid][App_DownLoadedSize]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][33], "Installing");
@@ -87610,7 +86638,7 @@ FUNCTION:DownLoadApp(playerid)
 	}
 	else
 	{
-		format(Str, sizeof(Str), "Size: %d Mbps/%d Mbps", PhoneInfo[playerid][App_DownLoadedSize], PhoneInfo[playerid][App_Size]);
+		format(Str, sizeof(Str), "Size: %d MB/%d MB", PhoneInfo[playerid][App_DownLoadedSize], PhoneInfo[playerid][App_Size]);
 		PlayerTextDrawSetString(playerid, AppInstallationScreenTD[playerid][35], Str);
 		SetPlayerProgressBarValue(playerid, AppInstallBar[playerid], PhoneInfo[playerid][App_DownLoadedSize]);
 	}
@@ -89418,111 +88446,111 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 				}
 			}
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][58]) //App call
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][39]) //App call
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_CALL);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][57]) //App contact
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][41]) //App contact
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_CONTACT);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][56]) //App messages
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][43]) //App messages
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_MESSAGES);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][55]) //App camera
-		{
-			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_CAMERA);
-		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][67]) //App store
+		// if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][55]) //App camera
+		// {
+		// 	ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_CAMERA);
+		// }
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][45]) //App store
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_STORE);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][76]) //App settings
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][55]) //App settings
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_SETTINGS);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][81]) //App g pay
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][58]) //App g pay
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_GPAY);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][86]) //App gps
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][62]) //App gps
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_GPS);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][90]) //App valet
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][66]) //App valet
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_VALET);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][100]) //App theme
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][52]) //App theme
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_THEME);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][105]) //App instagram
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][74]) //App instagram
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_INSTAGRAM);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][111]) //App olx
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][69]) //App olx
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_OLX);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][118]) //App true caller
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][81]) //App true caller
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_TRUECALLER);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][126]) //App discord
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][88]) //App discord
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_DISCORD);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][134]) //App whatsapp
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][91]) //App whatsapp
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_WHATSAPP);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][63]) //App radio
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][78]) //App radio
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_RADIO);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][72]) //App spotify
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][85]) //App spotify
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_SPOTIFY);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][80]) //App notes
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][94]) //App notes
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_NOTES);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][87]) //App music
-		{
-			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_MUSIC);
-		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][92]) //App calculator
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][104]) //App calculator
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_CALCULATOR);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][98]) //App wallet
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][101]) //App wallet
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_WALLET);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][105]) //App reminder
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][108]) //App reminder
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_REMINDER);
 		}
-		if(playertextid == NCRPV6PhoneExtraAppTD[playerid][116]) //App sim manager
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][97]) //App sim manager
 		{
 			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_SIMMANAGER);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][59]) //page home
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][111]) //App facebook
+		{
+			ShowAppLoadingScreen(playerid, APP_LOADING_SCREEN_FACEBOOK);
+		}
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][48]) //page home
 		{
 			if(PhoneInfo[playerid][PhoneAppPage] != 0) SwitchPhoneAppListPage(playerid, 0, PhoneInfo[playerid][PhoneAppPage]);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][60]) //page 1
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][49]) //page 1
 		{
 			if(PhoneInfo[playerid][PhoneAppPage] != 1) SwitchPhoneAppListPage(playerid, 1, PhoneInfo[playerid][PhoneAppPage]);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][61]) //page 2
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][50]) //page 2
 		{
 			if(PhoneInfo[playerid][PhoneAppPage] != 2) SwitchPhoneAppListPage(playerid, 2, PhoneInfo[playerid][PhoneAppPage]);
 		}
-		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][62]) //Page 3
+		if(playertextid == NCRPV6PhoneHomeScreenTD[playerid][51]) //Page 3
 		{
 			if(PhoneInfo[playerid][PhoneAppPage] != 3) SwitchPhoneAppListPage(playerid, 3, PhoneInfo[playerid][PhoneAppPage]);
 		}
