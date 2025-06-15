@@ -85295,10 +85295,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][88], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][89] = CreatePlayerTextDraw(playerid, 461.000, 334.000, "D");
+			NCRPV6PhoneHomeScreenTD[playerid][89] = CreatePlayerTextDraw(playerid, 467.000, 334.000, "D");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0.509, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 472.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][89], 0);
@@ -85335,10 +85335,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][91], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][92] = CreatePlayerTextDraw(playerid, 488.000, 334.000, "W");
+			NCRPV6PhoneHomeScreenTD[playerid][92] = CreatePlayerTextDraw(playerid, 495.000, 334.000, "W");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0.449, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 502.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][92], 0);
@@ -85375,10 +85375,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][78], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][79] = CreatePlayerTextDraw(playerid, 490.000, 291.000, "R");
+			NCRPV6PhoneHomeScreenTD[playerid][79] = CreatePlayerTextDraw(playerid, 495.000, 291.000, "R");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0.549, 2.598);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 500.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 255);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][79], 0);
@@ -85415,10 +85415,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][85], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][86] = CreatePlayerTextDraw(playerid, 433.000, 334.000, "S");
+			NCRPV6PhoneHomeScreenTD[playerid][86] = CreatePlayerTextDraw(playerid, 438.000, 334.000, "S");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0.509, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 443.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 255);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][86], 0);
@@ -85455,10 +85455,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][94], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][95] = CreatePlayerTextDraw(playerid, 405.000, 291.000, "N");
+			NCRPV6PhoneHomeScreenTD[playerid][95] = CreatePlayerTextDraw(playerid, 411.000, 291.000, "N");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0.509, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 417.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 255);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][95], 0);
@@ -85548,10 +85548,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][101], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][102] = CreatePlayerTextDraw(playerid, 458.000, 291.000, "W");
+			NCRPV6PhoneHomeScreenTD[playerid][102] = CreatePlayerTextDraw(playerid, 465.000, 291.000, "W");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0.509, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 472.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], -12254977);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][102], 0);
@@ -85588,10 +85588,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][108], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][109] = CreatePlayerTextDraw(playerid, 405.000, 249.000, "R");
+			NCRPV6PhoneHomeScreenTD[playerid][109] = CreatePlayerTextDraw(playerid, 411.000, 249.000, "R");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0.578, 2.298);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 417.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][109], 0);
@@ -85628,10 +85628,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][97], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][98] = CreatePlayerTextDraw(playerid, 430.000, 289.000, "S");
+			NCRPV6PhoneHomeScreenTD[playerid][98] = CreatePlayerTextDraw(playerid, 434.000, 289.000, "S");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0.459, 2.398);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 443.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], -65281);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 0);
@@ -85641,10 +85641,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawFont(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][98], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][99] = CreatePlayerTextDraw(playerid, 439.000, 298.000, "m");
+			NCRPV6PhoneHomeScreenTD[playerid][99] = CreatePlayerTextDraw(playerid, 442.000, 298.000, "m");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0.249, 1.398);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 443.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], -65281);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][99], 0);
@@ -85682,10 +85682,10 @@ stock AddApp(playerid, app)
 			PlayerTextDrawSetProportional(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
 			PlayerTextDrawSetSelectable(playerid, NCRPV6PhoneHomeScreenTD[playerid][111], 1);
 
-			NCRPV6PhoneHomeScreenTD[playerid][112] = CreatePlayerTextDraw(playerid, 433.000, 248.000, "F");
+			NCRPV6PhoneHomeScreenTD[playerid][112] = CreatePlayerTextDraw(playerid, 439.000, 248.000, "F");
 			PlayerTextDrawLetterSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0.578, 3.197);
 			PlayerTextDrawTextSize(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 417.000, 0.000);
-			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
+			PlayerTextDrawAlignment(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 2);
 			PlayerTextDrawColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], -1);
 			PlayerTextDrawUseBox(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 1);
 			PlayerTextDrawBoxColor(playerid, NCRPV6PhoneHomeScreenTD[playerid][112], 0);
