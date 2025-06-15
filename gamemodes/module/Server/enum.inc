@@ -1551,7 +1551,6 @@ enum pEnum
 	//Navigation
 	pNavState,
 	pNavTimer,
-	pNavObj,
 	pNavName[32],
 	Float:pNavX,
 	Float:pNavY,

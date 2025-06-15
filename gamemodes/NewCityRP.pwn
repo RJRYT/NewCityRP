@@ -575,33 +575,6 @@ SetWeapons(playerid)
 // }
 
 //Navigation system
-stock Float:Nav_Pointangle(playerid, Float:xa, Float:ya, Float:xb, Float:yb)
-{
-	new Float:carangle;
-	new Float:xc, Float:yc;
-	new Float:angle;
-	xc = floatabs(floatsub(xa,xb));
-	yc = floatabs(floatsub(ya,yb));
-	if (yc == 0.0 || xc == 0.0)
-	{
-		if(yc == 0 && xc > 0) angle = 0.0;
-		else if(yc == 0 && xc < 0) angle = 180.0;
-		else if(yc > 0 && xc == 0) angle = 90.0;
-		else if(yc < 0 && xc == 0) angle = 270.0;
-		else if(yc == 0 && xc == 0) angle = 0.0;
-	}
-	else
-	{
-		angle = atan(xc/yc);
-		if(xb > xa && yb <= ya) angle += 90.0;
-		else if(xb <= xa && yb < ya) angle = floatsub(90.0, angle);
-		else if(xb < xa && yb >= ya) angle -= 90.0;
-		else if(xb >= xa && yb > ya) angle = floatsub(270.0, angle);
-	}
-	GetVehicleZAngle(GetPlayerVehicleID(playerid), carangle);
-	return floatadd(angle, -carangle);
-}
-
 FUNCTION:Nav_RefreshTimer(playerid)
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
@@ -611,8 +584,6 @@ FUNCTION:Nav_RefreshTimer(playerid)
 	pPos[1] = PI[playerid][pNavY];
 	pPos[2] = PI[playerid][pNavZ];
 	GetVehiclePos(vehicleid, pos[0], pos[1], pos[2]);
-	new Float:rot = Nav_Pointangle(playerid, pos[0], pos[1], pPos[0], pPos[1]);
-	AttachDynamicObjectToVehicle(PI[playerid][pNavObj], vehicleid, 0.000000, 0.000000, 1.399998, 0.000000, 90.0, rot + 180);
 	new Float:mesafe, str[32];
 	mesafe = GetPlayerDistanceFromPoint(playerid, pPos[0], pPos[1], pPos[2]);
 	format(str, sizeof(str), "Distance Left: ~y~%0.2fm", mesafe);
@@ -620,7 +591,6 @@ FUNCTION:Nav_RefreshTimer(playerid)
 	if(IsPlayerInRangeOfPoint(playerid, 10.0, pPos[0], pPos[1], pPos[2]))
 	{
 		KillTimer(PI[playerid][pNavTimer]);
-		DestroyDynamicObject(PI[playerid][pNavObj]);
 		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
 		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
 		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
@@ -650,8 +620,6 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 			PI[playerid][pNavY] = y;
 			PI[playerid][pNavZ] = z;
 			NotifyPlayer(playerid, 5, "~g~Use ~y~/cpp ~g~ to stop Navigation");
-			if(IsValidDynamicObject(PI[playerid][pNavObj])) DestroyDynamicObject(PI[playerid][pNavObj]);
-			PI[playerid][pNavObj] = CreateDynamicObject(19134, 0, 0, 0, 0, 0, 0);
 			Nav_RefreshTimer(playerid);
 			KillTimer(PI[playerid][pNavTimer]);
 			PI[playerid][pNavTimer] = SetTimerEx("Nav_RefreshTimer", 100, true, "d", playerid);
@@ -2402,7 +2370,7 @@ public OnPlayerClickMap(playerid, Float:fX, Float:fY, Float:fZ)
 {
     if(PI[playerid][pAdmin] > 8)
     {
-        SetPlayerPos(playerid, fX, fY, fZ);
+        SetFreezePos(playerid, fX, fY, fZ);
   		SetPlayerInterior(playerid,0);
 		SetPlayerVirtualWorld(playerid,0);
 		SetVehiclePos(GetPlayerVehicleID(playerid), fX, fY, fZ);
@@ -20845,12 +20813,12 @@ public OnPlayerDisconnect(playerid, reason)
 	if(PI[playerid][pNavState])
 	{
 		KillTimer(PI[playerid][pNavTimer]);
-		DestroyDynamicObject(PI[playerid][pNavObj]);
 		DisablePlayerCheckpoint(playerid);
 		PI[playerid][pNavState] = 0;
 		PI[playerid][pNavX] = 0.0;
 		PI[playerid][pNavY] = 0.0;
 		PI[playerid][pNavZ] = 0.0;
+		StopWazeGPS(playerid);
 	}
 	if(lstream[playerid])
     {
@@ -26105,13 +26073,13 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	if(PI[playerid][pNavState])
 	{
 		KillTimer(PI[playerid][pNavTimer]);
-		DestroyDynamicObject(PI[playerid][pNavObj]);
 		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
 		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
 		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
 		PlayerPlaySound(playerid,1150,0.0,0.0,0.0);
 		DisablePlayerCheckpoint(playerid);
 		PI[playerid][pNavState] = 0;
+		StopWazeGPS(playerid);
 
 		PI[playerid][pNavX] = 0.0;
 		PI[playerid][pNavY] = 0.0;
@@ -68690,7 +68658,6 @@ CMD:cancelcp(playerid, params[])
 	if(PI[playerid][pNavState])
 	{
 		KillTimer(PI[playerid][pNavTimer]);
-		DestroyDynamicObject(PI[playerid][pNavObj]);
 		PlayerTextDrawHide(playerid, p_NavHUD[playerid]);	
 		TextDrawHideForPlayer(playerid, g_NavHUD[0]);
 		TextDrawHideForPlayer(playerid, g_NavHUD[1]);
