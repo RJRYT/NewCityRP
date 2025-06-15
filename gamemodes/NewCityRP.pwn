@@ -16169,25 +16169,53 @@ FUNCTION:OnPlayerSSpawnVehicle(playerid, parked)
 			color2 = cache_get_field_content_int(0, "color2"),
 			vehicleid;
 
+		//////////////////////////////Vale pathfind start/////////////////////////////////////////////////////////
+		new Float:px, Float:py, Float:pz, Float:sx, Float:sy;
+		new Float:tx, Float:ty, Float:tz;
+		new Path:valePath, MapNode:StartNode, MapNode:EndNode, size;
+		new MapNode:nodeid, Float:xxx, Float:yyy, Float:zzz, Float:ANGLE;
+		GetPlayerPos(playerid, px, py, pz);
+		GetRandomFarXY(px, py, sx, sy);
+		new botpathid = FCNPC_CreateMovePath();
+		GetClosestMapNodeToPoint(sx, sy, pz, StartNode);
+		GetClosestMapNodeToPoint(px, py, pz, EndNode);
+		FindPath(StartNode, EndNode, valePath);
+		GetPathSize(valePath, size);
+		for (new index = 0; index < size; index++) 
+		{
+			GetPathNode(valePath, index, nodeid);
+			GetMapNodePos(nodeid, xxx, yyy, zzz);
+			FCNPC_AddPointToMovePath(botpathid, xxx, yyy, zzz);
+			GetMapNodeAngleFromPoint(nodeid,xxx, yyy, ANGLE);
+			if(!index) x = xxx, y = yyy, z = zzz;
+			if(index == size-1) tx = xxx, ty = yyy, tz = zzz;
+		}
+		//////////////////////////////Vale pathfind end///////////////////////////////////////////////////////////
 		vehicleid = CreateVehicle(modelid, x, y, z, a, color1, color2, -1);
 		if(vehicleid != INVALID_VEHICLE_ID)
 		{
-			if(IsPlayerInRangeOfPoint(playerid, 10.0, x, y, z))
-			{
-				SM(playerid, COLOR_AQUA, "Your vehicle is spawned near you.");
-				SetPlayerCheckpoint(playerid,x, y, z, 5);
-			}
-			else{
-				SetPlayerColor(Vale_Id,COLOR_GREEN);
-				FCNPC_PutInVehicle(Vale_Id, vehicleid, 0);
-				FCNPC_GoToPlayer(Vale_Id, playerid, FCNPC_MOVE_TYPE_DRIVE,FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 5.0, true, -3.0, 1.5);
-				FCNPC_SetSpeed(Vale_Id, 5);
-				gNpc[Vale_Id][E_OnDuty] = true;
-				SM(playerid, COLOR_AQUA, "Your vehicle will deliver with in a few mins.");
-				gNpc[Vale_Id][E_Client] = playerid;
-				gNpc[Vale_Id][E_Vehicle] = vehicleid;
-				SetTimerEx("AutoResetValeOnDuty", 1000*60*10, false, "i", Vale_Id); //10 minute
-			}
+			// if(IsPlayerInRangeOfPoint(playerid, 10.0, x, y, z))
+			// {
+			// 	SM(playerid, COLOR_AQUA, "Your vehicle is spawned near you.");
+			// 	SetPlayerCheckpoint(playerid,x, y, z, 5);
+			// }
+			// else{
+			SetPlayerColor(Vale_Id,COLOR_GREEN);
+			// FCNPC_PutInVehicle(Vale_Id, vehicleid, 0);
+			// FCNPC_GoToPlayer(Vale_Id, playerid, FCNPC_MOVE_TYPE_DRIVE,FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 5.0, true, -3.0, 1.5);
+			// FCNPC_SetSpeed(Vale_Id, 5);
+			gNpc[Vale_Id][E_OnDuty] = true;
+			SM(playerid, COLOR_AQUA, "Your vehicle will deliver with in a few mins to the checkpoint.");
+			SetPlayerCheckpoint(playerid, tx, ty, tz, 5);
+			gNpc[Vale_Id][E_Client] = playerid;
+			gNpc[Vale_Id][E_Vehicle] = vehicleid;
+			SetTimerEx("AutoResetValeOnDuty", 1000*60*10, false, "i", Vale_Id); //10 minute
+			//////////////////////Vale pathfind start///////////////////////////////////////////////////
+			FCNPC_PutInVehicle(Vale_Id, vehicleid, 0);
+			FCNPC_SetSpeed(Vale_Id, 10);
+			FCNPC_GoByMovePath(Vale_Id, botpathid, 0, FCNPC_MOVE_TYPE_DRIVE, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5);
+			//////////////////////Vale pathfind end///////////////////////////////////////////////////
+			// }
 		    ResetVehicle(vehicleid);
 
 		    cache_get_field_content(0, "owner", VehicleInfo[vehicleid][vOwner], connectionID, MAX_PLAYER_NAME);
@@ -56961,6 +56989,20 @@ CMD:cleanmyscreen(playerid, params[])
 	ClearChat(playerid);
 	return 1;
 }
+stock GetRandomFarXY(Float:fPX, Float:fPY, &Float:fRX, &Float:fRY)
+{
+	//Constants
+	const Float:MIN_DIST = 500.0, Float:MAX_DIST = 600.0;
+    // random angle 0..2π
+    new Float:fAngle = float(random(359)) * (3.14 / 180.0);
+
+    // random distance between MIN_DIST and MAX_DIST
+    new Float:fDist = MIN_DIST + float(random(1000)) / 1000.0 * (MAX_DIST - MIN_DIST);
+
+    // offset
+    fRX = fPX + fDist * floatcos(fAngle);
+    fRY = fPY + fDist * floatsin(fAngle);
+}
 new valevehicleid;
 CMD:vale(playerid, params[])
 {
@@ -56993,9 +57035,30 @@ CMD:vale(playerid, params[])
 
 public FCNPC_OnFinishMovePath(npcid, pathid)
 {
-	ShowActionBubble(npcid, "Thanks bro. See you later. path(%d) finished", pathid);
-	FCNPC_SetSpeed(npcid, 0);
-	FCNPC_ExitVehicle(npcid);
+	if(npcid == Vale_Id && FCNPC_GetVehicleID(npcid)){
+		new Float:x, Float:y, Float:z;
+		FCNPC_GetPosition(npcid, x, y, z);
+
+		new playerid = gNpc[npcid][E_Client], vehicleid = gNpc[npcid][E_Vehicle];
+		FCNPC_SetSpeed(npcid, 0);
+		FCNPC_ExitVehicle(npcid);
+		SetVehicleParams(vehicleid, VEHICLE_ENGINE, false);
+		gNpc[npcid][E_OnDuty] = false;
+		gNpc[npcid][E_Client] = -1;
+		gNpc[npcid][E_Vehicle] = -1;
+		
+		SetPlayerColor(npcid,COLOR_WHITE);
+
+		SM(playerid, COLOR_AQUA, "You have paid "SVRCLR"$4000{F7A763} to "CYAN"[NCRP]Vale_Service "YELLOW" for  the delivery of %s", GetVehicleName(vehicleid));
+		SetPlayerCheckpoint(playerid, x, y, z, 5);
+		GivePlayerCash(playerid, -4000);
+		AddToTaxVault(4000);
+		ShowActionBubble(npcid, "Thanks bro. See you later");
+		FCNPC_GoTo(npcid, 154.893173, -169.326202, 1.578125, FCNPC_MOVE_TYPE_WALK, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5, 250);
+	}
+	// ShowActionBubble(npcid, "Thanks bro. See you later. path(%d) finished", pathid);
+	// FCNPC_SetSpeed(npcid, 0);
+	// FCNPC_ExitVehicle(npcid);
 	return 1;
 }
 public FCNPC_OnFinishMovePathPoint(npcid, pathid, pointid)
