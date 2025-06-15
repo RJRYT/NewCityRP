@@ -20,6 +20,7 @@
 #include <callbacks>
 #include <SKY>
 #include <GPS>
+#include <WazeGPS>
 #include <colandreas>
 #include <mapandreas>
 #include <weapon-config> 

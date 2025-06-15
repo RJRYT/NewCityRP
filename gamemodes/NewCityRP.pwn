@@ -631,6 +631,7 @@ FUNCTION:Nav_RefreshTimer(playerid)
 		PI[playerid][pNavX] = 0.0;
 		PI[playerid][pNavY] = 0.0;
 		PI[playerid][pNavZ] = 0.0;
+		StopWazeGPS(playerid);
 
 		NotifyPlayer(playerid, 5, "You reached the destination.");
 	}
@@ -644,6 +645,7 @@ FUNCTION:NavigateLocation(playerid, Float:x, Float:y, Float:z, Float:radius)
 		SetPlayerCheckpoint(playerid, x, y, z, radius);
 		new vehicleid = GetPlayerVehicleID(playerid);
 		if(VehicleInfo[vehicleid][vGpsUpgrade]){
+			SetPlayerWaze(playerid, x, y, z);
 			PI[playerid][pNavX] = x;
 			PI[playerid][pNavY] = y;
 			PI[playerid][pNavZ] = z;
@@ -57056,14 +57058,11 @@ public FCNPC_OnFinishMovePath(npcid, pathid)
 		ShowActionBubble(npcid, "Thanks bro. See you later");
 		FCNPC_GoTo(npcid, 154.893173, -169.326202, 1.578125, FCNPC_MOVE_TYPE_WALK, FCNPC_MOVE_SPEED_AUTO, FCNPC_MOVE_MODE_COLANDREAS, FCNPC_MOVE_PATHFINDING_RAYCAST, 0.0, true, 0.5, 250);
 	}
-	// ShowActionBubble(npcid, "Thanks bro. See you later. path(%d) finished", pathid);
-	// FCNPC_SetSpeed(npcid, 0);
-	// FCNPC_ExitVehicle(npcid);
 	return 1;
 }
 public FCNPC_OnFinishMovePathPoint(npcid, pathid, pointid)
 {
-	ShowActionBubble(npcid, "Moving to point %d of path %d", pointid, pathid);
+	//ShowActionBubble(npcid, "Moving to point %d of path %d", pointid, pathid);
 	return 1;
 }
 
@@ -68705,6 +68704,7 @@ CMD:cancelcp(playerid, params[])
 	PI[playerid][pRobCash] = 0;
 	SCM(playerid, COLOR_WHITE, "You have cancelled all active checkpoints.");
 	PI[playerid][pCP] = CHECKPOINT_NONE;
+	StopWazeGPS(playerid);
 	return 1;
 }
 CMD:afk(playerid, params[])
