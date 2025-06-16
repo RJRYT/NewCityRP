@@ -1282,14 +1282,20 @@ new const Float:minerPositions[][] =
     {-1795.056640, -1645.663208,29.951904}
 };
 new const g_aUnRemovableItems[][e_UnRemovableItems] = {
-	{"white money",1212},
+	{"white money",     1212},
 	{"Driving License", 1581},
-	{"Music Player", 2103},
-	{"Boombox", 2226},
-	{"Mask", 11704},
-	{"First Aid", 11738},
-	{"PainKillers", 1241},
-	{"Portable Radio", 18868}
+	{"Music Player",    2103},
+	{"Boombox",         2226},
+	{"Mask",            11704},
+	{"First Aid",       11738},
+	{"PainKillers",     1241},
+    {"Bandage",         11747},
+	{"Portable Radio",  18868},
+    {"Phone",           18867},
+    {"GPS",             2966},
+    {"Watch",           19042},
+    {"Flash Light",     18641},
+    {"Fishing Rod",     18632},
 };
 
 new const g_aInventoryItems[][e_InventoryItems] = {
@@ -1318,8 +1324,12 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Mask",            11704,  1,          10,      "A covering for the face, often used for disguise or protection."},
     {"Bandage",         11747,  20,         10,      "A strip of fabric used to dress wounds and promote healing."},
     {"Repair Kit",      920,    55,         100,     "A set of tools for fixing damaged equipment or vehicles."},
-    {"Portable Radio",  18868,  1,          100,     "A compact device for listening to radio broadcasts anywhere."},
+    {"Portable Radio",  2967,   1,          100,     "A compact device for listening to radio broadcasts anywhere."},
     {"Phone",           18867,  1,          100,     "A handheld device used for communication, entertainment, and more."},
+    {"GPS",             2966,   1,          50,      "A navigation device that provides directions and location tracking."},
+    {"Watch",           19042,  1,          20,      "A wrist-worn timekeeping device useful for checking the time on the go."},
+    {"Flash Light",     18641,  1,          20,      "A handheld portable light source used to illuminate dark areas."},
+    {"Fishing Rod",     18632,  1,          60,      "A tool used to catch fish, perfect for recreational or survival fishing."},
     //food
     {"banana",          19578,  40,         20,      "A nutritious and energy-packed fruit, perfect for a quick snack."},
     {"Burger",          2703,   100,        30,      "A hearty sandwich consisting of a meat patty between two buns."},
