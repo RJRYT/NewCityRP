@@ -25810,12 +25810,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	//  ==========  ALL KEY BINDS FOR KEY 4 ============ //
 	if(PRESSED(KEY_ANALOG_LEFT))
 	{
-		if(Inventory_HasItem(playerid, "Phone - Red")) PhoneInfo[playerid][PhoneColor] = ColorTable[3];	
-		else if(Inventory_HasItem(playerid, "Phone - Black")) PhoneInfo[playerid][PhoneColor] = ColorTable[0];
-		else if(Inventory_HasItem(playerid, "Phone - Yellow")) PhoneInfo[playerid][PhoneColor] = ColorTable[6];
-		else if(Inventory_HasItem(playerid, "Phone - Green")) PhoneInfo[playerid][PhoneColor] = ColorTable[86];
-		else if(Inventory_HasItem(playerid, "Phone - Blue")) PhoneInfo[playerid][PhoneColor] = ColorTable[79];
-		callcmd::phoneloll(playerid, "");
+		callcmd::phone(playerid, "");
 	}
 	//  ==========  ALL KEY BINDS FOR KEY FIRE ============ //
 	if(PRESSED(KEY_FIRE) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
@@ -74103,7 +74098,16 @@ CMD:division(playerid, params[])
 
 	return 1;
 }
-CMD:phloll(playerid) return callcmd::phoneloll(playerid, "");
+CMD:ph(playerid) return callcmd::phone(playerid, "");
+CMD:phone(playerid, params[])
+{
+	if(Inventory_HasItem(playerid, "Phone - Red")) PhoneInfo[playerid][PhoneColor] = ColorTable[3];	
+	else if(Inventory_HasItem(playerid, "Phone - Black")) PhoneInfo[playerid][PhoneColor] = ColorTable[0];
+	else if(Inventory_HasItem(playerid, "Phone - Yellow")) PhoneInfo[playerid][PhoneColor] = ColorTable[6];
+	else if(Inventory_HasItem(playerid, "Phone - Green")) PhoneInfo[playerid][PhoneColor] = ColorTable[86];
+	else if(Inventory_HasItem(playerid, "Phone - Blue")) PhoneInfo[playerid][PhoneColor] = ColorTable[79];
+	callcmd::phoneloll(playerid, "");
+}
 CMD:phoneloll(playerid, params[])
 {
 	if(!PI[playerid][pLogged])
