@@ -10293,8 +10293,7 @@ ReloadBusiness(businessid)
 {
 	if(BusinessInfo[businessid][bExists])
 	{
-	    new
-	        string[1282];
+	    new string[1282], pickup, mapicon;
 
 		DestroyDynamic3DTextLabel(BusinessInfo[businessid][bText]);
 		DestroyDynamicPickup(BusinessInfo[businessid][bPickup]);
@@ -10323,60 +10322,22 @@ ReloadBusiness(businessid)
         		format(string, sizeof(string), ""RED"["GREEN"%s"RED"]\n"CYAN"Status:"TEAL" [ %s"TEAL" ]\n"WHITE"Owned by: "GREEN"%s\n"RED"["GREEN"Entry Fee: "TEAL"$%i"RED"]\n"WHITE"Press "ORANGE" |"TEAL" Y "ORANGE"|"WHITE" to Enter", BusinessInfo[businessid][bName], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bOwner], BusinessInfo[businessid][bEntryFee], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]));
         	}
 		}
-
-        if(BusinessInfo[businessid][bType] == BUSINESS_STORE)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1274, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_GUNSHOP)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(2061, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_CLOTHES)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1275, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_RESTAURANT)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(19094, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_GYM)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1314, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_BARCLUB)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1314, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_TOOLSHOP)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(1242, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-        if(BusinessInfo[businessid][bType] == BUSINESS_DEALERSHIP)
-        {
-        	BusinessInfo[businessid][bPickup] = CreateDynamicPickup(19133, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        	BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
-        }
-
-
 		switch(BusinessInfo[businessid][bType])
 		{
-		    case BUSINESS_STORE: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 38, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_GUNSHOP: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 6, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_CLOTHES: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 45, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_RESTAURANT: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 50, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_GYM: 			BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 54, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_BARCLUB: 		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 49, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_DEALERSHIP: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 55, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
-		    case BUSINESS_TOOLSHOP: 	BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 42, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
+			case BUSINESS_STORE: pickup = 1274, mapicon = 38;
+			case BUSINESS_GUNSHOP: pickup = 2061, mapicon = 6;
+			case BUSINESS_CLOTHES: pickup = 1275, mapicon = 45;
+			case BUSINESS_RESTAURANT: pickup = 19094, mapicon = 50;
+			case BUSINESS_GYM: pickup = 1644, mapicon = 54;
+			case BUSINESS_BARCLUB: pickup = 1314, mapicon = 49;
+			case BUSINESS_TOOLSHOP: pickup = 1242, mapicon = 42;
+			case BUSINESS_DEALERSHIP: pickup = 19133, mapicon = 55;
+			case BUSINESS_MOBILESHOP: pickup = 1318, mapicon = 26;
 		}
+
+        BusinessInfo[businessid][bPickup] = CreateDynamicPickup(pickup, 1, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
+        BusinessInfo[businessid][bText] = CreateDynamic3DTextLabel(string, BIZ_COLOR, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ] + 0.1, 10.0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt]);
+		BusinessInfo[businessid][bMapIcon] = CreateDynamicMapIcon(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], mapicon, 0, .worldid = BusinessInfo[businessid][bOutsideVW], .interiorid = BusinessInfo[businessid][bOutsideInt], .style = MAPICON_GLOBAL);
 	}
 }
 stock Blood_CreateTD(playerid)
@@ -11689,6 +11650,51 @@ GetNearbyBoombox(playerid)
 	}
 
 	return INVALID_PLAYER_ID;
+}
+
+stock ShowNotificationEx(playerid, type, const string[], {Float,_}:...)
+{
+	static args, str[292];
+	if((args = numargs()) <= 3)
+	{
+		switch(type)
+		{
+			case 0: ShowNotification(playerid, "Info", string, "hud:radar_light");
+			case 1: ShowNotification(playerid, "Warning", string, "hud:radar_triads");
+			case 2: ShowNotification(playerid, "Error", string, "hud:radar_fire");
+			case 3: ShowNotification(playerid, "Success", string, "hud:radar_triadsCasino");
+		}
+	}
+	else 
+	{
+		while(--args >= 3)
+		{
+			#emit LCTRL 	5
+			#emit LOAD.alt 	args
+			#emit SHL.C.alt 2
+			#emit ADD.C 	12
+			#emit ADD
+			#emit LOAD.I
+			#emit PUSH.pri
+		}
+		#emit PUSH.S 	string
+		#emit PUSH.C 	292
+		#emit PUSH.C 	str
+		#emit PUSH.S	8
+		#emit SYSREQ.C 	format
+		#emit LCTRL 	5
+		#emit SCTRL 	4
+
+		switch(type)
+		{
+			case 0: ShowNotification(playerid, "Info", str, "hud:radar_light");
+			case 1: ShowNotification(playerid, "Warning", str, "hud:radar_triads");
+			case 2: ShowNotification(playerid, "Error", str, "hud:radar_fire");
+			case 3: ShowNotification(playerid, "Success", str, "hud:radar_triadsCasino");
+		}
+		#emit RETN
+	}
+	return 1;
 }
 
 stock NotifyPlayer(playerid, type, const str[], time = 7000) {
@@ -16695,7 +16701,7 @@ FUNCTION:OnAdminCreateBusiness(playerid, businessid, type, Float:x, Float:y, Flo
 
 	switch(BusinessInfo[businessid][bType])
 	{
-		case BUSINESS_STORE, BUSINESS_GUNSHOP, BUSINESS_CLOTHES, BUSINESS_RESTAURANT, BUSINESS_BARCLUB:
+		case BUSINESS_STORE, BUSINESS_GUNSHOP, BUSINESS_CLOTHES, BUSINESS_RESTAURANT, BUSINESS_BARCLUB, BUSINESS_MOBILESHOP:
 			format(BusinessInfo[businessid][bMessage], 128, "Welcome to "WHITE"%s's{32CD32} %s (%i Products left). Type /buy to purchase from this business.", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bProducts]);
 		case BUSINESS_GYM:
 		    format(BusinessInfo[businessid][bMessage], 128, "Welcome to "WHITE"%s's{32CD32} %s. /buy to purchase a fighting style.", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType]);
@@ -26469,6 +26475,586 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 			else if (amount < 1 || amount > CarStorage[carid][index][cItemQuantity]) SCM(playerid, COLOR_RED, "Error: insufficient amount.");
 			else if (Inventory_Add(playerid, string, CarStorage[carid][index][cItemModel], amount) >= 0) Car_RemoveItem(playerid, carid, string, amount);
 			Car_ShowTrunk(playerid, carid);
+		}
+	}
+	//shop menu
+	if (newextraid == MODEL_SELECTION_INVENTORY)
+	{
+		switch(extraid)
+		{
+			case MODEL_SELECTION_BUY_MARKET:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(amount > BusinessInfo[businessid][bProducts]) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "Business have no enough products.");
+				}
+				new price = BusinessInfo[businessid][bPrices][index]*amount;
+				if(Inventory_Count(playerid, "white money") < price) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+				}
+				switch(index)
+				{
+					case 0:{
+						if (Inventory_HasItem(playerid, "Portable Radio")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one portable radio");
+						if (Inventory_Add(playerid, "Portable Radio", modelid) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Portable Radio.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Radio purchased.");
+						}
+					}
+					case 1:{
+						if (Inventory_HasItem(playerid, "GPS")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one GPS");
+						if (Inventory_Add(playerid, "GPS", modelid) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, "%s paid $%i to the shopkeeper and received a GPS.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "GPS purchased.");
+						}
+					}
+					case 2:{
+						if (Inventory_HasItem(playerid, "rope")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount > 5 || amount < 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy max 5 ropes");
+						if (Inventory_Add(playerid, "rope", modelid, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received 2 ropes.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Rope purchased.");
+						}
+					}
+					case 3:{
+						if (Inventory_HasItem(playerid, "Music Player")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one music player");
+						if (Inventory_Add(playerid, "Music Player", modelid) >= 0)
+						{	
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a music player.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Music Player purchased.");
+						}
+					}
+					case 4: {
+						if (PlayerHasWeapon(playerid, 43)) return SCM(playerid,COLOR_RED,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one camera");
+						GiveWeaponToInventory(playerid, 43, 1);
+
+						GivePlayerCash(playerid, -price);
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a camera.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Camera purchased.");
+					}
+					case 5:{
+						if (Inventory_Count(playerid, "Cigars")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You cant purchase this much cigar.");
+						if (Inventory_Add(playerid, "Cigars", 19897, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d cigars.", GetRPName(playerid), price, amount);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Cigars purchased.");
+						}
+					}
+					case 6:{
+						if (Inventory_HasItem(playerid, "Watch")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Watch");
+						if (Inventory_Add(playerid, "Watch", modelid) >= 0)
+						{	
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Watch.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Watch purchased.");
+						}
+					}
+				}
+				callcmd::buy2(playerid, "");
+			}
+			case MODEL_SELECTION_BUY_GUNSHOP:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(amount > BusinessInfo[businessid][bProducts]) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "Business have no enough products.");
+				}
+				new price = BusinessInfo[businessid][bPrices][index]*amount;
+				if(Inventory_Count(playerid, "white money") < price) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+				}
+				switch(index)
+				{
+					case 0:{
+						if (PlayerHasWeapon(playerid, 22)) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one pistol");
+
+						GiveWeaponToInventory(playerid, 22, 34);
+						GivePlayerCash(playerid, -price);
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a 9mm pistol.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "pistol purchased.");
+					}
+					case 1:{
+						if (PlayerHasWeapon(playerid, 25)) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one shotgun");
+
+						GiveWeaponToInventory(playerid, 25, 2);
+						GivePlayerCash(playerid, -price);
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Shotgun.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Shotgun purchased.");
+					}
+					case 2:{
+						if (PlayerHasWeapon(playerid, 5)) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Bat");
+
+						GiveWeaponToInventory(playerid, 5, 0);
+						GivePlayerCash(playerid, -price);
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Baseball bat.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Baseball bat purchased.");
+					}
+				}
+				callcmd::buy2(playerid, "");
+			}
+			case MODEL_SELECTION_BUY_CLOTHING:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(index == 0) {
+					ShowPlayerDialog(playerid, DIALOG_BUYCLOTHES, DIALOG_STYLE_LIST, "Choose a Browsing Method", "Browse by Model\nBrowse by Skin id","Select","Cancel");
+				}
+				else {
+					PI[playerid][pCategory] = index - 1;
+					ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHINGTYPE);
+				}
+			}
+			case MODEL_SELECTION_BUY_RESTAURENT:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(amount > BusinessInfo[businessid][bProducts]) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "Business have no enough products.");
+				}
+				new price = BusinessInfo[businessid][bPrices][index]*amount;
+				if(Inventory_Count(playerid, "white money") < price) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+				}
+				switch(index)
+				{
+					case 0:{
+						if (Inventory_Count(playerid, "burger")+amount > 50) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 50 burger, you can't buy anymore.");
+						if (Inventory_Add(playerid, "burger", 2703, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Burger.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 1:{
+						if (Inventory_Count(playerid, "pizza")+amount > 50) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 50 Pizza, you can't buy anymore.");
+						if (Inventory_Add(playerid, "pizza", 2702, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Pizza.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 2:{
+						if (Inventory_Count(playerid, "milk")+amount > 50) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 50 milk, you can't buy anymore.");
+						if (Inventory_Add(playerid, "milk", 19569, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d milk.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 3:{
+						if (Inventory_Count(playerid, "water")+amount > 50) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 50 water, you can't buy anymore.");
+						if (Inventory_Add(playerid, "water", 1484, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d water.", GetRPName(playerid), price,amount);
+						}
+					}
+				}
+				callcmd::buy2(playerid, "");
+			}
+			case MODEL_SELECTION_BUY_BAR:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(amount > BusinessInfo[businessid][bProducts]) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "Business have no enough products.");
+				}
+				new price = BusinessInfo[businessid][bPrices][index]*amount;
+				if(Inventory_Count(playerid, "white money") < price) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+				}
+				switch(index)
+				{
+					case 0:{
+						if (Inventory_Count(playerid, "water")+amount > 50) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 50 water, you can't buy anymore.");
+						if (Inventory_Add(playerid, "water", 1484, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d water.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 1:{
+						if (Inventory_Count(playerid, "Sprunk")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 20 Sprunk, you can't buy anymore.");
+						if (Inventory_Add(playerid, "Sprunk", 1546, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Sprunk.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 2:{
+						if (Inventory_Count(playerid, "Beer")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 20 Beer, you can't buy anymore.");
+						if (Inventory_Add(playerid, "Beer", 1544, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Beer.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 3:{
+						if (Inventory_Count(playerid, "Wine")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 20 Wine, you can't buy anymore.");
+						if (Inventory_Add(playerid, "Wine", 1517, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Wine.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 4:{
+						if (Inventory_Count(playerid, "Whiskey")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 20 Whiskey, you can't buy anymore.");
+						if (Inventory_Add(playerid, "Whiskey", 1512, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Whiskey.", GetRPName(playerid), price,amount);
+						}
+					}
+				}
+				callcmd::buy2(playerid, "");
+			}
+			case MODEL_SELECTION_BUY_TOOLSHOP:
+			{
+				new businessid = GetInsideBusiness(playerid);
+				if(businessid == -1) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
+				}
+	            if(BusinessInfo[businessid][bProducts] <= 0) {
+	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+	            }
+				if(amount > BusinessInfo[businessid][bProducts]) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "Business have no enough products.");
+				}
+				new price = BusinessInfo[businessid][bPrices][index]*amount;
+				if(Inventory_Count(playerid, "white money") < price) {
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+				}
+				switch(index)
+				{
+					case 0:{
+						if (Inventory_HasItem(playerid, "Flash Light")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Flash Light");
+						if (Inventory_Add(playerid, "Flash Light", modelid) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Flash Light.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Flash Light purchased. use /flashlight to use it on your hand and /taclight to use it on your weapon.");
+						}
+					}
+					case 1:{
+						if (Inventory_Count(playerid, "Spray Can")+amount > 20) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 20 spraycans.");
+						if (Inventory_Add(playerid, "Spray Can", modelid, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Spray Can.", GetRPName(playerid), price, amount);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Spray Can purchased. Use /colorcar and /paintcar in a vehicle to use them.");
+						}
+					}
+					case 2:{
+						if (Inventory_HasItem(playerid, "Fishing Rod")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Fishing Rod");
+						if (Inventory_Add(playerid, "Fishing Rod", modelid) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Fishing Rod.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Fishing Rod purchased. Use /fish at the pier or in a boat to begin fishing.");
+						}
+					}
+					case 3:{
+						if (Inventory_HasItem(playerid, "Mask")) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You have this item already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Mask");
+						if (Inventory_Add(playerid, "Mask", modelid) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]--;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Mask.", GetRPName(playerid), price);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Mask purchased. Use /mask to use it.");
+						}
+					}
+					case 4:{
+						if (Inventory_Count(playerid, "Repair Kit")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 Repair Kit.");
+						if (Inventory_Add(playerid, "Repair Kit", modelid, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Repair Kit.", GetRPName(playerid), price, amount);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Repair Kit purchased.  Use /repairkit to use it.");
+						}
+					}
+					case 5:{
+						if (Inventory_Count(playerid, "muriatic acid")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 muriatic acid.");
+						if (Inventory_Add(playerid, "muriatic acid", modelid, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d muriatic acid.", GetRPName(playerid), price, amount);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "muriatic acid purchased.");
+						}
+					}
+					case 6:{
+						if (Inventory_Count(playerid, "baking soda")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 baking soda.");
+						if (Inventory_Add(playerid, "baking soda", modelid, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price);
+
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts]-=amount;
+
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d baking soda.", GetRPName(playerid), price, amount);
+							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "baking soda purchased.");
+						}
+					}
+				}
+				callcmd::buy2(playerid, "");
+			}
 		}
 	}
 	return 1;
@@ -37710,23 +38296,25 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                        {
 	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
 	                        }
-						    if (PI[playerid][pGPS])
-			                return SCM(playerid,COLOR_RED,  "You have this GPS already.");
+							if(Inventory_HasItem(playerid, "GPS")) return SCM(playerid,COLOR_RED,  "You have this GPS already.");
 	
-						    PI[playerid][pGPS] = 1;
-	                        GivePlayerCash(playerid, -price);
+							if(Inventory_Add(playerid, "GPS", 2966) >= 0) 
+							{
+						    	//PI[playerid][pGPS] = 1;
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
-	                        
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gps = 1 WHERE uid = %i", PI[playerid][pID]);
-					  		mysql_tquery(connectionID, queryBuffer);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+								
+								// mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gps = 1 WHERE uid = %i", PI[playerid][pID]);
+								// mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "%s paid $%i to the shopkeeper and received a GPS.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "GPS purchased");
+								ShowActionBubble(playerid, "%s paid $%i to the shopkeeper and received a GPS.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "GPS purchased");
+							}
 						}
 						case 3:
 						{
@@ -37887,26 +38475,28 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                            return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
 	                        }
 
-                            if(PI[playerid][pFlashlight] == 1)
+                            if(Inventory_HasItem(playerid, "Flash Light"))
 						    {
 						        return SCM(playerid, COLOR_SYNTAX, "You can't have more than 1 flashlight.");
 						    }
 
+							if(Inventory_Add(playerid, "Flash Light", 18641) >= 0) 
+							{
+								//PI[playerid][pFlashlight] = 1;
+								GivePlayerCash(playerid, -price);
 
-						    PI[playerid][pFlashlight] = 1;
-	                        GivePlayerCash(playerid, -price);
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								// mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET flashlight = %i WHERE uid = %i", PI[playerid][pFlashlight], PI[playerid][pID]);
+								// mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET flashlight = %i WHERE uid = %i", PI[playerid][pFlashlight], PI[playerid][pID]);
-	                        mysql_tquery(connectionID, queryBuffer);
-
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a flashlight.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Flashlight purchased. use /flashlight to use it on your hand and /taclight to use it on your weapon.	");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a flashlight.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Flashlight purchased. use /flashlight to use it on your hand and /taclight to use it on your weapon.");
+							}
 						}
 						case 1:
 				        {
@@ -37947,25 +38537,28 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                            return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
 	                        }
 
-        					if(PI[playerid][pFishingRod])
+        					if(Inventory_HasItem(playerid, "Fishing Rod"))
 						    {
 						        return SCM(playerid, COLOR_SYNTAX, "You have a fishing rod already.");
 						    }
 
-						    PI[playerid][pFishingRod] = 1;
-	                        GivePlayerCash(playerid, -price);
+							if(Inventory_Add(playerid, "Fishing Rod", 18632) >= 0) 
+							{
+								//PI[playerid][pFishingRod] = 1;
+								GivePlayerCash(playerid, -price);
 
-							BusinessInfo[businessid][bCash] += price;
-	                        BusinessInfo[businessid][bProducts]--;
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
 
-	                        mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET fishingrod = 1 WHERE uid = %i", PI[playerid][pID]);
-	                        mysql_tquery(connectionID, queryBuffer);
+								// mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET fishingrod = 1 WHERE uid = %i", PI[playerid][pID]);
+								// mysql_tquery(connectionID, queryBuffer);
 
-	                        ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a fishing rod.", GetRPName(playerid), price);
-	                        SCM(playerid, COLOR_WHITE, "Fishing rod purchased. Use /fish at the pier or in a boat to begin fishing.");
+								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a fishing rod.", GetRPName(playerid), price);
+								SCM(playerid, COLOR_WHITE, "Fishing rod purchased. Use /fish at the pier or in a boat to begin fishing.");
+							}
 						}
                         case 3:
 				        {
@@ -45827,7 +46420,7 @@ CMD:fish(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not close to anywhere where you can fish.");
 	}
-	if(!PI[playerid][pFishingRod])
+	if(!Inventory_HasItem(playerid, "Fishing Rod"))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have a fishing rod. You need a fishing rod to fish!");
 	}
@@ -58973,6 +59566,7 @@ CMD:setstat(playerid, params[])
 		}
 
 		PI[targetid][pGPS] = value;
+		if(!Inventory_HasItem(playerid, "GPS")) Inventory_Add(playerid, "GPS", 2966);
 	    SM(playerid, COLOR_WHITE, "You have set %s's GPS to %i.", GetRPName(targetid), value);
 
 	    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET gps = %i WHERE uid = %i", value, PI[targetid][pID]);
@@ -64738,7 +65332,7 @@ CMD:createbiz(playerid, params[])
 	if(sscanf(params, "i", type))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /createbiz [type]");
-	    SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop");
+	    SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop (9) Mobileshop");
 	    return 1;
 	}
 	if(!(1 <= type <= sizeof(bizInteriors)))
@@ -64863,7 +65457,7 @@ CMD:editbiz(playerid, params[])
 	    if(sscanf(param, "i", type))
 	    {
 	        SM(playerid, COLOR_SYNTAX, "Usage: /editbiz [businessid] [type] [value (1-%i)]", sizeof(bizInteriors));
-	        SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop");
+	        SCM(playerid, COLOR_SYNTAX, "List of options: (1) 24/7 (2) Gun Shop (3) Clothes Shop (4) Gym (5) Restaurant (6) Club/Bar (7) Dealership (8) Toolshop (9) Mobileshop");
 	        return 1;
 		}
 		if(!(1 <= type <= sizeof(bizInteriors)))
@@ -65467,6 +66061,111 @@ CMD:buy(playerid, params[])
 		    }
 		    PI[playerid][pGangCar] = 0;
 		    ShowPlayerDialog(playerid, DIALOG_BUYVEHICLE, DIALOG_STYLE_TABLIST_HEADERS, "Grotti Dealership", String, "Buy", "Cancel");
+		}
+		case BUSINESS_MOBILESHOP:
+		{
+			format(string, sizeof(string), "Phone(Red)\t%s\nPhone(Black)\t%s\nPhone(Yellow)\t%s\nPhone(Green)\t%s\nPhone(Blue)\t%s\nSim\t%s\nSim Recharge\t%s",
+				FormatNumber(BusinessInfo[businessid][bPrices][0]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]),
+				FormatNumber(BusinessInfo[businessid][bPrices][6]));
+                
+	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
+		}
+	}
+	return 1;
+}
+CMD:buy2(playerid, params[])
+{
+	new businessid = GetInsideBusiness(playerid), title[64], string[1024];
+	if(businessid == -1)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not inside of any business where you can buy stuff.");
+	}
+	if(PI[playerid][pAdminDuty])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "You cannot use this command while on admin duty");
+	}
+	if(BusinessInfo[businessid][bProducts] <= 0)
+ 	{
+	 	return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
+   	}
+   	if(PI[playerid][pAdminDuty])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "You cannot use this command while on admin duty");
+	}
+
+	format(title, sizeof(title), "%s's %s (( %i Products ))", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bProducts]);
+
+	switch(BusinessInfo[businessid][bType])
+	{
+	    case BUSINESS_STORE, BUSINESS_GUNSHOP, BUSINESS_CLOTHES, BUSINESS_RESTAURANT, BUSINESS_BARCLUB, BUSINESS_TOOLSHOP:
+	    {
+			if(BusinessInfo[businessid][bType] == BUSINESS_GUNSHOP)
+			{
+				if(PI[playerid][pWeaponLicense] == 0)
+				{
+					return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
+				}
+				if(PI[playerid][pLevel] < 2)
+				{
+					return SCM(playerid, COLOR_SYNTAX, "You must be at least level 2+ to buy weapons");
+				}
+			}
+			new items[MAX_SHOP_ITEMS], amounts[MAX_SHOP_ITEMS];
+			for(new i = 0; i < MAX_SHOP_ITEMS; i++)
+			{
+				items[i] = g_aShopItems[BusinessInfo[businessid][bType]][i];
+				amounts[i] = BusinessInfo[businessid][bPrices][i];
+			}
+			for(new i = 0; i < MAX_SHOP_ITEMS; i++) if(!items[i])
+			{
+				items[i] = 18000;
+				amounts[i] = -1;
+			}
+			OpenInventory(playerid);
+			return ShowInvSelectionSubMenu(playerid, bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bType]+8, items, MAX_SHOP_ITEMS, BusinessInfo[businessid][bProducts], 500, true, amounts);
+		}
+		case BUSINESS_GYM:
+		{
+			format(string, sizeof(string), "Normal\tFree\nBoxing\t%s\nKung Fu\t%s\nKneehead\t%s\nGrabkick\t%s\nElbow\t%s",
+				FormatNumber(BusinessInfo[businessid][bPrices][0]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]));
+
+	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
+		}
+		case BUSINESS_DEALERSHIP:
+		{
+			new String[4096];
+			String = "Category\tVehicle\tPrice";
+		    for(new i = 0; i < sizeof(vehicleArray); i ++)
+	    	{
+	    		if(!strcmp(vehicleArray[i][carCategory], "Bikes") || !strcmp(vehicleArray[i][carCategory], "Cars"))
+	    		{
+		      	format(String, sizeof(String), "%s\n%s\t%s\t"SVRCLR"%s"WHITE"", String, vehicleArray[i][carCategory], vehicleNames[vehicleArray[i][carModel] - 400], FormatNumber(vehicleArray[i][carPrice]));
+			    }
+		    }
+		    PI[playerid][pGangCar] = 0;
+		    ShowPlayerDialog(playerid, DIALOG_BUYVEHICLE, DIALOG_STYLE_TABLIST_HEADERS, "Grotti Dealership", String, "Buy", "Cancel");
+		}
+		case BUSINESS_MOBILESHOP:
+		{
+			format(string, sizeof(string), "Phone(Red)\t%s\nPhone(Black)\t%s\nPhone(Yellow)\t%s\nPhone(Green)\t%s\nPhone(Blue)\t%s\nSim\t%s\nSim Recharge\t%s",
+				FormatNumber(BusinessInfo[businessid][bPrices][0]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]),
+				FormatNumber(BusinessInfo[businessid][bPrices][6]));
+                
+	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
 	}
 	return 1;
@@ -68607,7 +69306,7 @@ CMD:garbage(playerid, params[])
 CMD:loc(playerid, params[]) return callcmd::locate(playerid, params);
 CMD:locate(playerid, params[])
 {
-	if (!PI[playerid][pGPS])
+	if(!Inventory_HasItem(playerid, "GPS"))
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You don't have a GPS. You can buy one at 24/7.");
 	}
@@ -80556,7 +81255,7 @@ CMD:pw(playerid, params[])
 }
 CMD:gps(playerid, params[])
 {
-	if(!PI[playerid][pGPS])
+	if(!Inventory_HasItem(playerid, "GPS"))
 	{
 	    return SCM(playerid, COLOR_RED, "You don't have a GPS. You can buy one at 24/7.");
 	}
@@ -81663,7 +82362,7 @@ CMD:windows(playerid, params[])
 // - COMMANDS BY DEV86
 CMD:taclight(playerid, params[])
 {
-	if (!PI[playerid][pFlashlight]) {
+	if(!Inventory_HasItem(playerid, "Flash Light")) {
 		return SM(playerid, SERVER_COLOR, "[!] "WHITE"You must have a flashlight to use this command.");
 	}
 	if(PI[playerid][pUsedFlashlight] == 0)
@@ -81732,7 +82431,7 @@ CMD:astart(playerid, params[])
 
 CMD:flashlight(playerid, params[])
 {
-	if (!PI[playerid][pFlashlight]) {
+	if(!Inventory_HasItem(playerid, "Flash Light")) {
 		return SM(playerid, SERVER_COLOR, "[!] "WHITE"You must have a flashlight to use this command.");
 	}
 	if(PI[playerid][pUsedFlashlight] == 0)
