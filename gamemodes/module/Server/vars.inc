@@ -188,6 +188,13 @@ new MaskaraID[MAX_PLAYERS] = 0;
 new pBlind[MAX_PLAYERS] = 1; //
 new Text:Blind;
 
+//TD shown status
+new armorStatus[MAX_PLAYERS];
+new healthStatus[MAX_PLAYERS];
+new timeStatus[MAX_PLAYERS];
+new animStatus[MAX_PLAYERS];
+new wepclipStatus[MAX_PLAYERS];
+
 new PlayerText:InstaMessage[MAX_PLAYERS][7];
 
 //NCRP V6 Phone By RJRYT

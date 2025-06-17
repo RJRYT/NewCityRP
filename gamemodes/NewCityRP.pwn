@@ -13066,13 +13066,15 @@ FUNCTION:SecondTimer()
 	    	{
 				SetPlayerName(i, PI[i][pUsername]);
 	    	}
-			if(PI[i][pLoopAnim] && !PI[i][pToggleTextdraws])
+			if(PI[i][pLoopAnim] && !PI[i][pToggleTextdraws] && !animStatus[i])
 			{
-				if(IsValidDynamicTextDraw(AnimationTD)) TextDrawShowForPlayer(i, AnimationTD);
+				animStatus[i] = 1;
+				TextDrawShowForPlayer(i, AnimationTD);
 		    }
-			else
+			else if(animStatus[i])
 			{
-		        if(IsValidDynamicTextDraw(AnimationTD)) TextDrawHideForPlayer(i, AnimationTD);
+				animStatus[i] = 0;
+				TextDrawHideForPlayer(i, AnimationTD);
 		    }
 		   	if(++PI[i][pHungerTimer] >= 170 && PI[i][pHunger] > 0) // 2 minutes
 			{
@@ -13240,28 +13242,6 @@ FUNCTION:SecondTimer()
 						else if(rz >= 11.5 && rz < 33.75) String = "NNW";
 						format(output, sizeof(output), "~w~%s ~y~i~w~ %s", GetPlayerZoneName(i), String);
 						PlayerTextDrawSetString(i, p_GpsHUD[i], output);
-					}
-				}
-				if(PI[i][pWatchOn] && IsValidDynamicTextDraw(TimeTD))
-				{
-					if(GetPlayerState(i) == PLAYER_STATE_SPECTATING)
-						TextDrawHideForPlayer(i, TimeTD);
-					else
-					    TextDrawShowForPlayer(i, TimeTD);
-				}
-				if(!PI[i][pToggleHUD] && IsValidDynamicPlayerTextDraw(i, PI[i][pText][3]))
-				{
-					new Float:armour;
-					GetPlayerArmour(i, armour);
-					if(GetPlayerState(i) == PLAYER_STATE_SPECTATING)
-					{
-						if(floatround(armour) > 0) PlayerTextDrawHide(i, PI[i][pText][3]);
-					    PlayerTextDrawHide(i, PI[i][pText][4]);
-					}
-					else
-					{
-					    if(floatround(armour) > 0) PlayerTextDrawShowEx(i, PI[i][pText][3]);
-					    PlayerTextDrawShowEx(i, PI[i][pText][4]);
 					}
 				}
 			}
@@ -23279,11 +23259,11 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 	//walkietd
 	if(textid == WalkieTD[playerid][1])
 	{
-	       ShowDialogToPlayer(playerid, DIALOG_WALKIEID);
+	    ShowDialogToPlayer(playerid, DIALOG_WALKIEID);
 	}
     if(textid == FuelTD[playerid][29]) // refuel
 	{
-	       callcmd::refueltd(playerid,"");
+	    callcmd::refueltd(playerid,"");
 	}
 	if(textid == FuelTD[playerid][31]) // addfuel
 	{
@@ -24441,11 +24421,13 @@ public OnPlayerUpdate(playerid)
 
 	if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && PI[playerid][pCurrentWeapon] > 0 && GetWeaponClipSize(PI[playerid][pCurrentWeapon]) > 0 && !PI[playerid][pToggleHUD] && !PI[playerid][pToggleTextdraws])
     {
-        PlayerTextDrawShowEx(playerid, PI[playerid][pText][5]);
+        PlayerTextDrawShow(playerid, PI[playerid][pText][5]);
+		wepclipStatus[playerid] = 1;
     }
-    else
+    else if(wepclipStatus[playerid])
     {
-        if(IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][5])) PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
+		wepclipStatus[playerid] = 0;
+        PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
 	}
 
 	if(PI[playerid][pCurrentAmmo] != GetPlayerAmmo(playerid))
@@ -24525,6 +24507,24 @@ public OnPlayerUpdate(playerid)
 		CarHealth[playerid] = 0.0;
 	}
 
+	if(!PI[playerid][pToggleHUD] && !PI[playerid][pToggleTextdraws] && GetPlayerState(playerid) == PLAYER_STATE_SPECTATING)
+	{
+		if(armorStatus[playerid])
+		{
+			armorStatus[playerid] = 0;
+		    PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
+		}
+		if(healthStatus[playerid])
+		{
+			healthStatus[playerid] = 0;
+			PlayerTextDrawHide(playerid, PI[playerid][pText][4]);
+		}
+		if(timeStatus[playerid])
+		{
+			timeStatus[playerid] = 0;
+			TextDrawHideForPlayer(playerid, TimeTD);
+		}
+	}
 	if(!PI[playerid][pToggleHUD] && !PI[playerid][pToggleTextdraws] && GetPlayerState(playerid) != PLAYER_STATE_SPECTATING)
 	{
 		new
@@ -24534,15 +24534,28 @@ public OnPlayerUpdate(playerid)
 		GetPlayerHealth(playerid, health);
 		GetPlayerArmour(playerid, armour);
 
-		if(floatround(armour) > 0 && IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][3]))
+		if(floatround(armour) > 0)
 		{
 			format(string, sizeof(string), "%.0f", armour);
 			PlayerTextDrawSetString(playerid, PI[playerid][pText][3], string);
-			PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
+			PlayerTextDrawShow(playerid, PI[playerid][pText][3]);
+			armorStatus[playerid] = 1;
 		}
-		else
+		else if(armorStatus[playerid])
 		{
-		    if(IsValidDynamicPlayerTextDraw(playerid, PI[playerid][pText][3])) PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
+			armorStatus[playerid] = 0;
+		    PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
+		}
+		if(!healthStatus[playerid])
+		{
+			healthStatus[playerid] = 1;
+			PlayerTextDrawShow(playerid, PI[playerid][pText][4]);
+		}
+
+		if(PI[playerid][pWatchOn] && !timeStatus[playerid])
+		{
+			timeStatus[playerid] = 1;
+			TextDrawShowForPlayer(playerid, TimeTD);
 		}
 
 		format(string, sizeof(string), "%.0f", health);
@@ -79153,7 +79166,7 @@ stock TurfInfluence_CreateTD(playerid)
 stock ShowTurfInfluenceTD(playerid)
 {
 	if(!IsValidDynamicPlayerTextDraw(playerid, TurfInfluence[playerid][0])) {
-		TurfInfluence_CreateTD(playerid);
+	TurfInfluence_CreateTD(playerid);
 	}
 	for(new i = 0; i< 5; i++)
 	{
@@ -91904,9 +91917,9 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 FUNCTION:HideAndDestroyPlayerTextDraw(playerid, &PlayerText:playertextid)
 {
 	if(IsValidDynamicPlayerTextDraw(playerid, playertextid)){
-		PlayerTextDrawHide(playerid, playertextid);
-		PlayerTextDrawDestroy(playerid, playertextid);
-		playertextid = PlayerText:INVALID_TEXT_DRAW;
+	PlayerTextDrawHide(playerid, playertextid);
+	PlayerTextDrawDestroy(playerid, playertextid);
+	playertextid = PlayerText:INVALID_TEXT_DRAW;
 	}
 }
 FUNCTION:PlayerTextDrawShowEx(playerid, PlayerText:playertextid)
