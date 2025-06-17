@@ -1339,7 +1339,11 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Bandage",         11747,  20,         10,      "A strip of fabric used to dress wounds and promote healing."},
     {"Repair Kit",      920,    55,         100,     "A set of tools for fixing damaged equipment or vehicles."},
     {"Portable Radio",  2967,   1,          100,     "A compact device for listening to radio broadcasts anywhere."},
-    {"Phone",           18867,  1,          100,     "A handheld device used for communication, entertainment, and more."},
+    {"Phone - Red",     18870,  1,          100,     "A stylish red phone that stands out with vibrant flair."},
+    {"Phone - Black",   18868,  1,          100,     "A sleek black phone offering a classic and professional look."},
+    {"Phone - Yellow",  18873,  1,          100,     "A bright yellow phone that's hard to miss and full of energy."},
+    {"Phone - Green",   18871,  1,          100,     "A refreshing green phone for those who love a natural vibe."},
+    {"Phone - Blue",    18872,  1,          100,     "A cool blue phone with a calm and modern aesthetic."},
     {"GPS",             2966,   1,          50,      "A navigation device that provides directions and location tracking."},
     {"Watch",           19042,  1,          20,      "A wrist-worn timekeeping device useful for checking the time on the go."},
     {"Flash Light",     18641,  1,          20,      "A handheld portable light source used to illuminate dark areas."},
@@ -1566,8 +1570,6 @@ new const RobVehicleList[][] =
      {458, "as"}
 };
 
-
-/*
 new const ColorTable[256] = {
     0x000000FF, 0xF5F5F5FF, 0x2A77A1FF, 0x840410FF, 0x263739FF, 0x86446EFF, 0xD78E10FF, 0x4C75B7FF, 0xBDBEC6FF, 0x5E7072FF,
     0x46597AFF, 0x656A79FF, 0x5D7E8DFF, 0x58595AFF, 0xD6DAD6FF, 0x9CA1A3FF, 0x335F3FFF, 0x730E1AFF, 0x7B0A2AFF, 0x9F9D94FF,
@@ -1595,7 +1597,7 @@ new const ColorTable[256] = {
     0x96821DFF, 0x197F19FF, 0x3B141FFF, 0x745217FF, 0x893F8DFF, 0x7E1A6CFF, 0x0B370BFF, 0x27450DFF, 0x071F24FF, 0x784573FF,
     0x8A653AFF, 0x732617FF, 0x319490FF, 0x56941DFF, 0x59163DFF, 0x1B8A2FFF, 0x38160BFF, 0x041804FF, 0x355D8EFF, 0x2E3F5BFF,
     0x561A28FF, 0x4E0E27FF, 0x706C67FF, 0x3B3E42FF, 0x2E2D33FF, 0x7B7E7DFF, 0x4A4442FF, 0x28344EFF
-};*/
+};
 new const Float:airportspawns[][] =
 {
 	{2020.983398, 1913.255737, 12.319977, 266.39},

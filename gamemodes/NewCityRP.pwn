@@ -209,6 +209,39 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 	else if (!strcmp(name, "Pachila Seeds", true)) {
 	    callcmd::plantpot(playerid,"");
 	}
+	else if (!strcmp(name, "GPS", true)) {
+	    callcmd::gps(playerid,"");
+	}
+	else if (!strcmp(name, "Watch", true)) {
+	    callcmd::watch(playerid,"");
+	    callcmd::time(playerid,"");
+	}
+	else if (!strcmp(name, "Flash Light", true)) {
+	    callcmd::flashlight(playerid,"");
+	}
+	else if (!strcmp(name, "Fishing Rod", true)) {
+	    callcmd::fish(playerid,"");
+	}
+	else if (!strcmp(name, "Phone - Red", true)) {
+		PhoneInfo[playerid][PhoneColor] = ColorTable[3];
+	    callcmd::phoneloll(playerid,"");
+	}
+	else if (!strcmp(name, "Phone - Black", true)) {
+		PhoneInfo[playerid][PhoneColor] = ColorTable[0];
+	    callcmd::phoneloll(playerid,"");
+	}
+	else if (!strcmp(name, "Phone - Yellow", true)) {
+		PhoneInfo[playerid][PhoneColor] = ColorTable[6];
+	    callcmd::phoneloll(playerid,"");
+	}
+	else if (!strcmp(name, "Phone - Green", true)) {
+		PhoneInfo[playerid][PhoneColor] = ColorTable[86];
+	    callcmd::phoneloll(playerid,"");
+	}
+	else if (!strcmp(name, "Phone - Blue", true)) {
+		PhoneInfo[playerid][PhoneColor] = ColorTable[79];
+	    callcmd::phoneloll(playerid,"");
+	}
     else if (!strcmp(name, "burger", true))
 	{
         if(PI[playerid][pHunger] >= 100)
@@ -24121,7 +24154,7 @@ FUNCTION:OnPlayerSelectionMenuResponse(playerid, extraid, response, listitem, mo
 	                {
 	                    SCM(playerid, COLOR_VIP, "VIP Perk: You changed your clothes free of charge.");
 					}
-
+					callcmd::buy(playerid, "");
 					SetScriptSkin(playerid, modelid);
 		        }
 			}
@@ -25776,7 +25809,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	//  ==========  ALL KEY BINDS FOR KEY 4 ============ //
 	if(PRESSED(KEY_ANALOG_LEFT))
 	{
-		callcmd::phone(playerid, "");
+		if(Inventory_HasItem(playerid, "Phone - Red")) PhoneInfo[playerid][PhoneColor] = ColorTable[3];	
+		else if(Inventory_HasItem(playerid, "Phone - Black")) PhoneInfo[playerid][PhoneColor] = ColorTable[0];
+		else if(Inventory_HasItem(playerid, "Phone - Yellow")) PhoneInfo[playerid][PhoneColor] = ColorTable[6];
+		else if(Inventory_HasItem(playerid, "Phone - Green")) PhoneInfo[playerid][PhoneColor] = ColorTable[86];
+		else if(Inventory_HasItem(playerid, "Phone - Blue")) PhoneInfo[playerid][PhoneColor] = ColorTable[79];
+		callcmd::phoneloll(playerid, "");
 	}
 	//  ==========  ALL KEY BINDS FOR KEY FIRE ============ //
 	if(PRESSED(KEY_FIRE) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
@@ -26618,7 +26656,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						}
 					}
 				}
-				callcmd::buy2(playerid, "");
+				callcmd::buy(playerid, "");
 			}
 			case MODEL_SELECTION_BUY_GUNSHOP:
 			{
@@ -26687,7 +26725,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Baseball bat purchased.");
 					}
 				}
-				callcmd::buy2(playerid, "");
+				callcmd::buy(playerid, "");
 			}
 			case MODEL_SELECTION_BUY_CLOTHING:
 			{
@@ -26801,7 +26839,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						}
 					}
 				}
-				callcmd::buy2(playerid, "");
+				callcmd::buy(playerid, "");
 			}
 			case MODEL_SELECTION_BUY_BAR:
 			{
@@ -26917,7 +26955,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						}
 					}
 				}
-				callcmd::buy2(playerid, "");
+				callcmd::buy(playerid, "");
 			}
 			case MODEL_SELECTION_BUY_TOOLSHOP:
 			{
@@ -27053,7 +27091,7 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						}
 					}
 				}
-				callcmd::buy2(playerid, "");
+				callcmd::buy(playerid, "");
 			}
 		}
 	}
@@ -28389,8 +28427,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(listitem == 0)
 			{
 				PhoneInfo[playerid][PhSim] = 1;
+				PI[playerid][pPhone] = random(9000000) + 1000000;
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `sim` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhSim], PI[playerid][pID]);
 				mysql_tquery(connectionID, queryBuffer);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET phone = %i WHERE uid = %i", PI[playerid][pPhone], PI[playerid][pID]);
+	            mysql_tquery(connectionID, queryBuffer);
 				GivePlayerCash(playerid, -price);
 				BusinessInfo[businessid][bCash] += price;
 	            BusinessInfo[businessid][bProducts]--;
@@ -28400,13 +28441,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_tquery(connectionID, queryBuffer);
 				SCM(playerid, COLOR_WHITE, "You have new message. Open message app on phone to view");
 	            ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a new sim.", GetRPName(playerid), price);
-	            SCM(playerid, COLOR_WHITE, "new sim purchased.");
+	            SM(playerid, COLOR_WHITE, "new sim purchased also your phone number is changed to %d.", PI[playerid][pPhone]);
 			}
 			else if(listitem == 1)
 			{
 				PhoneInfo[playerid][PhSim] = 2;
+				PI[playerid][pPhone] = random(9000000) + 1000000;
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `sim` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhSim], PI[playerid][pID]);
 				mysql_tquery(connectionID, queryBuffer);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET phone = %i WHERE uid = %i", PI[playerid][pPhone], PI[playerid][pID]);
+	            mysql_tquery(connectionID, queryBuffer);
 				GivePlayerCash(playerid, -price);
 				BusinessInfo[businessid][bCash] += price;
 	            BusinessInfo[businessid][bProducts]--;
@@ -28416,13 +28460,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_tquery(connectionID, queryBuffer);
 				SCM(playerid, COLOR_WHITE, "You have new message. Open message app on phone to view");
 	            ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a new sim.", GetRPName(playerid), price);
-	            SCM(playerid, COLOR_WHITE, "new sim purchased.");
+	            SM(playerid, COLOR_WHITE, "new sim purchased also your phone number is changed to %d.", PI[playerid][pPhone]);
 			}
 			else if(listitem == 2)
 			{
 				PhoneInfo[playerid][PhSim] = 3;
+				PI[playerid][pPhone] = random(9000000) + 1000000;
 				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `sim` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhSim], PI[playerid][pID]);
 				mysql_tquery(connectionID, queryBuffer);
+				mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET phone = %i WHERE uid = %i", PI[playerid][pPhone], PI[playerid][pID]);
+	            mysql_tquery(connectionID, queryBuffer);
 				GivePlayerCash(playerid, -price);
 				BusinessInfo[businessid][bCash] += price;
 	            BusinessInfo[businessid][bProducts]--;
@@ -28432,7 +28479,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				mysql_tquery(connectionID, queryBuffer);
 				SCM(playerid, COLOR_WHITE, "You have new message. Open message app on phone to view");
 	            ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a new sim.", GetRPName(playerid), price);
-	            SCM(playerid, COLOR_WHITE, "new sim purchased.");
+	            SM(playerid, COLOR_WHITE, "new sim purchased also your phone number is changed to %d.", PI[playerid][pPhone]);
 			}
 		}
 	}
@@ -38429,7 +38476,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							if(PhoneInfo[playerid][PhSim])
 							{
 								new str[300];
-								format(str, sizeof(str), "You have already registered your number with the telecom company %s.\nDo you want to change?", GetServiceProviderName(PhoneInfo[playerid][PhSim]));
+								format(str, sizeof(str), "You have already registered your number with the telecom company %s.\nDo you want to change?\n\nChanging Sim will also change your sim. Do you like to proceed?", GetServiceProviderName(PhoneInfo[playerid][PhSim]));
 								ShowPlayerDialog(playerid, DIALOG_PHONE_SIMBUY, DIALOG_STYLE_MSGBOX, "Change Sim", str, "Yes", "No");
 							}else{
 								ShowPlayerDialog(playerid, DIALOG_PHONE_NEWSIM, DIALOG_STYLE_LIST, "Select your sim provider", "Jio\nIdea\nArtel", "Buy", "Cancel");
@@ -38761,10 +38808,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 				    if(listitem == 0)
 					{
-						//ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHINGTYPE);
-						//ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHES);
 						ShowPlayerDialog(playerid, DIALOG_BUYCLOTHES, DIALOG_STYLE_LIST, "Choose a Browsing Method", "Browse by Model\nBrowse by Skin id","Select","Cancel");
-						//ShowPlayerSelectionMenu(playerid, MODEL_SELECTION_CLOTHES, "Clothes Shop", clothesShopSkins, sizeof(clothesShopSkins));
 					}
 					else
 					{
@@ -38962,6 +39006,184 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "Club / Bar", "Enter the Amount", "Buy", "Exit");
 				    PI[playerid][pBselected] =listitem+5;
+				}
+				else if(BusinessInfo[businessid][bType] == BUSINESS_MOBILESHOP)
+				{
+					switch(listitem)
+					{
+						case 0:
+	                    {
+							new price = BusinessInfo[businessid][bPrices][0];
+
+	                        if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+	                        }    
+							if(Inventory_HasItem(playerid, "Phone - Red") || Inventory_HasItem(playerid, "Phone - Black") || Inventory_HasItem(playerid, "Phone - Yellow") || Inventory_HasItem(playerid, "Phone - Green") || Inventory_HasItem(playerid, "Phone - Blue"))
+						    {
+						        return ShowNotificationEx(playerid, NOTIFICATION_ERROR, " You have a cell phone already....");
+						    }
+							if (Inventory_Add(playerid, "Phone - Red", 18870) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
+
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
+
+								ShowActionBubble(playerid, " %s has paid %s and received a cellphone", GetRPName(playerid),FormatNumber(price));
+								ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Red Phone purchased.");
+							}
+						}
+						case 1:
+	                    {
+							new price = BusinessInfo[businessid][bPrices][1];
+
+	                        if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+	                        }    
+							if(Inventory_HasItem(playerid, "Phone - Red") || Inventory_HasItem(playerid, "Phone - Black") || Inventory_HasItem(playerid, "Phone - Yellow") || Inventory_HasItem(playerid, "Phone - Green") || Inventory_HasItem(playerid, "Phone - Blue"))
+						    {
+						        return ShowNotificationEx(playerid, NOTIFICATION_ERROR, " You have a cell phone already....");
+						    }
+							if (Inventory_Add(playerid, "Phone - Black", 18868) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
+
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
+
+								ShowActionBubble(playerid, " %s has paid %s and received a cellphone", GetRPName(playerid),FormatNumber(price));
+								ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Black Phone purchased.");
+							}
+						}
+						case 2:
+	                    {
+							new price = BusinessInfo[businessid][bPrices][2];
+
+	                        if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+	                        }    
+							if(Inventory_HasItem(playerid, "Phone - Red") || Inventory_HasItem(playerid, "Phone - Black") || Inventory_HasItem(playerid, "Phone - Yellow") || Inventory_HasItem(playerid, "Phone - Green") || Inventory_HasItem(playerid, "Phone - Blue"))
+						    {
+						        return ShowNotificationEx(playerid, NOTIFICATION_ERROR, " You have a cell phone already....");
+						    }
+							if (Inventory_Add(playerid, "Phone - Yellow", 18873) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
+
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
+
+								ShowActionBubble(playerid, " %s has paid %s and received a cellphone", GetRPName(playerid),FormatNumber(price));
+								ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Yellow Phone purchased.");
+							}
+						}
+						case 3:
+	                    {
+							new price = BusinessInfo[businessid][bPrices][3];
+
+	                        if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+	                        }    
+							if(Inventory_HasItem(playerid, "Phone - Red") || Inventory_HasItem(playerid, "Phone - Black") || Inventory_HasItem(playerid, "Phone - Yellow") || Inventory_HasItem(playerid, "Phone - Green") || Inventory_HasItem(playerid, "Phone - Blue"))
+						    {
+						        return ShowNotificationEx(playerid, NOTIFICATION_ERROR, " You have a cell phone already....");
+						    }
+							if (Inventory_Add(playerid, "Phone - Green", 18871) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
+
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
+
+								ShowActionBubble(playerid, " %s has paid %s and received a cellphone", GetRPName(playerid),FormatNumber(price));
+								ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Green Phone purchased.");
+							}
+						}
+						case 4:
+	                    {
+							new price = BusinessInfo[businessid][bPrices][4];
+
+	                        if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have enough money. You can't buy this.");
+	                        }    
+							if(Inventory_HasItem(playerid, "Phone - Red") || Inventory_HasItem(playerid, "Phone - Black") || Inventory_HasItem(playerid, "Phone - Yellow") || Inventory_HasItem(playerid, "Phone - Green") || Inventory_HasItem(playerid, "Phone - Blue"))
+						    {
+						        return ShowNotificationEx(playerid, NOTIFICATION_ERROR, " You have a cell phone already....");
+						    }
+							if (Inventory_Add(playerid, "Phone - Blue", 18872) >= 0)
+							{
+								GivePlayerCash(playerid, -price);
+
+								BusinessInfo[businessid][bCash] += price;
+								BusinessInfo[businessid][bProducts]--;
+
+								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+								mysql_tquery(connectionID, queryBuffer);
+
+								ShowActionBubble(playerid, " %s has paid %s and received a cellphone", GetRPName(playerid),FormatNumber(price));
+								ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Blue Phone purchased.");
+							}
+						}
+						case 5:
+						{
+							new price = BusinessInfo[businessid][bPrices][5];
+							if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
+	                        }
+							SetPVarInt(playerid, "SimPrice", price);
+							if(PhoneInfo[playerid][PhSim])
+							{
+								new str[300];
+								format(str, sizeof(str), "You have already registered your number with the telecom company %s.\nDo you want to change?", GetServiceProviderName(PhoneInfo[playerid][PhSim]));
+								ShowPlayerDialog(playerid, DIALOG_PHONE_SIMBUY, DIALOG_STYLE_MSGBOX, "Change Sim", str, "Yes", "No");
+							}else{
+								ShowPlayerDialog(playerid, DIALOG_PHONE_NEWSIM, DIALOG_STYLE_LIST, "Select your sim provider", "Jio\nIdea\nArtel", "Buy", "Cancel");
+							}
+						}
+						case 6:
+						{
+							new price = BusinessInfo[businessid][bPrices][6];
+							if(Inventory_Count(playerid, "white money") < price)
+	                        {
+	                            return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy this.");
+	                        }
+							if(!PhoneInfo[playerid][PhSim]) return ShowNCRPPhoneNotification(playerid, "You dont have sim to recharge");
+
+							new str[500] = "No\tPrice\tValidity\tType\n", count=0, type[100];
+							for(new i=0;i<sizeof(RechargePlans);i++)
+							{
+								if(RechargePlans[i][RSimProvider] == PhoneInfo[playerid][PhSim]){
+									if(RechargePlans[i][RType] == 1) type = "Active Plan";
+									else if(RechargePlans[i][RType] == 2) type = "Addon(Data)";
+									else if(RechargePlans[i][RType] == 3) type = "Addon(Voice)";
+									else if(RechargePlans[i][RType] == 4) type = "Addon(Sms)";
+									PhoneInfo[playerid][Recharge_Plans][count] = i;
+									count++;
+									format(str, sizeof(str), "%s%d\t$%d\t%d Days\t%s\n", str, count, RechargePlans[i][RPrice], RechargePlans[i][RValidity], type);
+								}
+							}
+							if(count == 0) return ShowNCRPPhoneNotification(playerid, "No plans found");
+							ShowPlayerDialog(playerid, DIALOG_PHONE_RECHARGE_SHOP, DIALOG_STYLE_TABLIST_HEADERS, "Select your plan", str, "Buy", "Cancel");
+						}
+					}
 				}
 	        }
 	    }
@@ -39422,57 +39644,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	        {
 	        	if(listitem==0)
 				{
-
 					ShowPlayerSelectionMenu(playerid, MODEL_SELECTION_CLOTHES, "Clothes Shop", clothesShopSkins, sizeof(clothesShopSkins));
 				}
 				if(listitem==1)
 				{
-					new businessid = GetInsideBusiness(playerid);
-					new price = BusinessInfo[businessid][bPrices][0];
-
-		            if(BusinessInfo[businessid][bProducts] <= 0)
-		            {
-		                return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
-		            }
-		            if(PI[playerid][pVIPPackage] == 0 && Inventory_Count(playerid, "white money") < price)
-	                {
-	                    return SCM(playerid, COLOR_SYNTAX, "You don't have enough money. You can't buy new clothes.");
-	                }
-
-		            if(BusinessInfo[businessid][bType] == BUSINESS_CLOTHES)
-		            {
-		                new skinid;
-
-		                if(sscanf(inputtext, "i", skinid))
-		                {
-		                    return ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHESCP);
-						}
-						if(!(0 <= skinid <= 311) || (265 <= skinid <= 267) || (274 <= skinid <= 288) || (300 <= skinid <= 302) || (306 <= skinid <= 311))
-						{
-						    SCM(playerid, COLOR_SYNTAX, "You are not allowed to use that skin as it is either invalid or faction reserved.");
-	                        return ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHESCP);
-						}
-
-						if(PI[playerid][pVIPPackage] == 0)
-						{
-							GivePlayerCash(playerid, -price);
-
-							BusinessInfo[businessid][bCash] += price;
-	                    	BusinessInfo[businessid][bProducts]--;
-
-	                    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-	                    	mysql_tquery(connectionID, queryBuffer);
-
-	                    	ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a new set of clothes.", GetRPName(playerid), price);
-	                 		SM(playerid, COLOR_WHITE, "You've changed your skin for $%i.", price);
-	                    }
-	                    else
-	                    {
-	                        SCM(playerid, COLOR_VIP, "Donator perk: You changed your clothes free of charge.");
-						}
-
-						SetScriptSkin(playerid, skinid);
-		            }
+					ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHESCP);
 		        }
 			}
 	    }
@@ -39523,7 +39699,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         SCM(playerid, COLOR_VIP, "Donator perk: You changed your clothes free of charge.");
 					}
-
+					callcmd::buy(playerid, "");
 					SetScriptSkin(playerid, skinid);
 	            }
 			}
@@ -40377,6 +40553,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			 	    }
 		        }
 		    }
+		}
+		case 900:{
+			if(response)
+		    {
+				PhoneInfo[playerid][PhoneColor] = ColorTable[listitem];
+				SM(playerid, ColorTable[listitem], "{%06x}Phone Color set to %d", ColorTable[listitem] >>> 8, listitem);
+			}
 		}
 		case DIALOG_FINDFACTIONCAR:
 		{
@@ -65936,7 +66119,7 @@ CMD:entryfee(playerid, params[])
 }
 
 CMD:buyclothes(playerid, params[]) return callcmd::buy(playerid, params);
-CMD:buy(playerid, params[])
+CMD:buyold(playerid, params[])
 {
 	new businessid = GetInsideBusiness(playerid), title[64], string[1024];
 	if(businessid == -1)
@@ -66078,25 +66261,21 @@ CMD:buy(playerid, params[])
 	}
 	return 1;
 }
-CMD:buy2(playerid, params[])
+CMD:buy(playerid, params[])
 {
 	new businessid = GetInsideBusiness(playerid), title[64], string[1024];
 	if(businessid == -1)
 	{
-	    return SCM(playerid, COLOR_SYNTAX, "You are not inside of any business where you can buy stuff.");
+	    return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You are not inside of any business where you can buy stuff.");
 	}
 	if(PI[playerid][pAdminDuty])
 	{
-	    return SendClientMessage(playerid, COLOR_GREY, "You cannot use this command while on admin duty");
+	    return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You cannot use this command while on admin duty");
 	}
 	if(BusinessInfo[businessid][bProducts] <= 0)
  	{
-	 	return SCM(playerid, COLOR_SYNTAX, "This business is out of stock.");
+	 	return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
    	}
-   	if(PI[playerid][pAdminDuty])
-	{
-	    return SendClientMessage(playerid, COLOR_GREY, "You cannot use this command while on admin duty");
-	}
 
 	format(title, sizeof(title), "%s's %s (( %i Products ))", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bProducts]);
 
@@ -66108,11 +66287,11 @@ CMD:buy2(playerid, params[])
 			{
 				if(PI[playerid][pWeaponLicense] == 0)
 				{
-					return SCM(playerid, COLOR_GREY2, "You don't have a Weapon License");
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have a Weapon License");
 				}
 				if(PI[playerid][pLevel] < 2)
 				{
-					return SCM(playerid, COLOR_SYNTAX, "You must be at least level 2+ to buy weapons");
+					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You must be at least level 2+ to buy weapons");
 				}
 			}
 			new items[MAX_SHOP_ITEMS], amounts[MAX_SHOP_ITEMS];
@@ -66441,16 +66620,14 @@ CMD:products(playerid, parmas[]) {
 	{
 	    case BUSINESS_STORE:
 	    {
-			format(string, sizeof(string), "PHONE\t%s\nRADIO\t%s\nGPS SYSTEM\t%s\nROPE\t%s\nMUSIC PLAYER\t%s\nCAMERA\t%s\nCIGARS\t%s\nSIM\t%s\nSIM RECHARGE\t%s",
+			format(string, sizeof(string), "RADIO\t%s\nGPS SYSTEM\t%s\nROPE\t%s\nMUSIC PLAYER\t%s\nCAMERA\t%s\nCIGARS\t%s\nWATCH\t%s",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
 				FormatNumber(BusinessInfo[businessid][bPrices][2]),
 				FormatNumber(BusinessInfo[businessid][bPrices][3]),
 				FormatNumber(BusinessInfo[businessid][bPrices][4]),
 				FormatNumber(BusinessInfo[businessid][bPrices][5]),
-				FormatNumber(BusinessInfo[businessid][bPrices][6]),
-				FormatNumber(BusinessInfo[businessid][bPrices][7]),
-				FormatNumber(BusinessInfo[businessid][bPrices][8]));
+				FormatNumber(BusinessInfo[businessid][bPrices][6]));
 
 	        ShowPlayerDialog(playerid, DIALOG_EDITBUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
@@ -66516,6 +66693,19 @@ CMD:products(playerid, parmas[]) {
 				FormatNumber(BusinessInfo[businessid][bPrices][5]),
 				FormatNumber(BusinessInfo[businessid][bPrices][6]));
 
+	        ShowPlayerDialog(playerid, DIALOG_EDITBUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
+		}
+		case BUSINESS_MOBILESHOP:
+		{
+			format(string, sizeof(string), "Phone(Red)\t%s\nPhone(Black)\t%s\nPhone(Yellow)\t%s\nPhone(Green)\t%s\nPhone(Blue)\t%s\nSim\t%s\nSim Recharge\t%s",
+				FormatNumber(BusinessInfo[businessid][bPrices][0]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]),
+				FormatNumber(BusinessInfo[businessid][bPrices][6]));
+                
 	        ShowPlayerDialog(playerid, DIALOG_EDITBUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
 	}
@@ -73912,8 +74102,8 @@ CMD:division(playerid, params[])
 
 	return 1;
 }
-CMD:ph(playerid) return callcmd::phone(playerid, "");
-CMD:phone(playerid, params[])
+CMD:phloll(playerid) return callcmd::phoneloll(playerid, "");
+CMD:phoneloll(playerid, params[])
 {
 	if(!PI[playerid][pLogged])
 	{
@@ -73923,9 +74113,13 @@ CMD:phone(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You can't use this command at the moment.");
 	}
+	if(!Inventory_HasItem(playerid, "Phone - Red") && !Inventory_HasItem(playerid, "Phone - Black") && !Inventory_HasItem(playerid, "Phone - Yellow") && !Inventory_HasItem(playerid, "Phone - Green") && !Inventory_HasItem(playerid, "Phone - Blue"))
+	{
+		return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You don't have a cell phone ....");
+	}
 	if(PI[playerid][pPhone] == 0)
 	{
-		SendClientMessageEx(playerid, COLOR_GRAD2, "  You don't have a cell phone...");
+		SendClientMessageEx(playerid, COLOR_GRAD2, "  You don't have a cell phone number...");
 		return 1;
 	}
 	if (PI[playerid][pJailTime] > 0)
@@ -81226,10 +81420,10 @@ CMD:watch(playerid, params[])
 
 CMD:pw(playerid, params[])
 {
-	// if(!PI[playerid][pWatch])
-	// {
-	//     return SCM(playerid, COLOR_SYNTAX, "You don't have a pocket watch. You can buy one at 24/7.");
-	// }
+	if(!Inventory_HasItem(playerid, "Watch"))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You don't have a pocket watch. You can buy one at 24/7.");
+	}
 
 	if(!PI[playerid][pWatchOn])
 	{
@@ -88078,6 +88272,16 @@ CMD:pclr(playerid, params[])
 	SM(playerid, ColorTable[id], "Phone Color set to %d", id);
 	return 1;
 }*/
+CMD:chooseclr(playerid, params[])
+{
+	new string[4056];
+	for(new i = 0; i < sizeof(ColorTable); i++)
+	{
+		format(string, sizeof(string), "%s\n{%06x}##", string, ColorTable[i] >>> 8);
+	}
+	ShowPlayerDialog(playerid, 900, DIALOG_STYLE_LIST, "Choose a color", string, "Select", "Cancel");
+}
+
 stock CreateValletScreenTD(playerid)
 {
 	#include "module/TextDraw/Phone/Vallet/Base.inc"
