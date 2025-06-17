@@ -201,3 +201,20 @@
 - Location Display With Direction added
 - Intro Bug Fixed
 - Player ID shown in screen
+
+### ---------------------V7.01.01--------------------------
+
+- Testdraw Toggle bug fixed
+- Removed unwanted include files
+- Old notification system bug fixed and optimized
+- WireTD Removed
+- ShowID TD bug fixed and optimized
+- bank TD creation on connection converted to create on command run
+- Hide BANK TD & Driving Test TD on Esc button press
+- Almost all player textdraws optimized, GPS pathfinding beta test added
+- Phone Icons converted to minimilistic
+- Vale moved to updated pathfinding
+- New Minimap GPS system like fiveM added
+- arrow icon in navigator is removed
+- new items added to inv list
+- new mobile shop added and all shop purchase moved to inventory.
