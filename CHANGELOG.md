@@ -218,3 +218,4 @@
 - arrow icon in navigator is removed
 - new items added to inv list
 - new mobile shop added and all shop purchase moved to inventory.
+- Password edit option added to public locker

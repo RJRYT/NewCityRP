@@ -36617,7 +36617,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				else if(listitem == 2) //update locker
 				{
-					SCM(playerid, COLOR_WHITE, "Locker: update");
+					if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					ShowPlayerDialog(playerid, DIALOG_PL_EDIT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Public Locker Password change\n\nEnter new password for this slot", "Next", "Cancel");
 				}
 			}
 		}
@@ -36709,6 +36710,61 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
 				{
 					ShowPlayerDialog(playerid, DIALOG_PL_CREATE_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Password mismatch.\nEnter the password for your new locker slot.", "Check", "Cancel");
+				    return 1;
+				}
+			}
+		}
+		case DIALOG_PL_EDIT_PASS:
+		{
+			if(response)
+			{
+				if(isnull(inputtext))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_EDIT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nEnter new password for this slot.", "Check", "Cancel");
+				    return 1;
+				}
+				if(strlen(inputtext) < 4)
+				{
+					ShowPlayerDialog(playerid, DIALOG_PL_EDIT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide a password which is atleast 4 characters long.\nEnter new password for this slot.", "Check", "Cancel");
+				    return 1;
+				}
+				SetPVarString(playerid, "PLSlotPassEditing", inputtext);
+				ShowPlayerDialog(playerid, DIALOG_PL_EDIT_CPASS, DIALOG_STYLE_INPUT, "Public Locker", "Public Locker Password change\n\nConfirm your password for the locker slot.", "Edit", "Cancel");
+			}
+		}
+		case DIALOG_PL_EDIT_CPASS:
+		{
+			if(response)
+			{
+				if(isnull(inputtext))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_EDIT_CPASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nConfirm your password for the locker slot.", "Edit", "Cancel");
+				    return 1;
+				}
+				new password[24];
+				GetPVarString(playerid, "PLSlotPassEditing", password, sizeof(password));
+				if(isnull(password))
+				{
+				    ShowPlayerDialog(playerid, DIALOG_PL_EDIT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Provide locker password to continue.\nEnter new password for this slot.", "Check", "Cancel");
+				    return 1;
+				}
+				if(!strcmp(inputtext, password))
+				{
+					new lockerid = GetNearbyPublicLocker(playerid);
+					if(lockerid < 0) return SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					if(lockerid < 0) SM(playerid, COLOR_ERROR, "Their is no valid public locker found nearby");
+					else {
+						new hashedPass[129];
+						WP_Hash(hashedPass, sizeof(hashedPass), password);
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE publiclockerslots SET password = '%s' WHERE uid = %i AND lockerid = %i", hashedPass, PI[playerid][pID], PLInfo[lockerid][plID]);
+						mysql_tquery(connectionID, queryBuffer);
+						DeletePVar(playerid,"PLSlotPassEditing");
+						SM(playerid, SERVER_COLOR, "Locker slot password is updated");
+					}
+				}
+				else
+				{
+					ShowPlayerDialog(playerid, DIALOG_PL_EDIT_PASS, DIALOG_STYLE_INPUT, "Public Locker", "Error:Password mismatch.\nEnter new password for this slot.", "Check", "Cancel");
 				    return 1;
 				}
 			}
@@ -74107,6 +74163,7 @@ CMD:phone(playerid, params[])
 	else if(Inventory_HasItem(playerid, "Phone - Green")) PhoneInfo[playerid][PhoneColor] = ColorTable[86];
 	else if(Inventory_HasItem(playerid, "Phone - Blue")) PhoneInfo[playerid][PhoneColor] = ColorTable[79];
 	callcmd::phoneloll(playerid, "");
+	return 1;
 }
 CMD:phoneloll(playerid, params[])
 {
