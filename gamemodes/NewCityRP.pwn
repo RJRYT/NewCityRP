@@ -20680,6 +20680,7 @@ public OnGameModeInit()
 
 	SendRconCommand("weburl \t"SERVER_URL"");
 	SetGameModeText(REVISION);
+	ChangeServerName();
 
 
 	//======================
