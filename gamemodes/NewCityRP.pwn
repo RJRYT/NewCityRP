@@ -2219,6 +2219,19 @@ LocateMethod(playerid, params[])
 	    NavigateLocation(playerid, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 3.0);
 	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest toolshop to you.");
 	}
+	else if(!strcmp(params, "mobileshop", true))
+	{
+	    new businessid = GetClosestBusiness(playerid, BUSINESS_MOBILESHOP);
+
+	    if(businessid == -1)
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "There are no businesses of this type to be found.");
+	    }
+
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ], 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the closest mobileshop to you.");
+	}
 	else if(!strcmp(params, "gym", true))
 	{
 	    new businessid = GetClosestBusiness(playerid, BUSINESS_GYM);
@@ -26736,23 +26749,6 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 				}
 				callcmd::buy(playerid, "");
 			}
-			case MODEL_SELECTION_BUY_CLOTHING:
-			{
-				new businessid = GetInsideBusiness(playerid);
-				if(businessid == -1) {
-					return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You aren't inside a business that you can buy.");
-				}
-	            if(BusinessInfo[businessid][bProducts] <= 0) {
-	                return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
-	            }
-				if(index == 0) {
-					ShowPlayerDialog(playerid, DIALOG_BUYCLOTHES, DIALOG_STYLE_LIST, "Choose a Browsing Method", "Browse by Model\nBrowse by Skin id","Select","Cancel");
-				}
-				else {
-					PI[playerid][pCategory] = index - 1;
-					ShowDialogToPlayer(playerid, DIALOG_BUYCLOTHINGTYPE);
-				}
-			}
 			case MODEL_SELECTION_BUY_RESTAURENT:
 			{
 				new businessid = GetInsideBusiness(playerid);
@@ -37316,7 +37312,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 1: // STORES
 				    {
-				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "Select", "Back");
+				    	ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop\n{FF66FF}8.{3dcc3f} Mobile Shop", "Select", "Back");
 				    }
 				    case 2: // GENERAL LOCATIONS
 				    {
@@ -37465,6 +37461,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				        LocateMethod(playerid,"Club");
 					case 6:
 						LocateMethod(playerid, "toolshop");
+					case 7:
+						LocateMethod(playerid, "mobileshop");
 				}
 			}else{
 				if(GetPVarInt(playerid, "AppGPSActive") != 1) ShowDialogToPlayer(playerid, DIALOG_LOCATE);
@@ -66346,7 +66344,7 @@ CMD:buy(playerid, params[])
 
 	switch(BusinessInfo[businessid][bType])
 	{
-	    case BUSINESS_STORE, BUSINESS_GUNSHOP, BUSINESS_CLOTHES, BUSINESS_RESTAURANT, BUSINESS_BARCLUB, BUSINESS_TOOLSHOP:
+	    case BUSINESS_STORE, BUSINESS_GUNSHOP, BUSINESS_RESTAURANT, BUSINESS_BARCLUB, BUSINESS_TOOLSHOP:
 	    {
 			if(BusinessInfo[businessid][bType] == BUSINESS_GUNSHOP)
 			{
@@ -66372,6 +66370,16 @@ CMD:buy(playerid, params[])
 			}
 			OpenInventory(playerid);
 			return ShowInvSelectionSubMenu(playerid, bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bType]+8, items, MAX_SHOP_ITEMS, BusinessInfo[businessid][bProducts], 500, true, amounts);
+		}
+		case BUSINESS_CLOTHES:
+		{
+			format(string, sizeof(string), "Clothes\t%s\nGlasses\t%s\nBandanas & Masks\t%s\nHats & Caps\t%s\nMisc Clothing\t%s",
+				FormatNumber(BusinessInfo[businessid][bPrices][0]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]),
+				FormatNumber(BusinessInfo[businessid][bPrices][1]));
+	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
 		case BUSINESS_GYM:
 		{
@@ -91527,7 +91535,7 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 			if(!PhoneInfo[playerid][PhNetwork]) return ShowNCRPPhoneNotification(playerid, "Turn on mobile data");
 			if(PhoneInfo[playerid][Plan_Data] < 1) return ShowNCRPPhoneNotification(playerid, "Do dont have data. Recharge to continue");
 			if(!PhoneInfo[playerid][PhLocation]) return ShowNCRPPhoneNotification(playerid, "Turn on Location (GPS)");
-			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop", "Select", "Close");
+			ShowPlayerDialog(playerid, DIALOG_LOCATELIST2, DIALOG_STYLE_LIST, "{3dcc3f}Select Destination(Business)", "{FF66FF}1.{3dcc3f} 24/7\n{FF66FF}2.{3dcc3f} Ammunation\n{FF66FF}3.{3dcc3f} Clothing Store\n{FF66FF}4.{3dcc3f} Gymnasium\n{FF66FF}5.{3dcc3f} Restaurant\n{FF66FF}6.{3dcc3f} Club\n{FF66FF}7.{3dcc3f} Tools Shop\n{FF66FF}8.{3dcc3f} Mobile Shop", "Select", "Close");
 		}
 		if(playertextid == PhoneGPSScreenTD[playerid][41]) //gps general
 		{
