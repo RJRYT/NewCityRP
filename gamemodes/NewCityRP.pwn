@@ -1686,7 +1686,7 @@ FUNCTION:pollend(playerid)
 FUNCTION:AutoMessage() {
 	new string[138];
 	format(string, sizeof(string), "%s", AutoMessages[random(sizeof(AutoMessages))]);
-	foreach(new i : Player) if(IsPlayerSpawned(i)) {
+	foreach(new i : Player) if(IsPlayerSpawned(i) && !PI[i][pToggleHUD]) {
 	    NotifyPlayer(i, 7, string, 15000);
  	}
 	return 1;
@@ -87706,53 +87706,55 @@ stock CreateThemeTD(playerid)
 {
 	#include "module/TextDraw/Phone/Theme/Base.inc"
 }
-stock CreateThemeResetTD(playerid)
-{
-	#include "module/TextDraw/Phone/Theme/Reset.inc"
-}
 stock ShowThemeTD(playerid, bool:show)
 {
 	if(show == true)
 	{
+		new phoneVariant = 0;
+		if(Inventory_HasItem(playerid, "Phone - Red")) phoneVariant = 0;	
+		else if(Inventory_HasItem(playerid, "Phone - Black")) phoneVariant = 1;
+		else if(Inventory_HasItem(playerid, "Phone - Yellow")) phoneVariant = 2;
+		else if(Inventory_HasItem(playerid, "Phone - Green")) phoneVariant = 3;
+		else if(Inventory_HasItem(playerid, "Phone - Blue")) phoneVariant = 4;
 		PhoneInfo[playerid][Plan_Data]--;
 		SetPVarInt(playerid, "AppThemeActive", 1);
 		CreateThemeTD(playerid);
-		PhoneInfo[playerid][Theme_Page] = 1;
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[PhoneTheme][0]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[PhoneTheme][1]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[PhoneTheme][2]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[PhoneTheme][3]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[PhoneTheme][4]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemesEx[phoneVariant][0][COLOR_PHONE_BACKGROUND]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemesEx[phoneVariant][0][COLOR_NOTIFICATION_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemesEx[phoneVariant][0][COLOR_NOTIFICATION_BG]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemesEx[phoneVariant][0][COLOR_PHONE_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][41], PhoneThemesEx[phoneVariant][0][COLOR_SELECT_HIGHLIGHT]);
 
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[BgTheme][0]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[BgTheme][1]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[BgTheme][2]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
-		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemesEx[phoneVariant][1][COLOR_PHONE_BACKGROUND]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemesEx[phoneVariant][1][COLOR_NOTIFICATION_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemesEx[phoneVariant][1][COLOR_NOTIFICATION_BG]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemesEx[phoneVariant][1][COLOR_PHONE_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemesEx[phoneVariant][1][COLOR_SELECT_HIGHLIGHT]);
 
-		for(new i=32;i<52;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][49], PhoneThemesEx[phoneVariant][2][COLOR_PHONE_BACKGROUND]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][50], PhoneThemesEx[phoneVariant][2][COLOR_NOTIFICATION_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][51], PhoneThemesEx[phoneVariant][2][COLOR_NOTIFICATION_BG]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][52], PhoneThemesEx[phoneVariant][2][COLOR_PHONE_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][53], PhoneThemesEx[phoneVariant][2][COLOR_SELECT_HIGHLIGHT]);
+
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][55], PhoneThemesEx[phoneVariant][3][COLOR_PHONE_BACKGROUND]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][56], PhoneThemesEx[phoneVariant][3][COLOR_NOTIFICATION_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][57], PhoneThemesEx[phoneVariant][3][COLOR_NOTIFICATION_BG]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][58], PhoneThemesEx[phoneVariant][3][COLOR_PHONE_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][59], PhoneThemesEx[phoneVariant][3][COLOR_SELECT_HIGHLIGHT]);
+
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][61], PhoneThemesEx[phoneVariant][4][COLOR_PHONE_BACKGROUND]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][62], PhoneThemesEx[phoneVariant][4][COLOR_NOTIFICATION_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][63], PhoneThemesEx[phoneVariant][4][COLOR_NOTIFICATION_BG]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][64], PhoneThemesEx[phoneVariant][4][COLOR_PHONE_TEXT]);
+		PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][65], PhoneThemesEx[phoneVariant][4][COLOR_SELECT_HIGHLIGHT]);
+
+		for(new i=32;i<66;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
 	}
 	else if(show == false)
 	{
-		if(GetPVarInt(playerid, "AppThemeActive") == 2) ShowThemeResetTD(playerid, false);
 		DeletePVar(playerid, "AppThemeActive");
-		for(new i=32;i<52;i++) HideAndDestroyPlayerTextDraw(playerid, PhoneThemeTD[playerid][i]);
-	}
-}
-stock ShowThemeResetTD(playerid, bool:show)
-{
-	if(show == true)
-	{
-		PhoneInfo[playerid][Plan_Data]--;
-		SetPVarInt(playerid, "AppThemeActive", 2);
-		CreateThemeResetTD(playerid);
-		for(new i=32;i<45;i++) PlayerTextDrawShowEx(playerid, PhoneThemeResetTD[playerid][i]);
-	}
-	else if(show == false)
-	{
-		if(GetPVarInt(playerid, "AppThemeActive") == 1) ShowThemeTD(playerid, false);
-		DeletePVar(playerid, "AppThemeActive");
-		for(new i=32;i<45;i++) HideAndDestroyPlayerTextDraw(playerid, PhoneThemeResetTD[playerid][i]);
+		for(new i=32;i<66;i++) HideAndDestroyPlayerTextDraw(playerid, PhoneThemeTD[playerid][i]);
 	}
 }
 stock CreateSettingsTD1(playerid)
@@ -88399,6 +88401,16 @@ CMD:chooseclr(playerid, params[])
 		format(string, sizeof(string), "%s\n{%06x}##", string, ColorTable[i] >>> 8);
 	}
 	ShowPlayerDialog(playerid, 900, DIALOG_STYLE_LIST, "Choose a color", string, "Select", "Cancel");
+}
+CMD:pthem(playerid, params[])
+{
+	new combo;
+	if(sscanf(params, "i", combo))
+	{
+		SCM(playerid, -1, "Usage: /pthem [combo(0 to 4)]");
+		return 1;
+	}
+	return ApplyPhoneTheme(playerid, combo);
 }
 
 stock CreateValletScreenTD(playerid)
@@ -89378,6 +89390,28 @@ stock ShowSimManagerScreenTD(playerid, bool:show)
 		for(new i=32; i<47; i++) HideAndDestroyPlayerTextDraw(playerid, PhoneSimManagerScreenTD[playerid][i]);
 	}
 }
+stock ApplyPhoneTheme(playerid, combo)
+{
+    if (combo   < 0 || combo   >= THEME_COMBO_COUNT) combo = 0;
+	new phoneVariant = 1;
+	if(Inventory_HasItem(playerid, "Phone - Red")) phoneVariant = 0;	
+	else if(Inventory_HasItem(playerid, "Phone - Black")) phoneVariant = 1;
+	else if(Inventory_HasItem(playerid, "Phone - Yellow")) phoneVariant = 2;
+	else if(Inventory_HasItem(playerid, "Phone - Green")) phoneVariant = 3;
+	else if(Inventory_HasItem(playerid, "Phone - Blue")) phoneVariant = 4;
+
+    PhoneInfo[playerid][PhoneColor]     = PhoneThemesEx[phoneVariant][combo][COLOR_PHONE];
+    PhoneInfo[playerid][BgColor]        = PhoneThemesEx[phoneVariant][combo][COLOR_PHONE_BACKGROUND];
+    PhoneInfo[playerid][NotifyTheme] 	= PhoneThemesEx[phoneVariant][combo][COLOR_NOTIFICATION_TEXT];
+    PhoneInfo[playerid][NotifyBgTheme]  = PhoneThemesEx[phoneVariant][combo][COLOR_NOTIFICATION_BG];
+    PhoneInfo[playerid][TextColor] 		= PhoneThemesEx[phoneVariant][combo][COLOR_PHONE_TEXT];
+    PhoneInfo[playerid][ClickColor] 	= PhoneThemesEx[phoneVariant][combo][COLOR_SELECT_HIGHLIGHT];
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = '%i', `ncolor` = '%i', `nbgcolor` = '%i', `pcolor` = '%i', `pbgcolor` = '%i', `tcolor` = '%i' WHERE `pUser` = '%i'", PhoneInfo[playerid][ClickColor], PhoneInfo[playerid][NotifyTheme], PhoneInfo[playerid][NotifyBgTheme], PhoneInfo[playerid][PhoneColor], PhoneInfo[playerid][BgColor], PhoneInfo[playerid][TextColor], PI[playerid][pID]);
+	mysql_tquery(connectionID, queryBuffer);
+    return 1;
+}
+
 stock ResetNCRPV6PhoneVars(playerid)
 {
 	PhoneInfo[playerid][NotificationTime] = 1;
@@ -89703,36 +89737,9 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 				}
 			}
 			if(GetPVarInt(playerid, "AppThemeActive") == 1){
-				if(PhoneInfo[playerid][Theme_Page] == 1){
-					ShowNCRPV6PhoneBase(playerid, false);
-					HideActiveAppScreenTD(playerid);
-					ShowNCRPV6PhoneHomeScreen(playerid, true);
-				}else{
-					PhoneInfo[playerid][Theme_Page]--;
-					switch(PhoneInfo[playerid][Theme_Page])
-					{
-						case 1:{
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Phone Color:");
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select BackGround Color:");
-						}
-						case 2:{
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Notification Color:");
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Notification BG Color:");
-						}
-						case 3:{
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-							PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-						}
-					}
-				}
-				
-			}
-			if(GetPVarInt(playerid, "AppThemeActive") == 2){
-				ShowThemeResetTD(playerid, false);
-				ShowThemeTD(playerid, true);
-				PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-				PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-				PhoneInfo[playerid][Theme_Page] = 3;
+				ShowNCRPV6PhoneBase(playerid, false);
+				HideActiveAppScreenTD(playerid);
+				ShowNCRPV6PhoneHomeScreen(playerid, true);
 			}
 			if(GetPVarInt(playerid, "AppSettingsActive") == 1){
 				ShowNCRPV6PhoneBase(playerid, false);
@@ -90025,439 +90032,30 @@ FUNCTION:OnPlayerClickPhoneTextDraw(playerid, PlayerText:playertextid)
 	}
 	if(GetPVarInt(playerid, "AppThemeActive") == 1)
 	{
-		if(playertextid == PhoneThemeTD[playerid][51]) //forward
-		{
-			if(PhoneInfo[playerid][Theme_Page] != 4) PhoneInfo[playerid][Theme_Page]++;
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Phone Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select BackGround Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[PhoneTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[PhoneTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[PhoneTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[PhoneTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[PhoneTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[BgTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[BgTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[BgTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-				case 2:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Notification Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Notification BG Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[NotifyTextTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[NotifyTextTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[NotifyTextTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[NotifyTextTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[NotifyTextTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[NotifyBgTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[NotifyBgTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[NotifyBgTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[NotifyBgTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[NotifyBgTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-				case 3:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[TextTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[TextTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[TextTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[TextTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[TextTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[HighLightTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[HighLightTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[HighLightTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-				case 4:{
-					ShowThemeTD(playerid, false);
-					ShowThemeResetTD(playerid, true);
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][50]) //backward
-		{
-			if(PhoneInfo[playerid][Theme_Page] != 1) PhoneInfo[playerid][Theme_Page]--;
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Phone Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select BackGround Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[PhoneTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[PhoneTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[PhoneTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[PhoneTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[PhoneTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[BgTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[BgTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[BgTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[BgTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[BgTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-				case 2:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Notification Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Notification BG Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[NotifyTextTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[NotifyTextTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[NotifyTextTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[NotifyTextTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[NotifyTextTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[NotifyBgTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[NotifyBgTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[NotifyBgTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[NotifyBgTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[NotifyBgTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-				case 3:{
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-					PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[TextTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[TextTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[TextTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[TextTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[TextTheme][4]);
-
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[HighLightTheme][0]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[HighLightTheme][1]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[HighLightTheme][2]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
-					PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
-
-					for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-					for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-				}
-			}
-		}
 		if(playertextid == PhoneThemeTD[playerid][36]) //color 1
 		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][PhoneColor] = PhoneThemes[PhoneTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhoneColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone color set to theme 1.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyTheme] = PhoneThemes[NotifyTextTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `ncolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify text color set to theme 1.");
-				}
-				case 3:{
-					PhoneInfo[playerid][TextColor] = PhoneThemes[TextTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `tcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][TextColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone text color set to theme 1.");
-				}
-			}
+			ApplyPhoneTheme(playerid, 0);
+			ShowNCRPPhoneNotification(playerid, "Theme Changed. Reopen phone to apply changes");
 		}
-		if(playertextid == PhoneThemeTD[playerid][37]) //color 2
+		if(playertextid == PhoneThemeTD[playerid][42]) //color 2
 		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][PhoneColor] = PhoneThemes[PhoneTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhoneColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone color set to theme 2.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyTheme] = PhoneThemes[NotifyTextTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `ncolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify text color set to theme 2.");
-				}
-				case 3:{
-					PhoneInfo[playerid][TextColor] = PhoneThemes[TextTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `tcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][TextColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone text color set to theme 2.");
-				}
-			}
+			ApplyPhoneTheme(playerid, 1);
+			ShowNCRPPhoneNotification(playerid, "Theme Changed. Reopen phone to apply changes");
 		}
-		if(playertextid == PhoneThemeTD[playerid][38]) //color 3
+		if(playertextid == PhoneThemeTD[playerid][48]) //color 3
 		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][PhoneColor] = PhoneThemes[PhoneTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhoneColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone color set to theme 3.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyTheme] = PhoneThemes[NotifyTextTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `ncolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify text color set to theme 3.");
-				}
-				case 3:{
-					PhoneInfo[playerid][TextColor] = PhoneThemes[TextTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `tcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][TextColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone text color set to theme 3.");
-				}
-			}
+			ApplyPhoneTheme(playerid, 2);
+			ShowNCRPPhoneNotification(playerid, "Theme Changed. Reopen phone to apply changes");
 		}
-		if(playertextid == PhoneThemeTD[playerid][39]) //color 4
+		if(playertextid == PhoneThemeTD[playerid][54]) //color 4
 		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][PhoneColor] = PhoneThemes[PhoneTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhoneColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone color set to theme 4.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyTheme] = PhoneThemes[NotifyTextTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `ncolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify text color set to theme 4.");
-				}
-				case 3:{
-					PhoneInfo[playerid][TextColor] = PhoneThemes[TextTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `tcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][TextColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone text color set to theme 4.");
-				}
-			}
+			ApplyPhoneTheme(playerid, 3);
+			ShowNCRPPhoneNotification(playerid, "Theme Changed. Reopen phone to apply changes");
 		}
-		if(playertextid == PhoneThemeTD[playerid][40]) //color 5
+		if(playertextid == PhoneThemeTD[playerid][60]) //color 5
 		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][PhoneColor] = PhoneThemes[PhoneTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][PhoneColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone color set to theme 5.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyTheme] = PhoneThemes[NotifyTextTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `ncolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify text color set to theme 5.");
-				}
-				case 3:{
-					PhoneInfo[playerid][TextColor] = PhoneThemes[TextTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `tcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][TextColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone text color set to theme 5.");
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][43]) //color 6
-		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][BgColor] = PhoneThemes[BgTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][BgColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone Background color set to theme 1.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyBgTheme] = PhoneThemes[NotifyBgTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `nbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyBgTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify Background color set to theme 1.");
-				}
-				case 3:{
-					PhoneInfo[playerid][ClickColor] = PhoneThemes[HighLightTheme][0];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Highlight color set to theme 1.");
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][44]) //color 7
-		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][BgColor] = PhoneThemes[BgTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][BgColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone Background color set to theme 2.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyBgTheme] = PhoneThemes[NotifyBgTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `nbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyBgTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify Background color set to theme 2.");
-				}
-				case 3:{
-					PhoneInfo[playerid][ClickColor] = PhoneThemes[HighLightTheme][1];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Highlight color set to theme 2.");
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][45]) //color 8
-		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][BgColor] = PhoneThemes[BgTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][BgColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone Background color set to theme 3.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyBgTheme] = PhoneThemes[NotifyBgTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `nbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyBgTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify Background color set to theme 3.");
-				}
-				case 3:{
-					PhoneInfo[playerid][ClickColor] = PhoneThemes[HighLightTheme][2];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Highlight color set to theme 3.");
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][46]) //color 9
-		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][BgColor] = PhoneThemes[BgTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][BgColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone Background color set to theme 4.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyBgTheme] = PhoneThemes[NotifyBgTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `nbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyBgTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify Background color set to theme 4.");
-				}
-				case 3:{
-					PhoneInfo[playerid][ClickColor] = PhoneThemes[HighLightTheme][3];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Highlight color set to theme 4.");
-				}
-			}
-		}
-		if(playertextid == PhoneThemeTD[playerid][47]) //color 10
-		{
-			switch(PhoneInfo[playerid][Theme_Page])
-			{
-				case 1:{
-					PhoneInfo[playerid][BgColor] = PhoneThemes[BgTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `pbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][BgColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Phone Background color set to theme 5.");
-				}
-				case 2:{
-					PhoneInfo[playerid][NotifyBgTheme] = PhoneThemes[NotifyBgTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `nbgcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][NotifyBgTheme], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Notify Background color set to theme 5.");
-				}
-				case 3:{
-					PhoneInfo[playerid][ClickColor] = PhoneThemes[HighLightTheme][4];
-					mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = %i WHERE `pUser` = %i", PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-					mysql_tquery(connectionID, queryBuffer);
-					ShowNCRPPhoneNotification(playerid, "Highlight color set to theme 4.");
-				}
-			}
-		}
-		return 1;
-	}
-	if(GetPVarInt(playerid, "AppThemeActive") == 2)
-	{
-		if(playertextid == PhoneThemeResetTD[playerid][43]) //backward (reset)
-		{
-			ShowThemeResetTD(playerid, false);
-			ShowThemeTD(playerid, true);
-			PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-			PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-			PhoneInfo[playerid][Theme_Page] = 3;
-
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[TextTheme][0]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[TextTheme][1]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[TextTheme][2]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[TextTheme][3]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[TextTheme][4]);
-
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[HighLightTheme][0]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[HighLightTheme][1]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[HighLightTheme][2]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
-
-			for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-			for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-		}
-		if(playertextid == PhoneThemeResetTD[playerid][40]) //cancel (reset)
-		{
-			ShowThemeResetTD(playerid, false);
-			ShowThemeTD(playerid, true);
-			PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][34], "Select Text Color:");
-			PlayerTextDrawSetString(playerid, PhoneThemeTD[playerid][41], "Select HighLight Color:");
-			PhoneInfo[playerid][Theme_Page] = 3;
-
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][36], PhoneThemes[TextTheme][0]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][37], PhoneThemes[TextTheme][1]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][38], PhoneThemes[TextTheme][2]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][39], PhoneThemes[TextTheme][3]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][40], PhoneThemes[TextTheme][4]);
-
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][43], PhoneThemes[HighLightTheme][0]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][44], PhoneThemes[HighLightTheme][1]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][45], PhoneThemes[HighLightTheme][2]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][46], PhoneThemes[HighLightTheme][3]);
-			PlayerTextDrawColor(playerid, PhoneThemeTD[playerid][47], PhoneThemes[HighLightTheme][4]);
-
-			for(new i=36;i<41;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-			for(new i=43;i<48;i++) PlayerTextDrawShowEx(playerid, PhoneThemeTD[playerid][i]);
-		}
-		if(playertextid == PhoneThemeResetTD[playerid][39]) //confirm (reset)
-		{
-			PhoneInfo[playerid][NotifyTheme] = -1;
-			PhoneInfo[playerid][NotifyBgTheme] = 119;
-			PhoneInfo[playerid][PhoneColor] = 255;
-			PhoneInfo[playerid][BgColor] = -1;
-			PhoneInfo[playerid][TextColor] = 1296911871;
-			PhoneInfo[playerid][ClickColor] = 0xAFAFAFFF;
-			mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE `Phone` SET `hcolor` = '%i', `ncolor` = '%i', `nbgcolor` = '%i', `pcolor` = '%i', `pbgcolor` = '%i', `tcolor` = '%i' WHERE `pUser` = '%i'", PhoneInfo[playerid][ClickColor], PhoneInfo[playerid][NotifyTheme], PhoneInfo[playerid][NotifyBgTheme], PhoneInfo[playerid][PhoneColor], PhoneInfo[playerid][BgColor], PhoneInfo[playerid][TextColor], PhoneInfo[playerid][ClickColor], PI[playerid][pID]);
-			mysql_tquery(connectionID, queryBuffer);
-			ShowNCRPPhoneNotification(playerid, "Phone Theme Settings reseted");
+			ApplyPhoneTheme(playerid, 4);
+			ShowNCRPPhoneNotification(playerid, "Theme Changed. Reopen phone to apply changes");
 		}
 		return 1;
 	}

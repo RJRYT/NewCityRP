@@ -218,3 +218,29 @@
 #define Dcc_RJRYT "770988400047947796"
 #define Dcc_BOSS "610513919601279005"
 #define Dcc_DRAGON "732916886668312578"
+
+/////////////////////////////////Phone Theme Defines////////////////////////////////////////////////////////
+// Define variant and theme/combo counts
+#define VARIANT_RED      0
+#define VARIANT_BLACK    1
+#define VARIANT_YELLOW   2
+#define VARIANT_GREEN    3
+#define VARIANT_BLUE     4
+#define MAX_VARIANTS     5
+
+#define THEME_COMBO_COUNT   5  // five distinct theme combinations per variant
+
+// Define property indices
+#define COLOR_PHONE                 0
+#define COLOR_PHONE_BACKGROUND      1
+#define COLOR_NOTIFICATION_TEXT     2
+#define COLOR_NOTIFICATION_BG       3
+#define COLOR_PHONE_TEXT            4
+#define COLOR_SELECT_HIGHLIGHT      5
+#define THEME_PROP_COUNT            6
+
+#define PHONE_RED    0x840410FF  // ColorTable[3]
+#define PHONE_BLACK  0x000000FF  // ColorTable[0]
+#define PHONE_YELLOW 0xD78E10FF  // ColorTable[6]
+#define PHONE_GREEN  0x2E5B20FF  // ColorTable[86]
+#define PHONE_BLUE   0x0E316DFF  // ColorTable[79]

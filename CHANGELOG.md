@@ -219,3 +219,8 @@
 - new items added to inv list
 - new mobile shop added and all shop purchase moved to inventory.
 - Password edit option added to public locker
+- Mobile Shop added to locate(GPS)
+- hide/show health bar in hud toggle added
+- Mobile shop mapping added
+- Now business support open int also
+- Phone Theme app updated
