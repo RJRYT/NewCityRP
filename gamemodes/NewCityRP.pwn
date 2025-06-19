@@ -10356,11 +10356,11 @@ ReloadBusiness(businessid)
         {
         	if(BusinessInfo[businessid][bEntryFee] == 0 || BusinessInfo[businessid][bOpenInt] == 1)
         	{
-        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"BIZ"Cost: "CYAN"$%i\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" %s "ORANGE"|"WHITE" to %s.", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bPrice], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid, BusinessInfo[businessid][bOpenInt] == 1 ? "N" : "Y", BusinessInfo[businessid][bOpenInt] == 1 ? "Buy" : "Enter");
+        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"CYAN"Status:"TEAL" [ %s "TEAL"]\n"BIZ"Cost: "CYAN"$%i\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" %s "ORANGE"|"WHITE" to %s.", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bPrice], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid, BusinessInfo[businessid][bOpenInt] == 1 ? "N" : "Y", BusinessInfo[businessid][bOpenInt] == 1 ? "Buy" : "Enter");
         	}
         	else
         	{
-        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"BIZ"Cost: "CYAN"$%i\n"RED"["GREEN"Entry Fee: "TEAL"$%i"RED"]\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" Y "ORANGE"|"WHITE" to Enter", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bPrice], BusinessInfo[businessid][bEntryFee], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid);
+        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"CYAN"Status:"TEAL" [ %s "TEAL"]\n"BIZ"Cost: "CYAN"$%i\n"RED"["GREEN"Entry Fee: "TEAL"$%i"RED"]\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" Y "ORANGE"|"WHITE" to Enter", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bPrice], BusinessInfo[businessid][bEntryFee], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid);
         	}
 		}
 		else
@@ -66368,6 +66368,10 @@ CMD:buy(playerid, params[])
 	if(BusinessInfo[businessid][bProducts] <= 0)
  	{
 	 	return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "This business is out of stock.");
+   	}
+	if(BusinessInfo[businessid][bLocked] == 1 && BusinessInfo[businessid][bOpenInt] == 1)
+ 	{
+	 	return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~This business is Locked");
    	}
 
 	format(title, sizeof(title), "%s's %s (( %i Products ))", BusinessInfo[businessid][bOwner], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bProducts]);
