@@ -69173,6 +69173,7 @@ CMD:toggle(playerid, params[])
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][3]);
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][4]);
 	        PlayerTextDrawHide(playerid, PI[playerid][pText][5]);
+			EnableHealthBarForPlayer(playerid, false);
 	    }
 	    else
 	    {
@@ -69181,6 +69182,7 @@ CMD:toggle(playerid, params[])
 
 	        PlayerTextDrawShowEx(playerid, PI[playerid][pText][3]);
 	        PlayerTextDrawShowEx(playerid, PI[playerid][pText][4]);
+			EnableHealthBarForPlayer(playerid, true);
 	    }
 	}
 	else if(!strcmp(params, "turfs", true))
