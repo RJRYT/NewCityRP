@@ -1746,6 +1746,7 @@ enum bEnum
 	bMapIcon,
 	bRobbed,
 	bRobbing,
+	bOpenInt,
 	Text3D:bText,
 	// Start of Realistic Dealership
 	Float: bParkPosX[MAX_BUSINESS_DEALERSHIP_VEHICLES],

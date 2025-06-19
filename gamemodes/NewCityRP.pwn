@@ -3932,6 +3932,7 @@ EnterCheck(playerid)
 	}
 	else if((id = GetNearbyBusiness(playerid)) >= 0)
 	{
+		if(BusinessInfo[id][bOpenInt]) return 0;
 	    if(BusinessInfo[id][bLocked])
 	    {
 			NotifyPlayer(playerid, 3, "~p~This store is locked");
@@ -4095,6 +4096,7 @@ ExitCheck(playerid)
 	}
 	else if((id = GetInsideBusiness(playerid)) >= 0 && IsPlayerInRangeOfPoint(playerid, 3.0, BusinessInfo[id][bIntX], BusinessInfo[id][bIntY], BusinessInfo[id][bIntZ]))
 	{
+		if(BusinessInfo[id][bOpenInt]) return 0;
 	    PI[playerid][pLastEnter] = gettime();
 		ShowActionBubble(playerid, "* %s has exited the business.", GetRPName(playerid));
 		SetFreezePos(playerid, BusinessInfo[id][bPosX], BusinessInfo[id][bPosY], BusinessInfo[id][bPosZ]);
@@ -10305,7 +10307,11 @@ GetInsideBusiness(playerid)
 {
 	for(new i = 0; i < MAX_BUSINESSES; i ++)
 	{
-	    if(BusinessInfo[i][bExists] && IsPlayerInRangeOfPoint(playerid, 15.0, BusinessInfo[i][bIntX], BusinessInfo[i][bIntY], BusinessInfo[i][bIntZ]) && GetPlayerInterior(playerid) == BusinessInfo[i][bInterior] && GetPlayerVirtualWorld(playerid) == BusinessInfo[i][bWorld])
+		if(BusinessInfo[i][bExists] && BusinessInfo[i][bOpenInt] && IsPlayerInRangeOfPoint(playerid, 5.0, BusinessInfo[i][bPosX], BusinessInfo[i][bPosY], BusinessInfo[i][bPosZ]) && GetPlayerInterior(playerid) == BusinessInfo[i][bOutsideInt] && GetPlayerVirtualWorld(playerid) == BusinessInfo[i][bOutsideVW])
+		{
+			return i;
+		}
+	    if(BusinessInfo[i][bExists] && !BusinessInfo[i][bOpenInt] && IsPlayerInRangeOfPoint(playerid, 15.0, BusinessInfo[i][bIntX], BusinessInfo[i][bIntY], BusinessInfo[i][bIntZ]) && GetPlayerInterior(playerid) == BusinessInfo[i][bInterior] && GetPlayerVirtualWorld(playerid) == BusinessInfo[i][bWorld])
 	    {
 	        return i;
 		}
@@ -10348,9 +10354,9 @@ ReloadBusiness(businessid)
 
         if(BusinessInfo[businessid][bOwnerID] == 0)
         {
-        	if(BusinessInfo[businessid][bEntryFee] == 0)
+        	if(BusinessInfo[businessid][bEntryFee] == 0 || BusinessInfo[businessid][bOpenInt] == 1)
         	{
-        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"BIZ"Cost: "CYAN"$%i\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" Y "ORANGE"|"WHITE" to Enter.", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bPrice], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid);
+        		format(string, sizeof(string), ""TEAL"Business for sale\n"RED"|"GREEN"%s"RED"|\n"BIZ"Cost: "CYAN"$%i\n"WHITE"%s\nAddress: "RED"|"GREEN"%d"RED"|\n"WHITE"Press "ORANGE" |"TEAL" %s "ORANGE"|"WHITE" to %s.", bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bPrice], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]), businessid, BusinessInfo[businessid][bOpenInt] == 1 ? "N" : "Y", BusinessInfo[businessid][bOpenInt] == 1 ? "Buy" : "Enter");
         	}
         	else
         	{
@@ -10359,9 +10365,13 @@ ReloadBusiness(businessid)
 		}
 		else
 		{
-			if(BusinessInfo[businessid][bEntryFee] == 0)
+			if(BusinessInfo[businessid][bOpenInt] == 1)
 			{
-				format(string, sizeof(string), ""RED"["GREEN"%s"RED"]\n"CYAN"Status:"TEAL" [ %s "TEAL"]\n"WHITE"Owned by: "GREEN"%s\n"WHITE"Press "ORANGE" | "TEAL"Y "ORANGE"|"WHITE" to Enter", BusinessInfo[businessid][bName], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bOwner], GetZoneName(BusinessInfo[businessid][bPosX], BusinessInfo[businessid][bPosY], BusinessInfo[businessid][bPosZ]));
+				format(string, sizeof(string), ""RED"["GREEN"%s"RED"]\n"CYAN"Status:"TEAL" [ %s "TEAL"]\n"WHITE"Owned by: "GREEN"%s\n"WHITE"Press "ORANGE" |"TEAL" N "ORANGE"|"WHITE" to Buy.", BusinessInfo[businessid][bName], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bOwner]);
+			}
+			else if(BusinessInfo[businessid][bEntryFee] == 0)
+			{
+				format(string, sizeof(string), ""RED"["GREEN"%s"RED"]\n"CYAN"Status:"TEAL" [ %s "TEAL"]\n"WHITE"Owned by: "GREEN"%s\n"WHITE"Press "ORANGE" | "TEAL"Y "ORANGE"|"WHITE" to Enter", BusinessInfo[businessid][bName], BusinessInfo[businessid][bLocked] ? (""RED"closed") : (""GREEN"opened"), BusinessInfo[businessid][bOwner]);
 			}
 			else
         	{
@@ -16700,6 +16710,7 @@ FUNCTION:OnAdminCreateBusiness(playerid, businessid, type, Float:x, Float:y, Flo
 	BusinessInfo[businessid][bPrice] = bizInteriors[type][intPrice];
 	BusinessInfo[businessid][bEntryFee] = 0;
 	BusinessInfo[businessid][bLocked] = 0;
+	BusinessInfo[businessid][bOpenInt] = 0;
 	BusinessInfo[businessid][bPosX] = x;
 	BusinessInfo[businessid][bPosY] = y;
 	BusinessInfo[businessid][bPosZ] = z;
@@ -18659,6 +18670,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 		        BusinessInfo[i][bPrice] = cache_get_field_content_int(i, "price");
 		        BusinessInfo[i][bEntryFee] = cache_get_field_content_int(i, "entryfee");
 		        BusinessInfo[i][bLocked] = cache_get_field_content_int(i, "locked");
+		        BusinessInfo[i][bOpenInt] = cache_get_field_content_int(i, "openint");
 		        BusinessInfo[i][bTimestamp] = cache_get_field_content_int(i, "timestamp");
 		        BusinessInfo[i][bPosX] = cache_get_field_content_float(i, "pos_x");
 		        BusinessInfo[i][bPosY] = cache_get_field_content_float(i, "pos_y");
@@ -20705,6 +20717,7 @@ public OnGameModeInit()
     #include "module/Map/toll.inc"
     #include "module/Map/mechanicbank.inc"
     //#include "module/Map/glassbridge.inc"
+    #include "module/Map/phoneshop.inc"
 
 	#include "module/Map/blackmarket.inc"
 	#include "module/Map/atmmaps.inc"
@@ -65621,7 +65634,7 @@ CMD:editbiz(playerid, params[])
 	if(sscanf(params, "is[14]S()[32]", businessid, option, param))
 	{
 	    SCM(playerid, COLOR_SYNTAX, "Usage: /editbiz [businessid] [option]");
-	    SCM(playerid, COLOR_GREY2, "List of options: Entrance, Exit, Interior, World, Type, Owner, Price, EntryFee, Products, Materials, Locked");
+	    SCM(playerid, COLOR_GREY2, "List of options: Entrance, Exit, Interior, World, Type, Owner, Price, OpenInt, EntryFee, Products, Materials, Locked");
 	    return 1;
 	}
 	if(!(0 <= businessid < MAX_BUSINESSES) || !BusinessInfo[businessid][bExists])
@@ -65820,6 +65833,23 @@ CMD:editbiz(playerid, params[])
 
 		ReloadBusiness(businessid);
 	    SM(playerid, COLOR_AQUA, "You've changed the lock state of business %i to %i.", businessid, locked);
+	}
+	else if(!strcmp(option, "openint", true))
+	{
+	    new openint;
+
+	    if(sscanf(param, "i", openint) || !(0 <= openint <= 1))
+	    {
+	        return SCM(playerid, COLOR_SYNTAX, "Usage: /editbiz [businessid] [openint] [0/1]");
+		}
+
+		BusinessInfo[businessid][bOpenInt] = openint;
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET openint = %i WHERE id = %i", BusinessInfo[businessid][bOpenInt], BusinessInfo[businessid][bID]);
+	    mysql_tquery(connectionID, queryBuffer);
+
+		ReloadBusiness(businessid);
+	    SM(playerid, COLOR_AQUA, "You've changed the lock state of business %i to %i.", businessid, openint);
 	}
 
 	return 1;
@@ -93858,6 +93888,7 @@ RemoveBuildings(playerid)
 #include "module/Map/RemoveBuilding/airport.inc"
 // #include "module/Map/RemoveBuilding/harvest.inc"
 #include "module/Map/RemoveBuilding/miningNew.inc"
+#include "module/Map/RemoveBuilding/phoneshop.inc"
 }
 InstagramTextDraw(playerid)
 {
