@@ -20400,11 +20400,11 @@ public OnGameModeInit()
 	//foodcourt
 	ActorJob[0] = CreateActor(72,  1937.361572, -1823.974365, 14.009426, 85.94);
     ApplyActorAnimation(ActorJob[0], "GANGS", "prtial_gngtlkH", 4.0, 1, 0, 0, 0, 0);
-	Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
-	CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
+	//Create3DTextLabel("NC_CAFE\n"GREEN" TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1935.05, -1824.06, 14, 10.0, 0, 0);
+	//CreateDynamicMapIcon(1937.361572, -1823.974365, 14.009426, 49, 1, -1, -1, -1, 500.0);
 
 	
-	Create3DTextLabel("NC_CAFE\n"GREEN" BOSS MENU TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1936.650146, -1818.661499, 14, 10.0, 0, 0);
+	//Create3DTextLabel("NC_CAFE\n"GREEN" BOSS MENU TO OPEN CAFE PRESS "YELLOW"'N'.", COLOR_WHITE, 1936.650146, -1818.661499, 14, 10.0, 0, 0);
 	//dress shop
 	ESE = CreateActor(11,   964.693298, -1365.611083, 13.693737, 174.72);
 	ApplyActorAnimation(ESE, "DEALER", "DEALER_IDLE_01", 4.0, 1, 0, 0, 0, 0);
@@ -25495,7 +25495,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			}
 		//foodcourt
-		if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
+		/*if(IsPlayerInRangeOfPoint(playerid, 4.0,  1935.054077, -1824.069091, 14.009426))
 	    {
 			new string[1024];
 			{
@@ -25514,7 +25514,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		if(IsPlayerInRangeOfPoint(playerid, 4.0,  964.693298, -1365.611083, 13.693737))
 		{
 			
-		}
+		}*/
 		//carrobery
         if (IsPlayerInRangeOfPoint(playerid, 5.0, 2779.897460, -2502.522216, 13.754047)) {
 			new Float:playerX, Float:playerY, Float:playerZ, count = 0;
