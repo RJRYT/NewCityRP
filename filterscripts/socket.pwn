@@ -82,14 +82,13 @@ public onSocketAnswer(Socket:id, const data[], data_len)
     }
 
 
+    if (strcmp(command, "ping", true) != 0) printf("[TCP CMD] Command: %s | Params: %s", command, params);
     if (strcmp(command, "ping", true) == 0)
     {
         new response[] = "pong:\n";
         socket_send(SocketHandle, response, strlen(response));
     }
-    else if (funcidx("OnRemoteCommandReceived") != -1)
-    {
-        printf("[TCP CMD] Command: %s | Params: %s", command, params);
+    else  {
         CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
     }
     return 1;

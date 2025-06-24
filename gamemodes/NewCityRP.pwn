@@ -20162,16 +20162,8 @@ public FCNPC_OnInit()
 
 stock RespondToTCP(const msg[])
 {
-    if (funcidx("SendTCPResponse") != -1)
-    {
-        CallRemoteFunction("SendTCPResponse", "s", msg);
-		return 1;
-    }
-    else
-    {
-        print("[GM] SocketFS not loaded, cannot send TCP response.");
-		return 0;
-    }
+    CallRemoteFunction("SendTCPResponse", "s", msg);
+	return 1;
 }
 
 FUNCTION:OnRemoteCommandReceived(const command[], const params[])
