@@ -20159,6 +20159,58 @@ public FCNPC_OnInit()
 	FCNPC_UseMoveMode(1, true);
     FCNPC_UseMovePathfinding(1, true);
 }
+
+stock RespondToTCP(const msg[])
+{
+    if (funcidx("SendTCPResponse") != -1)
+    {
+        CallRemoteFunction("SendTCPResponse", "s", msg);
+		return 1;
+    }
+    else
+    {
+        print("[GM] SocketFS not loaded, cannot send TCP response.");
+		return 0;
+    }
+}
+
+FUNCTION:OnRemoteCommandReceived(const command[], const params[])
+{
+    if (strcmp(command, "kick", true) == 0) {
+        new id;
+        if (sscanf(params, "d", id) == 0)
+        {
+			if(!IsPlayerConnected(id)) return RespondToTCP("error:The player specified is disconnected.");
+			KickPlayer(id);
+			RespondToTCP("success:The player is kicked");
+        }
+    }
+	else if (strcmp(command, "pm", true) == 0) {
+        new id;
+        new message[50];
+        if (sscanf(params, "ds[50]", id, message) == 0)
+        {
+			if(!IsPlayerConnected(id)) return RespondToTCP("error:The player specified is disconnected.");
+            SendClientMessage(id, -1, message);
+			RespondToTCP("success:Message send to player");
+        }
+    }
+	else if (strcmp(command, "announce", true) == 0) {
+        SendClientMessageToAll(-1, params);
+		RespondToTCP("success:Announcement sended");
+    }
+    else if (strcmp(command, "reloaddata", true) == 0) {
+        LoadServerInfo();
+		RespondToTCP("success:Settings reloaded");
+    }
+    else
+    {
+        printf("[Main] Unknown remote command: %s", command);
+		RespondToTCP("error:Unknown commmand");
+    }
+    return 1;
+}
+
 public OnGameModeInit()
 {
 	AntiDeAMX();

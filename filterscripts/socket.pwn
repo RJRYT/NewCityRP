@@ -82,9 +82,12 @@ public onSocketAnswer(Socket:id, const data[], data_len)
         params[0] = EOS;
     }
 
-    printf("[CMD] Command: %s | Params: %s", command, params);
+    printf("[TCP CMD] Command: %s | Params: %s", command, params);
 
-    HandleRemoteCommand(command, params);
+    if (funcidx("OnRemoteCommandReceived") != -1)
+    {
+        CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
+    }
     return 1;
 }
 
@@ -98,21 +101,15 @@ public OnFilterScriptExit()
     return 1;
 }
 
-stock HandleRemoteCommand(cmd[], params[])
+forward SendTCPResponse(const msg[]);
+public SendTCPResponse(const msg[])
 {
-    if (strcmp(cmd, "addmoney", true) == 0) {
-        new playerid, amount;
-        if (sscanf(params, "dd", playerid, amount) == 0) {
-            GivePlayerMoney(playerid, amount);
-        }
+    if (SocketHandle != Socket:INVALID_SOCKET)
+    {
+        new buffer[256];
+        format(buffer, sizeof buffer, "response:%s\n", msg);
+        socket_send(SocketHandle, buffer, strlen(buffer));
+        printf("[SocketFS] Sent response to server: %s", buffer);
     }
-    else if (strcmp(cmd, "announce", true) == 0) {
-        SendClientMessageToAll(-1, params);
-    }
-    else if (strcmp(cmd, "reloadsettings", true) == 0) {
-        //LoadMySettings();
-    }
-    else {
-        printf("[CMD] Unknown command: %s", cmd);
-    }
+    return 1;
 }
