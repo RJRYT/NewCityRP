@@ -12,6 +12,10 @@
 #define MAX_CMD_LEN 64
 #define MAX_PARAMS_LEN 256
 
+#define SOCKET_SERVER_IP "172.232.124.96"
+// #define SOCKET_SERVER_IP "127.0.0.1"
+#define SOCKET_SERVER_PORT 5134
+
 new Socket:SocketHandle = Socket:INVALID_SOCKET;
 new ReconnectTimer;
 new ReconnectAttempts = 0;
@@ -26,7 +30,7 @@ stock bool:ConnectToTCPServer()
         return false;
     }
 
-    if (!socket_connect(SocketHandle, "172.232.124.96", 5134))
+    if (!socket_connect(SocketHandle, SOCKET_SERVER_IP, SOCKET_SERVER_PORT))
     {
         print("[SocketFS] Failed to connect to TCP server");
         socket_destroy(SocketHandle);
