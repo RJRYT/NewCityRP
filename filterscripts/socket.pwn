@@ -60,29 +60,50 @@ public OnFilterScriptInit()
 // === TCP Data Handler ===
 public onSocketAnswer(Socket:id, const data[], data_len)
 {
-    if (id != SocketHandle) return 1;
+    if (id != SocketHandle || data_len <= 0) return 1;
 
     new buffer[512];
     new len = (data_len >= sizeof buffer - 1) ? sizeof buffer - 1 : data_len;
-    for (new i = 0; i < len; i++) buffer[i] = data[i];
+
+    for (new i = 0; i < len; i++) {
+        buffer[i] = data[i];
+    }
     buffer[len] = '\0';
 
-    new command[MAX_CMD_LEN], params[MAX_PARAMS_LEN];
-    new colonPos = strfind(buffer, ":");
-    if (colonPos != -1)
-    {
-        strmid(command, buffer, 0, colonPos, sizeof command);
-        strmid(params, buffer[colonPos + 1], 0, sizeof params);
+    // Trim newline or carriage returns
+    while (len > 0 && (buffer[len - 1] == '\n' || buffer[len - 1] == '\r')) {
+        buffer[--len] = '\0';
+    }
 
-        // Replace remaining colons with space
-        for (new i = 0; i < strlen(params); i++) {
-            if (params[i] == ':') params[i] = ' ';
+    if (len == 0) return 1; // empty input
+
+    // Check for colon separator
+    new colonPos = strfind(buffer, ":");
+    if (colonPos == -1 || colonPos == 0 || colonPos >= MAX_CMD_LEN) {
+        printf("[SocketFS] Invalid format (no or bad colon): \"%s\"", buffer);
+        return 1;
+    }
+
+    // Extract command (everything before colon)
+    new command[MAX_CMD_LEN];
+    strmid(command, buffer, 0, colonPos, sizeof command);
+
+    // Validate command: only alphanumerics
+    for (new i = 0; command[i] != '\0'; i++) {
+        if (!(('a' <= command[i] <= 'z') || ('A' <= command[i] <= 'Z') || ('0' <= command[i] <= '9'))) {
+            printf("[SocketFS] Invalid command characters in: \"%s\"", command);
+            return 1;
         }
     }
-    else
-    {
-        strpack(command, buffer);
-        params[0] = EOS;
+
+    // Extract params (everything after first colon)
+    new params[MAX_PARAMS_LEN];
+    strmid(params, buffer[colonPos + 1], 0, sizeof params);
+
+    // Replace remaining colons in params with space
+    for (new i = 0; i < strlen(params); i++) {
+        if (params[i] == ':') params[i] = ' ';
+        if (params[i] == '%') params[i] = '#';
     }
 
 
@@ -90,11 +111,11 @@ public onSocketAnswer(Socket:id, const data[], data_len)
     if (strcmp(command, "ping", true) == 0)
     {
         new response[] = "pong:\n";
-        socket_send(SocketHandle, response, strlen(response));
+        if (SocketHandle != Socket:INVALID_SOCKET && is_socket_valid(SocketHandle))
+            socket_send(SocketHandle, response, strlen(response));
+        return 1;
     }
-    else  {
-        CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
-    }
+    CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
     return 1;
 }
 
@@ -148,15 +169,35 @@ public CheckConnection()
 forward SendTCPResponse(const msg[]);
 public SendTCPResponse(const msg[])
 {
-    if (SocketHandle != Socket:INVALID_SOCKET)
+    if (SocketHandle == Socket:INVALID_SOCKET) return 1;
+
+    new cleaned[192], idx = 0;
+
+    // Sanitize message
+    for (new i = 0; msg[i] != EOS && idx < sizeof(cleaned) - 1; i++)
     {
-        new buffer[256];
-        format(buffer, sizeof buffer, "response:%s\n", msg);
-        socket_send(SocketHandle, buffer, strlen(buffer));
-        printf("[SocketFS] Sent response to server: %s", buffer);
+        switch (msg[i])
+        {
+            case '\n', '\r', '\t', '\v', '\b': cleaned[idx++] = ' ';
+            default:
+            {
+                if (msg[i] >= 32 && msg[i] <= 126)  // Printable ASCII only
+                    cleaned[idx++] = msg[i];
+                else
+                    cleaned[idx++] = ' ';
+            }
+        }
     }
+    cleaned[idx] = EOS;
+
+    new buffer[256];
+    format(buffer, sizeof buffer, "response:%s\n", cleaned);
+    socket_send(SocketHandle, buffer, strlen(buffer));
+    printf("[SocketFS] Sent response to server: %s", buffer);
+
     return 1;
 }
+
 
 // === Shutdown ===
 public OnFilterScriptExit()
@@ -166,6 +207,7 @@ public OnFilterScriptExit()
         socket_destroy(SocketHandle);
         SocketHandle = Socket:INVALID_SOCKET;
     }
+    KillTimer(ReconnectTimer);
     print("[SocketFS] Shutting down.");
     return 1;
 }
