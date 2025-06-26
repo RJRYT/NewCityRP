@@ -23337,10 +23337,10 @@ public OnClickDynamicPlayerTextDraw(playerid, PlayerText:textid)
 			}
 			case 3:
 			{
-				PI[playerid][pPosX] = 349.960968;
-                PI[playerid][pPosY] = -1777.760864;
-                PI[playerid][pPosZ] = 5.332116;
-                PI[playerid][pPosA] = 1.64;
+				PI[playerid][pPosX] = 222.863250;
+                PI[playerid][pPosY] = -1744.908203;
+                PI[playerid][pPosZ] = 4.688183;
+                PI[playerid][pPosA] = 0.94;
 				SetPlayerToSpawn(playerid);
 				ShowChooseLocScreen(playerid, false);
 			}
@@ -37742,7 +37742,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					case 11:
 					{
 						PI[playerid][pCP] = CHECKPOINT_MISC;
-					    NavigateLocation(playerid, 349.960968, -1777.760864, 5.332116, 3.0);
+					    NavigateLocation(playerid, 222.863250, -1744.908203, 4.688183, 3.0);
 					    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of Muthuk Garage.");
 					}
 				}
@@ -55254,7 +55254,7 @@ CMD:goto(playerid, params[])
 	}
 	else if(!strcmp(params, "muthuk", true))
     {
-        TeleportToCoords(playerid, 349.960968, -1777.760864, 5.332116, 1.64, 0, 0);
+        TeleportToCoords(playerid, 222.863250, -1744.908203, 4.688183, 1.64, 0, 0);
         SCM(playerid, COLOR_GREY2, "Teleported to Muthuk Garage.");
         NotifyPlayer(playerid, 5, "~w~You are Teleported.");
 	}
