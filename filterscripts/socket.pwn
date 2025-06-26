@@ -197,7 +197,7 @@ public SendTCPResponse(const msg[])
     {
         switch (msg[i])
         {
-            case '\n', '\r', '\t', '\v', '\b': cleaned[idx++] = ' ';
+            case '\n', '\r', '\t', '\v', '\b', '>': cleaned[idx++] = ' ';
             default:
             {
                 if (msg[i] >= 32 && msg[i] <= 126)  // Printable ASCII only
