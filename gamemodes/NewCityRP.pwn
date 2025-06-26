@@ -12287,7 +12287,9 @@ FUNCTION:SendAdminMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[ADMIN MSG]: %s", text);
-		RespondToTCP("log:adminmsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:adminmsg:%s", text);
+		RespondToTCP(sting);
 	}
 	else
 	{
@@ -12320,7 +12322,9 @@ FUNCTION:SendAdminMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[ADMIN MSG]: %s", str);
-		RespondToTCP("log:adminmsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:adminmsg:%s", str);
+		RespondToTCP(sting);
 
 		#emit RETN
 	}
@@ -12344,7 +12348,9 @@ FUNCTION:SendAdminSeven(color, const text[], {Float,_}:...)
 		}
 
 		printf("[ADMIN 7 MSG]: %s", text);
-		RespondToTCP("log:admin7msg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:admin7msg:%s", text);
+		RespondToTCP(sting);
 	}
 	else
 	{
@@ -12377,7 +12383,9 @@ FUNCTION:SendAdminSeven(color, const text[], {Float,_}:...)
 		}
 
 		printf("[ADMIN 7 MSG]: %s", str);
-		RespondToTCP("log:admin7msg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:admin7msg:%s", str);
+		RespondToTCP(sting);
 
 		#emit RETN
 	}
@@ -12403,7 +12411,9 @@ SendHelperMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[HELPER MSG]: %s", text);
-		RespondToTCP("log:helpermsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:helpermsg:%s", text);
+		RespondToTCP(sting);
 	}
 	else
 	{
@@ -12436,7 +12446,9 @@ SendHelperMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[HELPER MSG]: %s", str);
-		RespondToTCP("log:helpermsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:helpermsg:%s", str);
+		RespondToTCP(sting);
 
 		#emit RETN
 	}
@@ -12528,7 +12540,9 @@ SendStaffMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[STAFF MSG]: %s", text);
-		RespondToTCP("log:staffmsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:staffmsg:%s", text);
+		RespondToTCP(sting);
 	}
 	else
 	{
@@ -12561,7 +12575,9 @@ SendStaffMessage(color, const text[], {Float,_}:...)
 		}
 
 		printf("[STAFF MSG]: %s", str);
-		RespondToTCP("log:staffmsg:%s", text);
+		new sting[250];
+		format(sting, sizeof(sting), "log:staffmsg:%s", str);
+		RespondToTCP(sting);
 
 		#emit RETN
 	}
@@ -20168,55 +20184,27 @@ public FCNPC_OnInit()
     FCNPC_UseMovePathfinding(1, true);
 }
 
-stock RespondToTCP(const msg[], {Float,_}:...)
+stock RespondToTCP(const text[])
 {
-	static
-  	    args,
-	    str[192];
-
-	if((args = numargs()) <= 1)
-	{
-    	CallRemoteFunction("SendTCPResponse", "s", msg);
-	}
-	else
-	{
-		while(--args >= 1)
-		{
-			#emit LCTRL 	5
-			#emit LOAD.alt 	args
-			#emit SHL.C.alt 2
-			#emit ADD.C 	12
-			#emit ADD
-			#emit LOAD.I
-			#emit PUSH.pri
-		}
-		#emit PUSH.S 	msg
-		#emit PUSH.C 	192
-		#emit PUSH.C 	str
-		#emit PUSH.S	8
-		#emit SYSREQ.C 	format
-		#emit LCTRL 	5
-		#emit SCTRL 	4
-
-		CallRemoteFunction("SendTCPResponse", "s", str);
-		#emit RETN
-	}
+	CallRemoteFunction("SendTCPResponse", "s", text);
 	return 1;
 }
+
 FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 {
+	new resStr[500];
     if (strcmp(command, "kick", true) == 0) {
         new id;
         if (sscanf(params, "d", id) == 0)
         {
 			if(!IsPlayerConnected(id)) return RespondToTCP("error:The player specified is disconnected.");
 			KickPlayer(id);
-			RespondToTCP("success:The player %s is kicked", GetRPName(id));
+			format(resStr, sizeof(resStr), "success:The player %s is kicked", GetRPName(id));
+			RespondToTCP(resStr);
         }
     }
 	if (strcmp(command, "help", true) == 0) {
-		RespondToTCP("success:avaliable commands: kick:playerid, pm:playerid:message, announce:message, plys");
-		RespondToTCP("success:avaliable commands: saveall, reloaddata, sendtomall:playerid, revive:playerid");
+		RespondToTCP("success:cmds: kick, pm, announce, plys, saveall, reloaddata, sendtomall, revive");
 	}
 	else if (strcmp(command, "pm", true) == 0) {
         new id;
@@ -20227,7 +20215,8 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
         }
 		if(!IsPlayerConnected(id)) return RespondToTCP("error:The player specified is disconnected.");
 		SM(id, -1, "[Message From Webserver]: %s", message);
-		RespondToTCP("success:Message send to player %s", GetRPName(id));
+		format(resStr, sizeof(resStr), "success:Message send to player %s", GetRPName(id));
+		RespondToTCP(resStr);
     }
 	else if (strcmp(command, "announce", true) == 0) {
 		new text[128];
@@ -20245,7 +20234,8 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 			return RespondToTCP("Usage: rcon:command");
 		}
         SendRconCommand(text);
-		RespondToTCP("success:RCON command %s executed", params);
+		format(resStr, sizeof(resStr), "success:RCON command %s executed", params);
+		RespondToTCP(resStr);
     }
     else if (strcmp(command, "reloaddata", true) == 0) {
         LoadServerInfo();
@@ -20285,7 +20275,8 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 
 		TeleportToCoords(id, 1129.6364,-1425.1180,15.7969,357.0000, 0, 0);
 		SM(id, COLOR_GREY2, "[Webserver] : "YELLOW"you are teleported to "GREEN"Mall.");
-		RespondToTCP("success:player %s has teleported to mall", GetRPName(id));
+		format(resStr, sizeof(resStr), "success:player %s has teleported to mall", GetRPName(id));
+		RespondToTCP(resStr);
     }
 	else if (strcmp(command, "plys", true) == 0) {
 		new count = 0;
@@ -20293,7 +20284,8 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 		{
 			if(IsPlayerConnected(i)) count++;
 		}
-		RespondToTCP("success:Players Online: %d", count);
+		format(resStr, sizeof(resStr), "success:Players Online: %d", count);
+		RespondToTCP(resStr);
     }
 	else if (strcmp(command, "revive", true) == 0) {
         new id;
@@ -20332,11 +20324,13 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 		ApplyAnimationEx(id, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 		SCM(id, COLOR_YELLOW, "You have been revived by a admin from "GREEN"Web server!");
 		SAM(COLOR_PURPLE, "[WEBSERVER]"YELLOW"AdmCmd: "TEAL"%s has revived.", GetRPName(id));
-		RespondToTCP("success:player %s has revived", GetRPName(id));
+		format(resStr, sizeof(resStr), "success:player %s has revived", GetRPName(id));
+		RespondToTCP(resStr);
     }
     else
     {
-		RespondToTCP("error:Unknown commmand %s", command);
+		format(resStr, sizeof(resStr), "error:Unknown commmand %s", command);
+		RespondToTCP(resStr);
     }
     return 1;
 }
@@ -21023,7 +21017,6 @@ public OnPlayerDisconnect(playerid, reason)
 {
 	new string[150];
     format(string, sizeof(string), "> %s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
-	RespondToTCP("log:%s Left The Server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
 	RemovePlayerServerHUD(playerid);
 	HidePlayerIntroTextdraw(playerid);
@@ -25093,7 +25086,9 @@ public OnPlayerText(playerid, text[])
 {
 	if(PI[playerid][pLogged] && !PI[playerid][pKicked])
 	{
-		RespondToTCP("log:chat:%s:%s", GetRPName(playerid), text);
+		new resStr[500];
+		format(resStr, sizeof(resStr), "log:chat:%s:%s", GetRPName(playerid), text);
+		RespondToTCP(resStr);
 		if(CB_PEnabledChatBot[playerid] == 1) //Checking is chat bot is enabled
 		{
 	    	PostBotMessage(playerid, text);
@@ -25496,7 +25491,8 @@ public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
         format(string, sizeof(string), "```xml\n[cmd] %s: < [/%s %s] > \n```", GetRPName(playerid), cmd, params);
         SendMessageToDiscord(Dcc_CmdLog, string);
 		printf("[cmd] %s: [%s]", GetRPName(playerid), cmd);
-		RespondToTCP("log:cmd:%s:%s:%s", GetRPName(playerid), cmd, params);
+		format(string, sizeof(string), "log:cmd:%s:%s:%s", GetRPName(playerid), cmd, params);
+		RespondToTCP(string);
 	}
 	return 1;
 }
@@ -92682,7 +92678,6 @@ ServerTextdraws(playerid)
 
 	new string[150];
 	format(string, sizeof(string), "> %s has joined the server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
-	RespondToTCP("log:%s has joined the server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
 	SendAdminSeven(COLOR_TEAL, string, 2);
 
 	gConnections++;
@@ -94839,8 +94834,9 @@ public OnDiscordCommandPerformed(DCC_User:user, DCC_Channel:channel, cmdtext[], 
 		new user_name[32 + 1];
 		DCC_GetUserName(user, user_name);
 		format(str, sizeof(str), "[dc cmd] %s: %s",user_name, cmdtext);
-		RespondToTCP("log:dccmd:%s:%s", user_name, cmdtext);
 		printf(str);
+		format(str, sizeof(str), "log:dccmd:%s:%s", user_name, cmdtext);
+		RespondToTCP(str);
     }
     return 1;
 }

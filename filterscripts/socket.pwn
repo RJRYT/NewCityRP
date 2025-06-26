@@ -60,8 +60,10 @@ public OnFilterScriptInit()
 // === TCP Data Handler ===
 public onSocketAnswer(Socket:id, const data[], data_len)
 {
+    // Basic checks: valid socket, non-empty data
     if (id != SocketHandle || data_len <= 0) return 1;
 
+    // Buffer the incoming data safely
     new buffer[512];
     new len = (data_len >= sizeof buffer - 1) ? sizeof buffer - 1 : data_len;
 
@@ -70,51 +72,68 @@ public onSocketAnswer(Socket:id, const data[], data_len)
     }
     buffer[len] = '\0';
 
-    // Trim newline or carriage returns
+    // Remove any trailing \n or \r to sanitize input
     while (len > 0 && (buffer[len - 1] == '\n' || buffer[len - 1] == '\r')) {
         buffer[--len] = '\0';
     }
 
-    if (len == 0) return 1; // empty input
+    if (len == 0) return 1; // Ignore empty messages after trimming
 
-    // Check for colon separator
+    // Find the first colon (:) separator
     new colonPos = strfind(buffer, ":");
     if (colonPos == -1 || colonPos == 0 || colonPos >= MAX_CMD_LEN) {
-        printf("[SocketFS] Invalid format (no or bad colon): \"%s\"", buffer);
+        printf("[SocketFS] Invalid format or missing colon in: \"%s\"", buffer);
         return 1;
     }
 
-    // Extract command (everything before colon)
+    // Extract command (left side of colon)
     new command[MAX_CMD_LEN];
     strmid(command, buffer, 0, colonPos, sizeof command);
 
-    // Validate command: only alphanumerics
+    // Validate command: must only contain a-z, A-Z, 0-9 (no spaces or symbols)
     for (new i = 0; command[i] != '\0'; i++) {
         if (!(('a' <= command[i] <= 'z') || ('A' <= command[i] <= 'Z') || ('0' <= command[i] <= '9'))) {
-            printf("[SocketFS] Invalid command characters in: \"%s\"", command);
+            printf("[SocketFS] Invalid characters in command: \"%s\"", command);
             return 1;
         }
     }
 
-    // Extract params (everything after first colon)
+    // Extract parameters (right side of colon)
     new params[MAX_PARAMS_LEN];
-    strmid(params, buffer[colonPos + 1], 0, sizeof params);
+    // FIX: Use strmid from original buffer, not buffer[colonPos + 1]
+    strmid(params, buffer, colonPos + 1, strlen(buffer), sizeof params);
 
-    // Replace remaining colons in params with space
+    // Replace any remaining ":" or "%" in params for compatibility
     for (new i = 0; i < strlen(params); i++) {
         if (params[i] == ':') params[i] = ' ';
         if (params[i] == '%') params[i] = '#';
+        if (params[i] == '\n' || params[i] == '\r' || params[i] == '\t') params[i] = ' '; // safety
     }
 
+    // Trim trailing whitespace
+    new plen = strlen(params);
+    while (plen > 0 && params[plen - 1] <= ' ') { // ASCII <= space
+        params[--plen] = EOS;
+    }
 
-    if (strcmp(command, "ping", true) != 0) printf("[TCP CMD] Command: %s | Params: %s", command, params);
-    if (strcmp(command, "ping", true) == 0)
-    {
+    // Dummy fallback if empty
+    if (params[0] == EOS) {
+        format(params, sizeof(params), "\1");
+    }
+
+    // Debug print
+    if (strcmp(command, "ping", true) != 0)
+        printf("[TCP CMD] Command: %s | Params: %s", command, params);
+
+    // Handle ping separately
+    if (strcmp(command, "ping", true) == 0) {
         new response[] = "pong:\n";
         if (SocketHandle != Socket:INVALID_SOCKET && is_socket_valid(SocketHandle))
             socket_send(SocketHandle, response, strlen(response));
         return 1;
     }
+
+    // Call the actual handler in the main script
     CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
     return 1;
 }
