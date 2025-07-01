@@ -60,15 +60,15 @@ public OnFilterScriptInit()
 // === TCP Data Handler ===
 public onSocketAnswer(Socket:id, const data[], data_len)
 {
-    // Basic checks: valid socket, non-empty data
+    // 0) Basic checks: valid socket, non-empty data
     if (id != SocketHandle || data_len <= 0) return 1;
 
-    // Buffer the incoming data safely
+    // 1) Buffer the incoming data safely
     new buffer[512];
     new len = (data_len >= sizeof buffer - 1) ? sizeof buffer - 1 : data_len;
 
     for (new i = 0; i < len; i++) {
-        buffer[i] = data[i];
+    buffer[i] = data[i];
     }
     buffer[len] = '\0';
 
@@ -79,18 +79,20 @@ public onSocketAnswer(Socket:id, const data[], data_len)
 
     if (len == 0) return 1; // Ignore empty messages after trimming
 
-    // Find the first colon (:) separator
-    new colonPos = strfind(buffer, ":");
-    if (colonPos == -1 || colonPos == 0 || colonPos >= MAX_CMD_LEN) {
-        printf("[SocketFS] Invalid format or missing colon in: \"%s\"", buffer);
-        return 1;
+    // 2) Must start with '/'
+    if (buffer[0] != '/') return 1;
+
+    // 3) Extract command (after slash, up to first space or end)
+    new command[MAX_CMD_LEN];
+    new spacePos = strfind(buffer, " ");
+    if (spacePos == -1) {
+        // no params
+        strmid(command, buffer, 1, strlen(buffer), sizeof command);
+    } else {
+        strmid(command, buffer, 1, spacePos, sizeof command);
     }
 
-    // Extract command (left side of colon)
-    new command[MAX_CMD_LEN];
-    strmid(command, buffer, 0, colonPos, sizeof command);
-
-    // Validate command: must only contain a-z, A-Z, 0-9 (no spaces or symbols)
+    // 4) Validate command: must only contain a-z, A-Z, 0-9 (no spaces or symbols)
     for (new i = 0; command[i] != '\0'; i++) {
         if (!(('a' <= command[i] <= 'z') || ('A' <= command[i] <= 'Z') || ('0' <= command[i] <= '9'))) {
             printf("[SocketFS] Invalid characters in command: \"%s\"", command);
@@ -98,42 +100,40 @@ public onSocketAnswer(Socket:id, const data[], data_len)
         }
     }
 
-    // Extract parameters (right side of colon)
+    // 5) Extract params or default
     new params[MAX_PARAMS_LEN];
-    // FIX: Use strmid from original buffer, not buffer[colonPos + 1]
-    strmid(params, buffer, colonPos + 1, strlen(buffer), sizeof params);
-
-    // Replace any remaining ":" or "%" in params for compatibility
-    for (new i = 0; i < strlen(params); i++) {
-        if (params[i] == ':') params[i] = ' ';
-        if (params[i] == '%') params[i] = '#';
-        if (params[i] == '\n' || params[i] == '\r' || params[i] == '\t') params[i] = ' '; // safety
+    if (spacePos == -1) {
+        // no params → sentinel \1
+        params[0] = '\1';
+        params[1] = EOS;
+    } else {
+        // everything after the space
+        strmid(params, buffer, spacePos+1, strlen(buffer), sizeof params);
+        for (new i = 0; i < strlen(params); i++) {
+            if (params[i] == '%') params[i] = '#';
+            if (params[i] == '\n' || params[i] == '\r' || params[i] == '\t') params[i] = ' '; // safety
+        }
+        // trim any trailing whitespace
+        new plen = strlen(params);
+        while (plen>0 && params[plen-1] <= ' ') {
+            params[--plen] = EOS;
+        }
+        if (plen==0) {
+            params[0] = '\1';
+            params[1] = EOS;
+        }
     }
 
-    // Trim trailing whitespace
-    new plen = strlen(params);
-    while (plen > 0 && params[plen - 1] <= ' ') { // ASCII <= space
-        params[--plen] = EOS;
-    }
-
-    // Dummy fallback if empty
-    if (params[0] == EOS) {
-        format(params, sizeof(params), "\1");
-    }
-
-    // Debug print
-    if (strcmp(command, "ping", true) != 0)
-        printf("[TCP CMD] Command: %s | Params: %s", command, params);
-
-    // Handle ping separately
-    if (strcmp(command, "ping", true) == 0) {
+    // 6) log (except ping)
+    if (!strcmp(command, "ping", true)) {
         new response[] = "pong:\n";
         if (SocketHandle != Socket:INVALID_SOCKET && is_socket_valid(SocketHandle))
             socket_send(SocketHandle, response, strlen(response));
         return 1;
     }
+    printf("[TCP CMD] Command: %s | Params: %s", command, params);
 
-    // Call the actual handler in the main script
+    // 7) Dispatch to main script
     CallRemoteFunction("OnRemoteCommandReceived", "ss", command, params);
     return 1;
 }
@@ -221,12 +221,12 @@ public SendTCPResponse(const msg[])
 // === Shutdown ===
 public OnFilterScriptExit()
 {
+    KillTimer(ReconnectTimer);
     if (SocketHandle != Socket:INVALID_SOCKET)
     {
         socket_destroy(SocketHandle);
         SocketHandle = Socket:INVALID_SOCKET;
     }
-    KillTimer(ReconnectTimer);
     print("[SocketFS] Shutting down.");
     return 1;
 }

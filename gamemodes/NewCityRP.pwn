@@ -20225,7 +20225,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
         new message[128];
         if (sscanf(params, "ds[128]", id, message))
         {
-			return RespondToTCP(id, "Usage: pm:playerid:message");
+			return RespondToTCP(id, "Usage: /pm [playerid] [message]");
         }
 		if(!IsPlayerConnected(id)) return RespondToTCP(id, "error:The player specified is disconnected.");
 		SM(id, -1, "[Message From Webserver]: %s", message);
@@ -20235,7 +20235,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 		new text[128];
 		if(sscanf(params, "s[128]", text))
 		{
-			return RespondToTCP(0, "Usage: announce:message");
+			return RespondToTCP(0, "Usage: /announce [message]");
 		}
         SendClientMessageToAllEx(-1, "[Announcement From Webserver]: %s", text);
 		RespondToTCP(0, "success:Announcement sended");
@@ -20244,7 +20244,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 		new text[128];
 		if(sscanf(params, "s[128]", text))
 		{
-			return RespondToTCP(0, "Usage: rcon:command");
+			return RespondToTCP(0, "Usage: /rcon [command]");
 		}
         SendRconCommand(text);
 		RespondToTCP(0, "success:RCON command %s executed", params);
@@ -20266,7 +20266,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
         new id;
         if (sscanf(params, "i", id))
         {
-			return RespondToTCP(id, "Usage: sendtomall:playerid");
+			return RespondToTCP(id, "Usage: /sendtomall [playerid]");
         }
 		if(!IsPlayerConnected(id)) return RespondToTCP(id, "error:The player specified is disconnected.");
 		if(!IsPlayerSpawned(id))
@@ -20301,7 +20301,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
         new id;
         if (sscanf(params, "i", id))
         {
-			return RespondToTCP(id, "Usage: revive:playerid");
+			return RespondToTCP(id, "Usage: /revive [playerid]");
         }
 		if(!IsPlayerConnected(id)) return RespondToTCP(id, "error:The player specified is disconnected.");
 		if(!IsPlayerSpawned(id))
