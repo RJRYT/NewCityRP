@@ -23,7 +23,7 @@ new ReconnectAttempts = 0;
 // === Connection Logic ===
 stock bool:ConnectToTCPServer()
 {
-    SocketHandle = socket_create(TCP);
+    if (SocketHandle == Socket:INVALID_SOCKET) SocketHandle = socket_create(TCP);
     if (SocketHandle == Socket:INVALID_SOCKET)
     {
         print("[SocketFS] Failed to create socket");
@@ -40,6 +40,7 @@ stock bool:ConnectToTCPServer()
 
     print("[SocketFS] Connected to TCP server");
     ReconnectAttempts = 0;
+    KillTimer(ReconnectTimer);
     return true;
 }
 
@@ -51,9 +52,8 @@ public OnFilterScriptInit()
     if (!ConnectToTCPServer())
     {
         print("[SocketFS] Initial connection failed.");
+        ReconnectTimer = SetTimer("CheckConnection", RECONNECT_INTERVAL, true);
     }
-
-    ReconnectTimer = SetTimer("CheckConnection", RECONNECT_INTERVAL, true);
     return 1;
 }
 
@@ -150,6 +150,8 @@ public onSocketClose(Socket:id)
             socket_destroy(SocketHandle);
             SocketHandle = Socket:INVALID_SOCKET;
         }
+
+        ReconnectTimer = SetTimer("CheckConnection", RECONNECT_INTERVAL, true);
     }
     return 1;
 }
@@ -216,7 +218,6 @@ public SendTCPResponse(const msg[])
 
     return 1;
 }
-
 
 // === Shutdown ===
 public OnFilterScriptExit()
