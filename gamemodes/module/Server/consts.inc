@@ -5,7 +5,7 @@ new const CommandAccessList[][] =
 	{"Cruz_Annan"},
     {"Debil_Debin"},
     {"john_Loko"},
-    {"Mr_Dinkan"},
+    {"Raju_Annan"},
     {"Starlord_Ak"}
 };
 

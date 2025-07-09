@@ -20928,6 +20928,7 @@ public OnGameModeInit()
 	// #include "module/Map/Harvest.inc"
 	// #include "module/Map/tvagh.inc"
 	#include "module/Map/miningNew.inc"
+	#include "module/Map/NcrpStage.inc"
 
 	#include library\MAP\bank
 	#include library\MAP\bankparking
@@ -24420,6 +24421,10 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 	    	SetScriptHealth(playerid, 0.0);
 		}
 	}
+	if(areaid == SoundArea)
+    {
+        StopAudioStreamForPlayer(playerid);
+    }
 	return 1;
 }
 
@@ -33986,6 +33991,82 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	}
 	////////////////////////////////////////end of hoods///////////
 	////////////////////////////////////////admin menu///////////
+
+	if(dialogid == DIALOG_STAGE){
+		if (response)
+		switch (listitem)
+	    {
+	        case 0:
+	        {
+	            ShowPlayerDialog(playerid, DIALOG_STAGE_THEME, DIALOG_STYLE_LIST, "NEW CITY ADMIN MENU", "1.THEME\n2.THEME\n3.THEME\n4.THEME\n5.THEME\n6.THEME\n7.THEME","SELECT","BACK");
+	        }
+	        case 1:
+	        {
+	            ShowPlayerDialog(playerid, DIALOG_STAGE_SONG, DIALOG_STYLE_LIST, "NEW CITY ADMIN MENU", "SONG LINK\n1.BACKGROUND\n2.BACKGROUND\nSTOP MUSIC","SELECT","BACK");
+	        }
+        }
+	}
+	if(dialogid == DIALOG_STAGE_THEME){
+		if (response)
+		{
+			 switch (listitem)
+	    {
+	        case 0:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 14808, "lee_strip2", "strip_neon_Curtain", 0x00000000);
+			     }
+	        }
+	        case 1:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 8589, "lwbldstuff03", "filmcase01_64", 0x00000000);
+			     }
+	        }
+	        case 2:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_bar_wall1", 0x00000000);
+			     }
+	        }
+	        case 3:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "mirror_ref1", 0x00000000);
+			     }
+	        }
+	        case 4:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_podium2", 0x00000000);
+			     }
+	        }
+	        case 5:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			          SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon05_LAwN", 0x00000000);
+			     }
+	        }
+	        case 6:
+	        {
+	             for(new i = 0; i< 24; i++)
+			     {
+			        SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon02_LAwN", 0x00000000);
+			     }
+	        }
+		}
+		AnniversaryMenu(playerid);
+		}
+		else{
+			AnniversaryMenu(playerid);
+		}
+	}
 	if(dialogid == DIALOG_ADMINPANEL_HOME){
 		if (response)
 		{
@@ -49294,6 +49375,72 @@ CMD:pdtakeimp(playerid, params[])
 	mysql_tquery(connectionID, queryBuffer, "OnQueryFinished", "ii", THREAD_LIST_ALLIMPOUNDVEHICLES, playerid);
     return 1;
 }
+
+//stage
+CMD:stext(playerid, params[])
+{
+   if (PI[playerid][pAdmin] < 7)
+   return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+	
+
+   new Text[64], color, option;
+   if (sscanf(params, "iis[64]", option, color, Text))
+	    return SCM(playerid, COLOR_SYNTAX, "Error");
+	
+   if(option == 1)
+   {
+       if(color == 1)
+	       SetDynamicObjectMaterialText(AnnText[0], 0, Text, 70, "Arial", 20, 0, 0xFFF00000, 0x00000000, 1);
+	   else if(color == 2)
+	       SetDynamicObjectMaterialText(AnnText[0], 0, Text, 70, "Arial", 20, 0, 0x00000000, 0x00000000, 1);
+	   else if(color == 3)
+	       SetDynamicObjectMaterialText(AnnText[0], 0, Text, 70, "Arial", 20, 0, 0xFFFF000, 0x00000000, 1);
+   }
+   else if(option == 2)
+   {
+       if(color == 1)
+	       SetDynamicObjectMaterialText(AnnText[1], 0, Text, 70, "Arial", 20, 0, 0xFFF00000, 0x00000000, 1);
+	   else if(color == 2)
+	       SetDynamicObjectMaterialText(AnnText[1], 0, Text, 70, "Arial", 20, 0, 0x00000000, 0x00000000, 1);
+	   else if(color == 3)
+	       SetDynamicObjectMaterialText(AnnText[1], 0, Text, 70, "Arial", 20, 0, 0xFFFF0000, 0x00000000, 1);
+   }
+   else if(option == 3)
+   {
+       if(color == 1)
+	       SetDynamicObjectMaterialText(AnnText[2], 0, Text, 70, "Arial", 20, 0, 0xFFF00000, 0x00000000, 1);
+	   else if(color == 2)
+	       SetDynamicObjectMaterialText(AnnText[2], 0, Text, 70, "Arial", 20, 0, 0x00000000, 0x00000000, 1);
+	   else if(color == 3)
+	       SetDynamicObjectMaterialText(AnnText[2], 0, Text, 70, "Arial", 20, 0, 0xFFFF0000, 0x00000000, 1);
+   }
+   else if(option == 4)
+   {
+       if(color == 1)
+	       SetDynamicObjectMaterialText(AnnText[3], 0, Text, 70, "Arial", 20, 0, 0xFFF00000, 0x00000000, 1);
+	   else if(color == 2)
+	       SetDynamicObjectMaterialText(AnnText[3], 0, Text, 70, "Arial", 20, 0, 0xFFFF00, 0x00000000, 1);
+	   else if(color == 3)
+	       SetDynamicObjectMaterialText(AnnText[3], 0, Text, 70, "Arial", 20, 0, 0x33FF33, 0x00000000, 1);
+   }
+   else{
+       return SCM(playerid, COLOR_SYNTAX, "Error.");
+   }
+   return 1;
+}
+
+CMD:stage(playerid, params[])
+{
+   if (PI[playerid][pAdmin] < 7)
+   return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+	AnniversaryMenu(playerid);
+  	return 1;
+}
+stock AnniversaryMenu(playerid)
+{
+	ShowPlayerDialog(playerid, DIALOG_STAGE, DIALOG_STYLE_LIST, "NEW CITY ADMIN MENU", "STAGE THEME\nSONG","SELECT","BACK");
+}
+
 CMD:inv(playerid, params[])
 {
    OpenInventory(playerid);
@@ -52362,7 +52509,7 @@ CMD:accept(playerid, params[])
 	return 1;
 }
 
-CMD:sa(playerid, params[])
+CMD:saa(playerid, params[])
 {
 	if(PI[playerid][pAdmin] < 7)
 	{
@@ -69988,7 +70135,7 @@ CMD:anticheat(playerid, params[])
 	return 1;
 }
 
-CMD:san(playerid, params[])
+CMD:sa(playerid, params[])
 {
 	return callcmd::stopanim(playerid, params);
 }
@@ -75590,6 +75737,13 @@ CMD:undeploy(playerid, params[])
 	SCM(playerid, COLOR_SYNTAX, "You are not in range of any deployed objects.");
 	return 1;
 }
+
+CMD:gbk(playerid, params[])
+{
+
+	return callcmd::gbackup(playerid, params);
+}
+
 
 CMD:gbackup(playerid, params[])
 {
@@ -83183,16 +83337,27 @@ public OnPlayerFakeKill(playerid)
     return 1; 
 } 
 
+// public OnPlayerFakeConnect(playerid) 
+// { 
+//     KickPlayer(playerid);
+// 	new string[128];
+// 	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked by Anticheat. Reason: Fake Connecting.\n```", PI[playerid][pUsername], playerid);
+//     SendMessageToDiscord(Dcc_CheatLog, string);
+// 	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] was kicked by Anticheat. Reason: Fake Connecting.", GetRPName(playerid), playerid);
+// 	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked by Anticheat. Reason: Fake Connecting.");
+//     return 1; 
+// } 
+
 public OnPlayerFakeConnect(playerid) 
 { 
-    KickPlayer(playerid);
+    // KickPlayer(playerid);
 	new string[128];
-	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has been kicked by Anticheat. Reason: Fake Connecting.\n```", PI[playerid][pUsername], playerid);
+	format(string, sizeof(string), " ```\nAdmWarning: %s[%i] has Connecting as Fake Connecting.\n```", PI[playerid][pUsername], playerid);
     SendMessageToDiscord(Dcc_CheatLog, string);
-	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] was kicked by Anticheat. Reason: Fake Connecting.", GetRPName(playerid), playerid);
-	SendClientMessage(playerid, COLOR_WHITE, "You have been kicked by Anticheat. Reason: Fake Connecting.");
+	SAM(COLOR_YELLOW, "AdmWarning: %s[%i] has Connecting as Fake Connecting", GetRPName(playerid), playerid);
+	//SendClientMessage(playerid, COLOR_WHITE, "You have been kicked by Anticheat. Reason: Fake Connecting.");
     return 1; 
-} 
+}
 
 stock SobeitUser(playerid)
 {
