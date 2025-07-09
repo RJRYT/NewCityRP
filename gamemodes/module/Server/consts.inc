@@ -66,14 +66,17 @@ new const Float:AnnChairPos[][] =
      { -17.7, 2514.8, 16.5 },
      { -17.8, 2517.9, 16.5 },
      { -17.6, 2520.8, 16.5 },
-     { -17.8, 2523.8, 16.5 }
+     { -17.8, 2523.8, 16.5 },
+     { 1220.8, -1354.2, 12.9}
 };
 
 
 
 new const RandomSong[][] =
 {
-	"http://"SERVER_MUSIC_URL"/music/kalame.mp3"
+	"http://"SERVER_MUSIC_URL"/music/kalame.mp3",
+	"http://"SERVER_MUSIC_URL"/music/kadalamma.mp3"
+
 };
 new ServerRandomNameCounter = 0;
 new const RandomServerNames[][] =
