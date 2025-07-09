@@ -40,7 +40,6 @@ new  stagesmoke[18];
 new AnnText[4];
 new StageScreen[24];
 new SoundArea;
-new StageSong[120];
 
 //Custom damage feed 
 new bool:gl_DamageTaken[MAX_PLAYERS] = {false,...};
