@@ -26000,6 +26000,19 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		    SCM(playerid, COLOR_GRAD2, "You have bought street foods for $50");
 	    }
 	}
+	//stage
+	if(newkeys & KEY_SECONDARY_ATTACK)
+	{
+	    for(new i = 0; i < sizeof(AnnChairPos); i ++)
+		{
+		    if(IsPlayerInRangeOfPoint(playerid, 1.0, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]))
+		    {
+		    	SetPlayerPos(playerid, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]);
+		        SetPlayerFacingAngle(playerid, 90);
+		        ApplyAnimationEx(playerid, "ped", "SEAT_down", 4.0, 0, 0, 0, 1, 1);
+		    }
+		}
+	}
 	//  ==========  ALL KEY BINDS FOR KEY Y ============ //
 	if(newkeys & KEY_YES)
 	{
