@@ -14845,6 +14845,28 @@ FUNCTION:Songs_FetchListG(index, response_code, data[])
     }
 }
 
+FUNCTION:Songs_FetchList_Stage(index, response_code, data[])
+{
+    if(response_code == 200)
+    {
+        new buffer[2048];
+        strcpy(buffer, data);
+
+        new pos;
+        while((pos = strfind(buffer, "<br>")) != -1)
+        {
+            strdel(buffer, pos, pos + 4); // Delete "<br>" (4 characters)
+            strins(buffer, "\n", pos);    // Insert newline
+        }
+
+        ShowPlayerDialog(index, DIALOG_STAGE_SONGS, DIALOG_STYLE_LIST, "SONGS LIST", buffer, "Select", "Cancel");
+    }
+    else
+    {
+        SM(index, COLOR_RED, "The music database is currently not available. (error %i)", response_code);
+    }
+}
+
 
 FUNCTION:Songs_FetchList(index, response_code, data[])
 {
@@ -25978,6 +26000,19 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		    SCM(playerid, COLOR_GRAD2, "You have bought street foods for $50");
 	    }
 	}
+	//stage
+	if(newkeys & KEY_SECONDARY_ATTACK)
+	{
+	    for(new i = 0; i < sizeof(AnnChairPos); i ++)
+		{
+		    if(IsPlayerInRangeOfPoint(playerid, 1.0, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]))
+		    {
+		    	SetPlayerPos(playerid, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]);
+		        SetPlayerFacingAngle(playerid, 90);
+		        ApplyAnimationEx(playerid, "ped", "SEAT_down", 4.0, 0, 0, 0, 1, 1);
+		    }
+		}
+	}
 	//  ==========  ALL KEY BINDS FOR KEY Y ============ //
 	if(newkeys & KEY_YES)
 	{
@@ -33998,13 +34033,29 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	    {
 	        case 0:
 	        {
-	            ShowPlayerDialog(playerid, DIALOG_STAGE_THEME, DIALOG_STYLE_LIST, "NEW CITY ADMIN MENU", "1.THEME\n2.THEME\n3.THEME\n4.THEME\n5.THEME\n6.THEME\n7.THEME","SELECT","BACK");
+	            ShowPlayerDialog(playerid, DIALOG_STAGE_THEME, DIALOG_STYLE_LIST, "NEW CITY STAGE MENU", "1.THEME\n2.THEME\n3.THEME\n4.THEME\n5.THEME\n6.THEME\n7.THEME","SELECT","BACK");
 	        }
 	        case 1:
 	        {
-	            ShowPlayerDialog(playerid, DIALOG_STAGE_SONG, DIALOG_STYLE_LIST, "NEW CITY ADMIN MENU", "SONG LINK\n1.BACKGROUND\n2.BACKGROUND\nSTOP MUSIC","SELECT","BACK");
+	            ShowPlayerDialog(playerid, DIALOG_STAGE_SONG, DIALOG_STYLE_LIST, "NEW CITY STAGE MENU", "PLAY MUSIC\nSTOP MUSIC","SELECT","BACK");
 	        }
         }
+	}
+	if(dialogid == DIALOG_STAGE_SONG){
+		if (response)
+		{
+			switch (listitem)
+			{
+				case 0:
+				{
+					HTTP(playerid, HTTP_GET, SERVER_FETCH_URL, "", "Songs_FetchList_Stage");
+				}
+				case 1:
+				{
+					
+				}
+		}
+		}
 	}
 	if(dialogid == DIALOG_STAGE_THEME){
 		if (response)
@@ -37867,6 +37918,31 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
 		        		PlayAudioStreamForPlayer(i, url);
 		             	SM(i, SERVER_COLOR, "> Now the song %s is playing.", inputtext);
+		            }
+		        }
+		    }
+		}
+		case DIALOG_STAGE_SONGS:
+		{
+		    if(response)
+		    {
+		        SMA(SERVER_COLOR, "Eent Manage: "GREEN"A manager is started the stage music playback.");
+				if(strfind(inputtext, " ", true) != -1) {
+					strdel(inputtext, 0, 1);
+				}
+		        foreach(new i : Player)
+		        {
+		            if(!PI[i][pToggleMusic])
+		            {
+						if(IsPlayerInDynamicArea(i, SoundArea, 0))
+				     	{
+						new url[128];
+
+				        format(url, sizeof(url), "http://%s/music/%s", SERVER_MUSIC_URL, inputtext);
+		        		PlayAudioStreamForPlayer(i, url);
+				        ClearChat(i);
+				    	}
+		               
 		            }
 		        }
 		    }
@@ -49377,6 +49453,155 @@ CMD:pdtakeimp(playerid, params[])
 }
 
 //stage
+CMD:esmoke(playerid, params[])
+{
+    if (PI[playerid][pAdmin] < 7)
+	    return SCM(playerid, COLOR_RED,  "You don't have permission to use this command.");
+
+    if(stagesmoke[0] != INVALID_OBJECT_ID)
+       return SCM(playerid, COLOR_RED,  "You Need dsmoke first.");
+
+    new option;
+    if (sscanf(params, "i", option))
+	    return SCM(playerid,COLOR_WHITE, "1 or 2 or 3 or 4");
+	
+	if(option ==1)
+	{
+	    stagesmoke[0] = CreateDynamicObject(18687, -17.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[1] = CreateDynamicObject(18687, -17.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[2] = CreateDynamicObject(18687, -22.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[3] = CreateDynamicObject(18687, -22.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[4] = CreateDynamicObject(18687, -27.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[5] = CreateDynamicObject(18687, -27.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[6] = CreateDynamicObject(18687, -32.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[7] = CreateDynamicObject(18687, -32.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[8] = CreateDynamicObject(18687, -36.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[9] = CreateDynamicObject(18687, -36.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[10] = CreateDynamicObject(18687, -39.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[11] = CreateDynamicObject(18687, -39.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[12] = CreateDynamicObject(18687, -41.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[13] = CreateDynamicObject(18687, -41.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[14] = CreateDynamicObject(18687, -44.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[15] = CreateDynamicObject(18687, -44.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[16] = CreateDynamicObject(18687, -46.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[17] = CreateDynamicObject(18687, -46.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	}
+	else if(option ==2)
+	{
+	    stagesmoke[0] = CreateDynamicObject(18730, -17.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[1] = CreateDynamicObject(18730, -17.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[2] = CreateDynamicObject(18730, -22.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[3] = CreateDynamicObject(18730, -22.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[4] = CreateDynamicObject(18730, -27.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[5] = CreateDynamicObject(18730, -27.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[6] = CreateDynamicObject(18730, -32.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[7] = CreateDynamicObject(18730, -32.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[8] = CreateDynamicObject(18730, -36.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[9] = CreateDynamicObject(18730, -36.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[10] = CreateDynamicObject(18730, -39.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[11] = CreateDynamicObject(18730, -39.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[12] = CreateDynamicObject(18730, -41.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[13] = CreateDynamicObject(18730, -41.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[14] = CreateDynamicObject(18730, -44.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[15] = CreateDynamicObject(18730, -44.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[16] = CreateDynamicObject(18730, -46.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[17] = CreateDynamicObject(18730, -46.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	}
+	else if(option ==3)
+	{
+	    stagesmoke[0] = CreateDynamicObject(18725, -17.200408, 2511.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[1] = CreateDynamicObject(18725, -17.200408, 2501.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[2] = CreateDynamicObject(18725, -22.200408, 2511.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[3] = CreateDynamicObject(18725, -22.200408, 2501.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[4] = CreateDynamicObject(18725, -27.200408, 2511.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[5] = CreateDynamicObject(18725, -27.200408, 2501.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[6] = CreateDynamicObject(18725, -32.200408, 2511.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[7] = CreateDynamicObject(18725, -32.200408, 2501.074951, 15.974370, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[8] = CreateDynamicObject(18725, -36.950408, 2500.475097, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[9] = CreateDynamicObject(18725, -36.950408, 2511.625244, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[10] = CreateDynamicObject(18725, -39.450408, 2500.475097, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[11] = CreateDynamicObject(18725, -39.450408, 2511.625244, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[12] = CreateDynamicObject(18725, -41.950408, 2500.475097, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[13] = CreateDynamicObject(18725, -41.950408, 2511.625244, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[14] = CreateDynamicObject(18725, -44.450408, 2500.475097, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[15] = CreateDynamicObject(18725, -44.450408, 2511.625244, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[16] = CreateDynamicObject(18725, -46.950408, 2500.475097, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[17] = CreateDynamicObject(18725, -46.950408, 2511.625244, 16.974369, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	}
+	else if(option ==4)
+	{
+	    stagesmoke[0] = CreateDynamicObject(18694, -17.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[1] = CreateDynamicObject(18694, -17.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[2] = CreateDynamicObject(18694, -22.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[3] = CreateDynamicObject(18694, -22.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[4] = CreateDynamicObject(18694, -27.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[5] = CreateDynamicObject(18694, -27.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[6] = CreateDynamicObject(18694, -32.200408, 2511.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[7] = CreateDynamicObject(18694, -32.200408, 2501.074951, 15.974370, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[8] = CreateDynamicObject(18694, -36.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[9] = CreateDynamicObject(18694, -36.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[10] = CreateDynamicObject(18694, -39.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[11] = CreateDynamicObject(18694, -39.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[12] = CreateDynamicObject(18694, -41.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[13] = CreateDynamicObject(18694, -41.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[14] = CreateDynamicObject(18694, -44.450408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[15] = CreateDynamicObject(18694, -44.450408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[16] = CreateDynamicObject(18694, -46.950408, 2500.475097, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	    stagesmoke[17] = CreateDynamicObject(18694, -46.950408, 2511.625244, 16.974369, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00); 
+	}
+	else{
+	   SCM(playerid, COLOR_RED, "Error");
+	}
+    return 1;
+}
+CMD:dsmoke(playerid, params[])
+{
+    if (PI[playerid][pAdmin] < 7)
+	    return SCM(playerid, COLOR_RED,  "You don't have permission to use this command.");
+
+    if(stagesmoke[0] == INVALID_OBJECT_ID)
+       return SCM(playerid, COLOR_RED,  "Thre is no smoke effect.");
+
+    for(new i = 0;i <18;i++)
+    {
+        DestroyDynamicObject(stagesmoke[i]);
+        stagesmoke[i] = INVALID_OBJECT_ID;
+    }
+    return 1;
+}
+CMD:cscreen(playerid, params[])
+{
+   new option;
+   if (sscanf(params, "i", option))
+	    return SCM(playerid,COLOR_WHITE, "1 or 2 or 3");
+	
+   if(option ==1)
+   {
+	   for(new i = 0; i< 24; i++)
+	   {
+	        SetDynamicObjectMaterial(StageScreen[i], 0, 14808, "lee_strip2", "strip_neon_Curtain", 0x00000000);
+	   }
+   }
+   else if(option ==2)
+   {
+	   for(new i = 0; i< 24; i++)
+	   {
+	        SetDynamicObjectMaterial(StageScreen[i], 0, 8589, "lwbldstuff03", "filmcase01_64", 0x00000000);
+	   }
+   }
+   else if(option ==3)
+   {
+	   for(new i = 0; i< 24; i++)
+	   {
+	        SetDynamicObjectMaterial(StageScreen[i], 0, 18065, "ab_sfammumain", "ab_sfammumain", 0x00000000);
+	   }
+   }
+   else
+   {
+        SCM(playerid, COLOR_RED, "Error");
+   }
+   return 1;
+}
 CMD:stext(playerid, params[])
 {
    if (PI[playerid][pAdmin] < 7)
@@ -49428,6 +49653,7 @@ CMD:stext(playerid, params[])
    }
    return 1;
 }
+
 
 CMD:stage(playerid, params[])
 {
@@ -54190,6 +54416,17 @@ CMD:gsongs(playerid)
 	HTTP(playerid, HTTP_GET, SERVER_FETCH_URL, "", "Songs_FetchListG");
    	SCM(playerid, COLOR_SYNTAX, "Fetching...");
  	return 1;
+}
+
+CMD:stagesongs(playerid)
+{
+	if(PI[playerid][pAdmin] < 7)
+	{
+		return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	
+	HTTP(playerid, HTTP_GET, SERVER_FETCH_URL, "", "Songs_FetchList_Stage");
+	return 1;
 }
 
 CMD:songs(playerid)
