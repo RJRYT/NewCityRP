@@ -34009,59 +34009,59 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	if(dialogid == DIALOG_STAGE_THEME){
 		if (response)
 		{
-			 switch (listitem)
-	    {
-	        case 0:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 14808, "lee_strip2", "strip_neon_Curtain", 0x00000000);
-			     }
-	        }
-	        case 1:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 8589, "lwbldstuff03", "filmcase01_64", 0x00000000);
-			     }
-	        }
-	        case 2:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_bar_wall1", 0x00000000);
-			     }
-	        }
-	        case 3:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "mirror_ref1", 0x00000000);
-			     }
-	        }
-	        case 4:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_podium2", 0x00000000);
-			     }
-	        }
-	        case 5:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			          SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon05_LAwN", 0x00000000);
-			     }
-	        }
-	        case 6:
-	        {
-	             for(new i = 0; i< 24; i++)
-			     {
-			        SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon02_LAwN", 0x00000000);
-			     }
-	        }
-		}
-		AnniversaryMenu(playerid);
+			switch (listitem)
+			{
+				case 0:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 14808, "lee_strip2", "strip_neon_Curtain", 0x00000000);
+					}
+				}
+				case 1:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 8589, "lwbldstuff03", "filmcase01_64", 0x00000000);
+					}
+				}
+				case 2:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_bar_wall1", 0x00000000);
+					}
+				}
+				case 3:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "mirror_ref1", 0x00000000);
+					}
+				}
+				case 4:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 14832, "lee_stripclub", "Strip_podium2", 0x00000000);
+					}
+				}
+				case 5:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon05_LAwN", 0x00000000);
+					}
+				}
+				case 6:
+				{
+					for(new i = 0; i< 24; i++)
+					{
+						SetDynamicObjectMaterial(StageScreen[i], 0, 5998, "sunstr_lawn", "neon02_LAwN", 0x00000000);
+					}
+				}
+			}
+			AnniversaryMenu(playerid);
 		}
 		else{
 			AnniversaryMenu(playerid);
@@ -49431,8 +49431,7 @@ CMD:stext(playerid, params[])
 
 CMD:stage(playerid, params[])
 {
-   if (PI[playerid][pAdmin] < 7)
-   return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
+   	if (PI[playerid][pAdmin] < 7) return SCM(playerid, COLOR_SYNTAX, "You don't have permission to use this command.");
 	AnniversaryMenu(playerid);
   	return 1;
 }
