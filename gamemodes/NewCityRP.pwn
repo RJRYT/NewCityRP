@@ -22934,7 +22934,6 @@ public OnCancelDynamicTextDraw(playerid)
 	if(GetPVarInt(playerid, "PlayerOnBank") == 1) HideBank(playerid);
 	if(GetPVarInt(playerid, "PlayerOnBankLogin") == 1) HideBank1(playerid);
 	if(UsingDriversTest[playerid]) DrivingTest(playerid);
-	if(Bit_State(arrPlayerBits[playerid], phone_bitState)) ShowNotification(playerid, "Alert", "~y~Your cursor is disabled. ~n~~w~Use ~r~/cursor~w~ or press ~r~F~w~ to get cursor back");
     return 0;
 }
 public OnClickDynamicTextDraw(playerid, Text:textid)
