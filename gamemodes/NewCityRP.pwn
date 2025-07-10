@@ -8622,6 +8622,7 @@ stock HideGPSTextdraw(playerid) {
 	PlayerTextDrawHide(playerid, p_GpsHUD[playerid]);
 }
 stock ShowStonedTextdraw(playerid) {
+	HideStonedTextdraw(playerid);
 	DrugUseEffect[playerid] = CreatePlayerTextDraw(playerid, 295.000000, -46.000000, "_");
 	PlayerTextDrawFont(playerid, DrugUseEffect[playerid], 1);
 	PlayerTextDrawLetterSize(playerid, DrugUseEffect[playerid], 0.658333, 66.899993);
@@ -12818,39 +12819,17 @@ FUNCTION:FoodTimer()
 		{
     		if(PI[i][pThirst] < 6)
 			{
-				if(gWorldTime < 8){
-				    SetPlayerWeather(i, 111);
-				}
-				if(gWorldTime > 19){
-				    SetPlayerWeather(i, 620);
-				}
-				if(gWorldTime > 8 && gWorldTime < 13){
-				    SetPlayerWeather(i, 620);
-				}
-                if(gWorldTime > 12 && gWorldTime < 20){
-				    SetPlayerWeather(i, 234);
-				}
+				ShowStonedTextdraw(i);
 				GameTextForPlayer(i, "~r~You are thirsty", 1000, 1);
 			}
 			else if(PI[i][pHunger] < 6)
 			{
-	            if(gWorldTime < 8){
-				    SetPlayerWeather(i, 111);
-				}
-				if(gWorldTime > 19){
-				    SetPlayerWeather(i, 620);
-				}
-				if(gWorldTime > 8 && gWorldTime < 13){
-				    SetPlayerWeather(i, 620);
-				}
-                if(gWorldTime > 12 && gWorldTime < 20){
-				    SetPlayerWeather(i, 234);
-				}
+	            ShowStonedTextdraw(i);
 				GameTextForPlayer(i, "~r~You are hungry", 1000, 1);
 			}
 			else
 			{
-			    SetPlayerWeather(i, gWeather);
+				HideStonedTextdraw(i);
 			}
 		}
 	}
@@ -16819,6 +16798,10 @@ FUNCTION:OnAdminCreateGSstation(playerid, gsid, Float:x, Float:y, Float:z, Float
     
     GSInfo[gsid][gsStock] = 0;
     GSInfo[gsid][gsPrice] = 0;
+    GSInfo[gsid][gsCash] = 0;
+
+	strcpy(GSInfo[gsid][gsOwner], "The State");
+	GSInfo[gsid][gsOwnerID] = 0;
     
 	ReloadGSstation(gsid);
 	SM(playerid, COLOR_GREY, "FUEL STATION [%i] CREATED AT  %.1f, %.1f, %.1f.", gsid, x, y, z);
@@ -22634,79 +22617,80 @@ public OnPlayerEnterCheckpoint(playerid)
 	}
 
 	//carrob
-	if (PlayerRobberyData[playerid][robbedVehicle] == INVALID_VEHICLE_ID) {
-		return 1; 
+	if(PlayerRobberyData[playerid][robstarted]) {
+		if (PlayerRobberyData[playerid][robbedVehicle] == INVALID_VEHICLE_ID) {
+			return 1; 
+		}
+
+		new sellIndex = PlayerRobberyData[playerid][checkpointIndex];
+		new Float:checkpointX = RobVehicleSell[sellIndex][0];
+		new Float:checkpointY = RobVehicleSell[sellIndex][1];
+		new Float:checkpointZ = RobVehicleSell[sellIndex][2];
+
+		new Float:cash = RobVehicleSell[sellIndex][3];
+
+
+		new Float:playerX, Float:playerY, Float:playerZ;
+		GetPlayerPos(playerid, playerX, playerY, playerZ);
+
+		new robberyStartTime = PlayerRobberyData[playerid][robberyTime]; 
+		new currentTime = GetTickCount();
+
+
+
+		if ((currentTime - robberyStartTime) > 1800000) {
+			if(PlayerRobberyData[playerid][robgpstaked] == 1){
+				PhoneInfo[playerid][PhLocation] = 1;
+				PlayerRobberyData[playerid][robgpstaked] = 0;
+			}
+				
+			return SCM(playerid, COLOR_RED, "Robbery time expired! Please start a new robbery.");
+		}
+
+		if (IsPlayerInRangeOfPoint(playerid, 5.0, checkpointX, checkpointY, checkpointZ)) {
+			new vehicleID = GetPlayerVehicleID(playerid);
+			if (vehicleID == PlayerRobberyData[playerid][robbedVehicle]) {
+				GivePlayerDirtyCash(playerid, floatround(cash)); 
+				SM(playerid, COLOR_GREEN, "Robbery completed!");
+
+				foreach (new i : Player) {
+				if (IsLawEnforcement(i)) {
+					SCM(i, COLOR_ROYALBLUE, "HQ: The car robbery has been completed.");
+				}
+				}
+				if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
+					DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
+				}
+
+				PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
+				PlayerRobberyData[playerid][checkpointIndex] = -1;
+
+				DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
+				PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
+				SetTimerEx("carrobfinished", 1800000, false, "i", playerid);
+
+				if(PlayerRobberyData[playerid][robgpstaked] == 1){
+				PhoneInfo[playerid][PhLocation] = 1;
+				PlayerRobberyData[playerid][robgpstaked] = 0;
+				}
+					
+
+
+				DisablePlayerCheckpoint(playerid); 
+			} else {
+				SCM(playerid, COLOR_RED, "This is not the robbed vehicle! Please return the correct car.");
+			}
+		} else {
+			if(PlayerRobberyData[playerid][robstarted] == 1){
+				SCM(playerid, COLOR_RED, "This is the wrong location!");
+
+				SetPlayerCheckpoint(playerid, checkpointX, checkpointY, checkpointZ, 5.0);
+				SCM(playerid, COLOR_YELLOW, "Return to the correct checkpoint to complete the robbery.");
+			}
+		}
 	}
-
-	new sellIndex = PlayerRobberyData[playerid][checkpointIndex];
-	new Float:checkpointX = RobVehicleSell[sellIndex][0];
-	new Float:checkpointY = RobVehicleSell[sellIndex][1];
-	new Float:checkpointZ = RobVehicleSell[sellIndex][2];
-
-	new Float:cash = RobVehicleSell[sellIndex][3];
-
-
-	new Float:playerX, Float:playerY, Float:playerZ;
-	GetPlayerPos(playerid, playerX, playerY, playerZ);
-
-	new robberyStartTime = PlayerRobberyData[playerid][robberyTime]; 
-	new currentTime = GetTickCount();
-
-
-
-	if ((currentTime - robberyStartTime) > 1800000) {
-	if(PlayerRobberyData[playerid][robgpstaked] == 1){
-			PhoneInfo[playerid][PhLocation] = 1;
-			PlayerRobberyData[playerid][robgpstaked] = 0;
-		}
-			
-    return SCM(playerid, COLOR_RED, "Robbery time expired! Please start a new robbery.");
-	}
-
-	if (IsPlayerInRangeOfPoint(playerid, 5.0, checkpointX, checkpointY, checkpointZ)) {
-    new vehicleID = GetPlayerVehicleID(playerid);
-    if (vehicleID == PlayerRobberyData[playerid][robbedVehicle]) {
-        GivePlayerDirtyCash(playerid, floatround(cash)); 
-        SM(playerid, COLOR_GREEN, "Robbery completed!");
-
-        foreach (new i : Player) {
-		if (IsLawEnforcement(i)) {
-			SCM(i, COLOR_ROYALBLUE, "HQ: The car robbery has been completed.");
-		}
-		}
-		if (PlayerRobberyData[playerid][robbedVehicle] != INVALID_VEHICLE_ID) {
-			DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
-		}
-
-		PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
-		PlayerRobberyData[playerid][checkpointIndex] = -1;
-
-		DestroyVehicle(PlayerRobberyData[playerid][robbedVehicle]);
-		PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
-		SetTimerEx("carrobfinished", 1800000, false, "i", playerid);
-
-		if(PlayerRobberyData[playerid][robgpstaked] == 1){
-		PhoneInfo[playerid][PhLocation] = 1;
-		PlayerRobberyData[playerid][robgpstaked] = 0;
-		}
-			
-
-
-        DisablePlayerCheckpoint(playerid); 
-    } else {
-        SCM(playerid, COLOR_RED, "This is not the robbed vehicle! Please return the correct car.");
-    }
-	} else {
-	if(PlayerRobberyData[playerid][robstarted] == 1){
-    SCM(playerid, COLOR_RED, "This is the wrong location!");
-
-    SetPlayerCheckpoint(playerid, checkpointX, checkpointY, checkpointZ, 5.0);
-    SCM(playerid, COLOR_YELLOW, "Return to the correct checkpoint to complete the robbery.");
-	}
-	}
-
 	return 1;
-	}
+}
 
 public OnPlayerPickUpDynamicPickup(playerid, pickupid)
 {
