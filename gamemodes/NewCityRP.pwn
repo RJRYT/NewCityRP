@@ -25544,11 +25544,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
        }    
     }
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && IsPlayerAndroid(playerid))
-	{
-	    OpenInventory(playerid);
-		ShowDroppedItems(playerid);
-	}
+	// if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && IsPlayerAndroid(playerid))
+	// {
+	//     OpenInventory(playerid);
+	// 	ShowDroppedItems(playerid);
+	// }
 	//  ==========  ALL KEY BINDS FOR KEY FORWARD ============ //
 	if(newkeys & KEY_VEHICLE_FORWARD && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
     { // modify the speed only if player is pressing the forward key without the brake or handbrake.
