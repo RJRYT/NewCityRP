@@ -224,3 +224,15 @@
 - Mobile shop mapping added
 - Now business support open int also
 - Phone Theme app updated
+
+### ---------------------V7.01.02--------------------------
+
+- Custom stage added
+- Hunger and water use alert updated
+- Fuel menu bug fixed
+- car robbery bug fixed
+- Get cursor back by pressing F added
+- Open inv by pressing AlT added only for mobile players.
+- Business inactive status update added
+- /vstash alias added for command /trunk
+- dance emote added in emote dialog(access by pressing H)

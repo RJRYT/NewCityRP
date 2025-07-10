@@ -22934,6 +22934,7 @@ public OnCancelDynamicTextDraw(playerid)
 	if(GetPVarInt(playerid, "PlayerOnBank") == 1) HideBank(playerid);
 	if(GetPVarInt(playerid, "PlayerOnBankLogin") == 1) HideBank1(playerid);
 	if(UsingDriversTest[playerid]) DrivingTest(playerid);
+	if(Bit_State(arrPlayerBits[playerid], phone_bitState)) ShowNotification(playerid, "Alert", "~y~Your cursor is disabled. ~n~~w~Use ~r~/cursor~w~ or press ~r~F~w~ to get cursor back");
     return 0;
 }
 public OnClickDynamicTextDraw(playerid, Text:textid)
@@ -25544,11 +25545,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
        }    
     }
 	//  ==========  ALL KEY BINDS FOR KEY ALT ============ //
-	// if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-	// {
-	//     OpenInventory(playerid);
-	//	   ShowDroppedItems(playerid);
-	// }
+	if((newkeys & KEY_WALK) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && IsPlayerAndroid(playerid))
+	{
+	    OpenInventory(playerid);
+		ShowDroppedItems(playerid);
+	}
 	//  ==========  ALL KEY BINDS FOR KEY FORWARD ============ //
 	if(newkeys & KEY_VEHICLE_FORWARD && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
     { // modify the speed only if player is pressing the forward key without the brake or handbrake.
@@ -25574,7 +25575,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     if(newkeys & KEY_CTRL_BACK && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) 
     {
 		callcmd::emote(playerid, "");
-      
     }
 	//  ==========  ALL KEY BINDS FOR KEY N ============ //
 	if(newkeys & KEY_NO && IsPlayerSpawned(playerid))
@@ -25983,11 +25983,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		    ApplyAnimationEx(playerid, "FOOD", "EAT_Burger", 4.1, 0, 0, 0, 0, 0);
 		    SCM(playerid, COLOR_GRAD2, "You have bought street foods for $50");
 	    }
-	}
-	//stage
-	if(newkeys & KEY_SECONDARY_ATTACK)
-	{
-	    for(new i = 0; i < sizeof(AnnChairPos); i ++)
+
+		// stage
+		for(new i = 0; i < sizeof(AnnChairPos); i ++)
 		{
 		    if(IsPlayerInRangeOfPoint(playerid, 1.0, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]))
 		    {
@@ -25996,7 +25994,11 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		        ApplyAnimationEx(playerid, "ped", "SEAT_down", 4.0, 0, 0, 0, 1, 1);
 		    }
 		}
+
+		// Show Cursor
+		if(Bit_State(arrPlayerBits[playerid], phone_bitState)) SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
 	}
+
 	//  ==========  ALL KEY BINDS FOR KEY Y ============ //
 	if(newkeys & KEY_YES)
 	{
@@ -34272,7 +34274,26 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						ShowPlayerDialog(playerid, DIALOG_EMOTES_SMOKE, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
 				        return 1;
 					}
-					
+					case 6: // Dancing
+					{
+						strcat(string, "\nDance 1");
+						strcat(string, "\nDance 2");
+						strcat(string, "\nDance 3");
+						strcat(string, "\nDance 4");
+						strcat(string, "\nDance 5");
+						strcat(string, "\nDance 6");
+						strcat(string, "\nDance 7");
+						strcat(string, "\nDance 8");
+						strcat(string, "\nDance 9");
+						strcat(string, "\nDance 10");
+						strcat(string, "\nStop animation");
+						ShowPlayerDialog(playerid, DIALOG_EMOTES_DANCE, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");		              
+				        return 1;
+					}
+					case 7: //stop animation
+					{
+						return callcmd::stopanim(playerid, "");
+					}
 				}
 			}
 		}
@@ -34413,7 +34434,24 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 		}
-
+	if(dialogid == DIALOG_EMOTES_DANCE)
+	{
+		if(response)
+		{
+			switch(listitem)
+			{
+				case 0..9:
+				{
+					new params[5];
+					format(params, 5, "%d", listitem+1);
+					callcmd::dance(playerid, params);
+				}
+				case 10:{
+					return callcmd::stopanim(playerid, "");
+				}
+			}
+		}
+	}
 	if(dialogid == DIALOG_ADMINPANEL_INPUTWEPID){
 		if (response)
 		{
@@ -46548,6 +46586,7 @@ CMD:removesz(playerid, params[])
 
 CMD:cursor(playerid, params[]) {
 	SelectTextDraw(playerid, -1);
+	if(Bit_State(arrPlayerBits[playerid], phone_bitState)) SelectTextDraw(playerid, PhoneInfo[playerid][ClickColor]);
 	return 1;
 }
 
@@ -49968,6 +50007,7 @@ CMD:hood(playerid, params[])
 	return 1;
 }
 
+alias:trunk("vstash");
 CMD:trunk(playerid, params[])
 {
     new id = GetNearbyVehicle(playerid);
@@ -61928,6 +61968,12 @@ CMD:lock(playerid, params[])
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET locked = %i WHERE id = %i", BusinessInfo[id][bLocked], BusinessInfo[id][bID]);
 		mysql_tquery(connectionID, queryBuffer);
+		if(IsBusinessOwner(playerid, id))
+		{
+		    BusinessInfo[id][bTimestamp] = gettime();
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[id][bID]);
+		    mysql_tquery(connectionID, queryBuffer);
+		}
 		return 1;
 	}
 	else if((id = GetNearbyEntranceEx(playerid)) >= 0)
@@ -66581,6 +66627,12 @@ CMD:bwithdraw(playerid, params[])
 	mysql_tquery(connectionID, queryBuffer);
 
 	SM(playerid, COLOR_AQUA, "You have withdrawn $%i from the business vault. There is now $%i remaining.", amount, BusinessInfo[businessid][bCash]);
+	if(IsBusinessOwner(playerid, businessid))
+	{
+		BusinessInfo[businessid][bTimestamp] = gettime();
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[businessid][bID]);
+		mysql_tquery(connectionID, queryBuffer);
+	}
 	return 1;
 }
 
@@ -66612,6 +66664,12 @@ CMD:bdeposit(playerid, params[])
 	mysql_tquery(connectionID, queryBuffer);
 
 	SM(playerid, COLOR_AQUA, "You have deposited $%i in the business vault. There is now $%i available.", amount, BusinessInfo[businessid][bCash]);
+	if(IsBusinessOwner(playerid, businessid))
+	{
+		BusinessInfo[businessid][bTimestamp] = gettime();
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[businessid][bID]);
+		mysql_tquery(connectionID, queryBuffer);
+	}
 	return 1;
 }
 
@@ -66735,6 +66793,12 @@ CMD:businessmenu(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "You're not near any business that you own.");
 	}
 	ShowPlayerDialog(playerid, DIALOG_BIZMENU, DIALOG_STYLE_LIST, "Business Menu","Change Store Name\nChange Message\nSafe\nLock Business", "Select", "Cancel");
+	if(IsBusinessOwner(playerid, businessid))
+	{
+		BusinessInfo[businessid][bTimestamp] = gettime();
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[businessid][bID]);
+		mysql_tquery(connectionID, queryBuffer);
+	}
 	return 1;
 }
 CMD:entryfee(playerid, params[])
@@ -66761,6 +66825,12 @@ CMD:entryfee(playerid, params[])
 
 	ReloadBusiness(businessid);
 	SM(playerid, COLOR_AQUA, "You have set the entry fee to $%i.", amount);
+	if(IsBusinessOwner(playerid, businessid))
+	{
+		BusinessInfo[businessid][bTimestamp] = gettime();
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[businessid][bID]);
+		mysql_tquery(connectionID, queryBuffer);
+	}
 	return 1;
 }
 
@@ -67006,6 +67076,12 @@ CMD:buy(playerid, params[])
                 
 	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
+	}
+	if(IsBusinessOwner(playerid, businessid))
+	{
+		BusinessInfo[businessid][bTimestamp] = gettime();
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET timestamp = %i WHERE id = %i", gettime(), BusinessInfo[businessid][bID]);
+		mysql_tquery(connectionID, queryBuffer);
 	}
 	return 1;
 }
@@ -81887,6 +81963,7 @@ CMD:emote(playerid, params[])
 	strcat(string, "\nHandsup");
 	strcat(string, "\nCry");
 	strcat(string, "\nSmoke");
+	strcat(string, "\nDance");
 	strcat(string, "\nStop animation");
 	ShowPlayerDialog(playerid, DIALOG_EMOTES, DIALOG_STYLE_TABLIST_HEADERS, "NEW CITY ROLEPLAY EMOTES", string, "OK", "exit");
 }
