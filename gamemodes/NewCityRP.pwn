@@ -404,7 +404,7 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		{
 			return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~You already have %s", GetWeaponNameEx(weaponId));
 		}
-		GiveWeaponToPlayer(playerid, weaponId, type ? 1 : 19999);
+		GiveWeaponToPlayer(playerid, weaponId, type ? Inventory_Count(playerid, getWeaponAmmoName(type)) : 19999);
 		Inventory_Remove(playerid, name);
 	}
     return 1;
