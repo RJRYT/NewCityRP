@@ -394,16 +394,17 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
         callcmd::repairkit(playerid, "");
     }
 	new weaponId = GetWeaponId(name);
+	new type = getWeaponAmmoType(weaponId);
 	if(weaponId != -1){
-		if(!Inventory_Count(playerid, getWeaponAmmoName(getWeaponAmmoType(weaponId))) && (22 <= weaponId <= 36))
+		if(strfind(getWeaponAmmoName(type), "Ammo") != -1 && !Inventory_Count(playerid, getWeaponAmmoName(type)) && (22 <= weaponId <= 36))
 		{
-			return SM(playerid, COLOR_RED, "You need %s to use this weapon", getWeaponAmmoName(getWeaponAmmoType(weaponId)));
+			return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~You need %s to use this weapon", getWeaponAmmoName(type));
 		}
 		if((PI[playerid][pGuns][weaponSlotIDs[weaponId]] && PI[playerid][pGuns][weaponSlotIDs[weaponId]] == weaponId) || (PI[playerid][pTempWeapons][weaponSlotIDs[weaponId]] && PI[playerid][pTempWeapons][weaponSlotIDs[weaponId]] == weaponId))
 		{
-			return SM(playerid, COLOR_RED, "You already have %s", GetWeaponNameEx(weaponId));
+			return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~You already have %s", GetWeaponNameEx(weaponId));
 		}
-		GiveWeaponToPlayer(playerid, weaponId, 1);
+		GiveWeaponToPlayer(playerid, weaponId, type ? 1 : 19999);
 		Inventory_Remove(playerid, name);
 	}
     return 1;
@@ -482,25 +483,32 @@ getWeaponAmmoName(type)
 	switch(type)
 	{
 		case AMMO_TYPE_9MM: {
-			name = "9mm Ammo";
+			format(name, 24, "9mm Ammo");
+			return name;
 		}
 		case AMMO_TYPE_SHOTGUN: {
-			name = "Shotgun Ammo";
+			format(name, 24, "Shotgun Ammo");
+			return name;
 		}
 		case AMMO_TYPE_SMG: {
-			name = "SMG Ammo";
+			format(name, 24, "SMG Ammo");
+			return name;
 		}
 		case AMMO_TYPE_ASSAULT: {
-			name = "Rifle Ammo";
+			format(name, 24, "Rifle Ammo");
+			return name;
 		}
 		case AMMO_TYPE_SNIPER: {
-			name = "Sniper Ammo";
+			format(name, 24, "Sniper Ammo");
+			return name;
 		}
 		case AMMO_TYPE_ROCKET: {
-			name = "Rocket Ammo";
+			format(name, 24, "Rocket Ammo");
+			return name;
 		}
 		default: {
-			name = "";
+			format(name, 24, "");
+			return name;
 		}
 	}
 	return name;
@@ -9470,6 +9478,8 @@ stock TerminateInfo(playerid, reason)
 	
 	Maskara[playerid] = 0;
 	
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET lastlogout = %d WHERE uid = %i", gettime(), PI[playerid][pID]);
+	mysql_tquery(connectionID, queryBuffer);
 
 	if(PI[playerid][pTazedTime] > 0 || PI[playerid][pTied] > 0 || PI[playerid][pCuffed] > 0)
 	{
@@ -17917,6 +17927,7 @@ FUNCTION:OnQueryFinished(threadid, extraid)
                 PI[extraid][pGender] = cache_get_field_content_int(0, "gender");
                 PI[extraid][pLocked] = cache_get_field_content_int(0, "locked");
                 PI[extraid][pAge] = cache_get_field_content_int(0, "age");
+				PI[extraid][pLastLogin] = cache_get_field_content_int(0, "lastlogout");
                 PI[extraid][pSkin] = cache_get_field_content_int(0, "skin");
                 PI[extraid][pBirthYear] = cache_get_field_content_int(0, "BirthYear");
 	            PI[extraid][pBirthMonth] = cache_get_field_content_int(0, "BirthMonth");
@@ -18341,8 +18352,12 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				{
 					SvMutePlayerEnable(extraid);
 				}
-				//SetPlayerToSpawn(extraid);
-				ShowChooseLocScreen(extraid, true);
+				if ((gettime() - PI[extraid][pLastLogin]) < 900 || PI[extraid][pSpawnLocChoosen]) {
+					SetPlayerToSpawn(extraid);
+				} else {
+					ShowChooseLocScreen(extraid, true);
+					PI[extraid][pSpawnLocChoosen] = 1;
+				}
 				LoadNCRPV6PhoneData(extraid);
 	        }
 	    }
@@ -21009,9 +21024,13 @@ public OnPlayerConnect(playerid)
 
 	PI[playerid][pSafezoneEnter] = 0;
 	
+	Streamer_ToggleIdleUpdate(playerid, true);
+
+	GetPlayerName(playerid, PI[playerid][pUsername], MAX_PLAYER_NAME);
 
 	gConnections++;
 	gOnline += 1;
+    SaveServerInfo();
 	new str[200];
 	format(str, sizeof(str), "%d Players in "SERVER_NAME" "VERSION"", gOnline);
 	DCC_SetBotActivity(str);
@@ -21023,7 +21042,6 @@ public OnPlayerConnect(playerid)
             PlayerRobberyData[playerid][robbedVehicle] = INVALID_VEHICLE_ID;
         }
     }
-    SaveServerInfo();
 	return true;
 }
 
@@ -21142,6 +21160,9 @@ public OnPlayerRequestClass(playerid, classid)
         //InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
 	    //InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
 
+		new string[150];
+		format(string, sizeof(string), "> %s has joined the server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
+		SendAdminSeven(COLOR_TEAL, string, 2);
 	}
 	return 1;
 }
@@ -24203,6 +24224,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 		    new str[300];
 		    format(str, sizeof(str), "~w~The ~p~%s~w~ is out of ammo~n~~w~So it moved to inventory", GetWeaponNameEx(weaponid));
 		    NotifyPlayer(playerid, 6, str);
+			if(22 <= weaponid <= 36) Inventory_Remove(playerid, getWeaponAmmoName(getWeaponAmmoType(weaponid)),1);
 		}
 	}
 
@@ -81650,7 +81672,7 @@ CMD:guninv(playerid, params[])
 	{
      	if(PI[playerid][pGuns][i] > 0)
 	    {
-	        SM(playerid, COLOR_GREY2, "(ID: %i) %s | Ammo: %i", PI[playerid][pGuns][i], GetWeaponNameEx(PI[playerid][pGuns][i]), PI[playerid][pAmmo][i]);
+	        SM(playerid, COLOR_GREY2, "%i. (ID: %i) %s | Ammo: %i", i, PI[playerid][pGuns][i], GetWeaponNameEx(PI[playerid][pGuns][i]), PI[playerid][pAmmo][i]);
 			if(!PI[playerid][pAmmo][i]) SM(playerid, COLOR_ERROR, "%s doesn't have any ammo. use /guninv %d to move it to inventory", GetWeaponNameEx(PI[playerid][pGuns][i]), i);
 		}
      	if(PI[playerid][pTempWeapons][i] > 0)
@@ -92789,6 +92811,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pSpawnHealth] = 50.0;
 	PI[playerid][pSpawnArmor] = 0;
 	PI[playerid][pJailType] = 0;
+	PI[playerid][pSpawnLocChoosen] = 0;
 	PI[playerid][pJailTime] = 0;
 	PI[playerid][pNewbieMuted] = 0;
 	PI[playerid][pHelpMuted] = 0;
@@ -93137,17 +93160,6 @@ Player_OnPlayerConnect(playerid)
 ServerTextdraws(playerid)
 {
     #include "module/TextDraw/others.inc"
-   
-	Streamer_ToggleIdleUpdate(playerid, true);
-
-	GetPlayerName(playerid, PI[playerid][pUsername], MAX_PLAYER_NAME);
-
-	new string[150];
-	format(string, sizeof(string), "> %s has joined the server [IP: %s]", GetRPName(playerid), GetPlayerIP(playerid));
-	SendAdminSeven(COLOR_TEAL, string, 2);
-
-	gConnections++;
-    SaveServerInfo();
 }
 
 SampVoice(playerid)

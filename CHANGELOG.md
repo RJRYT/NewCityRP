@@ -236,3 +236,8 @@
 - Business inactive status update added
 - /vstash alias added for command /trunk
 - dance emote added in emote dialog(access by pressing H)
+- Weapons which dont have ammo are set as unlimited ammo.
+- Inventory buttons adjusted and clear data on disconnect added
+- Weapon use alert moved to inventory
+- Now Spawn location choose option will only show if user's last login is higher than 15 mins
+- Weapon last ammo removed from inventory on emptying a weapon ammo(bug: if weapon ammo is goes to zero, but still inv has one ammo of that weapon)

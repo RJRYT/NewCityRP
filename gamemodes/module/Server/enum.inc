@@ -982,6 +982,8 @@ enum pEnum
 	pDiscordId[36],
 	pVoiceChat,
 	pID,
+	pLastLogin,
+	pSpawnLocChoosen,
 	pSafezone,
 	pSafezoneTimer,
 	pSafezoneEnter,

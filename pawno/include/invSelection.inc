@@ -510,7 +510,7 @@ stock ShowInvSelectionMenu(playerid, header[], extraid, items[], size = sizeof(i
 	PlayerTextDrawSetSelectable(playerid, g_ePlayerInvData[playerid][g_eInvPaginationTD][2], 1);
 
 	//buttons TD
-	g_ePlayerInvData[playerid][g_eInvButtonsTD][0] = CreatePlayerTextDraw(playerid, 311.000, 180.000, "AMOUNT");
+	g_ePlayerInvData[playerid][g_eInvButtonsTD][0] = CreatePlayerTextDraw(playerid, 311.000, 166.000, "AMOUNT");
 	PlayerTextDrawLetterSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], 0.170, 1.199);
 	PlayerTextDrawTextSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], 10.000, 28.000);
 	PlayerTextDrawAlignment(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], 2);
@@ -524,7 +524,7 @@ stock ShowInvSelectionMenu(playerid, header[], extraid, items[], size = sizeof(i
 	PlayerTextDrawSetProportional(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], 1);
 	PlayerTextDrawSetSelectable(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][0], 1);
 
-	g_ePlayerInvData[playerid][g_eInvButtonsTD][1] = CreatePlayerTextDraw(playerid, 311.000, 204.000, "GIVE");
+	g_ePlayerInvData[playerid][g_eInvButtonsTD][1] = CreatePlayerTextDraw(playerid, 311.000, 197.000, "GIVE");
 	PlayerTextDrawLetterSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][1], 0.170, 1.199);
 	PlayerTextDrawTextSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][1], 10.000, 28.000);
 	PlayerTextDrawAlignment(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][1], 2);
@@ -552,7 +552,7 @@ stock ShowInvSelectionMenu(playerid, header[], extraid, items[], size = sizeof(i
 	PlayerTextDrawSetProportional(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][2], 1);
 	PlayerTextDrawSetSelectable(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][2], 1);
 
-	g_ePlayerInvData[playerid][g_eInvButtonsTD][3] = CreatePlayerTextDraw(playerid, 311.000, 252.000, "INFO");
+	g_ePlayerInvData[playerid][g_eInvButtonsTD][3] = CreatePlayerTextDraw(playerid, 311.000, 258.000, "INFO");
 	PlayerTextDrawLetterSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3], 0.170, 1.199);
 	PlayerTextDrawTextSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3], 10.000, 28.000);
 	PlayerTextDrawAlignment(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3], 2);
@@ -566,7 +566,7 @@ stock ShowInvSelectionMenu(playerid, header[], extraid, items[], size = sizeof(i
 	PlayerTextDrawSetProportional(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3], 1);
 	PlayerTextDrawSetSelectable(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][3], 1);
 
-	g_ePlayerInvData[playerid][g_eInvButtonsTD][4] = CreatePlayerTextDraw(playerid, 311.000, 276.000, "CLOSE");
+	g_ePlayerInvData[playerid][g_eInvButtonsTD][4] = CreatePlayerTextDraw(playerid, 311.000, 289.000, "CLOSE");
 	PlayerTextDrawLetterSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][4], 0.170, 1.199);
 	PlayerTextDrawTextSize(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][4], 10.000, 28.000);
 	PlayerTextDrawAlignment(playerid, g_ePlayerInvData[playerid][g_eInvButtonsTD][4], 2);
@@ -1421,6 +1421,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	#endif
 }
 
+public OnPlayerDisconnect(playerid, reason)
+{
+	HideInvSelectionMenu(playerid);
+	#if defined Inv_OnPlayerDisconnect
+		return Inv_OnPlayerDisconnect(playerid, reason);
+	#else
+		return 1;
+	#endif
+}
+
 /***
  *     /$$   /$$                     /$$                
  *    | $$  | $$                    | $$                
@@ -1454,6 +1464,18 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 #if defined Inv_OnPlayerClickPlayerTextDraw
 	forward Inv_OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid);
+#endif
+////////////////////////////////////////////////////
+#if defined _ALS_OnPlayerDisconnect
+    #undef OnPlayerDisconnect
+#else
+    #define _ALS_OnPlayerDisconnect
+#endif
+
+#define OnPlayerDisconnect Inv_OnPlayerDisconnect
+
+#if defined Inv_OnPlayerDisconnect
+        forward Inv_OnPlayerDisconnect(playerid, reason);
 #endif
 ////////////////////////////////////////////////////
 #if defined _ALS_OnDialogResponse
