@@ -41332,7 +41332,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						{
 						    if(IsLawEnforcement(playerid))
 		    				{
-						    	ShowPlayerDialog(playerid, DIALOG_FACTIONEQUIPMENT, DIALOG_STYLE_LIST, "EQUIPMENT", "MEDKIT\nSHOTGUN\nMP5\nM4\nNiteStick", "Select", "Cancel");
+						    	ShowPlayerDialog(playerid, DIALOG_FACTIONEQUIPMENT, DIALOG_STYLE_LIST, "EQUIPMENT", "Medkit(5 pics)\nShotgun\nMp5\nM4\nNiteStick\nShotGun Ammo(10)\nMP5 Ammo(100)\nM4 Ammo(100)", "Select", "Cancel");
 							}
 							else
 							{
@@ -41508,36 +41508,58 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					    {
 					        case 0:
 					        {
-					            if (Inventory_Count(playerid, "First Aid") > 5)
-	                                 return SCM(playerid, COLOR_RED,"you can only take 5 first-aid kit.");
-	
-	                            Inventory_Add(playerid,"First Aid",11738,5);
+					            if(Inventory_Count(playerid, "First Aid") > 5) return SCM(playerid, COLOR_RED,"you can only take 5 first-aid kit.");
+	                            if(Inventory_Add(playerid,"First Aid",11738,5)) ShowActionBubble(playerid, " %s taken 5 first aid kit from police locker.", GetRPName(playerid));
 								return 1;
 					        }
 					        case 1:
 					        {
 					            if(PlayerHasWeapon(playerid, 25)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								GiveWeaponToInventory(playerid, 25, 1);
+								if(GiveWeaponToInventory(playerid, 25, 1)) ShowActionBubble(playerid, " %s taken a shotgun from department locker.", GetRPName(playerid));
 								return 1;
 					        }
 					        case 2:
 					        {
                                 if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								GiveWeaponToInventory(playerid, 29, 30);
+								if(GiveWeaponToInventory(playerid, 29, 30)) ShowActionBubble(playerid, " %s taken a Mp5 from department locker.", GetRPName(playerid));
 								return 1;
 					        }
 					        case 3:
 					        {
                                 if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								GiveWeaponToInventory(playerid, 31, 50);
+								if(GiveWeaponToInventory(playerid, 31, 50)) ShowActionBubble(playerid, " %s taken a M4 from department locker.", GetRPName(playerid));
 								return 1;
 					        }
 					        case 4:
 					        {
 					            if(PlayerHasWeapon(playerid, 3)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
-								GiveWeaponToInventory(playerid, 3, 0);
+								if(GiveWeaponToInventory(playerid, 3, 0)) ShowActionBubble(playerid, " %s taken a nitestick from department locker.", GetRPName(playerid));
 								return 1;
 					        }
+							case 5: //shotgun ammo
+							{
+								if(Inventory_Add(playerid, getWeaponAmmoName(2), getWeaponAmmoModel(2), 20) >= 0)
+								{
+									ShowActionBubble(playerid, " %s taken a 20 %s from department locker.", GetRPName(playerid), getWeaponAmmoName(2));
+									return SM(playerid, COLOR_GREY, "You have taken 20 %s", getWeaponAmmoName(2));
+								}
+							}
+							case 6: //mp5 ammo
+							{
+								if(Inventory_Add(playerid, getWeaponAmmoName(3), getWeaponAmmoModel(3), 100) >= 0)
+								{
+									ShowActionBubble(playerid, " %s taken a 100 %s from department locker.", GetRPName(playerid), getWeaponAmmoName(3));
+									return SM(playerid, COLOR_GREY, "You have taken 100 %s", getWeaponAmmoName(3));
+								}
+							}
+							case 7: //m4 ammo
+							{
+								if(Inventory_Add(playerid, getWeaponAmmoName(4), getWeaponAmmoModel(4), 100) >= 0)
+								{
+									ShowActionBubble(playerid, " %s taken a 100 %s from department locker.", GetRPName(playerid), getWeaponAmmoName(4));
+									return SM(playerid, COLOR_GREY, "You have taken 100 %s", getWeaponAmmoName(4));
+								}
+							}
 						}
 					}
 					case FACTION_MEDIC:
