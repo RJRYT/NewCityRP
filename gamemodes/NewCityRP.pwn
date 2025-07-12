@@ -38570,7 +38570,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(PI[playerid][pMilk] > 0)
 					{
 					  
-					   PI[playerid][pThirst] += 20;
+					   PI[playerid][pThirst] += 30;
 					   PI[playerid][pMilk]--;
 					   ApplyAnimation(playerid, "VENDING", "VEND_Drink2_P", 4.1, 0, 1, 1, 1, 1, 1);
 					   PI[playerid][pThirstTimer] = 0;
