@@ -140,6 +140,7 @@ new InsideTut[MAX_PLAYERS];
 // Login/Register Textdraws by RJRYT
 new PlayerText:IntroTD[MAX_PLAYERS][7];
 new introTimer[MAX_PLAYERS];
+new introShown[MAX_PLAYERS] = {0,...};
 new Float:introNameX[MAX_PLAYERS] = {190.0,...};
 new Float:introVersionX[MAX_PLAYERS] = {360.0,...};
 

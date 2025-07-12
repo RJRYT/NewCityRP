@@ -21138,12 +21138,17 @@ stock HidePlayerIntroTextdraw(playerid) {
 	introVersionX[playerid] = 360.0;
 }
 
+public OnPlayerRequestSpawn(playerid)
+{
+    return 0;
+}
+
 public OnPlayerRequestClass(playerid, classid)
 {
     if(PI[playerid][pKicked]) return 0;
     if(IsPlayerNPC(playerid)) return 1;
 
-	if(!PI[playerid][pLogged] && PI[playerid][pOnLoginPage])
+	if(!PI[playerid][pLogged] && !PI[playerid][pOnLoginPage] && !introShown[playerid])
 	{
 		PlayAudioStreamForPlayer(playerid, RandomSong[random(sizeof(RandomSong))]);
 	    ClearChat(playerid);
@@ -21156,6 +21161,8 @@ public OnPlayerRequestClass(playerid, classid)
 		SetPlayerColor(playerid, 0xFFFFFF00);
 
 		ShowPlayerIntroTextdraw(playerid);
+		PI[playerid][pOnLoginPage] = 1;
+		introShown[playerid] = 1;
 		//interpolate camera login
         //InterpolateCameraPos(playerid, 2001.022338, -1680.001831, 111.524520, 1847.486328, -1588.119262, 45.335948, 10000);
 	    //InterpolateCameraLookAt(playerid, 1996.748535, -1677.679321, 110.366386, 1842.846801, -1588.866577, 43.628067, 6000);
@@ -25540,7 +25547,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	//  ==========  ALL KEY BINDS FOR KEY CAR HORN ============ //
     if(newkeys & KEY_CROUCH && GetPlayerState(playerid) == PLAYER_STATE_DRIVER) 
     {
-        if(GetNearbySelfrepair(playerid))
+        if(GetNearbySelfrepair(playerid)  >= 0)
     	{
             callcmd::selfrepair(playerid, "");
         }else callcmd::open(playerid, "");
@@ -92766,6 +92773,7 @@ Player_OnPlayerConnect(playerid)
 	Smokes[playerid] = 0;
 	Smoke[playerid] = 0;
 	SmokeTime[playerid] = 0;
+	introShown[playerid] = 0;
 
 	for(new i = 0; i < AC_MAX_CODES; i++)
 	{
@@ -92795,7 +92803,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pEngine] = 0;
 	PI[playerid][pID] = 0;
 	PI[playerid][pLogged] = 0;
-	PI[playerid][pOnLoginPage] = 1;
+	PI[playerid][pOnLoginPage] = 0;
 	PI[playerid][pKicked] = 0;
 	PI[playerid][pLoginTries] = 0;
 	PI[playerid][pSetup] = 0;
