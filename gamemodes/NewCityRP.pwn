@@ -2174,6 +2174,11 @@ LocateMethod(playerid, params[])
 	    PI[playerid][pCP] = CHECKPOINT_MISC;
 	    NavigateLocation(playerid, 294.8512, 1390.9574, 9.4887, 3.0);
 	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the Oil Factory job.");
+	}else if(!strcmp(params, "oilfactory", true))
+	{
+	    PI[playerid][pCP] = CHECKPOINT_MISC;
+	    NavigateLocation(playerid, 294.8512, 1390.9574, 9.4887, 3.0);
+	    SCM(playerid, COLOR_WHITE, "Checkpoint marked at the location of the Oil Factory job.");
 	}
 	else if(!strcmp(params, "supermarket", true))
 	{
@@ -26067,9 +26072,9 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if (Inventory_Add(playerid, "Repair Kit", 920) >= 0) 
 			{
-				GivePlayerCash(playerid, -5000);
-            	AddToTaxVault(5000);
-            	SCM(playerid, COLOR_WHITE, "You paid 5000 to mechanic and you get a repairkit.");
+				GivePlayerCash(playerid, -12000);
+            	AddToTaxVault(6000);
+            	SCM(playerid, COLOR_WHITE, "You paid 12000 to raone mech and you get a repairkit.");
 			}
         }
 		else if(GetNearbyGSstation(playerid) != -1)
@@ -27300,21 +27305,24 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Mask purchased. Use /mask to use it.");
 						}
 					}
+					// case 4:{
+					// 	if (Inventory_Count(playerid, "Repair Kit")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 Repair Kit.");
+					// 	if (Inventory_Add(playerid, "Repair Kit", modelid, amount) >= 0)
+					// 	{
+					// 		GivePlayerCash(playerid, -price);
+
+					// 		BusinessInfo[businessid][bCash] += price;
+					// 		BusinessInfo[businessid][bProducts]-=amount;
+
+					// 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+					// 		mysql_tquery(connectionID, queryBuffer);
+
+					// 		ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Repair Kit.", GetRPName(playerid), price, amount);
+					// 		ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Repair Kit purchased.  Use /repairkit to use it.");
+					// 	}
+					// }
 					case 4:{
-						if (Inventory_Count(playerid, "Repair Kit")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 Repair Kit.");
-						if (Inventory_Add(playerid, "Repair Kit", modelid, amount) >= 0)
-						{
-							GivePlayerCash(playerid, -price);
-
-							BusinessInfo[businessid][bCash] += price;
-							BusinessInfo[businessid][bProducts]-=amount;
-
-							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-							mysql_tquery(connectionID, queryBuffer);
-
-							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d Repair Kit.", GetRPName(playerid), price, amount);
-							ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Repair Kit purchased.  Use /repairkit to use it.");
-						}
+						SCM(playerid, COLOR_WHITE, "Repair Kit out of stock");
 					}
 					case 5:{
 						if (Inventory_Count(playerid, "muriatic acid")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_WARNING,  "You can't have more than 10 muriatic acid.");
@@ -39104,32 +39112,36 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 								SCM(playerid, COLOR_WHITE, "Fishing rod purchased. Use /mask to use it");
 							}
 						}
-                        case 4:
-				        {
-				            new price = BusinessInfo[businessid][bPrices][4];
+                        // case 4:
+				        // {
+				        //     new price = BusinessInfo[businessid][bPrices][4];
 
-				            if(Inventory_Count(playerid, "white money") < price)
-	                        {
-	                            return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
-	                        }
+				        //     if(Inventory_Count(playerid, "white money") < price)
+	                    //     {
+	                    //         return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    //     }
 
-        					if(Inventory_Count(playerid, "Repair Kit") + 1 > 10)
-      						{
-        						return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
-        					}
-							if (Inventory_Add(playerid, "Repair Kit", 920) >= 0)
-							{
-								GivePlayerCash(playerid, -price);
+        				// 	if(Inventory_Count(playerid, "Repair Kit") + 1 > 10)
+      					// 	{
+        				// 		return SCM(playerid, COLOR_SYNTAX, "You can't have more than 10 repair kit.");
+        				// 	}
+						// 	if (Inventory_Add(playerid, "Repair Kit", 920) >= 0)
+						// 	{
+						// 		GivePlayerCash(playerid, -price);
 
-								BusinessInfo[businessid][bCash] += price;
-								BusinessInfo[businessid][bProducts]--;
+						// 		BusinessInfo[businessid][bCash] += price;
+						// 		BusinessInfo[businessid][bProducts]--;
 
-								mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
-								mysql_tquery(connectionID, queryBuffer);
+						// 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						// 		mysql_tquery(connectionID, queryBuffer);
 
-								ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a repairkit.", GetRPName(playerid), price);
-								SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /repairkit to use it");
-							}
+						// 		ShowActionBubble(playerid, "* %s paid $%i to the shopkeeper and received a repairkit.", GetRPName(playerid), price);
+						// 		SCM(playerid, COLOR_WHITE, "repairkit purchased. Use /repairkit to use it");
+						// 	}
+						// }
+						case 4:
+						{
+							SCM(playerid, COLOR_WHITE, "Repair Kit Out of Stock.");
 						}
                         case 5:
 				        {
@@ -49807,7 +49819,7 @@ FUNCTION:selfrepair(playerid, vehicleid)
 FUNCTION:mechrepair(playerid, vehicleid)
 {
     GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
-    GivePlayerCash(playerid, -3000);
+    GivePlayerCash(playerid, -1000);
     RepairVehicle(vehicleid);
     TogglePlayerControllable(playerid, 1);
     SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
