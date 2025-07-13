@@ -26023,7 +26023,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 		    if(IsPlayerInRangeOfPoint(playerid, 1.0, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]))
 		    {
 		    	SetPlayerPos(playerid, AnnChairPos[i][0], AnnChairPos[i][1], AnnChairPos[i][2]);
-		        SetPlayerFacingAngle(playerid, 90);
+		        SetPlayerFacingAngle(playerid, AnnChairPos[i][3]);
 		        ApplyAnimationEx(playerid, "ped", "SEAT_down", 4.0, 0, 0, 0, 1, 1);
 		    }
 		}
@@ -26073,8 +26073,8 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if (Inventory_Add(playerid, "Repair Kit", 920) >= 0) 
 			{
 				GivePlayerCash(playerid, -12000);
-            	AddToTaxVault(6000);
-            	SCM(playerid, COLOR_WHITE, "You paid 12000 to raone mech and you get a repairkit.");
+            	AddToTaxVault(12000);
+            	SCM(playerid, COLOR_WHITE, "You paid 12000 to mechanic and purchased a repairkit.");
 			}
         }
 		else if(GetNearbyGSstation(playerid) != -1)
