@@ -20954,6 +20954,7 @@ public OnGameModeInit()
 	// #include "module/Map/tvagh.inc"
 	#include "module/Map/miningNew.inc"
 	#include "module/Map/NcrpStage.inc"
+	#include "module/Map/GH/stggh.inc"
 
 	#include library\MAP\bank
 	#include library\MAP\bankparking
@@ -94192,6 +94193,7 @@ RemoveBuildings(playerid)
 // #include "module/Map/RemoveBuilding/harvest.inc"
 #include "module/Map/RemoveBuilding/miningNew.inc"
 #include "module/Map/RemoveBuilding/phoneshop.inc"
+#include "module/Map/RemoveBuilding/GH/stggh.inc"
 }
 InstagramTextDraw(playerid)
 {
