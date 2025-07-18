@@ -395,6 +395,7 @@ DCMD:revive(author, channel, params[])
 	    PI[targetid][pAcceptedEMS] = INVALID_PLAYER_ID;
 	}
 	GivePlayerCash(targetid, -1000);
+	AddToTaxVault(1000);
 	ApplyAnimationEx(targetid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 	SCM(targetid, COLOR_YELLOW, "You have been revived by an "GREEN"discord bot!");
 	SAM(COLOR_PURPLE, "[DISCORD]"YELLOW"AdmCmd: "TEAL"%s has revived %s.", user_name, GetRPName(targetid));

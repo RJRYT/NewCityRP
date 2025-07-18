@@ -4536,7 +4536,8 @@ RefundPlayer(playerid)
 		PI[playerid][pRefunded] = 1;
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET refunded = 1 WHERE uid = %i", PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
-		GivePlayerCash(playerid, 100000);
+		GivePlayerCash(playerid, 15000);
+		AddToTaxVault(-15000);
 		VIPRefund(playerid);
 	}
 }
@@ -12766,6 +12767,7 @@ FUNCTION:LotteryUpdate()
 			if (PI[i][pLottery] == number)
 			{
 				GivePlayerCash(i, jackpot);
+				AddToTaxVault(-jackpot);
 				SendClientMessageToAllEx(COLOR_PURPLE, "Lottery: %s have won the lottery jackpot of %s!", GetPlayerNameEx(i), FormatNumber(jackpot));
 			}
 			else
@@ -13602,6 +13604,7 @@ FUNCTION:SecondTimer()
 							SCM(i, COLOR_DOCTOR, "You have been billed $1500 for your stay. Your items is safed!");
 							PI[i][pDelivered] = 0;
 							GivePlayerCash(i, -1500);
+							AddToTaxVault(1500);
 						}
 						else
 						{
@@ -13628,6 +13631,7 @@ FUNCTION:SecondTimer()
 					        SendClientMessageEx(i,0xFF8282AA,"> > > > > > > > > > > > > > > > > > > > > > > ");
 							ClearAnimations(i);
 							GivePlayerCash(i, -bill);
+							AddToTaxVault(bill);
 							ResetPlayerWeaponsEx(i);
 							Inventory_DeadReset(i);
 							TogglePlayerControllable(i, 1);
@@ -20356,6 +20360,7 @@ FUNCTION:OnRemoteCommandReceived(const command[], const params[])
 			PI[id][pAcceptedEMS] = INVALID_PLAYER_ID;
 		}
 		GivePlayerCash(id, -1000);
+		AddToTaxVault(1000);
 		ApplyAnimationEx(id, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 		SCM(id, COLOR_YELLOW, "You have been revived by a admin from "GREEN"Web server!");
 		SAM(COLOR_PURPLE, "[WEBSERVER]"YELLOW"AdmCmd: "TEAL"%s has revived.", GetRPName(id));
@@ -21878,7 +21883,7 @@ public OnPlayerEnterCheckpoint(playerid)
 
 	        if(PI[playerid][pMiningRock] == 1)
 			{
-	            cost = RateMiner + random(100)+10;
+	            cost = RateMiner + random(100);
 			}
 			else if(PI[playerid][pMiningRock] == 2)
 			{
@@ -30377,6 +30382,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-9000);
+					AddToTaxVault(9000);
 				    PI[playerid][pRoboCard] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought RoboCard.");
                 }
@@ -30394,6 +30400,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-9000);
+					AddToTaxVault(9000);
 				    PI[playerid][pRobCard] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought RobCard.");
                 }
@@ -30411,6 +30418,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-30000);
+					AddToTaxVault(30000);
 				    PI[playerid][pLaptop] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought Laptop.");
                 }
@@ -30428,6 +30436,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-30000);
+					AddToTaxVault(30000);
 				    PI[playerid][pPendrive] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought Pendrive.");
                 }
@@ -30445,6 +30454,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-30000);
+					AddToTaxVault(30000);
 				    PI[playerid][pC4bomb] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought c4bomb.");
                 }
@@ -30462,6 +30472,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				else
                 {
                     GivePlayerCash(playerid,-20000);
+					AddToTaxVault(20000);
 				    PI[playerid][pSuiCase] += 1;
 				    return SendClientMessage(playerid, 0xFFFFFF,"You have bought Suicase.");
                 }
@@ -35774,7 +35785,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							SetCameraBehindPlayer(playerid);
 							StopAudioStreamForPlayerEx(playerid);
 							TogglePlayerControllable(playerid, 1);
-							GivePlayerCash(playerid, 70000);
+							GivePlayerCash(playerid, 25000);
+							AddToTaxVault(-25000);
 							PI[playerid][pWeaponRestricted] = 1;
 							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
                             mysql_tquery(connectionID, queryBuffer);
@@ -35851,7 +35863,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							SetCameraBehindPlayer(playerid);
 							StopAudioStreamForPlayerEx(playerid);
 							TogglePlayerControllable(playerid, 1);
-							GivePlayerCash(playerid, 70000);
+							GivePlayerCash(playerid, 25000);
+							AddToTaxVault(-25000);
 							PI[playerid][pWeaponRestricted] = 1;
 							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
                             mysql_tquery(connectionID, queryBuffer);
@@ -36741,9 +36754,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
    			    ShowPlayerDialog(playerid,DIALOG_FSTASHPRICE,DIALOG_STYLE_INPUT,SERVER_DIALOG,string,"Confirm","Cancel");
     		}
             new money = strval(inputtext);
-            if(money > 150 || money < 10)
+            if(money > 120 || money < 10)
             {
-                return SCM(playerid, COLOR_SYNTAX, "Invalid rate. Rate must between 10 to 150");
+                return SCM(playerid, COLOR_SYNTAX, "Invalid rate. Rate must between 10 to 120");
             }
             GSInfo[gsid][gsPrice] = money;
             ShowActionBubble(playerid, "%s is changed fuel rate.", GetRPName(playerid));
@@ -37185,6 +37198,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					SetTimerEx("Checkin", 15000, false, "i", playerid);
 
 					GivePlayerCash(playerid, -1000);
+					AddToTaxVault(1000);
 	           	}
 	 			else if(listitem == 1) // INSURANCE
 				{
@@ -37203,6 +37217,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        }
 
 					        GivePlayerCash(playerid, -2000);
+							AddToTaxVault(2000);
 					        GameTextForPlayer(playerid, "~r~-$2000", 5000, 1);
 					        SCM(playerid, COLOR_AQUA, "You paid $2000 for insurance at {FF8282}County General{CCFFFF}. You will now spawn here after death.");
 
@@ -37219,6 +37234,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					        }
 
 					        GivePlayerCash(playerid, -2000);
+							AddToTaxVault(2000);
 					        GameTextForPlayer(playerid, "~r~-$2000", 5000, 1);
 					        SCM(playerid, COLOR_AQUA, "You paid $2000 for insurance at {FF8282}All Saints Hospital{CCFFFF}. You will now spawn here after death.");
 
@@ -37245,6 +37261,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						//PI[playerid][pBandage] += 1;
 						GivePlayerCash(playerid, -price);
+						AddToTaxVault(price);
 
 						//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET bandage = %i WHERE uid = %i", PI[playerid][pBandage], PI[playerid][pID]);
 						//mysql_tquery(connectionID, queryBuffer);
@@ -37268,6 +37285,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						//PI[playerid][pMedkit] += 1;
 						GivePlayerCash(playerid, -price);
+						AddToTaxVault(price);
 
 						//mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET medkit = %i WHERE uid = %i", PI[playerid][pMedkit], PI[playerid][pID]);
 						//mysql_tquery(connectionID, queryBuffer);
@@ -37285,6 +37303,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
 				    GivePlayerPainkiller(playerid, 1);
                     GivePlayerCash(playerid, -price);
+					AddToTaxVault(price);
 
                     SCM(playerid, COLOR_WHITE, "Painkiller purchased. /usedrug painkiller to use.");
                 }
@@ -37306,6 +37325,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							if(PlayerHasWeapon(playerid, 22)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 							GiveWeaponToInventory(playerid, 22, 34);
 							GivePlayerCash(playerid, -5000);
+							AddToTaxVault(5000);
 							NotifyPlayer(playerid, 5, "You have bought a 9mm for $5,000.");
 						}
 						else return SendClientMessage(playerid, COLOR_GREY, "You don't have cash.");
@@ -37317,6 +37337,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 							GiveWeaponToInventory(playerid, 29, 30);
 							GivePlayerCash(playerid, -5000);
+							AddToTaxVault(5000);
 							NotifyPlayer(playerid, 5, "You have bought a mp5 for $5,000.");
 						}
 						else return SendClientMessage(playerid, COLOR_GREY, "You don't have cash.");
@@ -37328,6 +37349,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 							GiveWeaponToInventory(playerid, 31, 50);
 							GivePlayerCash(playerid, -15000);
+							AddToTaxVault(15000);
 							NotifyPlayer(playerid, 5, "You have bought a M4 for $15,000.");
 						}
 						else return SendClientMessage(playerid, COLOR_GREY, "You don't have cash.");
@@ -38732,9 +38754,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				new number = strval(inputtext), businessid = GetInsideBusiness(playerid), product = PI[playerid][pProductChoose];
-				if(!(1 <= number <= 30000))
+				if(!(BusinessPriceLimits[BusinessInfo[businessid][bType]][0] <= number <= BusinessPriceLimits[BusinessInfo[businessid][bType]][1]))
 				{
-					return SM(playerid, COLOR_SYNTAX, "Don't go below $1, or above $30,000 at once.");
+					return SM(playerid, COLOR_SYNTAX, "Don't go below $%d, or above $%d at once.", BusinessPriceLimits[BusinessInfo[businessid][bType]][0], BusinessPriceLimits[BusinessInfo[businessid][bType]][1]);
 				}
 				BusinessInfo[businessid][bPrices][product] = number;
 				//SM(playerid, COLOR_SYNTAX,"You set product %d to %i.", BusinessInfo[businessid][bPrices][product], number);
@@ -43159,6 +43181,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                GivePlayerGold(playerid, -1000);
 		                new amount = gGoldRate * 1000;
 		                GivePlayerCash(playerid, amount);
+						AddToTaxVault(-amount);
 
 						SM(playerid, COLOR_AQUA, "You exchanged 1000 gold to %i$", amount);
 						
@@ -43173,6 +43196,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                GivePlayerGold(playerid, -500);
 		                new amount = gGoldRate * 500;
 		                GivePlayerCash(playerid, amount);
+						AddToTaxVault(-amount);
 
 						SM(playerid, COLOR_AQUA, "You exchanged 500 gold to %i$", amount);
 						
@@ -43187,6 +43211,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                GivePlayerGold(playerid, -200);
 		                new amount = gGoldRate * 200;
 		                GivePlayerCash(playerid, amount);
+						AddToTaxVault(-amount);
 
 						SM(playerid, COLOR_AQUA, "You exchanged 200 gold to %i$", amount);
 						
@@ -43201,6 +43226,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                GivePlayerDiamond(playerid, -500);
 		                new amount = gDiamondRate * 500;
 		                GivePlayerCash(playerid, amount);
+						AddToTaxVault(-amount);
 
 						SM(playerid, COLOR_AQUA, "You have exchanged 500 Diamonds into %i$.", amount);
 				
@@ -43215,6 +43241,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		                GivePlayerDiamond(playerid, -100);
 		                new amount = gDiamondRate * 100;
 		                GivePlayerCash(playerid, amount);
+						AddToTaxVault(-amount);
 
 						SM(playerid, COLOR_AQUA, "You have exchanged 100 Diamonds into %i$.", amount);
 				
@@ -46343,7 +46370,8 @@ FUNCTION:PlayerSpawn(playerid, username[])
 		SetCameraBehindPlayer(playerid);
 		StopAudioStreamForPlayerEx(playerid);
 		TogglePlayerControllable(playerid, 1);
-		GivePlayerCash(playerid, 70000);
+		GivePlayerCash(playerid, 25000);
+		AddToTaxVault(-25000);
 		PI[playerid][pWeaponRestricted] = 1;
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET minutes = 0, hours = hours + 0, exp = %i, bank = %i, paycheck = 0, weaponrestricted = %i, doublexp = %i WHERE uid = %i", PI[playerid][pEXP], PI[playerid][pBank], PI[playerid][pWeaponRestricted], PI[playerid][pDoubleXP], PI[playerid][pID]);
 		mysql_tquery(connectionID, queryBuffer);
@@ -49810,6 +49838,7 @@ FUNCTION:selfrepair(playerid, vehicleid)
 {
     GameTextForPlayer(playerid, "Vehicle Fixed", 100, 3);
     GivePlayerCash(playerid, -10000);
+	AddToTaxVault(10000);
     RepairVehicle(vehicleid);
     TogglePlayerControllable(playerid, 1);
     SCM(playerid, COLOR_WHITE, "You have repaired the health and bodywork on this vehicle..");
@@ -50148,6 +50177,7 @@ CMD:upgrade(playerid, params[])
 		}
 
 		GivePlayerCash(playerid,-cost);
+		AddToTaxVault(cost);
 		PI[playerid][pAddictUpgrade]++;
 
 		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET addictupgrade = %i WHERE uid = %i", PI[playerid][pAddictUpgrade], PI[playerid][pID]);
@@ -50181,6 +50211,7 @@ CMD:upgrade(playerid, params[])
 		}
 
 		GivePlayerCash(playerid,-cost);
+		AddToTaxVault(cost);
 
 		PI[playerid][pAssetUpgrade]++;
 
@@ -50201,6 +50232,7 @@ CMD:upgrade(playerid, params[])
 		}
 
 		GivePlayerCash(playerid,-cost);
+		AddToTaxVault(cost);
 
 	    PI[playerid][pSpawnHealth] += 0.5;
 
@@ -50218,6 +50250,7 @@ CMD:upgrade(playerid, params[])
 		}
 
 		GivePlayerCash(playerid,-cost);
+		AddToTaxVault(cost);
 
 	    PI[playerid][pSpawnArmor] += 0.5;
 
@@ -50256,6 +50289,7 @@ CMD:levelup(playerid, params[])
 	}
 	PI[playerid][pEXP] -= exp;
 	GivePlayerCash(playerid,-cost);
+	AddToTaxVault(cost);
 	PI[playerid][pLevel]++;
 
 	if(PI[playerid][pLevel] == 3 && PI[playerid][pReferralUID] > 0)
@@ -54387,7 +54421,7 @@ CMD:charity(playerid, params[])
 		AddToTaxVault(200000);
 
 		SMA(COLOR_ROYALBLUE, "Charity: %s has generously donated $200,000 to give full armor to everyone!", GetRPName(playerid));
-		GivePlayerCash(playerid, -10000);
+		GivePlayerCash(playerid, -200000);
 	}
   	else if(!strcmp(option, "song", true))
 	{
@@ -55768,6 +55802,7 @@ CMD:getnationalid(playerid, params[])
     }
     PI[playerid][pNationalID] += 1;
     GivePlayerCash(playerid, -price);
+	AddToTaxVault(price);
 
     mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE users SET nationalid = %i WHERE uid = %i", PI[playerid][pNationalID], PI[playerid][pID]);
     mysql_tquery(connectionID, queryBuffer);
@@ -55946,8 +55981,8 @@ CMD:ilovencrp(playerid, params[])
 	SMA(COLOR_LIGHTRED, "[NCRP]:{FF66FF} %s  has claimed their refund  package using {3dcc3f}(/ilovencrp).", GetRPName(playerid));
     strcat(str, "\n "GREEN" You have claimed your refund package.");
     strcat(str, "\n "CYAN" As you came to our server, you have received the following as a starter package");
-    strcat(str, "\n "CYAN" {369b26}$100,000");
-    strcat(str, "\n "CYAN" {A028AD}Gold Donator{40FFFF}(1 Week)");
+    strcat(str, "\n "CYAN" {369b26}$15,000");
+    strcat(str, "\n "CYAN" {A028AD}Bronze Donator{40FFFF}(1 Week)");
     strcat(str, "\n "CYAN" We hope that you will invite more of your friends to play on the server!");
     strcat(str, "\n "PINK" /info");     
     }
@@ -64948,6 +64983,7 @@ CMD:sellmygarage(playerid, params[])
 
 	SetGarageOwner(garageid, INVALID_PLAYER_ID);
 	GivePlayerCash(playerid, percent(GarageInfo[garageid][gPrice], 75));
+	AddToTaxVault(-percent(GarageInfo[garageid][gPrice], 75));
 
 	SM(playerid, COLOR_YELLOW, "You have sold your garage to the state and received $%i back.", percent(GarageInfo[garageid][gPrice], 75));
     Log_Write("log_property", "%s (uid: %i) sold their %s garage (id: %i) to the state for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], garageInteriors[GarageInfo[garageid][gType]][intName], GarageInfo[garageid][gID], percent(GarageInfo[garageid][gPrice], 75));
@@ -66805,6 +66841,7 @@ CMD:sellmybiz(playerid, params[])
 
 	SetBusinessOwner(businessid, INVALID_PLAYER_ID);
 	GivePlayerCash(playerid, percent(BusinessInfo[businessid][bPrice], 75));
+	AddToTaxVault(-percent(BusinessInfo[businessid][bPrice], 75));
 
 	SM(playerid, COLOR_YELLOW, "You have sold your business to the state and received $%i back.", percent(BusinessInfo[businessid][bPrice], 75));
     Log_Write("log_property", "%s (uid: %i) sold their %s business (id: %i) to the state for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], bizInteriors[BusinessInfo[businessid][bType]][intType], BusinessInfo[businessid][bID], percent(BusinessInfo[businessid][bPrice], 75));
@@ -70634,6 +70671,7 @@ CMD:taketest(playerid, params[])
 	    return SCM(playerid, COLOR_SYNTAX, "You need $1500 to pay the licensing fee if you pass the test.");
 	}
 	GivePlayerCash(playerid, -50);
+	AddToTaxVault(50);
 	ClearChat(playerid);
 	DrivingQuestionsTextdraws(playerid);
 	DrivingTest(playerid);
@@ -72732,6 +72770,7 @@ CMD:sellmycar(playerid, params[])
 	}
 
 	GivePlayerCash(playerid, percent(VehicleInfo[vehicleid][vPrice], 75));
+	AddToTaxVault(-percent(VehicleInfo[vehicleid][vPrice], 75));
 
 	SM(playerid, COLOR_YELLOW, "You have sold your %s to the dealership and received $%i back.", GetVehicleName(vehicleid), percent(VehicleInfo[vehicleid][vPrice], 75));
     Log_Write("log_property", "%s (uid: %i) sold their %s (id: %i) to the dealership for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], GetVehicleName(vehicleid), VehicleInfo[vehicleid][vID], percent(VehicleInfo[vehicleid][vPrice], 75));
@@ -74108,6 +74147,7 @@ CMD:g(playerid, params[])
 	if(Inventory_Count(playerid, "white money") >= 50)
 	{
 	    GivePlayerCash(playerid, -50);
+		AddToTaxVault(50);
 	}
 
     new msg[128];
@@ -76641,6 +76681,7 @@ CMD:deliverpatient(playerid, params[])
 	if(!(GetFactionType(targetid) == FACTION_POLICE || GetFactionType(targetid) == FACTION_MEDIC))
 	{
 		GivePlayerCash(targetid, -200);
+		AddToTaxVault(200);
 		GameTextForPlayer(targetid, "~w~Discharged~n~~r~-$200", 5000, 1);
 	}
 
@@ -78335,6 +78376,7 @@ CMD:sellmyland(playerid, params[])
 
 	SetLandOwner(landid, INVALID_PLAYER_ID);
 	GivePlayerCash(playerid, percent(LandInfo[landid][lPrice], 75));
+	AddToTaxVault(-percent(LandInfo[landid][lPrice], 75));
 
 	SM(playerid, COLOR_YELLOW, "You have sold your land to the state and received $%i back.", percent(LandInfo[landid][lPrice], 75));
     Log_Write("log_property", "%s (uid: %i) sold their land (id: %i) to the state for $%i", GetPlayerNameEx(playerid), PI[playerid][pID], LandInfo[landid][lID], percent(LandInfo[landid][lPrice], 75));
@@ -78521,6 +78563,7 @@ CMD:acceptname(playerid, params[])
 		SAM(COLOR_LIGHTRED, "AdmCmd: %s has accepted %s's namechange to %s for %s.", GetRPName(playerid), GetRPName(targetid), PI[targetid][pNameChange], FormatNumber(cost));
 		SM(targetid, COLOR_YELLOW, "Your namechange request to %s was approved for %s.", PI[targetid][pNameChange], FormatNumber(cost));
         GivePlayerCash(targetid, -cost);
+		AddToTaxVault(cost);
 	}
 	Namechange(targetid, GetPlayerNameEx(targetid), PI[targetid][pNameChange]);
 	PI[targetid][pNameChange] = 0;

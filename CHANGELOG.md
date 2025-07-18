@@ -241,3 +241,13 @@
 - Weapon use alert moved to inventory
 - Now Spawn location choose option will only show if user's last login is higher than 15 mins
 - Weapon last ammo removed from inventory on emptying a weapon ammo(bug: if weapon ammo is goes to zero, but still inv has one ammo of that weapon)
+
+### ---------------------V7.01.03--------------------------
+
+- Removed repairkit from toolshop
+- update milk thirst
+- more sit locations added
+- STG Gang house mapping added
+- Money flow updated
+- Phone Recharge plans updated
+- Delership vehicles rate updated

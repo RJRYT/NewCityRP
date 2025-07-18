@@ -1593,42 +1593,47 @@ new const RadioStations[][RadioEnum] =
 new const RechargePlans[][RechargeEnum] =
 {
     //provider  type    price   validity    data    voice   sms
-    {1,         1,      149,    28,         3000,     80,     50},
-    {1,         1,      155,    30,         3000,     80,     50},
-    {1,         1,      179,    28,         4000,     100,     60},
-    {1,         1,      219,    42,         5000,     100,     60},
-    {1,         1,      279,    84,         7000,     80,     50},
-    {1,         2,      50,    28,         5000,     0,     0},
-    {1,         2,      70,    28,         7000,     0,     0},
-    {1,         3,      60,    28,         0,     50,     0},
-    {1,         3,      90,    28,         0,     80,     0},
-    {1,         3,      110,    28,         0,     100,     0},
-    {1,         4,      20,    28,         0,     0,     50},
-    {1,         4,      40,    28,         0,     0,     70},//
-    {2,         1,      219,    28,         3000,     80,     50},
-    {2,         1,      275,    30,         3000,     80,     50},
-    {2,         1,      299,    28,         4000,     100,     60},
-    {2,         1,      329,    42,         5000,     100,     60},
-    {2,         1,      379,    84,         7000,     80,     50},
-    {2,         2,      90,    28,         5000,     0,     0},
-    {2,         2,      120,    28,         7000,     0,     0},
-    {2,         3,      80,    28,         0,     50,     0},
-    {2,         3,      110,    28,         0,     80,     0},
-    {2,         3,      170,    28,         0,     100,     0},
-    {2,         4,      70,    28,         0,     0,     50},
-    {2,         4,      90,    28,         0,     0,     70},//
-    {3,         1,      199,    28,         3000,     80,     50},
-    {3,         1,      185,    30,         3000,     80,     50},
-    {3,         1,      199,    28,         4000,     100,     60},
-    {3,         1,      249,    42,         5000,     100,     60},
-    {3,         1,      319,    84,         7000,     80,     50},
-    {3,         2,      70,    28,         5000,     0,     0},
-    {3,         2,      90,    28,         7000,     0,     0},
-    {3,         3,      110,    28,         0,     50,     0},
-    {3,         3,      140,    28,         0,     80,     0},
-    {3,         3,      170,    28,         0,     100,     0},
-    {3,         4,      50,    28,         0,     0,     50},
-    {3,         4,      70,    28,         0,     0,     70}
+    // ——— Active Plans (type=1) ———
+    // Jio (slightly cheaper)
+    {1,         1,      240,    14,         1000,   30,     30},   // Jio Combo Lite
+    {1,         1,      430,    28,         2500,   60,     50},   // Jio Combo Standard
+    {1,         1,      680,    28,         5000,   100,    100},   // Jio Full Bundle
+
+    // Idea (baseline)
+    {2,         1,      250,    14,         1000,   30,     30},   // Idea Combo Lite
+    {2,         1,      450,    28,         2500,   60,     50},   // Idea Combo Standard
+    {2,         1,      700,    28,         5000,   100,    100},   // Idea Full Bundle
+
+    // Artel (premium)
+    {3,         1,      260,    14,         1000,   30,     30},   // Artel Combo Lite
+    {3,         1,      470,    28,         2500,   60,     50},   // Artel Combo Standard
+    {3,         1,      720,    28,         5000,   100,    100},   // Artel Full Bundle
+
+    // ——— Data‐Only Addons (type=2) ———
+    // Jio
+    {1,         2,      90,     7,          500,    0,      0},   // Jio Data Light
+    {1,         2,      280,    28,         2000,   0,      0},   // Jio Data Standard
+    {1,         2,      480,    28,         5000,   0,      0},   // Jio Data Premium
+
+    // Idea
+    {2,         2,      100,    7,          500,    0,      0},   // Idea Data Light
+    {2,         2,      300,    28,         2000,   0,      0},   // Idea Data Standard
+    {2,         2,      500,    28,         5000,   0,      0},   // Idea Data Premium
+
+    // Artel
+    {3,         2,      110,    7,          500,    0,      0},   // Artel Data Light
+    {3,         2,      320,    28,         2000,   0,      0},   // Artel Data Standard
+    {3,         2,      520,    28,         5000,   0,      0},   // Artel Data Premium
+
+    // ——— Voice‐Only Addon (type=3) ———
+    {1,         3,      140,    28,         0,      100,    0},   // Jio Voice Add‑on
+    {2,         3,      150,    28,         0,      100,    0},   // Idea Voice Add‑on
+    {3,         3,      160,    28,         0,      100,    0},   // Artel Voice Add‑on
+
+    // ——— SMS‐Only Addon (type=4) ———
+    {1,         4,      90,     28,         0,      0,      100},   // Jio SMS Add‑on
+    {2,         4,      100,    28,         0,      0,      100},   // Idea SMS Add‑on
+    {3,         4,      110,    28,         0,      0,      100}    // Artel SMS Add‑on
 };
 new const Float:hospitalspawns[][] =
 {
@@ -2115,105 +2120,125 @@ new const clothingArray[][clothingEnum] =
 
 new const vehicleArray[][carEnum] =
 {
-	//Category        //MODEL //PRICE
-	{"Bikes",       	461, 180000}, // PCJ
-	{"Bikes",       	462, 120000}, // Faggio
-	{"Bikes",       	463, 180000}, // Freeway 
-	{"Bikes",       	468, 150000}, // Sanchez
-	{"Bikes",       	471, 320000}, // Quad bike
-	{"Bikes",       	481, 10000}, // BMX
-	{"Bikes",       	509, 12000}, // Jap bike
-	{"Bikes",       	510, 1800}, // Mountain bike
-	{"Bikes",       	521, 220000}, // FCR 
-	{"Bikes",       	581, 190000}, //BF-400
-	{"Bikes",       	586, 240000}, // Wayfer
+	//Category    //MODEL //PRICE (5% fee extra applied separately)
+    
+    // Bikes (15k – 200k)
+    {"Bikes",           461,  15000},   // PCJ
+    {"Bikes",           462,  18000},   // Faggio
+    {"Bikes",           463,  15000},   // Freeway
+    {"Bikes",           468,  17000},   // Sanchez
+    {"Bikes",           471,  20000},   // Quad bike
+    {"Bikes",           481,  15000},   // BMX
+    {"Bikes",           509,  15000},   // Jap bike
+    {"Bikes",           510,  15000},   // Mountain bike
+    {"Bikes",           521,  18000},   // FCR
+    {"Bikes",           581,  19000},   // BF-400
+    {"Bikes",           586,  20000},   // Wayfar
 
-	{"Cars",       		400, 720000},/*Landstalker*/
-	{"Cars",       		554, 650000},/*Yosemite*/
-	{"Cars",       		604, 650000},/*glandle*/
-	{"Cars",       		587, 700000},/*euros*/
-	{"Cars",       		549, 500000},/*tampa*/
-	{"Cars",       		482, 500000},/*burrito*/
-	{"Cars",       		543, 600000},/*glader*/
-	{"Cars",       		600, 550000},/*picador*/
-	{"Cars",       		401, 310000},/*Bravura*/
-	{"Cars",       		404, 300000},/*Perennial*/
-	{"Cars",       		405, 320000},/*Sentinel*/
-	{"Cars",       		410, 320000},/*Manana*/
-	{"Cars",       		412, 310000},/*Voodoo*/
-	{"Cars",       		413, 480000},/*Pony*/
-	{"Cars",       		418, 400000},/*Moonbeam*/
-	{"Cars",       		419, 350000},/*Esperanto*/
-	{"Cars",       		421, 320000},/*Washington*/
-	{"Cars",       		426, 420000},/*Premier*/
-	{"Cars",       		436, 410000},/*Previon*/  
-	{"Cars",       		439, 830000},/*Stallion*/
-	{"Cars",       		445, 310000}, /*Admiral*/
-	{"Cars",       		458, 420000},/*Solair*/
-	{"Cars",       		466, 300000},/*Glendale*/
-	{"Cars",       		467, 1510000},/*Oceanic*/
-	{"Cars",       		474, 310000},/*Hermes*/
-	{"Cars",       		475, 320000},/*Sabre*/
-	{"Cars",       		479, 370000},/*Regina*/
-	{"Cars",       		491, 330000},/*Virgo*/
-	{"Cars",       		492, 310000},/*Greenwood*/
-	{"Cars",       		496, 930000},/*Blista Compact*/
-	{"Cars",       		507, 830000},/*Elegant*/
-	{"Cars",       		516, 310000},/*Nebula*/
-	{"Cars",       		517, 310000},/*Majestic*/
-	{"Cars",       		518, 1800000},/*Buccaneer*/
-	{"Cars",       		526, 300000},/*Fortune*/
-	{"Cars",       		527, 330000},/*Cadrona*/
-	{"Cars",       		529, 300000},/*Willard*/
-	{"Cars",       		533, 330000},/*Feltzer*/
-	{"Cars",       		536, 1180000},/*Blade*/
-	{"Cars",       		540, 280000},/*Vincent*/
-	{"Cars",       		542, 1090000},/*Clover*/
-	{"Cars",       		546, 500000},/*Intruder*/
-	{"Cars",       		547, 290000},/*Primo*/
-	{"Cars",       		550, 310000},/*Sunrise*/
-	{"Cars",       		551, 790000},/*Merit*/
-	{"Cars",       		555, 650000},/*Windsor*/
-	{"Cars",       		566, 230000},/*Tahoma*/
-	{"Cars",       		576, 260000},/*Tornado*/
-	{"Cars",       		579, 910000},/*Huntley*/
-	{"Cars",       		580, 630000},/*Stafford*/
-	{"Cars",       		585, 330000},/*Emperor*/
-	{"Cars",       		589, 1410000},/*Club*/
-	{"Cars",       		561, 1250000},/*Stratum*/
-	{"Cars",       		500, 1210000},/*Mesa*/
-	{"Cars",       		442, 310000},/*Romero*/
-	{"Cars",       		565, 1800000}, /*Flash*/
-	
-	{"Sports",    	    522,310000},//nrg
-	{"Sports",    	    402,1210000},//buffalo
-	{"Sports",    	    603,1800000},//phoenix
-	{"Sports",    	    415,40000000},//cheetah
-	{"Sports",    	    411,1210000},//infernus
-	{"Sports",    	    559,310000},//jester
-	{"Sports",    	    541,35000000},//tursimo
-	{"Sports",    	    477,630000},//zr-350
-	{"Sports",    	    506,1210000},//super gt
-	
-	{"Rare",    	    434,1210000},//hotknife
-	{"Rare",    	    568,1800000},//bandito
-	{"Rare",    	    471,310000},//quadbike
-	{"Rare",    	    504,35000000},//bloodring banger
-	{"Rare",    	    552,630000},//utility van
-	{"Rare",    	    535,1210000},//slamvan
+	// Cars (350k – 1.8m)
+    {"Cars",            400,  350000},   // Landstalker
+    {"Cars",            554,  360000},   // Yosemite
+    {"Cars",            604,  370000},   // Glendale
+    {"Cars",            587,  380000},   // Euros
+    {"Cars",            549,  400000},   // Tampa
+    {"Cars",            482,  420000},   // Burrito
+    {"Cars",            543,  450000},   // Caddy
+    {"Cars",            600,  460000},   // Picador
+    {"Cars",            401,  480000},   // Bravura
+    {"Cars",            404,  490000},   // Perennial
+    {"Cars",            405,  500000},   // Sentinel
+    {"Cars",            410,  520000},   // Manana
+    {"Cars",            412,  530000},   // Voodoo
+    {"Cars",            413,  550000},   // Pony
+    {"Cars",            418,  580000},   // Moonbeam
+    {"Cars",            419,  600000},   // Esperanto
+    {"Cars",            421,  620000},   // Washington
+    {"Cars",            426,  650000},   // Premier
+    {"Cars",            436,  670000},   // Previon
+    {"Cars",            439,  700000},   // Stallion
+    {"Cars",            445,  720000},   // Admiral
+    {"Cars",            458,  750000},   // Solair
+    {"Cars",            466,  780000},   // Glendale
+    {"Cars",            467, 1500000},  // Oceanic
+    {"Cars",            474,  800000},   // Hermes
+    {"Cars",            475,  820000},   // Sabre
+    {"Cars",            479,  850000},   // Regina
+    {"Cars",            491,  880000},   // Virgo
+    {"Cars",            492,  900000},   // Greenwood
+    {"Cars",            496, 1000000},  // Blista Compact
+    {"Cars",            507,  950000},   // Elegant
+    {"Cars",            516,  980000},   // Nebula
+    {"Cars",            517, 1000000},  // Majestic
+    {"Cars",            518, 1800000},  // Buccaneer
+    {"Cars",            526, 1100000},  // Fortune
+    {"Cars",            527, 1120000},  // Caddy
+    {"Cars",            529, 1150000},  // Willard
+    {"Cars",            533, 1180000},  // Feltzer
+    {"Cars",            536, 1200000},  // Blade
+    {"Cars",            540, 1250000},  // Vincent
+    {"Cars",            542, 1280000},  // Clover
+    {"Cars",            546, 1300000},  // Intruder
+    {"Cars",            547, 1320000},  // Primo
+    {"Cars",            550, 1350000},  // Sunrise
+    {"Cars",            551, 1400000},  // Merit
+    {"Cars",            555, 1450000},  // Windsor
+    {"Cars",            566, 1500000},  // Tahoma
+    {"Cars",            576, 1550000},  // Tornado
+    {"Cars",            579, 1600000},  // Huntley
+    {"Cars",            580, 1650000},  // Stafford
+    {"Cars",            585, 1700000},  // Emperor
+    {"Cars",            589, 1800000},  // Club
+    {"Cars",            561, 1850000},  // Stratum
+    {"Cars",            500, 1900000},  // Mesa
+    {"Cars",            442, 2000000},  // Romero
+    {"Cars",            565, 1950000},  // Flash
 
-	{"Premium",			535, 40000000},/*slamvan*/
-	{"Premium",			567, 45000000},/*savana*/
-	{"Premium",			434, 35000000},/*hotknife*/
-	{"Premium",			453, 30000000},/*camper*/
-	{"Premium",			603, 50000000},/*phonex*/
-	{"Premium",			560, 45000000},/*sulthan*/
-	{"Premium",			602, 45000000},/*alpha*/
-	{"Premium",			477, 30000000},/*zr-350*/
-	{"Premium",			558, 10000000},/*uranus*/
-	{"Premium",			480, 100000000}/*comet*/
+    // Sports (500k – 50M)
+    {"Sports",            522,  500000},   // NRG
+    {"Sports",            402, 1000000},   // Buffalo
+    {"Sports",            603, 1500000},   // Phoenix
+    {"Sports",            415, 5000000},   // Cheetah
+    {"Sports",            411, 1000000},   // Infernus
+    {"Sports",            559,  500000},   // Jester
+    {"Sports",            541, 2000000},   // Turismo
+    {"Sports",            477,  750000},   // ZR-350
+    {"Sports",            506, 1000000},   // Super GT
+
+    // Rare (adjusted upward slightly)
+    {"Rare",            434, 1000000},   // Hotknife
+    {"Rare",            568, 1500000},   // Bandito
+    {"Rare",            471,  750000},   // Quadbike
+    {"Rare",            504, 5000000},   // Bloodring Banger
+    {"Rare",            552,  800000},   // Utility Van
+    {"Rare",            535, 1000000},   // Slamvan
+
+    // Premium (30M – 120M)
+    {"Premium",            535,  30000000}, // Slamvan
+    {"Premium",            567,  35000000}, // Savanna
+    {"Premium",            434,  40000000}, // Hotknife
+    {"Premium",            453,  45000000}, // Camper
+    {"Premium",            603,  50000000}, // Phoenix
+    {"Premium",            560,  55000000}, // Sultan
+    {"Premium",            602,  60000000}, // Alpha
+    {"Premium",            477,  65000000}, // ZR-350
+    {"Premium",            558,  70000000}, // Uranus
+    {"Premium",            480, 100000000}  // Comet
 };
 
+// Enforce per‑business min/max item pricing:
+new const BusinessPriceLimits[][2] =
+{
+    //minPrice   maxPrice
+    {500,      20000},
+    {5000,     75000},
+    {1000,     25000},
+    {2000,     10000},
+    {2500,     15000},
+    {2500,     20000},
+    {15000,    100000000},
+    {1000,     20000},
+    {100,      1050}
+};
 
 new const bizInteriorArray[][bizInts] =
 {
