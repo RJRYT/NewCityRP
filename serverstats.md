@@ -33,6 +33,7 @@
 Note: These are the unbalanced shop rates. these rates are fixed by the shop owners. So it can change anytime
 
 ## Recharge plans
+```pawn
 new const RechargePlans[][RechargeEnum] =
 {
     //provider  type    price   validity    data    voice   sms
@@ -73,6 +74,7 @@ new const RechargePlans[][RechargeEnum] =
     {3,         4,      50,    28,         0,     0,     50},
     {3,         4,      70,    28,         0,     0,     70}
 };
+```
 - Providers: jio, idea & artel
 - Types: Active plan, data addon, voice addon, sms addon
 - Validity: in days
@@ -82,6 +84,7 @@ new const RechargePlans[][RechargeEnum] =
 
 ## Dealership Vehicles name model and its purchase rate as array
 
+```pawn
 new const vehicleArray[][carEnum] =
 {
 	//Category        //MODEL //PRICE
@@ -182,6 +185,7 @@ new const vehicleArray[][carEnum] =
 	{"Premium",			558, 10000000},/*uranus*/
 	{"Premium",			480, 100000000}/*comet*/
 };
+```
 
 ## Fuel rate: 100 to 150
     - if fuel rate is 150, then to fill 51l fuel i need to spend 7650
@@ -192,21 +196,21 @@ new const vehicleArray[][carEnum] =
 
 ## Jobs
 
-"Pizzaman", 	
-"Trucker",     	
-"Fisherman",   
-"Bodyguard",   
-"Arms Dealer",  
-"Miner",          
-"Taxi Driver",    
-"Drug Dealer",    
-"Lawyer",        
-"Detective",      
-"Garbage Collector", 
-"Farmer",          
-"ConstructionWorker", 
-"Thief",           
-"FuelWorker", 
+- Pizzaman 	
+- Trucker     	
+- Fisherman   
+- Bodyguard   
+- Arms Dealer  
+- Miner          
+- Taxi Driver    
+- Drug Dealer    
+- Lawyer        
+- Detective      
+- Garbage Collector 
+- Farmer          
+- ConstructionWorker 
+- Thief           
+- FuelWorker 
 
 in this almost jobs are forgetted by players
 any in jobs its job paycheck are dynamic(can change by admins)
