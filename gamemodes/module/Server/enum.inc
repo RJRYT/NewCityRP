@@ -2277,7 +2277,8 @@ enum srEnum
 	Float:srPosY,
 	Float:srPosZ,
 	Float:srPosA,
-	Text3D:srText
+	Text3D:srText,
+	srMapIcon
 };
 
 enum LP

@@ -10,6 +10,7 @@ new PlayerShots[MAX_PLAYERS];
 
 // safezone 
 new SafezoneInfo[MAX_SAFEZONES][szInfo];
+new PlayerText:GZTD[MAX_PLAYERS][5];
 
 // --- ChatBot Variables --- //
 new CB_PEnabledChatBot[MAX_PLAYERS] = 0;

@@ -251,3 +251,6 @@
 - Money flow updated
 - Phone Recharge plans updated
 - Delership vehicles rate updated
+- SafeZone system updated to fully working
+- vendor system manage commands added
+- selfrepair system manage commands added

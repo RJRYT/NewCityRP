@@ -7683,10 +7683,13 @@ ReloadSr(srid)
 {
 	if(srInfo[srid][srExists])
 	{
+		new string[500];
 	    DestroyDynamic3DTextLabel(srInfo[srid][srText]);
-		CreateDynamicMapIcon(srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ], 27, 1, -1, -1, -1, 500.0);
-		srInfo[srid][srText] = CreateDynamic3DTextLabel("self repair point\n"GREEN"use /selfrepair \nor use horn \n to start repair.", COLOR_TEAL, srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ] + 0.4, 10.0);
-		
+		DestroyDynamicMapIcon(srInfo[srid][srMapIcon]);
+
+		srInfo[srid][srMapIcon] = CreateDynamicMapIcon(srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ], 27, 1, -1, -1, -1, 500.0);
+		format(string, sizeof(string), "Self Repair Point [%i]\n"GREEN"use "YELLOW"/selfrepair \n"GREEN"or use "YELLOW"horn \n "GREEN"to start repair.", srid);
+		srInfo[srid][srText] = CreateDynamic3DTextLabel(string, COLOR_TEAL, srInfo[srid][srPosX], srInfo[srid][srPosY], srInfo[srid][srPosZ] + 0.4, 10.0);
 	}
 }
 IsPlayerInRangeOfLocker(playerid, factionid)
@@ -9697,7 +9700,11 @@ stock TerminateInfo(playerid, reason)
 		gNpc[Vale_Id][E_Vehicle] = -1;
 		SetPlayerColor(Vale_Id,COLOR_WHITE);
 	}
-	
+
+	if(PI[playerid][pSafezone])
+	{
+	    KillTimer(PI[playerid][pSafezoneTimer]);
+	}
 	if(PI[playerid][pTutorial])
 	{
 	    KillTimer(PI[playerid][pTutorialTimer]);
@@ -10768,14 +10775,81 @@ GetNearbyHouse(playerid)
 	return -1;
 }
 
+stock CreateGZTD(playerid)
+{
+	#include "module/TextDraw/safezone.inc"
+}
+
+stock Safezone(playerid, time = 500)
+{
+	if(!IsPlayerAtSafeZone(playerid)) return 0;
+	if(PI[playerid][pSafezone])
+	{
+		for(new i = 0; i < 5; i ++)
+		{
+			PlayerTextDrawHide(playerid, GZTD[playerid][i]);
+			PlayerTextDrawDestroy(playerid, GZTD[playerid][i]);
+			GZTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+		}
+	    KillTimer(PI[playerid][pSafezoneTimer]);
+	}
+	CreateGZTD(playerid);
+	for(new i = 0; i < 5; i ++)
+	{
+		PlayerTextDrawShow(playerid, GZTD[playerid][i]);
+	}
+	
+	PI[playerid][pSafezone] = true;
+	PI[playerid][pSafezoneTimer] = SetTimerEx("safezonehide", time, false, "d", playerid);
+	return 1;
+}
+
+forward safezonehide(playerid);
+public safezonehide(playerid)
+{
+	if (!PI[playerid][pSafezone])
+	    return 0;
+
+	PI[playerid][pSafezone] = false;
+	for(new i = 0; i < 5; i ++)
+	{
+		PlayerTextDrawHide(playerid, GZTD[playerid][i]);
+		PlayerTextDrawDestroy(playerid, GZTD[playerid][i]);
+		GZTD[playerid][i] = PlayerText:INVALID_TEXT_DRAW;
+	}
+	return 1;
+}
+
+IsPlayerAtSafeZone(playerid)
+{
+    for(new Sz; Sz < MAX_SAFEZONES; Sz++)
+    {
+       	if(SafezoneInfo[Sz][szExists] && IsPlayerInRangeOfPoint(playerid, SafezoneInfo[Sz][szSize], SafezoneInfo[Sz][szPosX], SafezoneInfo[Sz][szPosY], SafezoneInfo[Sz][szPosZ]))
+        {
+			return 1;
+        }
+    }
+    return 0;
+}
+
+GetNearbySafezoneRange(playerid)
+{
+    for(new Sz; Sz < MAX_SAFEZONES; Sz++)
+    {
+       	if(SafezoneInfo[Sz][szExists] && IsPlayerInRangeOfPoint(playerid, SafezoneInfo[Sz][szSize], SafezoneInfo[Sz][szPosX], SafezoneInfo[Sz][szPosY], SafezoneInfo[Sz][szPosZ]))
+        {
+			return Sz;
+        }
+    }
+    return -1;
+}
+
 GetNearbySafezone(playerid)
 {
 	for(new i = 0; i < MAX_SAFEZONES; i ++)
 	{
 	    if(SafezoneInfo[i][szExists] && IsPlayerInRangeOfPoint(playerid, 3.0, SafezoneInfo[i][szPosX], SafezoneInfo[i][szPosY], SafezoneInfo[i][szPosZ]))
 	    {
-			SetPlayerArmedWeapon(playerid, 0);
-			
 	        return i;
 	    }
 	}
@@ -10788,14 +10862,14 @@ ReloadSafezone(szid)
 	if(SafezoneInfo[szid][szExists])
 	{
 	    DestroyDynamic3DTextLabel(SafezoneInfo[szid][szTextID]);
-	    DestroyDynamicObject(SafezoneInfo[szid][szPickup]);
+	    DestroyDynamicPickup(SafezoneInfo[szid][szPickup]);
 
 	    if(SafezoneInfo[szid][szLabel])
 	    {
-			format(string, sizeof(string), "Greenzone [%i]\nGreenzone Meter: %i\n\nYour damage within this area is disabled\n", szid, SafezoneInfo[szid][szSize]);
-			SafezoneInfo[szid][szTextID] = CreateDynamic3DTextLabel(string, -1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]+0.3,10.0);
+			format(string, sizeof(string), "Greenzone [%i]\n"GREEN"Greenzone Meter: %i\n\n"WHITE"Your damage within this area is disabled\n", szid, SafezoneInfo[szid][szSize]);
+			SafezoneInfo[szid][szTextID] = CreateDynamic3DTextLabel(string, COLOR_REALRED, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]+0.3,10.0);
 	    }
-	    SafezoneInfo[szid][szPickup] = CreateDynamicPickup(SafezoneInfo[szid][szIcon], 1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]);
+	    SafezoneInfo[szid][szPickup] = CreateDynamicPickup(19134, 1, SafezoneInfo[szid][szPosX], SafezoneInfo[szid][szPosY], SafezoneInfo[szid][szPosZ]);
 	}
 }
 
@@ -13057,6 +13131,11 @@ FUNCTION:SecondTimer()
 					PlayerTextDrawSetString(i, FuelTD[i][27], string);
 				}
 		    }
+			if(IsPlayerAtSafeZone(i))
+			{
+				if(IsLawEnforcement(i)) SetPlayerArmedWeapon(i, 1);
+				else SetPlayerArmedWeapon(i, 0);
+			}
             if(PI[i][pCapturingPoint] >= 0)
 			{
 				PI[i][pCaptureTime]--;
@@ -17623,7 +17702,6 @@ public LoadSafezones()
 		SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
 		SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
 		SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
-		SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
 		SafezoneInfo[i][szPickup] = -1;
 		SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
 		SafezoneInfo[i][szExists] = 1;
@@ -19463,7 +19541,6 @@ FUNCTION:OnQueryFinished(threadid, extraid)
 				SafezoneInfo[i][szPosZ] = cache_get_field_content_float(i, "pos_z");
 				SafezoneInfo[i][szPosA] = cache_get_field_content_float(i, "pos_r");
 				SafezoneInfo[i][szLabel] = cache_get_field_content_int(i, "label");
-				SafezoneInfo[i][szIcon] = cache_get_field_content_int(i, "icon");
 				SafezoneInfo[i][szPickup] = -1;
 				SafezoneInfo[i][szTextID] = Text3D:INVALID_3DTEXT_ID;
 				SafezoneInfo[i][szExists] = 1;
@@ -22903,6 +22980,13 @@ public OnPlayerDamage(&playerid, &Float:amount, &issuerid, &WEAPON:weapon, &body
 			ClearAnimations(issuerid);
 		    return 0;
 		}
+		if(IsPlayerAtSafeZone(playerid))
+		{
+			NotifyPlayer(issuerid, 5, "~r~Warning~n~~g~Safe Zone");
+			SetPlayerArmedWeapon(issuerid, 0);
+			ClearAnimations(issuerid);
+			return 0;
+		}
 		if(PI[issuerid][pFreezeTimer] != -1)
 		{
 		    PI[issuerid][pFreezeTimer] = -1;
@@ -24965,6 +25049,29 @@ public OnPlayerUpdate(playerid)
 		}
 
 	    PI[playerid][pAnimation] = index;
+	}
+	if(PI[playerid][pSafezoneEnter] < 2)
+	{
+		if(IsPlayerAtSafeZone(playerid))
+		{
+			if(PI[playerid][pSafezoneEnter] == 0)
+			{
+				Safezone(playerid, 10000);
+				PI[playerid][pSafezoneEnter] = 1;
+				return 1;
+			}
+		}
+		else 
+		{
+			if(PI[playerid][pSafezoneEnter] == 1)
+			{
+				safezonehide(playerid);
+				NotifyPlayer(playerid, 5, "You Have Exited SafeZone.");
+				KillTimer(PI[playerid][pSafezoneTimer]);
+				PI[playerid][pSafezoneEnter] = 0;
+				return 1;
+			} 
+		}
 	}
 
 	if(TurfStarted == 1)
@@ -46624,12 +46731,13 @@ CMD:createsz(playerid, params[])
 	{
 	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
 	}
-    if(sscanf(params, "i[32]", size))
+    if(sscanf(params, "i", size))
 	{
-	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createsz [size]");
+	    SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /createsz [size](10-500)");
 		SendClientMessage(playerid, COLOR_WHITE, "** NOTE: The safezone will be created at the coordinates you are standing on.");
 		return 1;
 	}
+	if(GetNearbySafezoneRange(playerid) != -1) return SCM(playerid, COLOR_SYNTAX, "Their is already a safezone nearby.");
     GetPlayerPos(playerid, x, y, z);
  	GetPlayerFacingAngle(playerid, a);
     for(new i = 0; i < MAX_SAFEZONES; i ++)
@@ -46674,6 +46782,99 @@ CMD:removesz(playerid, params[])
 	return 1;
 }
 
+CMD:gotosz(playerid, params[])
+{
+	new id;
+
+	if(PI[playerid][pAdmin] < 5)
+	{
+	    return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+	}
+	if(!PI[playerid][pAdminDuty] && PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
+	}
+	if(sscanf(params, "i", id))
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Usage: /gotosz [ id]");
+	}
+	if(!(0 <= id < MAX_SAFEZONES) || !SafezoneInfo[id][szExists])
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "Invalid ID.");
+	}
+
+	NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+
+	SetPlayerPos(playerid, SafezoneInfo[id][szPosX], SafezoneInfo[id][szPosY], SafezoneInfo[id][szPosZ]+0.3);
+	SetPlayerFacingAngle(playerid, SafezoneInfo[id][szPosA]);
+	SetCameraBehindPlayer(playerid);
+	return 1;
+}
+
+CMD:editsz(playerid, params[])
+{
+    new id, option[14], param[32];
+    if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "is[14]S()[32]", id, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editsz [id] [option]");
+	    SCM(playerid, COLOR_GREY2, "List of options: location, size, label");
+	    return 1;
+	}
+	if(!(0 <= id < MAX_SAFEZONES) || !SafezoneInfo[id][szExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid ID.");
+	}
+    if(!strcmp(option, "location", true))
+	{
+	    GetPlayerPos(playerid, SafezoneInfo[id][szPosX], SafezoneInfo[id][szPosY], SafezoneInfo[id][szPosZ]);
+        GetPlayerFacingAngle(playerid, SafezoneInfo[id][szPosA]);
+
+    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE safezones SET pos_x = '%f', pos_y = '%f', pos_z = '%f', pos_r = '%f' WHERE id = %i", SafezoneInfo[id][szPosX], SafezoneInfo[id][szPosY], SafezoneInfo[id][szPosZ], SafezoneInfo[id][szPosA], SafezoneInfo[id][szID]);
+	    mysql_tquery(connectionID, queryBuffer);
+	
+        ReloadSafezone(id);
+	    SendClientMessage(playerid, COLOR_GREY, "safe zone location updated");
+		return 1;
+	}
+	else if(!strcmp(option, "size", true))
+	{
+		new value;
+		if(sscanf(param, "i", value) || !(10 <= value <= 500))
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "Usage: /editsz [id] [size] [10-500]");
+		}
+
+		SafezoneInfo[id][szSize] = value;
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE safezones SET size = %i WHERE id = %i", value, SafezoneInfo[id][szID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		ReloadSafezone(id);
+		SendClientMessage(playerid, COLOR_GREY, "safe zone size updated");
+	}
+	else if(!strcmp(option, "label", true))
+	{
+		new value;
+		if(sscanf(param, "i", value) || !(0 <= value <= 1))
+		{
+		    return SCM(playerid, COLOR_SYNTAX, "Usage: /editsz [id] [label] [0/1]");
+		}
+
+		SafezoneInfo[id][szLabel] = value;
+
+		mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE safezones SET label = %i WHERE id = %i", value, SafezoneInfo[id][szID]);
+		mysql_tquery(connectionID, queryBuffer);
+
+		ReloadSafezone(id);
+		SendClientMessage(playerid, COLOR_GREY, "safe zone label updated");
+	}
+	else SCM(playerid, COLOR_SYNTAX, "Enter a valid option.");
+    return 1;
+}
 
 CMD:cursor(playerid, params[]) {
 	SelectTextDraw(playerid, -1);
@@ -61795,6 +61996,8 @@ CMD:dynamichelp(playerid, params[])
 	SCM(playerid, SERVER_COLOR, "SpeedCameras:"WHITE" /createspeed, /destroyspeed, /gotospeed, /editspeed.");
 	SCM(playerid, SERVER_COLOR, "Atms:"WHITE" /createatm, /removeatm, /gotoatm, /editatm.");
 	SCM(playerid, SERVER_COLOR, "Lands:"WHITE" /createland, /landcancel, /removeland, /gotoland, /asellland, /removelandobjects.");
+	SCM(playerid, SERVER_COLOR, "Factions:"WHITE" /createfaction, /editfaction, /purgefaction, /removefaction, /setfaction.");
+	SCM(playerid, SERVER_COLOR, "Gangs:"WHITE" /creategang, /editgang, /removegang, /gangstrike, /setgang.");
 	SCM(playerid, SERVER_COLOR, "Fuel Station:"WHITE" /removefuel, /createfuel, /editfuel, /fuelmenu, /gotofuel.");
 	SCM(playerid, SERVER_COLOR, "Public garage:"WHITE" /removepg, /createpg, /editpg, /gotopg.");
 	SCM(playerid, SERVER_COLOR, "Gang garage:"WHITE" /removegg, /creategg, /editgg, /gotogg.");
@@ -61802,6 +62005,9 @@ CMD:dynamichelp(playerid, params[])
 	SCM(playerid, SERVER_COLOR, "Job garage:"WHITE" /removejg, /createjg, /editjg, /gotojg.");
 	SCM(playerid, SERVER_COLOR, "Faction Locker:"WHITE" /editlocker, /createlocker, /removelocker, /gotolocker.");
 	SCM(playerid, SERVER_COLOR, "Public Locker:"WHITE" /editpl, /createpl, /removepl, /gotopl.");
+	SCM(playerid, SERVER_COLOR, "Street Vendor:"WHITE" /editvendor, /createvendor, /removevendor, /gotovendor.");
+	SCM(playerid, SERVER_COLOR, "Self Repairs:"WHITE" /editsr, /createsr, /removesr, /gotosr.");
+	SCM(playerid, SERVER_COLOR, "Safe Zones:"WHITE" /editsz, /createsz, /removesz, /gotosz.");
 	return 1;
 }
 
@@ -64309,6 +64515,64 @@ CMD:removevendor(playerid, params[])
 	return 1;
 }
 
+CMD:gotovendor(playerid, params[])
+{
+	static
+	    id = 0;
+
+	if(PI[playerid][pAdmin] < 6)
+		return NotifyPlayer(playerid, 3, "~w~You are not  ~g~ authorised ~w~to use this command.");
+
+	if(!PI[playerid][pAdminDuty] && PI[playerid][pAdmin] < 7)
+		return SCM(playerid, COLOR_SYNTAX, "This command requires you to be on admin duty. /aduty to go on duty.");
+
+	if (sscanf(params, "d", id))
+	    return SCM(playerid, COLOR_WHITE, "Usage: /gotovendor [stall id]");
+
+	if ((id < 0 || id >= MAX_VENDOR) || !VendorData[id][vendorExists])
+	    return SCM(playerid, COLOR_SYNTAX, "You have specified an invalid vendor stall ID.");
+
+	NotifyPlayer(playerid, 5, "~w~You are Teleported.");
+	
+	SetPlayerPos(playerid, VendorData[id][vendorPosX], VendorData[id][vendorPosY], VendorData[id][vendorPosZ]+2);
+	SetPlayerFacingAngle(playerid, VendorData[id][vendorAngle]);
+	SetCameraBehindPlayer(playerid);
+	return 1;
+}
+
+CMD:editvendor(playerid, params[])
+{
+    new id, option[14], param[32];
+    if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "is[14]S()[32]", id, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editvendor [stall id] [option]");
+	    SCM(playerid, COLOR_GREY2, "List of options: location");
+	    return 1;
+	}
+	if ((id < 0 || id >= MAX_VENDOR) || !VendorData[id][vendorExists])
+	    return SCM(playerid, COLOR_SYNTAX, "You have specified an invalid vendor stall ID.");
+
+    if(!strcmp(option, "location", true))
+	{
+	    GetPlayerPos(playerid, VendorData[id][vendorPosX], VendorData[id][vendorPosY], VendorData[id][vendorPosZ]);
+        GetPlayerFacingAngle(playerid, VendorData[id][vendorAngle]);
+
+		VendorData[id][vendorPosZ] -= 0.10;
+
+		Vendor_Save(id);
+		RenderVendor(id);
+
+	    SendClientMessage(playerid, COLOR_GREY, "Vendor location updated");
+		return 1;
+	}
+	else SCM(playerid, COLOR_SYNTAX, "Enter a valid option.");
+    return 1;
+}
+
 CMD:gotogate(playerid, params[])
 {
 	new houseid;
@@ -66096,7 +66360,7 @@ CMD:createsr(playerid, params[])
 	{
 		if(!srInfo[i][srExists]) 
 		{
-		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO selfrepair (srID, srPosx, srPosy, srPosz, srPosa) VALUES('%d','%f', '%f', '%f', '%f')", i, x, y, z, a);
+		    mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "INSERT INTO selfrepair (srPosx, srPosy, srPosz, srPosa) VALUES('%f', '%f', '%f', '%f')", x, y, z, a);
 		    mysql_tquery(connectionID, queryBuffer, "OnAdminCreateSelfrepairpoint", "iiffff",playerid, i, x, y, z, a);
 		    return 1;
 		}
@@ -66132,6 +66396,65 @@ CMD:gotosr(playerid, params[])
 	SetPlayerFacingAngle(playerid, srInfo[srid][srPosA]);
 	SetCameraBehindPlayer(playerid);
 	return 1;
+}
+CMD:removesr(playerid, params[])
+{
+	new id;
+
+	if(PI[playerid][pAdmin] < 6)
+	{
+	    return SCM(playerid, COLOR_ERROR, "Error:"WHITE" You are not authorized to use this command.");
+	}
+	if(sscanf(params, "i", id))
+	{
+	    return SendClientMessage(playerid, COLOR_SYNTAX, "USAGE: /removesr [id]");
+	}
+	if(!(0 <= id < MAX_SELF_REPAIR) || !srInfo[id][srExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid self repair point.");
+	}
+    DestroyDynamic3DTextLabel(srInfo[id][srText]);
+    DestroyDynamicMapIcon(srInfo[id][srMapIcon]);
+
+	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "DELETE FROM selfrepair WHERE srID = %i", srInfo[id][srID]);
+	mysql_tquery(connectionID, queryBuffer);
+	srInfo[id][srExists] = false;
+	srInfo[id][srID] = 0;
+
+	SM(playerid, COLOR_WHITE, "You have removed self repair point [%i]", id);
+	return 1;
+}
+CMD:editsr(playerid, params[])
+{
+    new id, option[14], param[32];
+    if(PI[playerid][pAdmin] < 7)
+	{
+	    return SCM(playerid, COLOR_SYNTAX, "You are not authorized to use this command.");
+	}
+	if(sscanf(params, "is[14]S()[32]", id, option, param))
+	{
+	    SCM(playerid, COLOR_SYNTAX, "Usage: /editsr [id] [option]");
+	    SCM(playerid, COLOR_GREY2, "List of options: location");
+	    return 1;
+	}
+	if(!(0 <= id < MAX_SELF_REPAIR) || !srInfo[id][srExists])
+	{
+	    return SendClientMessage(playerid, COLOR_GREY, "Invalid self repair point.");
+	}
+    if(!strcmp(option, "location", true))
+	{
+	    GetPlayerPos(playerid, srInfo[id][srPosX], srInfo[id][srPosY], srInfo[id][srPosZ]);
+        GetPlayerFacingAngle(playerid, srInfo[id][srPosA]);
+
+    	mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE selfrepair SET srPosX = '%f', srPosY = '%f', srPosZ = '%f', srPosA = '%f' WHERE srID = %i", srInfo[id][srPosX], srInfo[id][srPosY], srInfo[id][srPosZ], srInfo[id][srPosA], srInfo[id][srID]);
+	    mysql_tquery(connectionID, queryBuffer);
+	
+        ReloadSr(id);
+	    SendClientMessage(playerid, COLOR_GREY, "Self repair location updated");
+		return 1;
+	}
+	else SCM(playerid, COLOR_SYNTAX, "Enter a valid option.");
+    return 1;
 }
 
 CMD:createatm(playerid, params[])
@@ -92869,6 +93192,7 @@ Player_OnPlayerConnect(playerid)
 	PI[playerid][pBirthYear] = 0;
 	PI[playerid][pBirthMonth] = 0;
 	PI[playerid][pBirthDay] = 0;
+	PI[playerid][pSafezone] = 0;
 	PI[playerid][pCameraX] = 0;
 	PI[playerid][pFormerAdmin] = 0;
 	PI[playerid][pCameraY] = 0;
