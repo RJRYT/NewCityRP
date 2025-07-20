@@ -43138,17 +43138,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(response)
 		    {
 		        new rate = strval(inputtext);
-				new string[128];
+				new string[500];
                 if(isnull(inputtext))
 		        {
-		            new string[500];
               		format(string, sizeof(string), "Mining Job\t%i$\nFuel Job\t%i$\nTrucker Job\t%i$\nGarbage Job\t%i$\nFishing Job\t%i$\nMeatChop\t%i$\nPizza Delivery\t%i$\nFarmer\t%i$\nConstruction Job\t%i$", RateMiner, RateFuel, RateTrucker, RateGarbage, RateFishing, RateChop, RatePizza, RateFarmer, RateConstruction);
                 	return ShowPlayerDialog(playerid, DIALOG_APANEL_JOB, DIALOG_STYLE_LIST, "NCRP | JOB SALARY", string, "change", "exit");
 		        }
 		        else if(!IsNumeric(inputtext))
 				{
 					SCM(playerid, COLOR_SYNTAX, "Please type numbers only!");
-					new string[500];
      				format(string, sizeof(string), "Mining Job\t%i$\nFuel Job\t%i$\nTrucker Job\t%i$\nGarbage Job\t%i$\nFishing Job\t%i$\nMeatChop\t%i$\nPizza Delivery\t%i$\nFarmer\t%i$\nConstruction Job\t%i$", RateMiner, RateFuel, RateTrucker, RateGarbage, RateFishing, RateChop, RatePizza, RateFarmer, RateConstruction);
          			return ShowPlayerDialog(playerid, DIALOG_APANEL_JOB, DIALOG_STYLE_LIST, "NCRP | JOB SALARY", string, "change", "exit");
 		        }
