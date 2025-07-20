@@ -43138,6 +43138,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		    if(response)
 		    {
 		        new rate = strval(inputtext);
+				new string[128];
                 if(isnull(inputtext))
 		        {
 		            new string[500];
@@ -43155,6 +43156,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		        {
 		            case 0:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the job mining from %d to %d.```", GetRPName(playerid), RateMiner, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateMiner = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of mining job.");
@@ -43164,6 +43167,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 1:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the fueljob from %d to %d.```", GetRPName(playerid), RateFuel, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateFuel = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of fuel job.");
@@ -43173,6 +43178,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
                     case 2:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the trucker job from %d to %d.```", GetRPName(playerid), RateTrucker, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
                			RateTrucker = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of trucker job.");
@@ -43182,6 +43189,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
                     case 3:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the garbage job from %d to %d.```", GetRPName(playerid), RateGarbage, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateGarbage = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of garbage job.");
@@ -43191,6 +43200,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 4:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the fishing job from %d to %d.```", GetRPName(playerid), RateFishing, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateFishing = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of Fishing job.");
@@ -43200,6 +43211,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 5:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the meatchop job from %d to %d.```", GetRPName(playerid), RateChop, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateChop = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of meatchop.");
@@ -43209,6 +43222,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
 				    case 6:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the pizza delivery job from %d to %d.```", GetRPName(playerid), RatePizza, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RatePizza = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of pizza delivery.");
@@ -43218,6 +43233,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
                     case 7:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the Farmer job from %d to %d.```", GetRPName(playerid), RateFarmer, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateFarmer = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of farmer job.");
@@ -43227,6 +43244,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				    }
                     case 8:
 				    {
+						format(string, sizeof(string), " ```AdmCmd: %s was changed the average salary of the Construction job from %d to %d.```", GetRPName(playerid), RateConstruction, rate);
+						SendMessageToDiscord(Dcc_AdminLog, string);
        					RateConstruction = rate;
 		            	SaveServerInfo();
 		            	SCM(playerid, COLOR_YELLOW, "You changed the average salary of construction job.");
