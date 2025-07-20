@@ -394,7 +394,7 @@ DCMD:revive(author, channel, params[])
 	{
 	    PI[targetid][pAcceptedEMS] = INVALID_PLAYER_ID;
 	}
-	GivePlayerCash(targetid, -1000);
+	GivePlayerCash(targetid, -1000, "Revive", "Bill", "GlobalVault", -1, "Revived by discord bot");
 	AddToTaxVault(1000);
 	ApplyAnimationEx(targetid, "PED", "getup_front", 4.0, 0, 1, 1, 0, 0);
 	SCM(targetid, COLOR_YELLOW, "You have been revived by an "GREEN"discord bot!");
