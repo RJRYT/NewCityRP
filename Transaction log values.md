@@ -53,6 +53,9 @@
     - DMV
     - Voucher
     - Bank
+    - Dropped
+    - Pickup
+    - PublicLocker
 
 -------------------------------------------------------------------------------
 
@@ -88,6 +91,10 @@
     - Fees
     - Register
     - Voucher
+    - Dropped
+    - Pickup
+    - Trunk
+    - PublicLocker
 
 -------------------------------------------------------------------------------
 
@@ -103,7 +110,6 @@
     - FactionVault
     - HouseLocker
     - Backpack
-
-
-
-GivePlayerCashToBank(playerid, amount, const description[], const sourceType[] = "UnKnown", sourceId = -1)
+    - Dropped
+    - VehicleTrunk
+    - PublicLocker

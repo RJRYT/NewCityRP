@@ -1150,7 +1150,11 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 
 	if(droppedId != -1) 
 	{
-    	Inventory_Remove(playerid, string, quantity);
+		if(InventoryData[playerid][itemid][invModel] == 1212) {
+			GivePlayerCash(playerid, -quantity, "Dropped", "Dropped", "Dropped", droppedId, "Dropped to the ground");
+		} else {
+    		Inventory_Remove(playerid, string, quantity);
+		}
 		ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
 		ShowActionBubble(playerid, "**{C2A2DA}%s has dropped a %s", GetRPName(playerid),string);
 	}
@@ -1290,13 +1294,22 @@ PickupItemEx(playerid, itemid, amount = 1)
 {
 	if (itemid != -1 && DroppedItems[itemid][droppedModel] && amount && amount <= DroppedItems[itemid][droppedQuantity])
 	{
-	    new id = Inventory_Add(playerid, DroppedItems[itemid][droppedItem], DroppedItems[itemid][droppedModel], amount);
-	    if (id >= 0)
+		if(DroppedItems[itemid][droppedModel] == 1212)
 		{
 			if(amount == DroppedItems[itemid][droppedQuantity]) Item_Delete(itemid);
 			else Item_SetQuantity(itemid, DroppedItems[itemid][droppedQuantity] - amount);
-		} 
-		return id;
+			return GivePlayerCash(playerid, amount, "Pickup", "Pickup", "Dropped", itemid, "Picked the cash from the ground");
+		}
+		else
+		{
+			new id = Inventory_Add(playerid, DroppedItems[itemid][droppedItem], DroppedItems[itemid][droppedModel], amount);
+			if (id >= 0)
+			{
+				if(amount == DroppedItems[itemid][droppedQuantity]) Item_Delete(itemid);
+				else Item_SetQuantity(itemid, DroppedItems[itemid][droppedQuantity] - amount);
+			} 
+			return id;
+		}
 	}
 	return 1;
 }
@@ -1305,8 +1318,16 @@ PickupItem(playerid, itemid)
 {
 	if (itemid != -1 && DroppedItems[itemid][droppedModel])
 	{
-	    new id = Inventory_Add(playerid, DroppedItems[itemid][droppedItem], DroppedItems[itemid][droppedModel], DroppedItems[itemid][droppedQuantity]);
-	    if (id >= 0) Item_Delete(itemid);
+		if(DroppedItems[itemid][droppedModel] == 1212)
+		{
+			Item_Delete(itemid);
+			GivePlayerCash(playerid, DroppedItems[itemid][droppedQuantity], "Pickup", "Pickup", "Dropped", itemid, "Picked the cash from the ground");
+		}
+		else 
+		{
+			new id = Inventory_Add(playerid, DroppedItems[itemid][droppedItem], DroppedItems[itemid][droppedModel], DroppedItems[itemid][droppedQuantity]);
+			if (id >= 0) Item_Delete(itemid);
+		}
 	}
 	return 1;
 }
@@ -26880,11 +26901,17 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 					else if (InventoryData[playerid][id][invQuantity] == 1)
 					{
 						if(trunkitem != -1 && (CarStorage[carid][index][cItemQuantity] + 1) > trunkitem) SM(playerid,COLOR_RED, "vehicle have currently the %d/%d, cant add more.", CarStorage[carid][index][cItemQuantity], trunkitem);
-						else if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], 1) >= 0) Inventory_Remove(playerid, string);
+						else if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], 1) >= 0) {
+							if(InventoryData[playerid][id][invModel] == 1212) GivePlayerCash(playerid, -1, "Vehicle", "Trunk", "VehicleTrunk", VehicleInfo[carid][vID], "Stored to the vehicle trunk");
+							else Inventory_Remove(playerid, string);
+						}
 					}
 					else if (amount < 1 || amount > InventoryData[playerid][id][invQuantity]) SCM(playerid, COLOR_RED, "Error: insufficient amount.");
 					else if(trunkitem != -1 && (CarStorage[carid][index][cItemQuantity] + amount) > trunkitem) SM(playerid,COLOR_RED, "vehicle have currently the %d/%d, cant add more(%d).", CarStorage[carid][index][cItemQuantity], trunkitem, amount);
-					else if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], amount) >= 0) Inventory_Remove(playerid, string, amount);
+					else if(Car_AddItem(playerid, carid, string, InventoryData[playerid][id][invModel], amount) >= 0) {
+						if(InventoryData[playerid][id][invModel] == 1212) GivePlayerCash(playerid, -amount, "Vehicle", "Trunk", "VehicleTrunk", VehicleInfo[carid][vID], "Stored to the vehicle trunk");
+						else Inventory_Remove(playerid, string, amount);
+					}
 					Car_ShowTrunk(playerid, carid);
 				}
 			}
@@ -26899,10 +26926,24 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 					if (id == -1) SCM(playerid,COLOR_RED, "You don't have anymore of this item to store!");
 					else if (InventoryData[playerid][id][invQuantity] == 1)
 					{
-						if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel]) >= 0) Inventory_Remove(playerid, string);
+						if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel]) >= 0) {
+							if(InventoryData[playerid][id][invModel] == 1212) {
+								new desStr[200];
+								format(desStr, sizeof(desStr), "Stored to the public locker(%d) in slot #%d", GetPVarInt(playerid, "PLLockerID"), GetPVarInt(playerid, "PLLockerSlotID"));
+								GivePlayerCash(playerid, -1, "PublicLocker", "PublicLocker", "PublicLocker", GetPVarInt(playerid, "PLLockerID"), desStr);
+							}
+							else Inventory_Remove(playerid, string);
+						}
 					}
 					else if (amount < 1 || amount > InventoryData[playerid][id][invQuantity]) SCM(playerid, COLOR_RED, "Error: insufficient amount.");
-					else if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel], amount) >= 0) Inventory_Remove(playerid, string, amount);
+					else if(PublicLocker_Add(playerid, string, InventoryData[playerid][id][invModel], amount) >= 0) {
+						if(InventoryData[playerid][id][invModel] == 1212) {
+							new desStr[200];
+							format(desStr, sizeof(desStr), "Stored to the public locker(%d) in slot #%d", GetPVarInt(playerid, "PLLockerID"), GetPVarInt(playerid, "PLLockerSlotID"));
+							GivePlayerCash(playerid, -amount, "PublicLocker", "PublicLocker", "PublicLocker", GetPVarInt(playerid, "PLLockerID"), desStr);
+						}
+						else Inventory_Remove(playerid, string, amount);
+					}
 					OpenPublicLockerSlot(playerid);
 				}
 			}
@@ -26935,9 +26976,23 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 			strunpack(string, PLStorage[playerid][index][plItemName]);
 			if (PLStorage[playerid][index][plItemQuantity] == 1)
 			{
-				if (Inventory_Add(playerid, string, PLStorage[playerid][index][plItemModel]) >= 0) PublicLocker_Remove(playerid, string);
+				if(PLStorage[playerid][index][plItemModel] == 1212) 
+				{
+					new desStr[200];
+					format(desStr, sizeof(desStr), "Taken from the public locker(%d) from slot #%d", GetPVarInt(playerid, "PLLockerID"), GetPVarInt(playerid, "PLLockerSlotID"));
+					GivePlayerCash(playerid, 1, "PublicLocker", "PublicLocker", "PublicLocker", GetPVarInt(playerid, "PLLockerID"), desStr);
+					PublicLocker_Remove(playerid, string);
+				}
+				else if (Inventory_Add(playerid, string, PLStorage[playerid][index][plItemModel]) >= 0) PublicLocker_Remove(playerid, string);
 			}
 			else if (amount < 1 || amount > PLStorage[playerid][index][plItemQuantity]) SCM(playerid, COLOR_RED, "Error: insufficient amount.");
+			else if(PLStorage[playerid][index][plItemModel] == 1212) 
+			{
+				new desStr[200];
+				format(desStr, sizeof(desStr), "Taken from the public locker(%d) from slot #%d", GetPVarInt(playerid, "PLLockerID"), GetPVarInt(playerid, "PLLockerSlotID"));
+				GivePlayerCash(playerid, amount, "PublicLocker", "PublicLocker", "PublicLocker", GetPVarInt(playerid, "PLLockerID"), desStr);
+				PublicLocker_Remove(playerid, string, amount);
+			}
 			else if (Inventory_Add(playerid, string, PLStorage[playerid][index][plItemModel], amount) >= 0) PublicLocker_Remove(playerid, string, amount);
 			OpenPublicLockerSlot(playerid);
 		}
@@ -26952,9 +27007,19 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 			strunpack(string, CarStorage[carid][index][cItemName]);
 			if (CarStorage[carid][index][cItemQuantity] == 1)
 			{
-				if (Inventory_Add(playerid, string, CarStorage[carid][index][cItemModel]) >= 0) Car_RemoveItem(playerid, carid, string);
+				if(CarStorage[carid][index][cItemModel] == 1212)
+				{
+					GivePlayerCash(playerid, 1, "Vehicle", "Trunk", "VehicleTrunk", VehicleInfo[carid][vID], "Taken from the vehicle trunk");
+					Car_RemoveItem(playerid, carid, string);
+				}
+				else if (Inventory_Add(playerid, string, CarStorage[carid][index][cItemModel]) >= 0) Car_RemoveItem(playerid, carid, string);
 			}
 			else if (amount < 1 || amount > CarStorage[carid][index][cItemQuantity]) SCM(playerid, COLOR_RED, "Error: insufficient amount.");
+			else if(CarStorage[carid][index][cItemModel] == 1212)
+			{
+				GivePlayerCash(playerid, amount, "Vehicle", "Trunk", "VehicleTrunk", VehicleInfo[carid][vID], "Taken from the vehicle trunk");
+				Car_RemoveItem(playerid, carid, string, amount);
+			}
 			else if (Inventory_Add(playerid, string, CarStorage[carid][index][cItemModel], amount) >= 0) Car_RemoveItem(playerid, carid, string, amount);
 			Car_ShowTrunk(playerid, carid);
 		}
@@ -28133,21 +28198,29 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	
 			if (itemid == -1)
 			    return 0;
-	
+ 
 			strunpack(string, InventoryData[playerid][itemid][invItem]);
 			new amount = GetPVarInt(playerid, "Inv_ItemAmount");
 			if(amount)
 			{
-				if(amount > InventoryData[playerid][itemid][invQuantity]) return SCM(playerid,COLOR_RED,"Error:You Dont Have That much.");
-				new id = Inventory_Add(userid, string, InventoryData[playerid][itemid][invModel], amount);
+				if(amount > InventoryData[playerid][itemid][invQuantity]) return ShowPlayerDialog(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_INPUT, "Give Item", "Error: You Dont Have That much\n\nPlease enter the name or the ID of the player:", "Give", "Close");
 
-				if (id == -1) return SCM(playerid,COLOR_RED,"That player doesn't have anymore inventory slots.");
-				SM(userid, COLOR_PINK,"%s has given you a %s(added to inventory).", GetRPName(playerid), string);
-                SM(playerid, COLOR_PINK,"You give %s a %s.", GetRPName(userid), string);
-				Inventory_Remove(playerid, string, amount);
+				if(InventoryData[playerid][itemid][invModel] == 1212)
+				{
+					GivePlayerCash(playerid, -amount, "Transfer", "Payout", "Player", PI[userid][pID], "Paid to player(Via Inventory)");
+    				GivePlayerCash(userid, amount, "Transfer", "Recivied", "Player", PI[playerid][pID], "Recivied from a player(Via Inventory)");
+				}
+				else
+				{
+					new id = Inventory_Add(userid, string, InventoryData[playerid][itemid][invModel], amount);
+					if (id == -1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~That player doesn't have anymore inventory slots.");
+					Inventory_Remove(playerid, string, amount);
+				}
+				ShowNotificationEx(userid, NOTIFICATION_SUCCESS, "~g~%s ~w~has given you ~y~%d ~r~%s~w~(added to inventory).", GetRPName(playerid), amount, string);
+                ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "~w~You give ~g~%s ~y~%d ~r~%s~w~.", GetRPName(userid), amount, string);
 				DeletePVar(playerid, "Inv_ItemAmount");
 			}
-			else SCM(playerid,COLOR_RED,"Failed to give item");
+			else ShowNotificationEx(playerid, NOTIFICATION_ERROR, "~r~Failed to give item");
 			callcmd::inv(playerid, "\1");
 		}
 		else callcmd::inv(playerid, "\1"); 
