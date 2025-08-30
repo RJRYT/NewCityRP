@@ -3,10 +3,8 @@ new const CommandAccessList[][] =
 {
 	{"Simon_Josh"},
 	{"Cruz_Annan"},
-    {"Debil_Debin"},
-    {"john_Loko"},
-    {"Raju_Annan"},
-    {"Starlord_Ak"}
+    {"john_Loko"}
+   
 };
 
 new const AutoMessages[][] =
@@ -1418,6 +1416,9 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     {"Wine",            1517,   50,         50,      "A fermented alcoholic drink made from grapes, enjoyed worldwide."},
     {"Beer",            1544,   80,         40,      "A popular alcoholic beverage brewed from grains and hops."},
     {"Whiskey",         1512,   50,         50,      "A distilled alcoholic drink known for its purity and high alcohol content."},
+    //onam special
+    {"sadhya",          19567,   10,        100,      "A traditional festive meal served on a banana leaf, featuring a variety of dishes."},
+    {"payasam",         1666,   20,        50,        "A sweet and creamy dessert made with milk, sugar, and rice or vermicelli."},
     //elements
     {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
     {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},

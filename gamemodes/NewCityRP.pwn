@@ -274,6 +274,38 @@ FUNCTION:OnPlayerUseItem(playerid, itemid, name[])
 		Inventory_Remove(playerid, "banana");
 		if(PI[playerid][pHunger] > 100) PI[playerid][pHunger] = 100;
     }
+	else if (!strcmp(name, "sadhya", true))
+	{
+        if(PI[playerid][pHunger] >= 100)
+		    return SM(playerid, COLOR_RED, "You are not hunger now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 19567, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pHunger] += 100;
+	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
+	    PI[playerid][pHungerTimer] = 0;
+		Inventory_Remove(playerid, "sadhya");
+		if(PI[playerid][pHunger] > 100) PI[playerid][pHunger] = 100;
+    }
+	else if (!strcmp(name, "payasam", true))
+	{
+        if(PI[playerid][pThirst] >= 100)
+		    return SM(playerid, COLOR_RED, "You are not thirst now");
+
+        if (!IsPlayerAttachedObjectSlotUsed(playerid, 4))
+		{
+		    SetPlayerAttachedObject(playerid, 4, 1666, 6, 0.173041, 0.049197, 0.056789, 0.000000, 274.166107, 299.057983, 1.000000, 1.000000, 1.000000);
+			SetTimerEx("RemoveAttachedObject", 3000, false, "dd", playerid, 4);
+		}
+        PI[playerid][pThirst] += 100;
+	    ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 1, 1, 1, 1, 1);
+	    PI[playerid][pHungerTimer] = 0;
+		Inventory_Remove(playerid, "payasam");
+		if(PI[playerid][pThirst] > 100) PI[playerid][pThirst] = 100;
+    }
     else if (!strcmp(name, "pizza", true))
 	{
         if(PI[playerid][pHunger] >= 100)
@@ -40319,13 +40351,31 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	                    {
 	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
 	                    }
-	                    if (Inventory_Count(playerid, "water") >10)
+	                    if (Inventory_Count(playerid, "banana") >10)
 		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
 	
 					    if (Inventory_Add(playerid, "banana", 19578,amount) >= 0)
 						{
 							GivePlayerCash(playerid, -money, "Business", "Purchase", "UnKnown", -1, "Purchase of banana from foodcourt");
 							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d banana", GetRPName(playerid), price, amount);
+							PI[playerid][pBselected]=-1; 
+						}
+		         }
+				 if(PI[playerid][pBselected]==16)//sadhya
+		         {
+		                new price = 2000;
+	                    new money = price *amount;
+			            if(Inventory_Count(playerid, "white money") < money)
+	                    {
+	                        return SendClientMessage(playerid, COLOR_GREY, "You don't have enough money. You can't buy this.");
+	                    }
+	                    if (Inventory_Count(playerid, "sadhya") >10)
+		                    return SCM(playerid, COLOR_RED,"You have 10 WATER,you can't buy anymore.");
+	
+					    if (Inventory_Add(playerid, "sadhya", 19567,amount) >= 0)
+						{
+							GivePlayerCash(playerid, -money, "Business", "Purchase", "UnKnown", -1, "Purchase of sadhya from foodcourt");
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d sadhya", GetRPName(playerid), price, amount);
 							PI[playerid][pBselected]=-1; 
 						}
 		         }
@@ -67923,11 +67973,13 @@ CMD:products(playerid, parmas[]) {
 		}
 		case BUSINESS_RESTAURANT:
 		{
-			format(string, sizeof(string), "Burger\t%s\nPizza\t%s\nMilk\t%s\nWater\t%s",
+			format(string, sizeof(string), "Burger\t%s\nPizza\t%s\nMilk\t%s\nWater\t%s\nSadhyana\t%s\nPayasam\t%s\n",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
 				FormatNumber(BusinessInfo[businessid][bPrices][2]),
-				FormatNumber(BusinessInfo[businessid][bPrices][3]));
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]));
 
 	        ShowPlayerDialog(playerid, DIALOG_EDITBUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 		}
