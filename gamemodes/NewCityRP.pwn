@@ -27362,6 +27362,44 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d water.", GetRPName(playerid), price,amount);
 						}
 					}
+					case 4:{
+						if (Inventory_Count(playerid, "sadhya")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 10 sadhya, you can't buy anymore.");
+						if (Inventory_Add(playerid, "sadhya", 19567, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of sadhya");
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d sadhya.", GetRPName(playerid), price,amount);
+						}
+					}
+					case 5:{
+						if (Inventory_Count(playerid, "payasam")+amount > 10) return ShowNotificationEx(playerid, NOTIFICATION_ERROR, "You have 10 sadhya, you can't buy anymore.");
+						if (Inventory_Add(playerid, "payasam", 1666, amount) >= 0)
+						{
+							GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of payasam");
+					
+							BusinessInfo[businessid][bCash] += price;
+							BusinessInfo[businessid][bProducts] =BusinessInfo[businessid][bProducts] - amount;
+							if(BusinessInfo[businessid][bProducts] < 0)
+							{
+								BusinessInfo[businessid][bProducts] = 0;
+							}
+			
+							mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+							mysql_tquery(connectionID, queryBuffer);
+			
+							ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received %d payasam.", GetRPName(playerid), price,amount);
+						}
+					}
 				}
 				callcmd::buy(playerid, "");
 			}
@@ -39729,6 +39767,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "RESTAURANT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
 				            PI[playerid][pBselected] =4;
 						}
+						case 4:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "RESTAURANT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =5;
+						}
 					}
 				}
 				else if(BusinessInfo[businessid][bType] == BUSINESS_BARCLUB)
@@ -39944,6 +39987,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				        {
 				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
 				            PI[playerid][pBselected] =15;
+						}
+						case 5:
+				        {
+				            ShowPlayerDialog(playerid, DIALOG_BUYQUANTITY, DIALOG_STYLE_INPUT, "FOOD COURT", "ENTER THE AMOUNT", "ENTER", "CANCEL");
+				            PI[playerid][pBselected] =16;
 						}
 					}
 			}
