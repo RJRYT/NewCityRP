@@ -1419,6 +1419,12 @@ new const g_aInventoryItems[][e_InventoryItems] = {
     //onam special
     {"sadhya",          19567,   10,        100,      "A traditional festive meal served on a banana leaf, featuring a variety of dishes."},
     {"payasam",         1666,   20,        50,        "A sweet and creamy dessert made with milk, sugar, and rice or vermicelli."},
+    //PREMIUM
+    {"BRONZE VIP",         19054,       1,          50,    "A premium membership item that offers exclusive benefits and perks."},
+    {"BRONZE VIP",         19055,       1,          50,    "A premium membership item that offers exclusive benefits and perks."},
+    {"GOLD VIP",           19056,       1,          50,    "A premium membership item that offers exclusive benefits and perks."},
+    {"PLATINUM VIP",       19058,       1,          50,    "A premium membership item that offers exclusive benefits and perks."},
+
     //elements
     {"Gold",            19941,  1000,       100,     "A precious metal valued for its rarity and beauty."},
     {"Diamond",         1559,   1000,       500,     "A sparkling gemstone prized for its brilliance and hardness."},

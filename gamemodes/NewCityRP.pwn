@@ -30392,15 +30392,15 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(listitem == 0) //M416
 			{
-			  if(Inventory_Count(playerid, "Black Money") <300000)
+			  if(Inventory_Count(playerid, "Black Money") <500000)
 			   {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			   }
 			  if(PlayerHasWeapon(playerid, 31)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 			  GiveWeaponToInventory(playerid, 31, 50);
 			  //PI[playerid][pDirtyCash] -=600000;
-			  GivePlayerDirtyCash(playerid, -600000);
-			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -300000$");
+			  GivePlayerDirtyCash(playerid, -500000);
+			  SCM(playerid, COLOR_GREEN, "here is your M416:.      -500000$");
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
 			}
 			if(listitem == 1) // akm
@@ -30431,14 +30431,66 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			if(listitem == 3) //mp5
 			{
-			  if(Inventory_Count(playerid, "Black Money") <500000)
+			  if(Inventory_Count(playerid, "Black Money") <350000)
 			  {
 				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
 			  }
 			  if(PlayerHasWeapon(playerid, 29)) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
 			  GiveWeaponToInventory(playerid, 29, 30);
-			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -500000");
+			  SCM(playerid, COLOR_GREEN, "here is your MP5:.    -350000");
+              GivePlayerDirtyCash(playerid, -350000);
+			  //PI[playerid][pDirtyCash] -=50000;
+			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
+			}
+			if(listitem == 4) //uzi
+			{
+			  if(Inventory_Count(playerid, "Black Money") <300000)
+			  {
+				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  if(PlayerHasWeapon(playerid, 28 )) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToInventory(playerid, 28 , 30);
+			  SCM(playerid, COLOR_GREEN, "here is your Micro SMG:.    -300000");
+              GivePlayerDirtyCash(playerid, -300000);
+			  //PI[playerid][pDirtyCash] -=50000;
+			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
+			}
+			if(listitem == 5) //Smoke
+			{
+			  if(Inventory_Count(playerid, "Black Money") <50000)
+			  {
+				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  if(PlayerHasWeapon(playerid, 17  )) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToInventory(playerid, 17 , 30);
+			  SCM(playerid, COLOR_GREEN, "here is your Tear Gas:.    -50000");
               GivePlayerDirtyCash(playerid, -50000);
+			  //PI[playerid][pDirtyCash] -=50000;
+			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
+			}
+			if(listitem == 6) //Country Rifle
+			{
+			  if(Inventory_Count(playerid, "Black Money") <275000)
+			  {
+				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  if(PlayerHasWeapon(playerid, 33   )) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToInventory(playerid, 33  , 30);
+			  SCM(playerid, COLOR_GREEN, "here is your Country Rifle :.    -275000");
+              GivePlayerDirtyCash(playerid, -275000);
+			  //PI[playerid][pDirtyCash] -=50000;
+			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
+			}
+			if(listitem == 7) //sniper
+			{
+			  if(Inventory_Count(playerid, "Black Money") <850000)
+			  {
+				    return SCM(playerid, COLOR_RED, "You Dont Have Enough Money.");
+			  }
+			  if(PlayerHasWeapon(playerid, 34   )) return SCM(playerid, COLOR_SYNTAX, "You already have this weapon.");
+			  GiveWeaponToInventory(playerid, 34  , 30);
+			  SCM(playerid, COLOR_GREEN, "here is your Sniper Rifle:.    -850000");
+			  GivePlayerDirtyCash(playerid, -850000);
 			  //PI[playerid][pDirtyCash] -=50000;
 			  ApplyActorAnimation(BlackMarketActor, "SHOP", "SHP_Serve_Start", 4.1, 0, 1, 1, 1, 1);
 			}
@@ -36778,7 +36830,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				else
                 {
-				ShowPlayerDialog(playerid, DIALOG_BLACKMENU, DIALOG_STYLE_LIST, "BLACK MARKET", "M4\t300000\nAKM\t500000\nSHOTGUN\t 50000\nMP5\t500000", "BUY", "CANCEL");
+				ShowPlayerDialog(playerid, DIALOG_BLACKMENU, DIALOG_STYLE_LIST, "BLACK MARKET", "M4\t 500000\nAKM\t 500000\nSHOTGUN\t 50000\nMP5\t 350000\nMicro SMG\t 300000\nTear Gas\t 50000\nCountry Rifle\t 275000\nSniper Rifle\t 850000", "BUY", "CANCEL");
 				}
 	        }
 		}
