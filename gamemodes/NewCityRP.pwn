@@ -27265,6 +27265,134 @@ public OnInvSelectionResponseMove(playerid, extraid, newextraid, index, modelid,
 						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Baseball bat.", GetRPName(playerid), price);
 						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Baseball bat purchased.");
 					}
+					case 3:{
+						if (PlayerHasWeapon(playerid, 1)) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Brass Knuckles");
+
+						GiveWeaponToInventory(playerid, 1, 0);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Brass Knuckles");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Brass Knuckles.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Brass Knuckles purchased.");
+					}
+					case 4:{
+						if (PlayerHasWeapon(playerid, 4 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Knife ");
+
+						GiveWeaponToInventory(playerid, 4 , 0);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Knife ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Knife .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Knife  purchased.");
+					}
+					case 5:{
+						if (PlayerHasWeapon(playerid, 6 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Shovel ");
+
+						GiveWeaponToInventory(playerid, 6 , 50);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Shovel ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Shovel .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Shovel  purchased.");
+					}
+					case 6:{
+						if (PlayerHasWeapon(playerid, 15  )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Cane  ");
+
+						GiveWeaponToInventory(playerid, 15  , 50);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Cane  ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Cane  .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Cane   purchased.");
+					}
+					case 7:{
+						if (PlayerHasWeapon(playerid, 8 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Katana  ");
+
+						GiveWeaponToInventory(playerid, 8 , 1000);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Katana ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Katana .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Katana  purchased.");
+					}
+					case 8:{
+						if (PlayerHasWeapon(playerid, 14 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Flowers   ");
+
+						GiveWeaponToInventory(playerid, 14 , 1000);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Flowers ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Flowers .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Flowers  purchased.");
+					}
+					case 9:{
+						if (PlayerHasWeapon(playerid, 24 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Dersert Eagle   ");
+
+						GiveWeaponToInventory(playerid, 24 , 1000);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Dersert Eagle ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Dersert Eagle .", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Dersert Eagle  purchased.");
+					}
+					case 10:{
+						if (PlayerHasWeapon(playerid, 32 )) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You have this weapon already.");
+						if(amount != 1) return ShowNotificationEx(playerid, NOTIFICATION_ERROR,  "You can only buy one Tec 9  ");
+
+						GiveWeaponToInventory(playerid, 32 , 1000);
+						GivePlayerCash(playerid, -price, "Business", "Purchase", "Business", BusinessInfo[businessid][bID], "Purchase of Tec 9 ");
+
+						BusinessInfo[businessid][bCash] += price;
+						BusinessInfo[businessid][bProducts]--;
+
+						mysql_format(connectionID, queryBuffer, sizeof(queryBuffer), "UPDATE businesses SET cash = %i, products = %i WHERE id = %i", BusinessInfo[businessid][bCash], BusinessInfo[businessid][bProducts], BusinessInfo[businessid][bID]);
+						mysql_tquery(connectionID, queryBuffer);
+
+						ShowActionBubble(playerid, " %s paid $%i to the shopkeeper and received a Tec 9.", GetRPName(playerid), price);
+						ShowNotificationEx(playerid, NOTIFICATION_SUCCESS, "Tec 9 purchased.");
+					}
 				}
 				callcmd::buy(playerid, "");
 			}
@@ -67561,7 +67689,15 @@ CMD:buyold(playerid, params[])
 			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%s\nBASEBALL BAT\t%s",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
-				FormatNumber(BusinessInfo[businessid][bPrices][2]));
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]),
+				FormatNumber(BusinessInfo[businessid][bPrices][6]),
+				FormatNumber(BusinessInfo[businessid][bPrices][7]),
+				FormatNumber(BusinessInfo[businessid][bPrices][8]),
+				FormatNumber(BusinessInfo[businessid][bPrices][9]),
+				FormatNumber(BusinessInfo[businessid][bPrices][10]));
 
 	        ShowPlayerDialog(playerid, DIALOG_BUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 
@@ -68043,10 +68179,18 @@ CMD:products(playerid, parmas[]) {
 		}
 		case BUSINESS_GUNSHOP:
 		{
-			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%sl\nBaseball Bat\t%s",
+			format(string, sizeof(string), "9mm Pistol\t%s\nSHOTGUN\t%s\nBaseball Bat\t%s\nBrass Knuckles\t%s\nKnife \t%s\nShovel\t%s\nCane\t%s\nKatana \t%s\nFlowers \t%s\nDersert Eagle \t%s\nTec-9\t%s",
 				FormatNumber(BusinessInfo[businessid][bPrices][0]),
 				FormatNumber(BusinessInfo[businessid][bPrices][1]),
-				FormatNumber(BusinessInfo[businessid][bPrices][2]));
+				FormatNumber(BusinessInfo[businessid][bPrices][2]),
+				FormatNumber(BusinessInfo[businessid][bPrices][3]),
+				FormatNumber(BusinessInfo[businessid][bPrices][4]),
+				FormatNumber(BusinessInfo[businessid][bPrices][5]),
+				FormatNumber(BusinessInfo[businessid][bPrices][6]),
+				FormatNumber(BusinessInfo[businessid][bPrices][7]),
+				FormatNumber(BusinessInfo[businessid][bPrices][8]),
+				FormatNumber(BusinessInfo[businessid][bPrices][9]),
+				FormatNumber(BusinessInfo[businessid][bPrices][10]));
 	        ShowPlayerDialog(playerid, DIALOG_EDITBUY, DIALOG_STYLE_TABLIST, title, string, "Select", "Cancel");
 
 		}
