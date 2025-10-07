@@ -5,9 +5,9 @@
 	#define MYSQL_PASSWORD  ""
 #elseif MODE_CITY == 1
 	#define MYSQL_HOSTNAME  "172.232.124.96"
-    #define MYSQL_DATABASE  "s8632_ncrp"
-    #define MYSQL_USERNAME  "u8632_juiiODMKeC"
-    #define MYSQL_PASSWORD  "mAjZ2@gFaY.oi5=QEdSZ9rno"
+    #define MYSQL_DATABASE  "s8741_ncrp2020"
+    #define MYSQL_USERNAME  "u8741_LPVAFqc2T4"
+    #define MYSQL_PASSWORD  "S4OYaBuWNUrXzf^hB@H=qwf."
 #else
 	#error The Macro MODE_CITY is only allowed to be 1 or 0. (Go to defines.inc and update it)
 #endif
