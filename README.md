@@ -66,6 +66,7 @@ NewCityRP/
 ├── server.cfg                 # Main server configuration
 ├── server.windows.cfg         # Windows-specific server config
 ├── server.linux.cfg           # Linux-specific server config
+├── LICENSE                    # GNU AGPL v3.0 license
 ├── README.md                  # This file
 ├── CHANGELOG.md               # Detailed version history (V6.04.1 to V6.05.5)
 ├── .gitignore                 # Git ignore rules
@@ -615,11 +616,19 @@ The following sensitive values are present in the repository and **must be prote
 
 ## License
 
-Copyright (c) 2023, by **CODROID DEVELOPERS**  
-Owners & Developers: RJRYT, BO$$, LOKO  
-All rights reserved.
+This project is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0).
 
-This script is proprietary. Redistribution or modification without permission is prohibited.
+See the [`LICENSE`](LICENSE) file for the full license text.
+
+### Key implications of AGPL-3.0:
+
+- **Freedom to use, study, modify, and distribute** the software.
+- **Copyleft:** If you distribute modified versions, you must make the complete source code available under the same license.
+- **Network use:** If users interact with the software over a network (e.g., running it as a SA-MP server), you must offer them the corresponding source code.
+- **No warranty:** The software is provided "as is," without warranty of any kind.
+
+Copyright (c) 2026, by **CODROID DEVELOPERS**  
+Owners & Developers: RJRYT, BO$$, LOKO
 
 ---
 
